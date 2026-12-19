@@ -35,20 +35,37 @@ describe('Ayu Radix Design System Contract', () => {
   })
 
   it('falls back to a valid package version for non-semver release tags', () => {
-    const result = spawnSync(process.execPath, ['scripts/build-design-system-pkg.mjs'], {
+    for (const invalidVersion of ['v1', 'v1.2.3-01', 'v1.2.3-alpha.01']) {
+      const result = spawnSync(process.execPath, ['scripts/build-design-system-pkg.mjs'], {
+        cwd: ROOT,
+        env: {
+          ...process.env,
+          PACKAGE_VERSION: invalidVersion,
+          GITHUB_REPOSITORY_OWNER: '10jmellott',
+          GITHUB_REPOSITORY: '10jmellott/ayu-radix',
+        },
+        encoding: 'utf8',
+      })
+
+      expect(result.status).toBe(0)
+      const staged = JSON.parse(readFileSync(join(ROOT, '.pkg', 'ayu-radix', 'package.json'), 'utf8'))
+      expect(staged.version).toBe('1.0.0')
+    }
+
+    const validPrerelease = spawnSync(process.execPath, ['scripts/build-design-system-pkg.mjs'], {
       cwd: ROOT,
       env: {
         ...process.env,
-        PACKAGE_VERSION: 'v1',
+        PACKAGE_VERSION: 'v1.2.3-alpha.1',
         GITHUB_REPOSITORY_OWNER: '10jmellott',
         GITHUB_REPOSITORY: '10jmellott/ayu-radix',
       },
       encoding: 'utf8',
     })
 
-    expect(result.status).toBe(0)
+    expect(validPrerelease.status).toBe(0)
     const staged = JSON.parse(readFileSync(join(ROOT, '.pkg', 'ayu-radix', 'package.json'), 'utf8'))
-    expect(staged.version).toBe('1.0.0')
+    expect(staged.version).toBe('1.2.3-alpha.1')
   })
 
   it('defines tri-mode appearances, 6 accents, 5 radii, and 5 scaling factors', () => {

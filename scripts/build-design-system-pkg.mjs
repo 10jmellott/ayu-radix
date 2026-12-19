@@ -25,19 +25,29 @@ const rawScope = (
   .replace(/^@/, '')
   .toLowerCase()
 
-const SEMVER_PATTERN = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/
-
 function normalizeVersion(value) {
   return (value || '').trim().replace(/^v/i, '')
 }
 
+function isValidSemVer(value) {
+  const match = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/.exec(value)
+  if (!match) return false
+
+  const prerelease = match[4]
+  if (!prerelease) return true
+
+  return prerelease.split('.').every((identifier) => (
+    !/^\d+$/.test(identifier) || /^0$|^[1-9]\d*$/.test(identifier)
+  ))
+}
+
 const fallbackVersion = normalizeVersion(rootPkg.version || '1.0.0')
-if (!SEMVER_PATTERN.test(fallbackVersion)) {
+if (!isValidSemVer(fallbackVersion)) {
   throw new Error(`package.json contains invalid semver version: ${fallbackVersion}`)
 }
 
 const requestedVersion = normalizeVersion(process.env.PACKAGE_VERSION)
-const rawVersion = requestedVersion && SEMVER_PATTERN.test(requestedVersion)
+const rawVersion = requestedVersion && isValidSemVer(requestedVersion)
   ? requestedVersion
   : fallbackVersion
 
