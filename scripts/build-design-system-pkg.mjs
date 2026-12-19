@@ -30,8 +30,13 @@ function normalizeVersion(value) {
 }
 
 function isValidSemVer(value) {
+  if (value.length > 256) return false
+
   const match = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/.exec(value)
   if (!match) return false
+  if (match.slice(1, 4).some((component) => !Number.isSafeInteger(Number(component)))) {
+    return false
+  }
 
   const prerelease = match[4]
   if (!prerelease) return true

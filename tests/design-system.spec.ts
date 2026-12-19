@@ -35,7 +35,16 @@ describe('Ayu Radix Design System Contract', () => {
   })
 
   it('falls back to a valid package version for non-semver release tags', () => {
-    for (const invalidVersion of ['v1', 'v1.2.3-01', 'v1.2.3-alpha.01']) {
+    const rootPackageVersion = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).version
+    const invalidVersions = [
+      'v1',
+      'v1.2.3-01',
+      'v1.2.3-alpha.01',
+      'v9007199254740992.0.0',
+      `v1.2.3-${'a'.repeat(251)}`,
+    ]
+
+    for (const invalidVersion of invalidVersions) {
       const result = spawnSync(process.execPath, ['scripts/build-design-system-pkg.mjs'], {
         cwd: ROOT,
         env: {
@@ -49,7 +58,7 @@ describe('Ayu Radix Design System Contract', () => {
 
       expect(result.status).toBe(0)
       const staged = JSON.parse(readFileSync(join(ROOT, '.pkg', 'ayu-radix', 'package.json'), 'utf8'))
-      expect(staged.version).toBe('1.0.0')
+      expect(staged.version).toBe(rootPackageVersion)
     }
 
     const validPrerelease = spawnSync(process.execPath, ['scripts/build-design-system-pkg.mjs'], {
