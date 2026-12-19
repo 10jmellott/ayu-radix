@@ -1,0 +1,41 @@
+{
+  "name": "ayu-radix",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ayu Radix tri-mode (Light, Mirage, Dark) Radix UI-inspired design system & Nuxt + Tauri v2 / Web starter template",
+  "scripts": {
+    "dev": "nuxt dev --port 3456",
+    "dev:web": "nuxt dev --port 3456",
+    "build": "nuxt build && node scripts/generate-bundle-report.mjs",
+    "generate": "nuxt generate && node scripts/generate-bundle-report.mjs",
+    "generate:tauri": "node -e \"process.env.NUXT_APP_BASE_URL='/'; import('node:child_process').then(m => m.execSync('pnpm generate', { stdio: 'inherit' }))\"",
+    "build:pkg": "node scripts/build-design-system-pkg.mjs",
+    "report:bundle": "node scripts/generate-bundle-report.mjs",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
+  },
+  "dependencies": {
+    "@nuxt/icon": "1.15.0",
+    "@tauri-apps/api": "^2.5.0",
+    "nuxt": "^3.17.5",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.5.0",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^5.2.3",
+    "@vue/test-utils": "^2.4.6",
+    "happy-dom": "^17.4.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2",
+    "vue-tsc": "^2.2.8"
+  }
+}

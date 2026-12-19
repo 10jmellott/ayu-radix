@@ -1,0 +1,170 @@
+import { describe, it, expect, beforeEach } from 'vitest'
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { nextTick } from 'vue'
+import { useAyuTheme } from '~/composables/useAyuTheme'
+import {
+  AYU_ACCENTS,
+  AYU_APPEARANCES,
+  AYU_RADII,
+  AYU_SCALINGS,
+  SEMANTIC_COLOR_TOKENS,
+  SPACING_TOKENS,
+} from '~/design-system/tokens'
+import { ICONIFY_SETS } from '~/data/iconifySets'
+import type { BundleReport } from '~/data/bundleReport.generated'
+
+const ROOT = process.cwd()
+
+function walkVueFiles(dir: string): string[] {
+  const entries = readdirSync(dir, { withFileTypes: true })
+  const out: string[] = []
+  for (const e of entries) {
+    const full = join(dir, e.name)
+    if (e.isDirectory()) out.push(...walkVueFiles(full))
+    else if (e.name.endsWith('.vue')) out.push(full)
+  }
+  return out
+}
+
+describe('Ayu Radix Design System Contract', () => {
+  beforeEach(() => {
+    const { resetTheme } = useAyuTheme()
+    resetTheme()
+  })
+
+  it('defines tri-mode appearances, 6 accents, 5 radii, and 5 scaling factors', () => {
+    expect(AYU_APPEARANCES.map((a) => a.id)).toEqual(['light', 'mirage', 'dark'])
+    expect(AYU_ACCENTS).toHaveLength(6)
+    expect(AYU_RADII.map((r) => r.id)).toEqual(['none', 'small', 'medium', 'large', 'full'])
+    expect(AYU_SCALINGS).toEqual(['90%', '95%', '100%', '105%', '110%'])
+    expect(SPACING_TOKENS).toHaveLength(9)
+    expect(SEMANTIC_COLOR_TOKENS.filter((t) => t.category === 'syntax')).toHaveLength(10)
+    expect(SEMANTIC_COLOR_TOKENS.filter((t) => t.category === 'vcs')).toHaveLength(3)
+  })
+
+  it('applies semantic data attributes to documentElement when theme state changes', async () => {
+    const { appearance, accentColor, radius, scaling, panelBackground, themeCodeSnippet } = useAyuTheme()
+
+    appearance.value = 'mirage'
+    accentColor.value = 'purple'
+    radius.value = 'large'
+    scaling.value = '105%'
+    panelBackground.value = 'translucent'
+    await nextTick()
+
+    const root = document.documentElement
+    expect(root.getAttribute('data-theme')).toBe('mirage')
+    expect(root.getAttribute('data-accent')).toBe('purple')
+    expect(root.getAttribute('data-radius')).toBe('large')
+    expect(root.getAttribute('data-scaling')).toBe('105%')
+    expect(root.getAttribute('data-panel-bg')).toBe('translucent')
+    expect(themeCodeSnippet.value).toContain('appearance="mirage"')
+    expect(themeCodeSnippet.value).toContain('accent-color="purple"')
+    expect(themeCodeSnippet.value).toContain('radius="large"')
+    expect(themeCodeSnippet.value).toContain('scaling="105%"')
+    expect(themeCodeSnippet.value).toContain('panel-background="translucent"')
+  })
+
+  it('uses fixed --swatch-* CSS variables for AYU_ACCENTS instead of --accent-primary', async () => {
+    const { accentColor } = useAyuTheme()
+
+    for (const accent of AYU_ACCENTS) {
+      expect(accent.cssVar).toMatch(/^--swatch-[a-z]+$/)
+      expect(accent.cssVar).toBe(`--swatch-${accent.id}`)
+      expect(accent.cssVar).not.toBe('--accent-primary')
+    }
+
+    const amber = AYU_ACCENTS.find((a) => a.id === 'amber')
+    expect(amber?.cssVar).toBe('--swatch-amber')
+
+    // Switching the active accent must never alter Amber's fixed swatch variable
+    accentColor.value = 'purple'
+    await nextTick()
+    expect(AYU_ACCENTS.find((a) => a.id === 'amber')?.cssVar).toBe('--swatch-amber')
+  })
+
+  it('enforces zero hardcoded hex color literals across all Vue files in app/components and app/pages', () => {
+    const vueFiles = [
+      ...walkVueFiles(join(ROOT, 'app', 'components')),
+      ...walkVueFiles(join(ROOT, 'app', 'pages')),
+    ]
+    expect(vueFiles.length).toBeGreaterThan(30)
+
+    const normalizedPaths = vueFiles.map((f) => f.replace(/\\/g, '/'))
+    expect(normalizedPaths.some((p) => p.endsWith('/app/components/ayu/Callout.vue'))).toBe(true)
+    expect(normalizedPaths.some((p) => p.endsWith('/app/components/ayu/IconButton.vue'))).toBe(true)
+    expect(normalizedPaths.some((p) => p.endsWith('/app/components/ayu/AvatarGroup.vue'))).toBe(true)
+    expect(normalizedPaths.some((p) => p.endsWith('/app/components/playground/IconsGalleryPanel.vue'))).toBe(true)
+    expect(normalizedPaths.some((p) => p.endsWith('/app/pages/index.vue'))).toBe(true)
+
+    const hexRegex = /#[0-9a-fA-F]{3,8}\b/g
+    const inlineColorHexRegex = /(?:style|fill|stroke|color|background[^:=]*)[:=]\s*['"`]?[^'"`>\n]*#[0-9a-fA-F]{3,8}\b/gi
+    const violations: string[] = []
+
+    for (const file of vueFiles) {
+      const content = readFileSync(file, 'utf8')
+      const styleBlocks = content.match(/<style[\s\S]*?<\/style>/g) ?? []
+      for (const block of styleBlocks) {
+        const hits = block.match(hexRegex)
+        if (hits) {
+          violations.push(`${file} (<style>): ${hits.join(', ')}`)
+        }
+      }
+
+      const withoutStyle = content.replace(/<style[\s\S]*?<\/style>/g, '')
+      const inlineHits = withoutStyle.match(inlineColorHexRegex)
+      if (inlineHits) {
+        violations.push(`${file} (inline): ${inlineHits.join(', ')}`)
+      }
+    }
+
+    expect(violations).toEqual([])
+  })
+
+  it('defines 12 Iconify sets with exactly 5 previewIcons and at least 20 sampleIcons each', () => {
+    expect(ICONIFY_SETS).toHaveLength(12)
+
+    const prefixes = new Set(ICONIFY_SETS.map((s) => s.prefix))
+    expect(prefixes.size).toBe(12)
+
+    for (const set of ICONIFY_SETS) {
+      expect(set.prefix.length).toBeGreaterThan(0)
+      expect(set.name.length).toBeGreaterThan(0)
+      expect(set.previewIcons).toHaveLength(5)
+      for (const icon of set.previewIcons) {
+        expect(typeof icon).toBe('string')
+        expect(icon.trim().length).toBeGreaterThan(0)
+      }
+      expect(set.sampleIcons.length).toBeGreaterThanOrEqual(20)
+      expect(new Set(set.sampleIcons).size).toBe(set.sampleIcons.length)
+      for (const icon of set.sampleIcons) {
+        expect(typeof icon).toBe('string')
+        expect(icon.trim().length).toBeGreaterThan(0)
+      }
+    }
+  })
+
+  it('does not include any Radix UI npm package in package.json', () => {
+    const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
+    const allDeps = [
+      ...Object.keys(pkg.dependencies ?? {}),
+      ...Object.keys(pkg.devDependencies ?? {}),
+    ]
+    const forbidden = allDeps.filter((dep) =>
+      dep.startsWith('@radix-ui/') || dep.includes('radix-vue') || dep.includes('reka-ui')
+    )
+    expect(forbidden).toEqual([])
+  })
+
+  it('exports a valid auto-generated bundle report with source file inventory', () => {
+    const report = JSON.parse(
+      readFileSync(join(ROOT, 'app', 'public', 'bundle-report.json'), 'utf8')
+    ) as BundleReport
+    expect(report.generatedAt).toBeTruthy()
+    expect(report.summary.totalSourceFiles).toBeGreaterThan(40)
+    expect(report.summary.totalSourceLines).toBeGreaterThan(2000)
+    expect(report.optimizations.length).toBeGreaterThanOrEqual(4)
+    expect(report.projectFiles.some((f) => f.path === 'nuxt.config.ts')).toBe(true)
+  })
+})

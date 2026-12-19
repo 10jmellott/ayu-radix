@@ -1,0 +1,1047 @@
+{
+  "generatedAt": "2026-12-19T20:56:29.227Z",
+  "hasProductionBuild": true,
+  "optimizations": [
+    {
+      "title": "Lazy Tab Code-Splitting",
+      "detail": "AyuTabs lazy mode + Nuxt <Lazy*> panels defer non-active tabs (Gallery, Icons, Palette, Bundle) into on-demand chunks."
+    },
+    {
+      "title": "96% Landscape Image Compression",
+      "detail": "Replaced 1.01 MB PNG backdrop with an optimized 40 KB 1280px JPEG."
+    },
+    {
+      "title": "Zero Radix NPM Runtime",
+      "detail": "All 38 primitives are native Vue SFCs powered by CSS custom properties — zero @radix-ui/* or UI runtime bloat."
+    },
+    {
+      "title": "Lean Tauri v2 Release Profile",
+      "detail": "Cargo release enables LTO, symbol stripping, single codegen-unit, panic=abort, and opt-level=\"s\"."
+    }
+  ],
+  "summary": {
+    "totalAssets": 46,
+    "totalRawBytes": 604471,
+    "totalGzipBytes": 214579,
+    "totalBrotliBytes": 191603,
+    "initialRawBytes": 313973,
+    "initialGzipBytes": 108696,
+    "initialJsGzipBytes": 98323,
+    "lazyJsGzipBytes": 49652,
+    "jsRawBytes": 422770,
+    "jsGzipBytes": 147975,
+    "cssRawBytes": 133791,
+    "cssGzipBytes": 26674,
+    "entryCssGzipBytes": 10373,
+    "lazyCssGzipBytes": 16301,
+    "imageRawBytes": 41136,
+    "imageGzipBytes": 37137,
+    "totalSourceFiles": 82,
+    "totalSourceLines": 16762,
+    "totalSourceBytes": 499601
+  },
+  "categories": [
+    {
+      "category": "composables",
+      "files": 4,
+      "lines": 284,
+      "bytes": 6851
+    },
+    {
+      "category": "design-system",
+      "files": 6,
+      "lines": 1258,
+      "bytes": 42325
+    },
+    {
+      "category": "playground",
+      "files": 9,
+      "lines": 5523,
+      "bytes": 169335
+    },
+    {
+      "category": "primitives",
+      "files": 43,
+      "lines": 6885,
+      "bytes": 171679
+    },
+    {
+      "category": "tauri-backend",
+      "files": 5,
+      "lines": 121,
+      "bytes": 2880
+    },
+    {
+      "category": "tooling-tests",
+      "files": 15,
+      "lines": 2691,
+      "bytes": 106531
+    }
+  ],
+  "assets": [
+    {
+      "path": "_nuxt/CNsCFLSV.js",
+      "kind": "entry-js",
+      "initial": true,
+      "rawBytes": 231711,
+      "gzipBytes": 85976,
+      "brotliBytes": 76168
+    },
+    {
+      "path": "images/ayu-landscape.jpg",
+      "kind": "image",
+      "initial": false,
+      "rawBytes": 40605,
+      "gzipBytes": 36864,
+      "brotliBytes": 36347
+    },
+    {
+      "path": "_nuxt/CVmvuxRy.js",
+      "kind": "lazy-js",
+      "initial": false,
+      "rawBytes": 61906,
+      "gzipBytes": 15477,
+      "brotliBytes": 13030
+    },
+    {
+      "path": "_nuxt/KazmAv5g.js",
+      "kind": "lazy-js",
+      "initial": false,
+      "rawBytes": 24121,
+      "gzipBytes": 7194,
+      "brotliBytes": 6262
+    },
+    {
+      "path": "_nuxt/entry.DhHsK7zm.css",
+      "kind": "entry-css",
+      "initial": true,
+      "rawBytes": 28899,
+      "gzipBytes": 6055,
+      "brotliBytes": 5067
+    },
+    {
+      "path": "_nuxt/DiaPGYOL.js",
+      "kind": "entry-js",
+      "initial": true,
+      "rawBytes": 15908,
+      "gzipBytes": 5700,
+      "brotliBytes": 5057
+    },
+    {
+      "path": "_nuxt/BazNcZ2Y.js",
+      "kind": "lazy-js",
+      "initial": false,
+      "rawBytes": 12858,
+      "gzipBytes": 4255,
+      "brotliBytes": 3582
+    },
+    {
+      "path": "_nuxt/CCi56069.js",
+      "kind": "entry-js",
+      "initial": true,
+      "rawBytes": 9404,
+      "gzipBytes": 3822,
+      "brotliBytes": 3411
+    },
+    {
+      "path": "_nuxt/B7SeHGF6.js",
+      "kind": "lazy-js",
+      "initial": false,
+      "rawBytes": 12388,
+      "gzipBytes": 3770,
+      "brotliBytes": 3270
+    },
+    {
+      "path": "_nuxt/DvTFedsN.js",
+      "kind": "lazy-js",
+      "initial": false,
+      "rawBytes": 7703,
+      "gzipBytes": 3319,
+      "brotliBytes": 2997
+    },
+    {
+      "path": "_nuxt/ComponentGalleryPanel.xWpdN49T.css",
+      "kind": "lazy-css",
+      "initial": false,
+      "rawBytes": 21408,
+      "gzipBytes": 3185,
+      "brotliBytes": 2824
+    },
+    {
+      "path": "_nuxt/N5SnQ7oI.js",
+      "kind": "lazy-js",
+      "initial": false,
+      "rawBytes": 8514,
+      "gzipBytes": 2952,
+      "brotliBytes": 2646
+    },
+    {
+      "path": "_nuxt/BgL88HXq.js",
+      "kind": "lazy-js",
+      "initial": false,
+      "rawBytes": 7520,
+      "gzipBytes": 2657,
+      "brotliBytes": 2373
+    },
+    {
+      "path": "_nuxt/DKlpbZaf.js",
+      "kind": "lazy-js",
+      "initial": false,
+      "rawBytes": 6915,
+      "gzipBytes": 2572,
+      "brotliBytes": 2216
+    },
+    {
+      "path": "_nuxt/index.CdZGS_4h.css",
+      "kind": "entry-css",
+      "initial": true,
+      "rawBytes": 16354,
+      "gzipBytes": 2519,
+      "brotliBytes": 2214
+    },
+    {
+      "path": "_nuxt/Dialog.Da7FNA7B.css",
+      "kind": "lazy-css",
+      "initial": false,
+      "rawBytes": 9974,
+      "gzipBytes": 1911,
+      "brotliBytes": 1641
+    },
+    {
+      "path": "_nuxt/IconsGalleryPanel.DV1jECns.css",
+      "kind": "lazy-css",
+      "initial": false,
+      "rawBytes": 9149,
+      "gzipBytes": 1627,
+      "brotliBytes": 1424
+    },
+    {
+      "path": "_nuxt/Skeleton.DLcxRDDn.css",
+      "kind": "lazy-css",
+      "initial": false,
+      "rawBytes": 7629,
+      "gzipBytes": 1600,
+      "brotliBytes": 1374
+    },
+    {
+      "path": "_nuxt/B3QQFYGB.js",
+      "kind": "entry-js",
+      "initial": true,
+      "rawBytes": 3385,
+      "gzipBytes": 1533,
+      "brotliBytes": 1320
+    },
+    {
+      "path": "_nuxt/BctmQ6tf.js",
+      "kind": "lazy-js",
+      "initial": false,
+      "rawBytes": 4043,
+      "gzipBytes": 1344,
+      "brotliBytes": 1217
+    },
+    {
+      "path": "_nuxt/DNc6T5Xy.js",
+      "kind": "lazy-js",
+      "initial": false,
+      "rawBytes": 3515,
+      "gzipBytes": 1331,
+      "brotliBytes": 1217
+    },
+    {
+      "path": "_nuxt/Table.DLmqzZ9t.css",
+      "kind": "lazy-css",
+      "initial": false,
+      "rawBytes": 6194,
+      "gzipBytes": 1252,
+      "brotliBytes": 1067
+    },
+    {
+      "path": "_nuxt/CeNh2cU-.js",
+      "kind": "lazy-js",
+      "initial": false,
+      "rawBytes": 2230,
+      "gzipBytes": 1115,
+      "brotliBytes": 990
+    },
+    {
+      "path": "_nuxt/BUhCcD2K.js",
+      "kind": "entry-js",
+      "initial": true,
+      "rawBytes": 2695,
+      "gzipBytes": 1105,
+      "brotliBytes": 959
+    },
+    {
+      "path": "_nuxt/error-404.DxVUZ7cG.css",
+      "kind": "entry-css",
+      "initial": true,
+      "rawBytes": 3495,
+      "gzipBytes": 1078,
+      "brotliBytes": 926
+    },
+    {
+      "path": "_nuxt/CvGDZ_Yx.js",
+      "kind": "lazy-js",
+      "initial": false,
+      "rawBytes": 2485,
+      "gzipBytes": 1061,
+      "brotliBytes": 957
+    },
+    {
+      "path": "_nuxt/Progress.xvBKInDP.css",
+      "kind": "lazy-css",
+      "initial": false,
+      "rawBytes": 5126,
+      "gzipBytes": 1006,
+      "brotliBytes": 833
+    },
+    {
+      "path": "_nuxt/RadioGroup.D3wCngF0.css",
+      "kind": "lazy-css",
+      "initial": false,
+      "rawBytes": 4808,
+      "gzipBytes": 980,
+      "brotliBytes": 816
+    },
+    {
+      "path": "_nuxt/B8tWpWGh.js",
+      "kind": "lazy-js",
+      "initial": false,
+      "rawBytes": 2020,
+      "gzipBytes": 970,
+      "brotliBytes": 855
+    },
+    {
+      "path": "200.html",
+      "kind": "html",
+      "initial": false,
+      "rawBytes": 2258,
+      "gzipBytes": 931,
+      "brotliBytes": 721
+    },
+    {
+      "path": "404.html",
+      "kind": "html",
+      "initial": false,
+      "rawBytes": 2258,
+      "gzipBytes": 931,
+      "brotliBytes": 721
+    },
+    {
+      "path": "index.html",
+      "kind": "html",
+      "initial": true,
+      "rawBytes": 2258,
+      "gzipBytes": 931,
+      "brotliBytes": 721
+    },
+    {
+      "path": "_nuxt/CcKWx75b.js",
+      "kind": "lazy-js",
+      "initial": false,
+      "rawBytes": 1926,
+      "gzipBytes": 875,
+      "brotliBytes": 787
+    },
+    {
+      "path": "_nuxt/Input.OkWOwB0D.css",
+      "kind": "lazy-css",
+      "initial": false,
+      "rawBytes": 3312,
+      "gzipBytes": 791,
+      "brotliBytes": 636
+    },
+    {
+      "path": "_nuxt/PaletteScalePanel.fk_hKna2.css",
+      "kind": "lazy-css",
+      "initial": false,
+      "rawBytes": 3146,
+      "gzipBytes": 783,
+      "brotliBytes": 660
+    },
+    {
+      "path": "_nuxt/useAssetUrl.CBOeGp_v.css",
+      "kind": "lazy-css",
+      "initial": false,
+      "rawBytes": 3156,
+      "gzipBytes": 747,
+      "brotliBytes": 618
+    },
+    {
+      "path": "_nuxt/error-500.IKU9JLIj.css",
+      "kind": "entry-css",
+      "initial": true,
+      "rawBytes": 1882,
+      "gzipBytes": 721,
+      "brotliBytes": 617
+    },
+    {
+      "path": "_nuxt/WorkspacePanel.BjiFIvO0.css",
+      "kind": "lazy-css",
+      "initial": false,
+      "rawBytes": 3136,
+      "gzipBytes": 716,
+      "brotliBytes": 599
+    },
+    {
+      "path": "_nuxt/IconButton.6cBQ7a0r.css",
+      "kind": "lazy-css",
+      "initial": false,
+      "rawBytes": 2883,
+      "gzipBytes": 606,
+      "brotliBytes": 487
+    },
+    {
+      "path": "_nuxt/BundleReportPanel.BGXCTYnv.css",
+      "kind": "lazy-css",
+      "initial": false,
+      "rawBytes": 1668,
+      "gzipBytes": 491,
+      "brotliBytes": 426
+    },
+    {
+      "path": "_nuxt/W3ERUSAo.js",
+      "kind": "lazy-js",
+      "initial": false,
+      "rawBytes": 799,
+      "gzipBytes": 450,
+      "brotliBytes": 398
+    },
+    {
+      "path": "_nuxt/ComponentStatesPanel.Duuf2FIj.css",
+      "kind": "lazy-css",
+      "initial": false,
+      "rawBytes": 1039,
+      "gzipBytes": 361,
+      "brotliBytes": 297
+    },
+    {
+      "path": "_nuxt/B9eWyqrq.js",
+      "kind": "lazy-js",
+      "initial": false,
+      "rawBytes": 484,
+      "gzipBytes": 310,
+      "brotliBytes": 267
+    },
+    {
+      "path": "favicon.svg",
+      "kind": "image",
+      "initial": false,
+      "rawBytes": 531,
+      "gzipBytes": 273,
+      "brotliBytes": 235
+    },
+    {
+      "path": "_nuxt/Code.Bbbe2cE3.css",
+      "kind": "lazy-css",
+      "initial": false,
+      "rawBytes": 533,
+      "gzipBytes": 245,
+      "brotliBytes": 186
+    },
+    {
+      "path": "_nuxt/BFA5XRBv.js",
+      "kind": "entry-js",
+      "initial": true,
+      "rawBytes": 240,
+      "gzipBytes": 187,
+      "brotliBytes": 167
+    }
+  ],
+  "tauriArtifacts": [
+    {
+      "label": "Windows Executable (.exe)",
+      "path": "src-tauri/target/release/ayu-radix-nuxt-tauri.exe",
+      "kind": "binary",
+      "bytes": 8677888
+    },
+    {
+      "label": "MSI Installer (.msi)",
+      "path": "src-tauri/target/release/bundle/msi/Ayu Radix_1.0.0_x64_en-US.msi",
+      "kind": "installer",
+      "bytes": 2895872
+    },
+    {
+      "label": "NSIS Setup (.exe)",
+      "path": "src-tauri/target/release/bundle/nsis/Ayu Radix_1.0.0_x64-setup.exe",
+      "kind": "installer",
+      "bytes": 1975610
+    }
+  ],
+  "projectFiles": [
+    {
+      "path": "app/composables/useAyuTheme.ts",
+      "category": "composables",
+      "bytes": 3326,
+      "lines": 138,
+      "description": "Reactive theme provider state with localStorage & DOM data-* sync"
+    },
+    {
+      "path": "app/composables/useTauriRuntime.ts",
+      "category": "composables",
+      "bytes": 1849,
+      "lines": 73,
+      "description": "Unified Tauri v2 IPC & Web SPA runtime detection with graceful fallback"
+    },
+    {
+      "path": "app/composables/useToast.ts",
+      "category": "composables",
+      "bytes": 1167,
+      "lines": 56,
+      "description": "Global reactive notification toast queue composable"
+    },
+    {
+      "path": "app/composables/useAssetUrl.ts",
+      "category": "composables",
+      "bytes": 509,
+      "lines": 17,
+      "description": "Base-URL-aware public asset path resolver for GitHub Pages (/ayu-radix/) & Tauri (/)"
+    },
+    {
+      "path": "app/assets/css/theme.css",
+      "category": "design-system",
+      "bytes": 13139,
+      "lines": 439,
+      "description": "Tri-mode Light/Mirage/Dark semantic palette, accents & glass tokens"
+    },
+    {
+      "path": "app/assets/css/tokens.css",
+      "category": "design-system",
+      "bytes": 8860,
+      "lines": 259,
+      "description": "Dynamic Radix 9-step typography/spacing, contextual & concentric radii"
+    },
+    {
+      "path": "app/design-system/tokens.ts",
+      "category": "design-system",
+      "bytes": 8036,
+      "lines": 129,
+      "description": "Typed token metadata for appearances, accents, spacing, typography & motion"
+    },
+    {
+      "path": "app/assets/css/base.css",
+      "category": "design-system",
+      "bytes": 6195,
+      "lines": 251,
+      "description": "Semantic reset, stable scrollbar gutter, typography & surface utilities"
+    },
+    {
+      "path": "docs/DESIGN_SYSTEM.md",
+      "category": "design-system",
+      "bytes": 3621,
+      "lines": 45,
+      "description": "Canonical Ayu Radix design system specification & component inventory"
+    },
+    {
+      "path": "app/assets/css/motion.css",
+      "category": "design-system",
+      "bytes": 2474,
+      "lines": 135,
+      "description": "GPU-friendly transitions, spinner/shimmer keyframes & reduced motion"
+    },
+    {
+      "path": "app/components/playground/ComponentGalleryPanel.vue",
+      "category": "playground",
+      "bytes": 58955,
+      "lines": 1562,
+      "description": "Searchable 38-component showcase across all Ayu Radix primitives"
+    },
+    {
+      "path": "app/components/playground/IconsGalleryPanel.vue",
+      "category": "playground",
+      "bytes": 35698,
+      "lines": 1271,
+      "description": "Live Iconify explorer powered by @nuxt/icon with set browser & copy bar"
+    },
+    {
+      "path": "app/components/playground/WorkspacePanel.vue",
+      "category": "playground",
+      "bytes": 18373,
+      "lines": 624,
+      "description": "Team invite, invoice approval, card freeze, and translucent glass showcase"
+    },
+    {
+      "path": "app/components/playground/BundleReportPanel.vue",
+      "category": "playground",
+      "bytes": 16267,
+      "lines": 513,
+      "description": "Auto-generated bundle size breakdown and key project file explorer"
+    },
+    {
+      "path": "app/data/iconifySets.ts",
+      "category": "playground",
+      "bytes": 11822,
+      "lines": 544,
+      "description": "12 curated Iconify icon sets with 5-icon previews & offline fallback lists"
+    },
+    {
+      "path": "app/pages/index.vue",
+      "category": "playground",
+      "bytes": 11203,
+      "lines": 428,
+      "description": "Interactive playground shell with lazy-loaded tabs and theme customizer"
+    },
+    {
+      "path": "app/components/playground/ComponentStatesPanel.vue",
+      "category": "playground",
+      "bytes": 8746,
+      "lines": 292,
+      "description": "Interactive state tester for buttons, validation, sliders, and tables"
+    },
+    {
+      "path": "app/components/playground/PaletteScalePanel.vue",
+      "category": "playground",
+      "bytes": 7534,
+      "lines": 258,
+      "description": "Live semantic swatches, syntax highlight preview, spacing & type scales"
+    },
+    {
+      "path": "app/app.vue",
+      "category": "playground",
+      "bytes": 737,
+      "lines": 31,
+      "description": "Root Nuxt shell wiring <AyuTheme>, Tauri runtime sync, and toast viewport"
+    },
+    {
+      "path": "app/components/ayu/ToggleGroup.vue",
+      "category": "primitives",
+      "bytes": 9698,
+      "lines": 362,
+      "description": "Custom accessible AyuToggleGroup UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/RadioGroup.vue",
+      "category": "primitives",
+      "bytes": 8166,
+      "lines": 306,
+      "description": "Custom accessible AyuRadioGroup UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Select.vue",
+      "category": "primitives",
+      "bytes": 7744,
+      "lines": 298,
+      "description": "Custom accessible AyuSelect UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/DropdownMenu.vue",
+      "category": "primitives",
+      "bytes": 6861,
+      "lines": 272,
+      "description": "Custom accessible AyuDropdownMenu UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Icon.vue",
+      "category": "primitives",
+      "bytes": 6838,
+      "lines": 120,
+      "description": "Custom accessible AyuIcon UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/DataList.vue",
+      "category": "primitives",
+      "bytes": 6745,
+      "lines": 277,
+      "description": "Custom accessible AyuDataList UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Tabs.vue",
+      "category": "primitives",
+      "bytes": 6684,
+      "lines": 285,
+      "description": "Custom accessible AyuTabs UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Callout.vue",
+      "category": "primitives",
+      "bytes": 6309,
+      "lines": 243,
+      "description": "Custom accessible AyuCallout UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Checkbox.vue",
+      "category": "primitives",
+      "bytes": 6305,
+      "lines": 240,
+      "description": "Custom accessible AyuCheckbox UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Input.vue",
+      "category": "primitives",
+      "bytes": 5922,
+      "lines": 263,
+      "description": "Custom accessible AyuInput UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Slider.vue",
+      "category": "primitives",
+      "bytes": 5528,
+      "lines": 223,
+      "description": "Custom accessible AyuSlider UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Menubar.vue",
+      "category": "primitives",
+      "bytes": 5215,
+      "lines": 185,
+      "description": "Custom accessible AyuMenubar UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Table.vue",
+      "category": "primitives",
+      "bytes": 5200,
+      "lines": 218,
+      "description": "Custom accessible AyuTable UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/NavigationMenu.vue",
+      "category": "primitives",
+      "bytes": 5120,
+      "lines": 192,
+      "description": "Custom accessible AyuNavigationMenu UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Dialog.vue",
+      "category": "primitives",
+      "bytes": 5088,
+      "lines": 214,
+      "description": "Custom accessible AyuDialog UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Spinner.vue",
+      "category": "primitives",
+      "bytes": 4476,
+      "lines": 204,
+      "description": "Custom accessible AyuSpinner UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/IconButton.vue",
+      "category": "primitives",
+      "bytes": 4077,
+      "lines": 161,
+      "description": "Custom accessible AyuIconButton UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Accordion.vue",
+      "category": "primitives",
+      "bytes": 4066,
+      "lines": 162,
+      "description": "Custom accessible AyuAccordion UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Badge.vue",
+      "category": "primitives",
+      "bytes": 4015,
+      "lines": 163,
+      "description": "Custom accessible AyuBadge UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Button.vue",
+      "category": "primitives",
+      "bytes": 3921,
+      "lines": 173,
+      "description": "Custom accessible AyuButton UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Avatar.vue",
+      "category": "primitives",
+      "bytes": 3910,
+      "lines": 154,
+      "description": "Custom accessible AyuAvatar UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/OtpField.vue",
+      "category": "primitives",
+      "bytes": 3875,
+      "lines": 145,
+      "description": "Custom accessible AyuOtpField UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/ContextMenu.vue",
+      "category": "primitives",
+      "bytes": 3851,
+      "lines": 157,
+      "description": "Custom accessible AyuContextMenu UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Popover.vue",
+      "category": "primitives",
+      "bytes": 3650,
+      "lines": 151,
+      "description": "Custom accessible AyuPopover UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Skeleton.vue",
+      "category": "primitives",
+      "bytes": 3532,
+      "lines": 167,
+      "description": "Custom accessible AyuSkeleton UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/AvatarGroup.vue",
+      "category": "primitives",
+      "bytes": 3324,
+      "lines": 129,
+      "description": "Custom accessible AyuAvatarGroup UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/PasswordField.vue",
+      "category": "primitives",
+      "bytes": 3119,
+      "lines": 128,
+      "description": "Custom accessible AyuPasswordField UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Alert.vue",
+      "category": "primitives",
+      "bytes": 2770,
+      "lines": 124,
+      "description": "Custom accessible AyuAlert UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/ScrollArea.vue",
+      "category": "primitives",
+      "bytes": 2767,
+      "lines": 124,
+      "description": "Custom accessible AyuScrollArea UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Collapsible.vue",
+      "category": "primitives",
+      "bytes": 2748,
+      "lines": 121,
+      "description": "Custom accessible AyuCollapsible UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/ToastViewport.vue",
+      "category": "primitives",
+      "bytes": 2590,
+      "lines": 104,
+      "description": "Custom accessible AyuToastViewport UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Switch.vue",
+      "category": "primitives",
+      "bytes": 2571,
+      "lines": 110,
+      "description": "Custom accessible AyuSwitch UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Progress.vue",
+      "category": "primitives",
+      "bytes": 2554,
+      "lines": 97,
+      "description": "Custom accessible AyuProgress UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Card.vue",
+      "category": "primitives",
+      "bytes": 2380,
+      "lines": 102,
+      "description": "Custom accessible AyuCard UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/HoverCard.vue",
+      "category": "primitives",
+      "bytes": 1678,
+      "lines": 91,
+      "description": "Custom accessible AyuHoverCard UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Tooltip.vue",
+      "category": "primitives",
+      "bytes": 1574,
+      "lines": 87,
+      "description": "Custom accessible AyuTooltip UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Theme.vue",
+      "category": "primitives",
+      "bytes": 1376,
+      "lines": 65,
+      "description": "Custom accessible AyuTheme UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Toolbar.vue",
+      "category": "primitives",
+      "bytes": 1244,
+      "lines": 55,
+      "description": "Custom accessible AyuToolbar UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Text.vue",
+      "category": "primitives",
+      "bytes": 1060,
+      "lines": 55,
+      "description": "Custom accessible AyuText UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Kbd.vue",
+      "category": "primitives",
+      "bytes": 986,
+      "lines": 47,
+      "description": "Custom accessible AyuKbd UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Code.vue",
+      "category": "primitives",
+      "bytes": 934,
+      "lines": 39,
+      "description": "Custom accessible AyuCode UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Separator.vue",
+      "category": "primitives",
+      "bytes": 726,
+      "lines": 40,
+      "description": "Custom accessible AyuSeparator UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/AspectRatio.vue",
+      "category": "primitives",
+      "bytes": 482,
+      "lines": 32,
+      "description": "Custom accessible AyuAspectRatio UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "src-tauri/src/lib.rs",
+      "category": "tauri-backend",
+      "bytes": 1016,
+      "lines": 36,
+      "description": "Native Rust commands (get_system_info, sync_window_theme) & app builder"
+    },
+    {
+      "path": "src-tauri/tauri.conf.json",
+      "category": "tauri-backend",
+      "bytes": 773,
+      "lines": 37,
+      "description": "Tauri v2 window, bundle targets (MSI/NSIS), and frontendDist config"
+    },
+    {
+      "path": "src-tauri/Cargo.toml",
+      "category": "tauri-backend",
+      "bytes": 553,
+      "lines": 26,
+      "description": "Tauri v2 Rust crate manifest with LTO/strip/opt-level=\"s\" release profile"
+    },
+    {
+      "path": "src-tauri/capabilities/default.json",
+      "category": "tauri-backend",
+      "bytes": 420,
+      "lines": 16,
+      "description": "Tauri v2 window security permissions capability manifest"
+    },
+    {
+      "path": "src-tauri/src/main.rs",
+      "category": "tauri-backend",
+      "bytes": 118,
+      "lines": 6,
+      "description": "Windows release desktop entrypoint delegating to ayu_radix_nuxt_tauri_lib"
+    },
+    {
+      "path": "tests/new-components.spec.ts",
+      "category": "tooling-tests",
+      "bytes": 18294,
+      "lines": 433,
+      "description": "Vitest unit & interaction test suite for new components"
+    },
+    {
+      "path": "scripts/generate-bundle-report.mjs",
+      "category": "tooling-tests",
+      "bytes": 17051,
+      "lines": 468,
+      "description": "Zero-dependency Node script generating bundle & file telemetry"
+    },
+    {
+      "path": "tests/overlays-navigation.spec.ts",
+      "category": "tooling-tests",
+      "bytes": 16538,
+      "lines": 410,
+      "description": "Vitest unit & interaction test suite for overlays navigation"
+    },
+    {
+      "path": "tests/form-controls.spec.ts",
+      "category": "tooling-tests",
+      "bytes": 8826,
+      "lines": 244,
+      "description": "Vitest unit & interaction test suite for form controls"
+    },
+    {
+      "path": "scripts/build-design-system-pkg.mjs",
+      "category": "tooling-tests",
+      "bytes": 7832,
+      "lines": 264,
+      "description": "Stages the standalone design-system-only npm package into .pkg/ayu-radix"
+    },
+    {
+      "path": "AGENTS.md",
+      "category": "tooling-tests",
+      "bytes": 7374,
+      "lines": 72,
+      "description": "AI coding agent invariants, semantic token conventions & verification checklist"
+    },
+    {
+      "path": "tests/design-system.spec.ts",
+      "category": "tooling-tests",
+      "bytes": 6973,
+      "lines": 171,
+      "description": "Vitest unit & interaction test suite for design system"
+    },
+    {
+      "path": "README.md",
+      "category": "tooling-tests",
+      "bytes": 6364,
+      "lines": 108,
+      "description": "Human onboarding guide, feature overview, quick-start commands & template usage"
+    },
+    {
+      "path": "REVIEW.md",
+      "category": "tooling-tests",
+      "bytes": 4958,
+      "lines": 72,
+      "description": "Code review risk matrix, merge-blocking invariants & review output rubric"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "category": "tooling-tests",
+      "bytes": 4040,
+      "lines": 134,
+      "description": "GitHub Actions merge gates (unit tests, typecheck, web build & Tauri Rust check)"
+    },
+    {
+      "path": "nuxt.config.ts",
+      "category": "tooling-tests",
+      "bytes": 2561,
+      "lines": 106,
+      "description": "Nuxt 3 SPA, @nuxt/icon, Vite es2022 build & Tauri dev server configuration"
+    },
+    {
+      "path": ".github/workflows/publish-design-system.yml",
+      "category": "tooling-tests",
+      "bytes": 2407,
+      "lines": 79,
+      "description": "GitHub Actions workflow publishing ONLY the design system to GitHub Packages npm"
+    },
+    {
+      "path": "package.json",
+      "category": "tooling-tests",
+      "bytes": 1411,
+      "lines": 42,
+      "description": "Project manifest, pnpm scripts, and zero-Radix dependency list"
+    },
+    {
+      "path": ".github/workflows/deploy-pages.yml",
+      "category": "tooling-tests",
+      "bytes": 1376,
+      "lines": 65,
+      "description": "GitHub Actions workflow deploying the static SPA to GitHub Pages (/ayu-radix/)"
+    },
+    {
+      "path": "vitest.config.ts",
+      "category": "tooling-tests",
+      "bytes": 526,
+      "lines": 23,
+      "description": "Vitest + happy-dom unit test runner configuration"
+    }
+  ]
+}

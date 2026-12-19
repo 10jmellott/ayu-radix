@@ -1,0 +1,263 @@
+#!/usr/bin/env node
+/**
+ * Stages ONLY the Ayu Radix design system (tokens, CSS, composables, Ayu* primitives,
+ * and a Nuxt auto-registration module) into `.pkg/ayu-radix/` for publishing
+ * to the GitHub Packages npm registry (`https://npm.pkg.github.com`).
+ *
+ * Strictly excludes playground views, Tauri Rust files, static demo media, and tests.
+ */
+
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)))
+const OUT_DIR = join(ROOT, '.pkg', 'ayu-radix')
+
+const rootPkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
+
+const rawScope = (
+  process.env.PACKAGE_SCOPE ||
+  process.env.GITHUB_REPOSITORY_OWNER ||
+  'ayu-radix'
+)
+  .trim()
+  .replace(/^@/, '')
+  .toLowerCase()
+
+const rawVersion = (process.env.PACKAGE_VERSION || rootPkg.version || '1.0.0')
+  .trim()
+  .replace(/^v/i, '')
+
+const packageName = `@${rawScope}/ayu-radix`
+const githubRepo = process.env.GITHUB_REPOSITORY?.trim()
+
+function rewriteInternalAliases(source, depthPrefix) {
+  return source
+    .replaceAll("'~/design-system/", `'${depthPrefix}design-system/`)
+    .replaceAll('"~/design-system/', `"${depthPrefix}design-system/`)
+    .replaceAll("'~/composables/", `'${depthPrefix}composables/`)
+    .replaceAll('"~/composables/', `"${depthPrefix}composables/`)
+    .replaceAll("'~/components/ayu/", `'${depthPrefix}components/`)
+    .replaceAll('"~/components/ayu/', `"${depthPrefix}components/`)
+}
+
+// Clean & create output directories
+rmSync(OUT_DIR, { recursive: true, force: true })
+mkdirSync(join(OUT_DIR, 'css'), { recursive: true })
+mkdirSync(join(OUT_DIR, 'design-system'), { recursive: true })
+mkdirSync(join(OUT_DIR, 'composables'), { recursive: true })
+mkdirSync(join(OUT_DIR, 'components'), { recursive: true })
+
+// 1. Copy CSS design system layers + create combined styles.css
+const cssFiles = ['tokens.css', 'theme.css', 'motion.css', 'base.css']
+for (const file of cssFiles) {
+  cpSync(join(ROOT, 'app', 'assets', 'css', file), join(OUT_DIR, 'css', file))
+}
+writeFileSync(
+  join(OUT_DIR, 'css', 'styles.css'),
+  cssFiles.map((f) => `@import './${f}';`).join('\n') + '\n',
+  'utf8'
+)
+
+// 2. Copy typed design system tokens
+cpSync(
+  join(ROOT, 'app', 'design-system', 'tokens.ts'),
+  join(OUT_DIR, 'design-system', 'tokens.ts')
+)
+
+// 3. Copy ONLY design-system composables (exclude app-specific Tauri/asset helpers)
+const dsComposables = ['useAyuTheme.ts', 'useToast.ts']
+for (const file of dsComposables) {
+  const src = readFileSync(join(ROOT, 'app', 'composables', file), 'utf8')
+  writeFileSync(
+    join(OUT_DIR, 'composables', file),
+    rewriteInternalAliases(src, '../'),
+    'utf8'
+  )
+}
+
+// 4. Copy ONLY reusable Ayu* UI primitives
+const componentFiles = readdirSync(join(ROOT, 'app', 'components', 'ayu'))
+  .filter((f) => f.endsWith('.vue'))
+  .sort()
+
+for (const file of componentFiles) {
+  const src = readFileSync(join(ROOT, 'app', 'components', 'ayu', file), 'utf8')
+  writeFileSync(
+    join(OUT_DIR, 'components', file),
+    rewriteInternalAliases(src, '../'),
+    'utf8'
+  )
+}
+
+// 5. Generate barrel index.ts exporting tokens, composables & every Ayu* primitive
+const componentExports = componentFiles.map((file) => {
+  const base = file.replace(/\.vue$/, '')
+  return `export { default as Ayu${base} } from './components/${file}'`
+})
+
+const indexSource = `// ${packageName} — Ayu Radix Design System
+export * from './design-system/tokens'
+export { useAyuTheme } from './composables/useAyuTheme'
+export { useToast } from './composables/useToast'
+export type { ToastItem, ToastVariant } from './composables/useToast'
+
+${componentExports.join('\n')}
+`
+writeFileSync(join(OUT_DIR, 'index.ts'), indexSource, 'utf8')
+
+// 6. Generate lightweight Nuxt module entrypoint (`@<owner>/ayu-radix/nuxt`)
+const nuxtModuleSource = `import { fileURLToPath } from 'node:url'
+import { dirname, join } from 'node:path'
+
+const pkgDir = dirname(fileURLToPath(import.meta.url))
+
+/**
+ * Nuxt 3/4 module registering Ayu Radix semantic CSS tokens and <Ayu*> components.
+ */
+export default function ayuRadixNuxtModule(_options, nuxt) {
+  const cssEntries = [
+    join(pkgDir, 'css', 'tokens.css'),
+    join(pkgDir, 'css', 'theme.css'),
+    join(pkgDir, 'css', 'motion.css'),
+    join(pkgDir, 'css', 'base.css'),
+  ]
+  nuxt.options.css = [...cssEntries, ...(nuxt.options.css || [])]
+
+  nuxt.hook('components:dirs', (dirs) => {
+    dirs.push({
+      path: join(pkgDir, 'components'),
+      prefix: 'Ayu',
+      pathPrefix: false,
+    })
+  })
+}
+`
+writeFileSync(join(OUT_DIR, 'nuxt.mjs'), nuxtModuleSource, 'utf8')
+
+// 7. Generate package README.md
+const dsSpec = existsSync(join(ROOT, 'docs', 'DESIGN_SYSTEM.md'))
+  ? readFileSync(join(ROOT, 'docs', 'DESIGN_SYSTEM.md'), 'utf8')
+  : '# Ayu Radix Design System\n'
+
+const pkgReadme = `# ${packageName}
+
+Tri-mode (**Light**, **Mirage**, **Dark**) semantic design system and Vue 3 / Nuxt component library built without \`@radix-ui/*\` runtime dependencies.
+
+## Install from GitHub Packages
+
+Add to your project's \`.npmrc\`:
+
+\`\`\`ini
+@${rawScope}:registry=https://npm.pkg.github.com
+\`\`\`
+
+Then install with \`pnpm\`:
+
+\`\`\`bash
+pnpm add ${packageName}
+\`\`\`
+
+## Usage
+
+### Nuxt
+
+\`\`\`ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  modules: ['${packageName}/nuxt'],
+})
+\`\`\`
+
+### Vue 3
+
+\`\`\`ts
+import '${packageName}/styles.css'
+import { AyuTheme, AyuButton, useAyuTheme } from '${packageName}'
+\`\`\`
+
+---
+
+${dsSpec}
+`
+writeFileSync(join(OUT_DIR, 'README.md'), pkgReadme, 'utf8')
+
+// 8. Generate scoped package.json for GitHub Packages npm registry
+const pkgJson = {
+  name: packageName,
+  version: rawVersion,
+  description:
+    'Ayu Radix tri-mode (Light, Mirage, Dark) semantic CSS design system and accessible Vue 3 / Nuxt primitives (zero @radix-ui/* runtime dependencies).',
+  type: 'module',
+  sideEffects: ['**/*.css'],
+  main: './index.ts',
+  module: './index.ts',
+  types: './index.ts',
+  exports: {
+    '.': './index.ts',
+    './nuxt': './nuxt.mjs',
+    './styles.css': './css/styles.css',
+    './tokens.css': './css/tokens.css',
+    './theme.css': './css/theme.css',
+    './motion.css': './css/motion.css',
+    './base.css': './css/base.css',
+    './tokens': './design-system/tokens.ts',
+    './composables/useAyuTheme': './composables/useAyuTheme.ts',
+    './composables/useToast': './composables/useToast.ts',
+    './components/*': './components/*',
+  },
+  files: [
+    'css',
+    'components',
+    'composables',
+    'design-system',
+    'index.ts',
+    'nuxt.mjs',
+    'README.md',
+  ],
+  peerDependencies: {
+    vue: '^3.4.0',
+  },
+  peerDependenciesMeta: {
+    nuxt: {
+      optional: true,
+    },
+  },
+  keywords: [
+    'design-system',
+    'ayu',
+    'radix',
+    'vue',
+    'nuxt',
+    'css-variables',
+    'semantic-tokens',
+    'accessible-ui',
+  ],
+  publishConfig: {
+    registry: 'https://npm.pkg.github.com',
+  },
+  ...(githubRepo
+    ? {
+        repository: {
+          type: 'git',
+          url: `https://github.com/${githubRepo}.git`,
+        },
+        homepage: `https://${rawScope}.github.io/ayu-radix/`,
+      }
+    : {}),
+}
+
+writeFileSync(join(OUT_DIR, 'package.json'), JSON.stringify(pkgJson, null, 2) + '\n', 'utf8')
+
+// Safety verification: assert no playground, Tauri, or test files leaked into the package
+const forbiddenDirs = ['playground', 'src-tauri', 'tests', 'pages']
+for (const dir of forbiddenDirs) {
+  if (existsSync(join(OUT_DIR, dir))) {
+    throw new Error(`Design system package must not contain ${dir}`)
+  }
+}
+
+console.log(
+  `[build-pkg] Staged ${packageName}@${rawVersion} in .pkg/ayu-radix (${componentFiles.length} Vue primitives, ${cssFiles.length + 1} CSS files, ${dsComposables.length} composables).`
+)

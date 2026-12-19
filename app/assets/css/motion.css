@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Ayu Radix — Animation & Motion Choreography
+   GPU-friendly transform & opacity transitions + smooth semantic color glide.
+   ========================================================================== */
+
+@keyframes ayu-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ayu-tooltip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ayu-surface-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ayu-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ayu-progress-indeterminate {
+  0% {
+    transform: translateX(-120%) scaleX(0.5);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.8);
+  }
+  50% {
+    transform: translateX(85%) scaleX(0.9);
+    animation-timing-function: cubic-bezier(0.2, 0.2, 0.7, 1);
+  }
+  100% {
+    transform: translateX(290%) scaleX(0.5);
+  }
+}
+
+@keyframes ayu-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ayu-skeleton-pulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes ayu-skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes ayu-spinner-leaf {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.18;
+  }
+}
+
+@keyframes ayu-check-fill {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.ayu-anim-popover {
+  animation: ayu-popover-in var(--duration-popover-enter) var(--ease-out-expo) both;
+}
+
+.ayu-anim-tooltip {
+  animation: ayu-tooltip-in var(--duration-popover-enter) var(--ease-out-expo) both;
+}
+
+.ayu-anim-surface {
+  animation: ayu-surface-in var(--duration-surface-enter) var(--ease-out-expo) both;
+}
+
+.ayu-anim-drawer {
+  animation: ayu-drawer-in var(--duration-surface-enter) var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

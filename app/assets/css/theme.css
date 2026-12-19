@@ -1,0 +1,438 @@
+/* ==========================================================================
+   Ayu Radix Tri-Mode Semantic Theme Tokens (Light, Mirage, Dark)
+   Raw Ayu palette hex values live ONLY in this file.
+   Every component references semantic variables exclusively.
+   ========================================================================== */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-canvas: #F8F9FA;
+  --bg-elevated: #FCFCFC;
+  --bg-overlay: #FFFFFF;
+  --bg-elevated-translucent: rgba(252, 252, 252, 0.72);
+  --bg-panel: #F3F4F5;
+  --bg-panel-translucent: rgba(243, 244, 245, 0.66);
+  --bg-hover: #E7EAEE;
+  --bg-active: #DCE0E6;
+  --bg-input: #FCFCFC;
+  --bg-input-hover: #FFFFFF;
+  --bg-backdrop: rgba(11, 14, 20, 0.45);
+  --callout-surface-bg: #F5F7FA;
+
+  /* Text & Foreground */
+  --text-primary: #5C6166;
+  --text-strong: #2F3337;
+  --text-muted: #6C737C;
+  --ui-fg: #8A9199;
+
+  /* Borders & Outlines */
+  --border-default: #D3D7DC;
+  --border-control: #AEB6C0;
+  --border-hover: #8C96A3;
+  --border-subtle: #E5E8EB;
+
+  /* Primary / Secondary / Tertiary Accents (default: amber) */
+  --accent-primary: #FFAA33;
+  --accent-primary-hover: #F29818;
+  --accent-primary-soft: rgba(255, 170, 51, 0.15);
+  --accent-text: #C47600;
+  --text-on-primary: #2B1700;
+
+  /* Readable Accent Text Tokens (WCAG AA on Light surfaces) */
+  --text-accent-blue: #1D7CC2;
+  --text-accent-purple: #7B4EA8;
+  --text-accent-green: #5A7A00;
+  --text-accent-cyan: #1D7F9E;
+  --text-accent-red: #C73636;
+
+  --accent-secondary: #399EE6;
+  --accent-secondary-hover: #2589D2;
+  --accent-secondary-soft: rgba(57, 158, 230, 0.14);
+  --text-on-secondary: #001D32;
+
+  --accent-tertiary: #A37ACC;
+  --accent-tertiary-hover: #8F64BC;
+  --accent-tertiary-soft: rgba(163, 122, 204, 0.15);
+  --text-on-tertiary: #2C0051;
+
+  /* Semantic Status Colors */
+  --status-success: #86B300;
+  --status-success-hover: #739A00;
+  --status-success-soft: rgba(134, 179, 0, 0.15);
+  --text-on-success: #1A2600;
+
+  --status-warning: #FA8D3E;
+  --status-warning-hover: #E67B2D;
+  --status-warning-soft: rgba(250, 141, 62, 0.16);
+  --text-on-warning: #2B1700;
+
+  --status-error: #E65050;
+  --status-error-hover: #D63E3E;
+  --status-error-soft: rgba(230, 80, 80, 0.14);
+  --status-error-soft-hover: rgba(230, 80, 80, 0.22);
+  --text-on-error: #410005;
+  --text-error-emphasis: #B42323;
+
+  --status-info: #55B4D4;
+  --status-info-hover: #3EA1C3;
+  --status-info-soft: rgba(85, 180, 212, 0.16);
+  --text-on-info: #001D32;
+
+  /* Interactive States */
+  --tooltip-bg: #0B0E14;
+  --tooltip-text: #EAE8E1;
+  --focus-ring: rgba(57, 158, 230, 0.35);
+  --row-selected: rgba(255, 170, 51, 0.14);
+  --radio-dot-white: #FFFFFF;
+  --control-check-white: #FFFFFF;
+  --radio-dot-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --skeleton-base: #E5E8EB;
+  --skeleton-shimmer: rgba(255, 255, 255, 0.65);
+
+  /* Elevation & Shadows (Radix 6-step inspired) */
+  --shadow-1: 0 1px 2px rgba(11, 14, 20, 0.05);
+  --shadow-2: 0 2px 6px rgba(11, 14, 20, 0.08);
+  --shadow-3: 0 6px 18px rgba(11, 14, 20, 0.12);
+  --shadow-4: 0 12px 32px rgba(11, 14, 20, 0.16);
+  --classic-highlight: rgba(255, 255, 255, 0.35);
+  --shadow-inset-control: rgba(11, 14, 20, 0.14);
+
+  /* Ayu 10-Role Syntax Palette */
+  --syn-tag: #55B4D4;
+  --syn-func: #F2AE49;
+  --syn-entity: #399EE6;
+  --syn-string: #86B300;
+  --syn-regexp: #4CBF99;
+  --syn-markup: #F07171;
+  --syn-keyword: #FA8D3E;
+  --syn-special: #E6BA7E;
+  --syn-constant: #A37ACC;
+  --syn-operator: #ED9366;
+
+  /* Fixed Accent Swatches (never overridden by [data-accent]) */
+  --swatch-amber: #FFAA33;
+  --swatch-blue: #399EE6;
+  --swatch-purple: #A37ACC;
+  --swatch-green: #86B300;
+  --swatch-cyan: #55B4D4;
+  --swatch-red: #E65050;
+
+  /* Ayu 3-Role VCS Palette */
+  --vcs-added: #6CBF43;
+  --vcs-modified: #478ACC;
+  --vcs-removed: #FF7383;
+}
+
+[data-theme='mirage'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-canvas: #1F2430;
+  --bg-elevated: #242936;
+  --bg-overlay: #2B3142;
+  --bg-elevated-translucent: rgba(36, 41, 54, 0.70);
+  --bg-panel: #1C212B;
+  --bg-panel-translucent: rgba(28, 33, 43, 0.64);
+  --bg-hover: #2E3546;
+  --bg-active: #374054;
+  --bg-input: #1C212B;
+  --bg-input-hover: #242936;
+  --bg-backdrop: rgba(11, 14, 20, 0.62);
+  --callout-surface-bg: #1E2431;
+
+  /* Text & Foreground */
+  --text-primary: #CCCAC2;
+  --text-strong: #EAE8E1;
+  --text-muted: #A9B1C2;
+  --ui-fg: #707A8C;
+
+  /* Borders & Outlines */
+  --border-default: #2B3242;
+  --border-control: #525E78;
+  --border-hover: #677594;
+  --border-subtle: #171B24;
+
+  /* Accents (default: amber) */
+  --accent-primary: #FFCC66;
+  --accent-primary-hover: #FFD885;
+  --accent-primary-soft: rgba(255, 204, 102, 0.16);
+  --accent-text: #FFCC66;
+  --text-on-primary: #1F2430;
+
+  /* Readable Accent Text Tokens (WCAG AA on Mirage surfaces) */
+  --text-accent-blue: #73D0FF;
+  --text-accent-purple: #DFBFFF;
+  --text-accent-green: #D5FF80;
+  --text-accent-cyan: #5CCFE6;
+  --text-accent-red: #FF6666;
+
+  --accent-secondary: #73D0FF;
+  --accent-secondary-hover: #93DBFF;
+  --accent-secondary-soft: rgba(115, 208, 255, 0.16);
+  --text-on-secondary: #1F2430;
+
+  --accent-tertiary: #DFBFFF;
+  --accent-tertiary-hover: #EAD4FF;
+  --accent-tertiary-soft: rgba(223, 191, 255, 0.16);
+  --text-on-tertiary: #1F2430;
+
+  /* Status Colors */
+  --status-success: #D5FF80;
+  --status-success-hover: #E0FFA1;
+  --status-success-soft: rgba(213, 255, 128, 0.15);
+  --text-on-success: #1F2430;
+
+  --status-warning: #FFAD66;
+  --status-warning-hover: #FFBE85;
+  --status-warning-soft: rgba(255, 173, 102, 0.16);
+  --text-on-warning: #1F2430;
+
+  --status-error: #FF6666;
+  --status-error-hover: #FF8080;
+  --status-error-soft: rgba(255, 102, 102, 0.18);
+  --status-error-soft-hover: rgba(255, 102, 102, 0.28);
+  --text-on-error: #1F2430;
+  --text-error-emphasis: #FF9999;
+
+  --status-info: #5CCFE6;
+  --status-info-hover: #7AD9EC;
+  --status-info-soft: rgba(92, 207, 230, 0.16);
+  --text-on-info: #1F2430;
+
+  /* Interactive States */
+  --tooltip-bg: #FCFCFC;
+  --tooltip-text: #1F2430;
+  --focus-ring: rgba(115, 208, 255, 0.35);
+  --row-selected: rgba(255, 204, 102, 0.14);
+  --radio-dot-white: #FFFFFF;
+  --control-check-white: #FFFFFF;
+  --radio-dot-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --skeleton-base: #2B3242;
+  --skeleton-shimmer: rgba(255, 255, 255, 0.09);
+
+  /* Elevation & Shadows */
+  --shadow-1: 0 1px 2px rgba(12, 15, 22, 0.35);
+  --shadow-2: 0 4px 12px rgba(12, 15, 22, 0.45);
+  --shadow-3: 0 8px 24px rgba(12, 15, 22, 0.58);
+  --shadow-4: 0 16px 40px rgba(12, 15, 22, 0.72);
+  --classic-highlight: rgba(255, 255, 255, 0.22);
+  --shadow-inset-control: rgba(0, 0, 0, 0.35);
+
+  /* Ayu 10-Role Syntax Palette */
+  --syn-tag: #5CCFE6;
+  --syn-func: #FFD173;
+  --syn-entity: #73D0FF;
+  --syn-string: #D5FF80;
+  --syn-regexp: #95E6CB;
+  --syn-markup: #F28779;
+  --syn-keyword: #FFAD66;
+  --syn-special: #FFDFB3;
+  --syn-constant: #DFBFFF;
+  --syn-operator: #F29E74;
+
+  /* Fixed Accent Swatches (never overridden by [data-accent]) */
+  --swatch-amber: #FFCC66;
+  --swatch-blue: #73D0FF;
+  --swatch-purple: #DFBFFF;
+  --swatch-green: #D5FF80;
+  --swatch-cyan: #5CCFE6;
+  --swatch-red: #FF6666;
+
+  /* Ayu 3-Role VCS Palette */
+  --vcs-added: #87D96C;
+  --vcs-modified: #80BFFF;
+  --vcs-removed: #F27983;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-canvas: #0B0E14;
+  --bg-elevated: #0D1017;
+  --bg-overlay: #161C26;
+  --bg-elevated-translucent: rgba(13, 16, 23, 0.70);
+  --bg-panel: #0F131A;
+  --bg-panel-translucent: rgba(15, 19, 26, 0.64);
+  --bg-hover: #1B212C;
+  --bg-active: #232B39;
+  --bg-input: #0F131A;
+  --bg-input-hover: #151B24;
+  --bg-backdrop: rgba(0, 0, 0, 0.72);
+  --callout-surface-bg: #111620;
+
+  /* Text & Foreground */
+  --text-primary: #BFBDB6;
+  --text-strong: #EAE8E1;
+  --text-muted: #9AA2B0;
+  --ui-fg: #565B66;
+
+  /* Borders & Outlines */
+  --border-default: #1E232B;
+  --border-control: #3E485A;
+  --border-hover: #556278;
+  --border-subtle: #11151C;
+
+  /* Accents (default: amber) */
+  --accent-primary: #E6B450;
+  --accent-primary-hover: #F0C36A;
+  --accent-primary-soft: rgba(230, 180, 80, 0.16);
+  --accent-text: #E6B450;
+  --text-on-primary: #0B0E14;
+
+  /* Readable Accent Text Tokens (WCAG AA on Dark surfaces) */
+  --text-accent-blue: #59C2FF;
+  --text-accent-purple: #D2A6FF;
+  --text-accent-green: #AAD94C;
+  --text-accent-cyan: #39BAE6;
+  --text-accent-red: #D95757;
+
+  --accent-secondary: #59C2FF;
+  --accent-secondary-hover: #7DCEFF;
+  --accent-secondary-soft: rgba(89, 194, 255, 0.16);
+  --text-on-secondary: #0B0E14;
+
+  --accent-tertiary: #D2A6FF;
+  --accent-tertiary-hover: #DFBFFF;
+  --accent-tertiary-soft: rgba(210, 166, 255, 0.16);
+  --text-on-tertiary: #0B0E14;
+
+  /* Status Colors */
+  --status-success: #AAD94C;
+  --status-success-hover: #BCE36D;
+  --status-success-soft: rgba(170, 217, 76, 0.16);
+  --text-on-success: #0B0E14;
+
+  --status-warning: #FF8F40;
+  --status-warning-hover: #FFA463;
+  --status-warning-soft: rgba(255, 143, 64, 0.16);
+  --text-on-warning: #0B0E14;
+
+  --status-error: #D95757;
+  --status-error-hover: #E56E6E;
+  --status-error-soft: rgba(217, 87, 87, 0.2);
+  --status-error-soft-hover: rgba(217, 87, 87, 0.3);
+  --text-on-error: #0B0E14;
+  --text-error-emphasis: #F58B8B;
+
+  --status-info: #39BAE6;
+  --status-info-hover: #5CC9EE;
+  --status-info-soft: rgba(57, 186, 230, 0.16);
+  --text-on-info: #0B0E14;
+
+  /* Interactive States */
+  --tooltip-bg: #FCFCFC;
+  --tooltip-text: #0B0E14;
+  --focus-ring: rgba(89, 194, 255, 0.35);
+  --row-selected: rgba(230, 180, 80, 0.14);
+  --radio-dot-white: #FFFFFF;
+  --control-check-white: #FFFFFF;
+  --radio-dot-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --skeleton-base: #1A202B;
+  --skeleton-shimmer: rgba(255, 255, 255, 0.08);
+
+  /* Elevation & Shadows */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.48);
+  --shadow-3: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-4: 0 16px 40px rgba(0, 0, 0, 0.75);
+  --classic-highlight: rgba(255, 255, 255, 0.22);
+  --shadow-inset-control: rgba(0, 0, 0, 0.5);
+
+  /* Ayu 10-Role Syntax Palette */
+  --syn-tag: #39BAE6;
+  --syn-func: #FFB454;
+  --syn-entity: #59C2FF;
+  --syn-string: #AAD94C;
+  --syn-regexp: #95E6CB;
+  --syn-markup: #F07178;
+  --syn-keyword: #FF8F40;
+  --syn-special: #E6B673;
+  --syn-constant: #D2A6FF;
+  --syn-operator: #F29668;
+
+  /* Fixed Accent Swatches (never overridden by [data-accent]) */
+  --swatch-amber: #E6B450;
+  --swatch-blue: #59C2FF;
+  --swatch-purple: #D2A6FF;
+  --swatch-green: #AAD94C;
+  --swatch-cyan: #39BAE6;
+  --swatch-red: #D95757;
+
+  /* Ayu 3-Role VCS Palette */
+  --vcs-added: #7FD962;
+  --vcs-modified: #73B8FF;
+  --vcs-removed: #F26D78;
+}
+
+/* ==========================================================================
+   Radix-style Accent Color Overrides (mapped strictly to Ayu semantic hues)
+   Guarantees accessible contrast for --text-on-primary in every theme mode.
+   ========================================================================== */
+[data-accent='blue'] {
+  --accent-primary: var(--accent-secondary);
+  --accent-primary-hover: var(--accent-secondary-hover);
+  --accent-primary-soft: var(--accent-secondary-soft);
+  --accent-text: var(--text-accent-blue);
+  --text-on-primary: var(--text-on-secondary);
+  --row-selected: var(--accent-secondary-soft);
+}
+
+[data-accent='purple'] {
+  --accent-primary: var(--accent-tertiary);
+  --accent-primary-hover: var(--accent-tertiary-hover);
+  --accent-primary-soft: var(--accent-tertiary-soft);
+  --accent-text: var(--text-accent-purple);
+  --text-on-primary: var(--text-on-tertiary);
+  --row-selected: var(--accent-tertiary-soft);
+}
+
+[data-accent='green'] {
+  --accent-primary: var(--status-success);
+  --accent-primary-hover: var(--status-success-hover);
+  --accent-primary-soft: var(--status-success-soft);
+  --accent-text: var(--text-accent-green);
+  --text-on-primary: var(--text-on-success);
+  --row-selected: var(--status-success-soft);
+}
+
+[data-accent='cyan'] {
+  --accent-primary: var(--status-info);
+  --accent-primary-hover: var(--status-info-hover);
+  --accent-primary-soft: var(--status-info-soft);
+  --accent-text: var(--text-accent-cyan);
+  --text-on-primary: var(--text-on-info);
+  --row-selected: var(--status-info-soft);
+}
+
+[data-accent='red'] {
+  --accent-primary: var(--status-error);
+  --accent-primary-hover: var(--status-error-hover);
+  --accent-primary-soft: var(--status-error-soft);
+  --accent-text: var(--text-accent-red);
+  --text-on-primary: var(--text-on-error);
+  --row-selected: var(--status-error-soft);
+}
+
+/* ==========================================================================
+   Radix UI Panel Background Mode (solid vs translucent)
+   ========================================================================== */
+:root {
+  --backdrop-blur-glass: blur(16px) saturate(1.25);
+}
+
+:root,
+[data-panel-bg='solid'] {
+  --surface-card-bg: var(--bg-elevated);
+  --surface-panel-bg: var(--bg-panel);
+  --surface-backdrop-filter: none;
+}
+
+[data-panel-bg='translucent'] {
+  --surface-card-bg: var(--bg-elevated-translucent);
+  --surface-panel-bg: var(--bg-panel-translucent);
+  --surface-backdrop-filter: var(--backdrop-blur-glass);
+}

@@ -1,0 +1,250 @@
+/* ==========================================================================
+   Ayu Radix — Base & Semantic Structural Styles
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+  overflow-y: scroll;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body-md);
+  line-height: var(--text-body-md-lh);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color var(--duration-theme-switch) var(--ease-out-expo),
+    color var(--duration-theme-switch) var(--ease-out-expo);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--accent-secondary);
+  text-decoration: none;
+  transition: color var(--duration-hover) var(--ease-out-expo);
+}
+
+a:hover {
+  color: var(--accent-secondary-hover);
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Semantic Surface Utilities */
+.ayu-surface-canvas {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  transition:
+    background-color var(--duration-theme-switch) var(--ease-out-expo),
+    color var(--duration-theme-switch) var(--ease-out-expo);
+}
+
+.ayu-surface-elevated {
+  background-color: var(--surface-card-bg);
+  backdrop-filter: var(--surface-backdrop-filter);
+  color: var(--text-primary);
+  border: var(--border-width-thin) solid var(--border-default);
+  transition:
+    background-color var(--duration-theme-switch) var(--ease-out-expo),
+    border-color var(--duration-theme-switch) var(--ease-out-expo),
+    color var(--duration-theme-switch) var(--ease-out-expo);
+}
+
+.ayu-surface-panel {
+  background-color: var(--surface-panel-bg);
+  backdrop-filter: var(--surface-backdrop-filter);
+  color: var(--text-primary);
+  border: var(--border-width-thin) solid var(--border-subtle);
+  transition:
+    background-color var(--duration-theme-switch) var(--ease-out-expo),
+    border-color var(--duration-theme-switch) var(--ease-out-expo),
+    color var(--duration-theme-switch) var(--ease-out-expo);
+}
+
+/* Semantic Typography Classes */
+.ayu-text-display-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  line-height: var(--text-display-lg-lh);
+  letter-spacing: var(--text-display-lg-ls);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-strong);
+}
+
+.ayu-text-headline-lg {
+  font-family: var(--font-headline);
+  font-size: var(--text-headline-lg);
+  line-height: var(--text-headline-lg-lh);
+  letter-spacing: var(--text-headline-lg-ls);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-strong);
+}
+
+.ayu-text-headline-md {
+  font-family: var(--font-headline);
+  font-size: var(--text-headline-md);
+  line-height: var(--text-headline-md-lh);
+  letter-spacing: var(--text-headline-md-ls);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-strong);
+}
+
+.ayu-text-headline-sm {
+  font-family: var(--font-headline);
+  font-size: var(--text-headline-sm);
+  line-height: var(--text-headline-sm-lh);
+  letter-spacing: var(--text-headline-sm-ls);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-strong);
+}
+
+.ayu-text-title-lg {
+  font-family: var(--font-title);
+  font-size: var(--text-title-lg);
+  line-height: var(--text-title-lg-lh);
+  letter-spacing: var(--text-title-lg-ls);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-strong);
+}
+
+.ayu-text-title-md {
+  font-family: var(--font-title);
+  font-size: var(--text-title-md);
+  line-height: var(--text-title-md-lh);
+  letter-spacing: var(--text-title-md-ls);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-strong);
+}
+
+.ayu-text-body-lg {
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg);
+  line-height: var(--text-body-lg-lh);
+  letter-spacing: var(--text-body-lg-ls);
+  font-weight: var(--font-weight-regular);
+}
+
+.ayu-text-body-md {
+  font-family: var(--font-body);
+  font-size: var(--text-body-md);
+  line-height: var(--text-body-md-lh);
+  letter-spacing: var(--text-body-md-ls);
+  font-weight: var(--font-weight-regular);
+}
+
+.ayu-text-body-sm {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  line-height: var(--text-body-sm-lh);
+  letter-spacing: var(--text-body-sm-ls);
+  font-weight: var(--font-weight-regular);
+}
+
+.ayu-text-label-lg {
+  font-family: var(--font-label);
+  font-size: var(--text-label-lg);
+  line-height: var(--text-label-lg-lh);
+  letter-spacing: var(--text-label-lg-ls);
+  font-weight: var(--font-weight-medium);
+}
+
+.ayu-text-label-md {
+  font-family: var(--font-label);
+  font-size: var(--text-label-md);
+  line-height: var(--text-label-md-lh);
+  letter-spacing: var(--text-label-md-ls);
+  font-weight: var(--font-weight-medium);
+}
+
+.ayu-text-label-sm {
+  font-family: var(--font-label);
+  font-size: var(--text-label-sm);
+  line-height: var(--text-label-sm-lh);
+  letter-spacing: var(--text-label-sm-ls);
+  font-weight: var(--font-weight-medium);
+}
+
+.ayu-text-code-md {
+  font-family: var(--font-code);
+  font-size: var(--text-code-md);
+  line-height: var(--text-code-md-lh);
+  font-weight: var(--font-weight-regular);
+}
+
+.ayu-text-code-sm {
+  font-family: var(--font-code);
+  font-size: var(--text-code-sm);
+  line-height: var(--text-code-sm-lh);
+  font-weight: var(--font-weight-regular);
+}
+
+.ayu-muted {
+  color: var(--text-muted);
+}
+
+.ayu-strong {
+  color: var(--text-strong);
+}
+
+/* Custom semantic scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-panel);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}

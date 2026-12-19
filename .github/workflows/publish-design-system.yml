@@ -1,0 +1,78 @@
+name: Publish Design System Package
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Package version override (defaults to package.json version or release tag)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish-design-system:
+    name: Build & Publish @owner/ayu-radix (Design System Only)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Setup Node.js for GitHub Packages npm registry
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: 'https://npm.pkg.github.com'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run design system tests & typecheck gate
+        run: |
+          pnpm exec nuxt prepare
+          pnpm typecheck
+          pnpm test
+
+      - name: Stage design-system-only package
+        env:
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PACKAGE_VERSION: ${{ inputs.version || github.event.release.tag_name || '' }}
+        run: pnpm build:pkg
+
+      - name: Inspect staged package tarball contents
+        working-directory: .pkg/ayu-radix
+        run: npm pack --dry-run
+
+      - name: Publish design system to GitHub Packages
+        working-directory: .pkg/ayu-radix
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm publish
+
+      - name: Write publish summary
+        run: |
+          node -e '
+            const fs = require("fs");
+            const pkg = JSON.parse(fs.readFileSync(".pkg/ayu-radix/package.json", "utf8"));
+            fs.appendFileSync(
+              process.env.GITHUB_STEP_SUMMARY,
+              [
+                "## Published Design System Package",
+                "",
+                `- **Package:** \`${pkg.name}@${pkg.version}\``,
+                `- **Registry:** \`${pkg.publishConfig.registry}\``,
+                `- **Contents:** CSS semantic tokens, typed token metadata, composables, Nuxt module, and \`Ayu*\` UI primitives (excludes playground & Tauri files).`,
+              ].join("\n") + "\n"
+            );
+          '
