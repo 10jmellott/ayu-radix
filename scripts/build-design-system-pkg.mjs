@@ -25,9 +25,27 @@ const rawScope = (
   .replace(/^@/, '')
   .toLowerCase()
 
-const rawVersion = (process.env.PACKAGE_VERSION || rootPkg.version || '1.0.0')
-  .trim()
-  .replace(/^v/i, '')
+const SEMVER_PATTERN = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/
+
+function normalizeVersion(value) {
+  return (value || '').trim().replace(/^v/i, '')
+}
+
+const fallbackVersion = normalizeVersion(rootPkg.version || '1.0.0')
+if (!SEMVER_PATTERN.test(fallbackVersion)) {
+  throw new Error(`package.json contains invalid semver version: ${fallbackVersion}`)
+}
+
+const requestedVersion = normalizeVersion(process.env.PACKAGE_VERSION)
+const rawVersion = requestedVersion && SEMVER_PATTERN.test(requestedVersion)
+  ? requestedVersion
+  : fallbackVersion
+
+if (requestedVersion && requestedVersion !== rawVersion) {
+  console.warn(
+    `[build-pkg] Ignoring invalid package version "${process.env.PACKAGE_VERSION.trim()}"; using ${fallbackVersion}`
+  )
+}
 
 const packageName = `@${rawScope}/ayu-radix`
 const githubRepo = process.env.GITHUB_REPOSITORY?.trim()
