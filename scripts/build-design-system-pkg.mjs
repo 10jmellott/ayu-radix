@@ -25,9 +25,42 @@ const rawScope = (
   .replace(/^@/, '')
   .toLowerCase()
 
-const rawVersion = (process.env.PACKAGE_VERSION || rootPkg.version || '1.0.0')
-  .trim()
-  .replace(/^v/i, '')
+function normalizeVersion(value) {
+  return (value || '').trim().replace(/^v/i, '')
+}
+
+function isValidSemVer(value) {
+  if (value.length > 256) return false
+
+  const match = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/.exec(value)
+  if (!match) return false
+  if (match.slice(1, 4).some((component) => !Number.isSafeInteger(Number(component)))) {
+    return false
+  }
+
+  const prerelease = match[4]
+  if (!prerelease) return true
+
+  return prerelease.split('.').every((identifier) => (
+    !/^\d+$/.test(identifier) || /^0$|^[1-9]\d*$/.test(identifier)
+  ))
+}
+
+const fallbackVersion = normalizeVersion(rootPkg.version || '1.0.0')
+if (!isValidSemVer(fallbackVersion)) {
+  throw new Error(`package.json contains invalid semver version: ${fallbackVersion}`)
+}
+
+const requestedVersion = normalizeVersion(process.env.PACKAGE_VERSION)
+const rawVersion = requestedVersion && isValidSemVer(requestedVersion)
+  ? requestedVersion
+  : fallbackVersion
+
+if (requestedVersion && requestedVersion !== rawVersion) {
+  console.warn(
+    `[build-pkg] Ignoring invalid package version "${process.env.PACKAGE_VERSION.trim()}"; using ${fallbackVersion}`
+  )
+}
 
 const packageName = `@${rawScope}/ayu-radix`
 const githubRepo = process.env.GITHUB_REPOSITORY?.trim()
