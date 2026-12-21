@@ -242,4 +242,11 @@ describe('Ayu component geometry contracts', () => {
     expect(track).toContain('color-mix(in srgb, var(--accent-primary) 12%, transparent)')
     expect(style).not.toMatch(/border-color|--border-/)
   })
+
+  it('keeps the Progress track borderless with a soft accent fill', () => {
+    const style = css('app/components/ayu/Progress.vue').split('<style')[1] ?? ''
+    const track = style.match(/\.ayu-progress\s*\{([^}]*)\}/)?.[1] ?? ''
+    expect(track).toContain('color-mix(in srgb, var(--accent-primary) 12%, transparent)')
+    expect(track).not.toMatch(/border:|border-width|border-color/)
+  })
 })
