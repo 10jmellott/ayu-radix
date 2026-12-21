@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T22:28:10.379Z",
+  "generatedAt": "2026-12-21T22:36:39.413Z",
   "hasProductionBuild": true,
   "optimizations": [
     {
@@ -18,14 +18,14 @@
   "summary": {
     "totalAssets": 25,
     "totalRawBytes": 524935,
-    "totalGzipBytes": 182002,
-    "totalBrotliBytes": 163941,
+    "totalGzipBytes": 181968,
+    "totalBrotliBytes": 164035,
     "initialRawBytes": 466966,
-    "initialGzipBytes": 137833,
-    "initialJsGzipBytes": 117549,
+    "initialGzipBytes": 137809,
+    "initialJsGzipBytes": 117525,
     "lazyJsGzipBytes": 2865,
     "jsRawBytes": 355959,
-    "jsGzipBytes": 120414,
+    "jsGzipBytes": 120390,
     "cssRawBytes": 122324,
     "cssGzipBytes": 21920,
     "entryCssGzipBytes": 20284,
@@ -34,7 +34,7 @@
     "imageGzipBytes": 37137,
     "totalSourceFiles": 77,
     "totalSourceLines": 15313,
-    "totalSourceBytes": 478506
+    "totalSourceBytes": 478510
   },
   "categories": [
     {
@@ -65,17 +65,17 @@
       "category": "tooling-tests",
       "files": 17,
       "lines": 2949,
-      "bytes": 117244
+      "bytes": 117248
     }
   ],
   "assets": [
     {
-      "path": "_nuxt/DSlb9gEG.js",
+      "path": "_nuxt/e3Om6lv6.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 207246,
-      "gzipBytes": 75736,
-      "brotliBytes": 67238
+      "gzipBytes": 75730,
+      "brotliBytes": 67343
     },
     {
       "path": "images/ayu-landscape.jpg",
@@ -86,28 +86,28 @@
       "brotliBytes": 36347
     },
     {
-      "path": "_nuxt/C6mWYJP7.js",
+      "path": "_nuxt/DgiDyOi1.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 42508,
-      "gzipBytes": 11099,
-      "brotliBytes": 9514
+      "gzipBytes": 11096,
+      "brotliBytes": 9518
     },
     {
-      "path": "_nuxt/OGyjithZ.js",
+      "path": "_nuxt/ClEkb0Ba.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 35358,
-      "gzipBytes": 9542,
-      "brotliBytes": 8597
+      "gzipBytes": 9540,
+      "brotliBytes": 8582
     },
     {
-      "path": "_nuxt/Bvlr5GUR.js",
+      "path": "_nuxt/CQ06lbBA.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 24663,
-      "gzipBytes": 8106,
-      "brotliBytes": 7189
+      "gzipBytes": 8102,
+      "brotliBytes": 7191
     },
     {
       "path": "_nuxt/entry.Dqk2sO-6.css",
@@ -126,20 +126,20 @@
       "brotliBytes": 5001
     },
     {
-      "path": "_nuxt/BRjBOEhY.js",
+      "path": "_nuxt/D1tuaRya.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 15728,
-      "gzipBytes": 5528,
-      "brotliBytes": 4915
+      "gzipBytes": 5523,
+      "brotliBytes": 4921
     },
     {
-      "path": "_nuxt/Xnul5U5N.js",
+      "path": "_nuxt/CAUVVlSh.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 11151,
-      "gzipBytes": 3346,
-      "brotliBytes": 2925
+      "gzipBytes": 3344,
+      "brotliBytes": 2926
     },
     {
       "path": "_nuxt/pages.BywxB_Qn.css",
@@ -174,12 +174,12 @@
       "brotliBytes": 1422
     },
     {
-      "path": "_nuxt/CjYHMNx3.js",
+      "path": "_nuxt/cULszTsV.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 4015,
-      "gzipBytes": 1310,
-      "brotliBytes": 1176
+      "gzipBytes": 1308,
+      "brotliBytes": 1173
     },
     {
       "path": "_nuxt/ComponentGalleryPanel.DILoD88V.css",
@@ -202,8 +202,8 @@
       "kind": "html",
       "initial": true,
       "rawBytes": 2686,
-      "gzipBytes": 1005,
-      "brotliBytes": 795
+      "gzipBytes": 1001,
+      "brotliBytes": 789
     },
     {
       "path": "_nuxt/error-404.Cehzg1hk.css",
@@ -234,7 +234,7 @@
       "kind": "html",
       "initial": false,
       "rawBytes": 1415,
-      "gzipBytes": 763,
+      "gzipBytes": 760,
       "brotliBytes": 573
     },
     {
@@ -242,7 +242,7 @@
       "kind": "html",
       "initial": false,
       "rawBytes": 1415,
-      "gzipBytes": 763,
+      "gzipBytes": 760,
       "brotliBytes": 573
     },
     {
@@ -736,7 +736,7 @@
     {
       "path": "AGENTS.md",
       "category": "tooling-tests",
-      "bytes": 8364,
+      "bytes": 8371,
       "lines": 73,
       "description": "AI coding agent invariants, semantic token conventions & verification checklist"
     },
@@ -750,7 +750,7 @@
     {
       "path": "REVIEW.md",
       "category": "tooling-tests",
-      "bytes": 4526,
+      "bytes": 4523,
       "lines": 70,
       "description": "Code review risk matrix, merge-blocking invariants & review output rubric"
     },

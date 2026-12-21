@@ -49,7 +49,7 @@ Violating any of these will fail automated tests (`tests/design-system.spec.ts`)
 - **Design System Package Isolation:** `scripts/build-design-system-pkg.mjs` stages **only** `app/assets/css/`, `app/design-system/tokens.ts`, `app/composables/{useAyuTheme,useToast}.ts`, and `app/components/ayu/*.vue` into `.pkg/ayu-radix/` (rewriting `~/` aliases to relative imports). Keep `app/components/ayu/` free of imports from `playground/` or `useAssetUrl` so the published `@<owner>/ayu-radix` package stays 100% standalone.
 - **Static SPA:** This project uses `ssr: false` for static web hosting.
 - **No Icon Package Dependency:** `Icon.vue` renders built-in SVG paths first, then the component provided through `ayuIconRenderer`, then (for names containing `:`) a globally registered `<Icon>` such as `@nuxt/icon`'s. Unknown names show the `layers` icon and warn in development. Don't add `@nuxt/icon` or an icon set to this repo; components should only use built-in names.
-- **Web & Package Only:** This repo ships a static web app and an npm package. Don't add desktop-shell code or dependencies (e.g. Tauri); a desktop wrapper belongs in a separate project that consumes the package.
+- **Web & Package Only:** This repo ships a static web app and an npm package. Don't add native or desktop-shell code or dependencies; anything that wraps the app belongs in a separate project that consumes the package.
 
 ---
 
