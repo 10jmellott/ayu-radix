@@ -1,12 +1,16 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  compatibilityDate: '2025-05-01',
+  compatibilityDate: '2026-12-01',
   devtools: { enabled: false },
 
   // Static SPA output works seamlessly for both Tauri desktop (file/asset protocol) and Web hosting
   ssr: false,
 
-  srcDir: 'app/',
+  // Nuxt 4 defaults srcDir to `app/`; public assets stay co-located under `app/public/`
+  // (Nuxt 4's default moved them to `<rootDir>/public/`).
+  dir: {
+    public: 'app/public',
+  },
 
   modules: ['@nuxt/icon'],
 
@@ -101,5 +105,13 @@ export default defineNuxtConfig({
 
   typescript: {
     strict: true,
+    // Nuxt 4 splits tsconfig into app/server/shared/node projects. Specs import app components,
+    // so type-check them with the app project; vitest.config.ts runs in Node.
+    tsConfig: {
+      include: ['../tests/**/*'],
+    },
+    nodeTsConfig: {
+      include: ['../vitest.config.ts'],
+    },
   },
 })

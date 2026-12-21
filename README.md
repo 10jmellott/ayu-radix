@@ -1,6 +1,6 @@
-# Ayu Radix — Nuxt 3 + Tauri v2 Design System & Template
+# Ayu Radix — Nuxt 4 + Tauri v2 Design System & Template
 
-**Ayu Radix** is a tri-mode (**Light**, **Mirage**, **Dark**) design system and starter template pairing the warm, eye-comfortable **Ayu** color palettes with **Radix UI**'s structural rigor, 9-step scales, and WAI-ARIA accessibility — engineered natively in **Nuxt 3 + Vue 3 + TypeScript + Tauri v2** with zero `@radix-ui/*` runtime packages.
+**Ayu Radix** is a tri-mode (**Light**, **Mirage**, **Dark**) design system and starter template pairing the warm, eye-comfortable **Ayu** color palettes with **Radix UI**'s structural rigor, 9-step scales, and WAI-ARIA accessibility — engineered natively in **Nuxt 4 + Vue 3 + TypeScript + Tauri v2** with zero `@radix-ui/*` runtime packages.
 
 It runs identically as a static web SPA (`pnpm dev` / `pnpm generate`) and as a native cross-platform desktop application (`pnpm tauri:dev` / `pnpm tauri:build`).
 
@@ -18,7 +18,7 @@ It runs identically as a static web SPA (`pnpm dev` / `pnpm generate`) and as a 
 
 ## Prerequisites
 
-- **Node.js** `20+` (tested on Node 24)
+- **Node.js** `22.22+` or `24.15+` (Nuxt 4.7 requirement; tested on Node 24)
 - **pnpm** `10+` (`corepack enable` or standalone `pnpm`)
 - **Rust & Cargo** (`1.80+`, only required for `pnpm tauri:dev` / `pnpm tauri:build`)
 - On Windows, Visual Studio C++ Build Tools & WebView2 (bundled on Windows 10/11)

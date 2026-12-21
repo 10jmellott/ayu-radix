@@ -1,6 +1,6 @@
 # Ayu Radix Design System
 
-**Ayu Radix** pairs the warm, eye-comfortable tri-mode palettes of **Ayu** (**Light**, **Mirage**, and **Dark**) with the structural rigor, composable primitives, dynamic theme provider, and WAI-ARIA accessibility guarantees of **Radix UI** — implemented natively in **Vue 3 / Nuxt 3 + Tauri v2** without pulling in any `@radix-ui/*` npm packages.
+**Ayu Radix** pairs the warm, eye-comfortable tri-mode palettes of **Ayu** (**Light**, **Mirage**, and **Dark**) with the structural rigor, composable primitives, dynamic theme provider, and WAI-ARIA accessibility guarantees of **Radix UI** — implemented natively in **Vue 3 / Nuxt 4 + Tauri v2** without pulling in any `@radix-ui/*` npm packages.
 
 ## 1. Semantic Token Architecture
 

@@ -87,7 +87,7 @@ const KNOWN_DESCRIPTIONS = {
   '.github/workflows/deploy-pages.yml': 'GitHub Actions workflow deploying the static SPA to GitHub Pages (/ayu-radix/)',
   'scripts/build-design-system-pkg.mjs': 'Stages the standalone design-system-only npm package into .pkg/ayu-radix',
   'app/composables/useAssetUrl.ts': 'Base-URL-aware public asset path resolver for GitHub Pages (/ayu-radix/) & Tauri (/)',
-  'nuxt.config.ts': 'Nuxt 3 SPA, @nuxt/icon, Vite es2022 build & Tauri dev server configuration',
+  'nuxt.config.ts': 'Nuxt 4 SPA, @nuxt/icon, Vite es2022 build & Tauri dev server configuration',
   'package.json': 'Project manifest, pnpm scripts, and zero-Radix dependency list',
   'vitest.config.ts': 'Vitest + happy-dom unit test runner configuration',
   'scripts/generate-bundle-report.mjs': 'Zero-dependency Node script generating bundle & file telemetry',

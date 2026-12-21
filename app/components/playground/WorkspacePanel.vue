@@ -138,7 +138,7 @@ const workspaceRetention = ref('30d')
 const runtimeDataItems = computed(() => [
   { label: 'Runtime', value: runtimeInfo.value.runtime, mono: true },
   { label: 'Platform', value: `${runtimeInfo.value.platform} (${runtimeInfo.value.arch})`, mono: true },
-  { label: 'Template', value: 'Nuxt 3 + Tauri v2', mono: false },
+  { label: 'Template', value: 'Nuxt 4 + Tauri v2', mono: false },
   { label: 'Version', value: `v${runtimeInfo.value.appVersion}`, mono: true },
 ])
 

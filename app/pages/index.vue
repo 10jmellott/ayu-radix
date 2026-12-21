@@ -93,7 +93,7 @@ async function copyThemeConfig() {
               </AyuBadge>
             </div>
             <AyuText variant="code-sm" tone="muted">
-              Nuxt 3 + Tauri v2 Design System Template
+              Nuxt 4 + Tauri v2 Design System Template
             </AyuText>
           </div>
         </div>
