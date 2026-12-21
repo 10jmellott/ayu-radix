@@ -27,12 +27,13 @@ Violating any of these will fail automated tests (`tests/design-system.spec.ts`)
   - `--radius-toggle-group` / `--radius-toggle-item`: optically concentric (`outer = inner + 3px` padding).
   - `--radius-checkbox`: stays distinct from circular `Radio` even in `radius="full"`.
 - **`app/assets/css/base.css`** — Keeps `html { scrollbar-gutter: stable; overflow-y: scroll; }` to eliminate horizontal page shift between tall and short tabs.
-- **`app/assets/css/primitives.css`** — Shared component primitives reused by 2+ components, so each `.vue` keeps only its deltas in scoped styles. Reuse these before writing new rules:
-  - `.ayu-intent-<tone>` sets `--tone` / `--tone-on` / `--tone-soft` (Badge, Callout, Avatar, Alert, Progress, Toast).
-  - `.ayu-control` + `--<surface|classic|soft>` + `--checked` (Checkbox box, Radio circle).
-  - `.ayu-field-control` (Input, OTP slots, Select); error inputs opt out of hover via `[aria-invalid='true']`.
-  - `.ayu-overlay` / `.ayu-overlay--menu` / `.ayu-menu-item` (popovers, hover cards, menus, listboxes); `.ayu-bar` / `.ayu-bar__trigger` (Menubar, NavigationMenu); `.ayu-ghost-btn` (close / dismiss / reveal buttons).
-  - `.ayu-btn-base` + `.ayu-variant-<solid|soft|surface|outline|ghost|destructive>` (Button, IconButton, `.ayu-trigger`).
+- **`app/assets/css/primitives/*.css`** — Shared component primitives reused by 2+ components, split per family and imported from each component's `<script>` (e.g. `import '~/assets/css/primitives/field.css'`) — never registered globally — so consumers only ship the families of components they render. Reuse these before writing new rules:
+  - `intent.css`: `.ayu-intent-<tone>` sets `--tone` / `--tone-on` / `--tone-soft` (Badge, Callout, Avatar, Alert, Progress, Toast). `Text.vue` owns the unrelated scoped `.ayu-tone-*` colour classes.
+  - `control.css`: `.ayu-control` + `--<surface|classic|soft>` + `--checked` (Checkbox box, Radio circle).
+  - `field.css`: `.ayu-field-control` (Input, OTP slots, Select); error inputs opt out of hover via `[aria-invalid='true']`.
+  - `overlay.css`: `.ayu-overlay` / `.ayu-overlay--menu` / `.ayu-menu-item` / `.ayu-trigger` (popovers, hover cards, menus, listboxes). `bar.css`: `.ayu-bar` / `.ayu-bar__trigger` (Menubar, NavigationMenu). `ghost-button.css`: `.ayu-ghost-btn` (close / dismiss / reveal buttons).
+  - `button.css`: `.ayu-btn-base` + `.ayu-variant-<solid|soft|surface|outline|ghost|destructive>` (Button aliases `primary`/`secondary` in CSS; IconButton).
+  - Only extract a family when 2+ components share it, and keep families small: gzip already collapses duplicated text inside one bundle, so a primitive pays off in shipped bytes only when several of its users are rendered together.
   - Keep test-pinned component classes (e.g. `ayu-checkbox--surface`, `ayu-icon-btn--solid`) alongside the shared ones. Shared rules are global (0,1,0)–(0,3,0) specificity while scoped rules gain an attribute selector, so a component that must outrank a shared state (e.g. `Input`'s `:focus` over its variant borders) re-asserts it in scoped CSS.
 
 ---

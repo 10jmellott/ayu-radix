@@ -98,7 +98,6 @@ const KNOWN_DESCRIPTIONS = {
   'app/assets/css/theme.css': 'Tri-mode Light/Mirage/Dark semantic palette, accents & glass tokens',
   'app/assets/css/motion.css': 'GPU-friendly transitions, spinner/shimmer keyframes & reduced motion',
   'app/assets/css/base.css': 'Semantic reset, stable scrollbar gutter, typography & surface utilities',
-  'app/assets/css/primitives.css': 'Shared component primitives: tones, controls, fields, overlays, menus & button variants',
   'app/design-system/tokens.ts': 'Typed token metadata for appearances, accents, spacing, typography & motion',
   'app/composables/useAyuTheme.ts': 'Reactive theme provider state with localStorage & DOM data-* sync',
   'app/composables/useTauriRuntime.ts': 'Unified Tauri v2 IPC & Web SPA runtime detection with graceful fallback',
