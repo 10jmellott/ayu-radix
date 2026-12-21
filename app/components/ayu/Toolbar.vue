@@ -22,6 +22,9 @@ function onKeydown(event: KeyboardEvent) {
   const idx = focusables.indexOf(document.activeElement as HTMLElement)
   if (idx === -1) return
   event.preventDefault()
+  // The toolbar owns Left/Right across all its items; without this (in the capture
+  // phase) a nested ToggleGroup would also move focus and skip an item.
+  event.stopPropagation()
   const dir = event.key === 'ArrowRight' ? 1 : -1
   const next = (idx + dir + focusables.length) % focusables.length
   focusables[next]?.focus()
@@ -34,7 +37,7 @@ function onKeydown(event: KeyboardEvent) {
     role="toolbar"
     :aria-label="ariaLabel"
     class="ayu-toolbar"
-    @keydown="onKeydown"
+    @keydown.capture="onKeydown"
   >
     <slot />
   </div>

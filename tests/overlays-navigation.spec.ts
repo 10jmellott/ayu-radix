@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { h } from 'vue'
 import { mount } from '@vue/test-utils'
 import AyuTabs from '~/components/ayu/Tabs.vue'
 import AyuAccordion from '~/components/ayu/Accordion.vue'
@@ -13,6 +14,8 @@ import AyuHoverCard from '~/components/ayu/HoverCard.vue'
 import AyuDialog from '~/components/ayu/Dialog.vue'
 import AyuTable from '~/components/ayu/Table.vue'
 import AyuCard from '~/components/ayu/Card.vue'
+import AyuToolbar from '~/components/ayu/Toolbar.vue'
+import AyuToggleGroup from '~/components/ayu/ToggleGroup.vue'
 import AyuToastViewport from '~/components/ayu/ToastViewport.vue'
 import { useToast } from '~/composables/useToast'
 
@@ -405,5 +408,34 @@ describe('Ayu Overlays, Navigation & Data Primitives', () => {
     expect(wrapper.text()).toContain('Saved')
     await wrapper.find('button[aria-label="Dismiss notification"]').trigger('click')
     expect(wrapper.text()).not.toContain('Saved')
+  })
+
+  it('AyuToolbar moves focus one item per arrow press, through and past a nested AyuToggleGroup', async () => {
+    const wrapper = mount(AyuToolbar, {
+      attachTo: document.body,
+      slots: {
+        default: () => [
+          h(AyuToggleGroup, {
+            modelValue: 'all',
+            options: [
+              { value: 'all', label: 'All' },
+              { value: 'healthy', label: 'Healthy' },
+            ],
+          }),
+          h('button', { type: 'button' }, 'Refresh'),
+        ],
+      },
+    })
+    const focused = () => document.activeElement?.textContent?.trim()
+
+    wrapper.find('button').element.focus()
+    const seen: (string | undefined)[] = []
+    for (const key of ['ArrowRight', 'ArrowRight', 'ArrowLeft']) {
+      document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))
+      seen.push(focused())
+    }
+
+    expect(seen).toEqual(['Healthy', 'Refresh', 'Healthy'])
+    wrapper.unmount()
   })
 })

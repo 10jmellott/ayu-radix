@@ -189,6 +189,19 @@ describe('Ayu Radix Design System Contract', () => {
     }
   })
 
+  it('uses every Ayu primitive in the Playground example', () => {
+    const source = readFileSync(join(ROOT, 'app', 'components', 'playground', 'PlaygroundPanel.vue'), 'utf8')
+    const template = source.slice(source.indexOf('<template>'))
+    const missing = readdirSync(join(ROOT, 'app', 'components', 'ayu'))
+      .map((file) => file.replace('.vue', ''))
+      // The viewport is mounted once in app.vue; the example drives it through useToast()
+      .filter((name) => name !== 'ToastViewport')
+      .filter((name) => !new RegExp(`<Ayu${name}[\\s>]`).test(template))
+
+    expect(missing).toEqual([])
+    expect(source).toContain('useToast()')
+  })
+
   it('does not include any Radix UI npm package in package.json', () => {
     const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
     const allDeps = [
