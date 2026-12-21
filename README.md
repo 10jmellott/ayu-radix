@@ -76,7 +76,7 @@ ayu-radix-nuxt-tauri/
 │   ├── assets/css/          # Pure semantic token layers (tokens, theme, motion, base)
 │   ├── components/
 │   │   ├── ayu/             # 30+ reusable Ayu* primitives (auto-imported by Nuxt)
-│   │   └── playground/      # Lazy-loaded playground tabs (Workspace, Gallery, Icons, Bundle, etc.)
+│   │   └── playground/      # Lazy-loaded playground tabs (Playground, Gallery, Icons, Bundle, etc.)
 │   ├── composables/         # useAyuTheme, useTauriRuntime, useToast
 │   ├── data/                # Iconify sets metadata & auto-generated bundle report schema
 │   ├── design-system/       # Typed design token definitions
