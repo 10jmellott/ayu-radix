@@ -8,6 +8,7 @@ type CalloutVariant = 'soft' | 'surface' | 'outline'
 type InputVariant = 'soft' | 'surface'
 type CheckboxVariant = 'soft' | 'surface'
 type RadioVariant = 'soft' | 'surface'
+type SliderVariant = 'soft' | 'surface'
 type ToggleGroupVariant = 'solid' | 'soft' | 'surface' | 'ghost'
 type TableMode = 'selectable' | 'standard' | 'striped'
 type AspectRatioKey = '16:9' | '4:3' | '1:1' | '21:9' | '3:4'
@@ -108,6 +109,7 @@ const galShip = ref('standard')
 const galRadioVariant = ref<RadioVariant>('soft')
 const galStrict = ref(true)
 const galSlider = ref(65)
+const galSliderVariant = ref<SliderVariant>('soft')
 const galMiniTab = ref('overview')
 const galModalOpen = ref(false)
 const galSelectedRows = ref<string[]>(['prod'])
@@ -143,6 +145,11 @@ const checkboxVariantOptions = [
 ]
 
 const radioVariantOptions = [
+  { value: 'soft', label: 'Soft' },
+  { value: 'surface', label: 'Surface' },
+]
+
+const sliderVariantOptions = [
   { value: 'soft', label: 'Soft' },
   { value: 'surface', label: 'Surface' },
 ]
@@ -603,9 +610,18 @@ const galNavItems = [
       <AyuCard v-if="isVisible('slider')" variant="elevated" class="gal-card">
         <header class="gal-card-head">
           <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Slider</AyuText>
-          <AyuBadge tone="neutral" mono>{{ galSlider }}%</AyuBadge>
+          <AyuBadge tone="neutral" mono>{{ galSliderVariant }} · {{ galSlider }}%</AyuBadge>
         </header>
-        <AyuSlider v-model="galSlider" :min="0" :max="100" unit="%" />
+        <div class="gal-sub-control">
+          <AyuToggleGroup
+            :model-value="galSliderVariant"
+            :options="sliderVariantOptions"
+            size="sm"
+            aria-label="Slider visual variant"
+            @update:model-value="galSliderVariant = $event as SliderVariant"
+          />
+        </div>
+        <AyuSlider v-model="galSlider" :variant="galSliderVariant" :min="0" :max="100" unit="%" />
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Continuous, discrete, and dual-thumb range tracks.
         </AyuText>

@@ -232,6 +232,15 @@ describe('Ayu Form & Action Controls', () => {
     expect(range.emitted('update:modelValue')?.[0]).toEqual([[35, 70]])
   })
 
+  it('AyuSlider defaults to the soft variant and supports surface', () => {
+    const soft = mount(AyuSlider, { props: { modelValue: [10, 60] } })
+    expect(soft.classes()).toContain('ayu-slider-field--soft')
+    expect(soft.classes()).not.toContain('ayu-slider-field--surface')
+
+    const surface = mount(AyuSlider, { props: { modelValue: 40, variant: 'surface' } })
+    expect(surface.classes()).toContain('ayu-slider-field--surface')
+  })
+
   it('AyuToggleGroup supports single and multiple selection modes', async () => {
     const multi = mount(AyuToggleGroup, {
       props: {

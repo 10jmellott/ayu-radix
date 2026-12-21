@@ -115,7 +115,8 @@ const tableRows = [
       <AyuSeparator />
       <AyuSlider
         v-model="motionSpeed"
-        label="Animation speed"
+        label="Animation speed (surface)"
+        variant="surface"
         :min="25"
         :max="200"
         :step="5"
@@ -124,7 +125,7 @@ const tableRows = [
       />
       <AyuSlider
         v-model="rangeBudget"
-        label="Dual-thumb budget range"
+        label="Dual-thumb budget range (soft)"
         :min="0"
         :max="100"
         :step="5"
