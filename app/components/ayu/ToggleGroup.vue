@@ -32,7 +32,7 @@ const props = withDefaults(
     type: 'single',
     ariaLabel: 'Toggle options',
     size: 'md',
-    variant: 'solid',
+    variant: 'soft',
   }
 )
 

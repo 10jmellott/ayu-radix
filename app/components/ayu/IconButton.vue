@@ -17,7 +17,7 @@ const props = withDefaults(
     type?: 'button' | 'submit' | 'reset'
   }>(),
   {
-    variant: 'solid',
+    variant: 'soft',
     size: 'md',
     ariaLabel: undefined,
     disabled: false,

@@ -17,7 +17,7 @@ const props = withDefaults(
     ariaLabel?: string
   }>(),
   {
-    variant: 'primary',
+    variant: 'soft',
     size: 'md',
     type: 'button',
     disabled: false,

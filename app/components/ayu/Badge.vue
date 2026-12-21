@@ -21,7 +21,7 @@ withDefaults(
   }>(),
   {
     tone: 'neutral',
-    variant: 'solid',
+    variant: 'soft',
     pill: false,
     dot: false,
     mono: false,

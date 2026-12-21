@@ -149,16 +149,16 @@ describe('Ayu Form & Action Controls', () => {
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([true])
   })
 
-  it('AyuCheckbox applies classic, surface, and soft variant classes', async () => {
+  it('AyuCheckbox defaults to soft and applies surface and soft variant classes', async () => {
     const wrapper = mount(AyuCheckbox, {
       props: { modelValue: true, label: 'Notifications' },
     })
 
     const box = wrapper.find('.ayu-checkbox')
-    // Default variant is surface
-    expect(box.classes()).toContain('ayu-checkbox--surface')
+    // Default variant is soft
+    expect(box.classes()).toContain('ayu-checkbox--soft')
 
-    for (const variant of ['classic', 'surface', 'soft'] as const) {
+    for (const variant of ['surface', 'soft'] as const) {
       await wrapper.setProps({ variant })
       expect(box.classes()).toContain(`ayu-checkbox--${variant}`)
     }
@@ -181,7 +181,7 @@ describe('Ayu Form & Action Controls', () => {
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['staging'])
   })
 
-  it('AyuRadioGroup applies classic, surface, and soft variant classes', async () => {
+  it('AyuRadioGroup defaults to soft and applies surface and soft variant classes', async () => {
     const wrapper = mount(AyuRadioGroup, {
       props: {
         modelValue: 'standard',
@@ -192,12 +192,12 @@ describe('Ayu Form & Action Controls', () => {
       },
     })
 
-    // Default variant is surface
+    // Default variant is soft
     for (const circle of wrapper.findAll('.ayu-radio-circle')) {
-      expect(circle.classes()).toContain('ayu-radio-circle--surface')
+      expect(circle.classes()).toContain('ayu-radio-circle--soft')
     }
 
-    for (const variant of ['classic', 'surface', 'soft'] as const) {
+    for (const variant of ['surface', 'soft'] as const) {
       await wrapper.setProps({ variant })
       for (const circle of wrapper.findAll('.ayu-radio-circle')) {
         expect(circle.classes()).toContain(`ayu-radio-circle--${variant}`)
@@ -265,11 +265,11 @@ describe('Ayu Form & Action Controls', () => {
       },
     })
 
-    // Default variant is solid
-    expect(wrapper.classes()).toContain('ayu-toggle-group--solid')
+    // Default variant is soft
+    expect(wrapper.classes()).toContain('ayu-toggle-group--soft')
     const indicator = wrapper.find('.ayu-toggle-group__indicator')
     expect(indicator.exists()).toBe(true)
-    expect(indicator.classes()).toContain('ayu-toggle-group__indicator--solid')
+    expect(indicator.classes()).toContain('ayu-toggle-group__indicator--soft')
 
     const variants = ['solid', 'soft', 'surface', 'ghost'] as const
     for (const variant of variants) {
