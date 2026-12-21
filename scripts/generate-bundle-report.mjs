@@ -78,7 +78,7 @@ function classifyOutputAsset(relPath, initialRefs) {
 }
 
 const KNOWN_DESCRIPTIONS = {
-  'README.md': 'Human onboarding guide, feature overview, quick-start commands & template usage',
+  'README.md': 'Human onboarding guide, feature overview, package install steps & development commands',
   'AGENTS.md': 'AI coding agent invariants, semantic token conventions & verification checklist',
   'REVIEW.md': 'Code review risk matrix, merge-blocking invariants & review output rubric',
   '.github/workflows/ci.yml': 'GitHub Actions merge gates (unit tests, typecheck & web build)',
