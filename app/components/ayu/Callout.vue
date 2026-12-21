@@ -25,29 +25,9 @@ const props = withDefaults(
   }
 )
 
-const resolvedIcon = computed(() => {
-  if (props.icon) return props.icon
-  switch (props.tone) {
-    case 'primary':
-      return 'sparkles'
-    case 'success':
-      return 'success'
-    case 'warning':
-      return 'warning'
-    case 'error':
-      return 'error'
-    case 'neutral':
-    case 'info':
-    default:
-      return 'info'
-  }
-})
-
-const iconSize = computed<'sm' | 'md' | 'lg'>(() => {
-  if (props.size === 'sm') return 'sm'
-  if (props.size === 'lg') return 'lg'
-  return 'md'
-})
+const resolvedIcon = computed(
+  () => props.icon || (props.tone === 'primary' ? 'sparkles' : props.tone === 'neutral' ? 'info' : props.tone)
+)
 
 const ariaRole = computed(() =>
   props.tone === 'error' || props.tone === 'warning' ? 'alert' : 'note'
@@ -60,13 +40,14 @@ const ariaRole = computed(() =>
     class="ayu-callout"
     :class="[
       `ayu-callout--${tone}`,
+      `ayu-tone-${tone}`,
       `ayu-callout--${variant}`,
       `ayu-callout--${size}`,
       { 'ayu-callout--high-contrast': highContrast },
     ]"
   >
     <span class="ayu-callout__icon" aria-hidden="true">
-      <AyuIcon :name="resolvedIcon" :size="iconSize" />
+      <AyuIcon :name="resolvedIcon" :size="size" />
     </span>
     <div class="ayu-callout__body">
       <div
@@ -94,7 +75,6 @@ const ariaRole = computed(() =>
 
 <style scoped>
 .ayu-callout {
-  --callout-tone: var(--status-info);
   display: flex;
   align-items: flex-start;
   width: 100%;
@@ -148,83 +128,46 @@ const ariaRole = computed(() =>
   color: inherit;
 }
 
-/* Semantic tone variable (zero hex literals) */
-.ayu-callout--primary { --callout-tone: var(--accent-primary); }
-.ayu-callout--info { --callout-tone: var(--status-info); }
-.ayu-callout--success { --callout-tone: var(--status-success); }
-.ayu-callout--warning { --callout-tone: var(--status-warning); }
-.ayu-callout--error { --callout-tone: var(--status-error); }
-.ayu-callout--neutral { --callout-tone: var(--border-hover); }
+/* Neutral callouts accent with the hover border instead of the panel fill */
+.ayu-callout--neutral { --tone: var(--border-hover); }
 
-/* Tone icon accents (default contrast) */
 .ayu-callout__icon {
-  color: var(--callout-tone);
+  color: var(--tone);
 }
+
 .ayu-callout--neutral .ayu-callout__icon {
   color: var(--text-muted);
 }
 
 /* Soft variant: tinted fill, NO border */
 .ayu-callout--soft {
+  background-color: var(--tone-soft);
   border-color: transparent;
   box-shadow: none;
-}
-.ayu-callout--soft.ayu-callout--primary {
-  background-color: var(--accent-primary-soft);
-}
-.ayu-callout--soft.ayu-callout--info {
-  background-color: var(--status-info-soft);
-}
-.ayu-callout--soft.ayu-callout--success {
-  background-color: var(--status-success-soft);
-}
-.ayu-callout--soft.ayu-callout--warning {
-  background-color: var(--status-warning-soft);
-}
-.ayu-callout--soft.ayu-callout--error {
-  background-color: var(--status-error-soft);
-}
-.ayu-callout--soft.ayu-callout--neutral {
-  background-color: var(--surface-panel-bg);
 }
 
 /* Surface variant: subtle tinted panel surface + 1px tinted border + elevation */
 .ayu-callout--surface {
   background-color: var(--surface-panel-bg);
-  background-color: color-mix(in srgb, var(--callout-tone) 10%, var(--bg-panel));
+  background-color: color-mix(in srgb, var(--tone) 10%, var(--bg-panel));
   border-color: var(--border-default);
-  border-color: color-mix(in srgb, var(--callout-tone) 42%, var(--border-default));
+  border-color: color-mix(in srgb, var(--tone) 42%, var(--border-default));
   box-shadow: var(--shadow-1);
 }
 
 /* Outline variant: transparent background + 1px crisp tone border */
 .ayu-callout--outline {
   background-color: transparent;
-  border-color: var(--callout-tone);
+  border-color: var(--tone);
   box-shadow: none;
 }
 
 /* High-contrast mode */
-.ayu-callout--high-contrast.ayu-callout--soft.ayu-callout--primary {
-  background-color: var(--accent-primary);
-  color: var(--text-on-primary);
+.ayu-callout--high-contrast.ayu-callout--soft {
+  background-color: var(--tone);
+  color: var(--tone-on);
 }
-.ayu-callout--high-contrast.ayu-callout--soft.ayu-callout--info {
-  background-color: var(--status-info);
-  color: var(--text-on-info);
-}
-.ayu-callout--high-contrast.ayu-callout--soft.ayu-callout--success {
-  background-color: var(--status-success);
-  color: var(--text-on-success);
-}
-.ayu-callout--high-contrast.ayu-callout--soft.ayu-callout--warning {
-  background-color: var(--status-warning);
-  color: var(--text-on-warning);
-}
-.ayu-callout--high-contrast.ayu-callout--soft.ayu-callout--error {
-  background-color: var(--status-error);
-  color: var(--text-on-error);
-}
+
 .ayu-callout--high-contrast.ayu-callout--soft.ayu-callout--neutral {
   background-color: var(--tooltip-bg);
   color: var(--tooltip-text);

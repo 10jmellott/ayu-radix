@@ -83,7 +83,7 @@ mkdirSync(join(OUT_DIR, 'composables'), { recursive: true })
 mkdirSync(join(OUT_DIR, 'components'), { recursive: true })
 
 // 1. Copy CSS design system layers + create combined styles.css
-const cssFiles = ['tokens.css', 'theme.css', 'motion.css', 'base.css']
+const cssFiles = ['tokens.css', 'theme.css', 'motion.css', 'base.css', 'primitives.css']
 for (const file of cssFiles) {
   cpSync(join(ROOT, 'app', 'assets', 'css', file), join(OUT_DIR, 'css', file))
 }
@@ -155,6 +155,7 @@ export default function ayuRadixNuxtModule(_options, nuxt) {
     join(pkgDir, 'css', 'theme.css'),
     join(pkgDir, 'css', 'motion.css'),
     join(pkgDir, 'css', 'base.css'),
+    join(pkgDir, 'css', 'primitives.css'),
   ]
   nuxt.options.css = [...cssEntries, ...(nuxt.options.css || [])]
 
@@ -235,6 +236,7 @@ const pkgJson = {
     './theme.css': './css/theme.css',
     './motion.css': './css/motion.css',
     './base.css': './css/base.css',
+    './primitives.css': './css/primitives.css',
     './tokens': './design-system/tokens.ts',
     './composables/useAyuTheme': './composables/useAyuTheme.ts',
     './composables/useToast': './composables/useToast.ts',

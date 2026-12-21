@@ -23,7 +23,7 @@ function handleAction(id: string, fn?: () => void) {
       :key="toast.id"
       role="status"
       class="ayu-toast ayu-anim-surface"
-      :class="`ayu-toast--${toast.variant}`"
+      :class="`ayu-tone-${toast.variant}`"
     >
       <div class="ayu-toast__body">
         <div class="ayu-text-label-lg ayu-strong">{{ toast.title }}</div>
@@ -79,13 +79,9 @@ function handleAction(id: string, fn?: () => void) {
   backdrop-filter: var(--surface-backdrop-filter);
   border: var(--border-width-thin) solid var(--border-default);
   border-left-width: calc(3px * var(--ayu-scaling));
+  border-left-color: var(--tone);
   box-shadow: var(--shadow-3);
 }
-
-.ayu-toast--info { border-left-color: var(--status-info); }
-.ayu-toast--success { border-left-color: var(--status-success); }
-.ayu-toast--warning { border-left-color: var(--status-warning); }
-.ayu-toast--error { border-left-color: var(--status-error); }
 
 .ayu-toast__body {
   display: flex;

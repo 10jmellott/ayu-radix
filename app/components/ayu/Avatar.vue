@@ -46,7 +46,7 @@ const initials = computed(() => {
     class="ayu-avatar"
     :class="[
       `ayu-avatar--${size}`,
-      `ayu-avatar--${tone}`,
+      `ayu-tone-${tone}`,
       { 'ayu-avatar--editable': editable },
     ]"
     @click="editable && emit('edit')"
@@ -79,6 +79,8 @@ const initials = computed(() => {
   padding: 0;
   flex-shrink: 0;
   user-select: none;
+  background-color: var(--tone);
+  color: var(--tone-on);
   transition:
     transform var(--duration-hover) var(--ease-out-expo),
     border-color var(--duration-hover) var(--ease-out-expo),
@@ -103,14 +105,7 @@ const initials = computed(() => {
   font-size: var(--text-label-lg);
 }
 
-.ayu-avatar--primary { background-color: var(--accent-primary); color: var(--text-on-primary); }
-.ayu-avatar--secondary { background-color: var(--accent-secondary); color: var(--text-on-secondary); }
-.ayu-avatar--tertiary { background-color: var(--accent-tertiary); color: var(--text-on-tertiary); }
-.ayu-avatar--info { background-color: var(--status-info); color: var(--text-on-info); }
-.ayu-avatar--warning { background-color: var(--status-warning); color: var(--text-on-warning); }
-.ayu-avatar--success { background-color: var(--status-success); color: var(--text-on-success); }
-.ayu-avatar--neutral {
-  background-color: var(--surface-panel-bg);
+.ayu-avatar.ayu-tone-neutral {
   color: var(--text-strong);
   border-color: var(--border-default);
 }

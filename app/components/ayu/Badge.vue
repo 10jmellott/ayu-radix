@@ -33,6 +33,7 @@ withDefaults(
     class="ayu-badge tabular-nums"
     :class="[
       `ayu-badge--${tone}`,
+      `ayu-tone-${tone}`,
       `ayu-badge--${variant}`,
       {
         'ayu-badge--pill': pill,
@@ -84,67 +85,18 @@ withDefaults(
   flex-shrink: 0;
 }
 
-/* Solid variants */
-.ayu-badge--solid.ayu-badge--primary {
-  background-color: var(--accent-primary);
-  color: var(--text-on-primary);
-}
-.ayu-badge--solid.ayu-badge--secondary {
-  background-color: var(--accent-secondary);
-  color: var(--text-on-secondary);
-}
-.ayu-badge--solid.ayu-badge--tertiary {
-  background-color: var(--accent-tertiary);
-  color: var(--text-on-tertiary);
-}
-.ayu-badge--solid.ayu-badge--success {
-  background-color: var(--status-success);
-  color: var(--text-on-success);
-}
-.ayu-badge--solid.ayu-badge--warning {
-  background-color: var(--status-warning);
-  color: var(--text-on-warning);
-}
-.ayu-badge--solid.ayu-badge--error {
-  background-color: var(--status-error);
-  color: var(--text-on-error);
-}
-.ayu-badge--solid.ayu-badge--info {
-  background-color: var(--status-info);
-  color: var(--text-on-info);
-}
-.ayu-badge--solid.ayu-badge--neutral {
-  background-color: var(--surface-panel-bg);
-  color: var(--text-primary);
-  border-color: var(--border-default);
+.ayu-badge--solid {
+  background-color: var(--tone);
+  color: var(--tone-on);
 }
 
-/* Soft variants */
-.ayu-badge--soft.ayu-badge--primary {
-  background-color: var(--accent-primary-soft);
+.ayu-badge--soft {
+  background-color: var(--tone-soft);
   color: var(--text-strong);
-  border-color: var(--accent-primary);
+  border-color: var(--tone);
 }
-.ayu-badge--soft.ayu-badge--success {
-  background-color: var(--status-success-soft);
-  color: var(--text-strong);
-  border-color: var(--status-success);
-}
-.ayu-badge--soft.ayu-badge--warning {
-  background-color: var(--status-warning-soft);
-  color: var(--text-strong);
-  border-color: var(--status-warning);
-}
-.ayu-badge--soft.ayu-badge--error {
-  background-color: var(--status-error-soft);
-  color: var(--text-strong);
-  border-color: var(--status-error);
-}
-.ayu-badge--soft.ayu-badge--info {
-  background-color: var(--status-info-soft);
-  color: var(--text-strong);
-  border-color: var(--status-info);
-}
+
+.ayu-badge--solid.ayu-badge--neutral,
 .ayu-badge--soft.ayu-badge--neutral,
 .ayu-badge--soft.ayu-badge--secondary,
 .ayu-badge--soft.ayu-badge--tertiary {

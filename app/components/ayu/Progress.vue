@@ -43,7 +43,7 @@ const percent = computed(() => {
       <div
         class="ayu-progress__bar"
         :class="[
-          `ayu-progress__bar--${tone}`,
+          `ayu-tone-${tone}`,
           { 'ayu-progress__bar--indeterminate': indeterminate },
         ]"
         :style="indeterminate ? undefined : { width: `${percent}%` }"
@@ -79,14 +79,9 @@ const percent = computed(() => {
 .ayu-progress__bar {
   height: 100%;
   border-radius: var(--radius-pill);
+  background-color: var(--tone);
   transition: width var(--duration-surface-enter) var(--ease-out-expo);
 }
-
-.ayu-progress__bar--primary { background-color: var(--accent-primary); }
-.ayu-progress__bar--secondary { background-color: var(--accent-secondary); }
-.ayu-progress__bar--success { background-color: var(--status-success); }
-.ayu-progress__bar--warning { background-color: var(--status-warning); }
-.ayu-progress__bar--error { background-color: var(--status-error); }
 
 .ayu-progress__bar--indeterminate {
   width: 38%;

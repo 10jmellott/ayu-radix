@@ -78,10 +78,11 @@ function onKeydown(index: number, event: KeyboardEvent) {
           :disabled="opt.disabled"
           :aria-checked="opt.value === modelValue ? 'true' : 'false'"
           :tabindex="opt.value === modelValue ? 0 : -1"
-          class="ayu-radio-circle"
+          class="ayu-radio-circle ayu-control"
           :class="[
             `ayu-radio-circle--${variant}`,
-            { 'ayu-radio-circle--checked': opt.value === modelValue },
+            `ayu-control--${variant}`,
+            { 'ayu-control--checked': opt.value === modelValue },
           ]"
           @keydown="onKeydown(idx, $event)"
         >
@@ -148,117 +149,7 @@ function onKeydown(index: number, event: KeyboardEvent) {
 }
 
 .ayu-radio-circle {
-  position: relative;
-  box-sizing: border-box;
-  width: calc(18px * var(--ayu-scaling));
-  height: calc(18px * var(--ayu-scaling));
-  padding: 0;
   border-radius: var(--radius-full);
-  border: var(--border-width-strong) solid var(--border-control);
-  background-color: var(--bg-input);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: inherit;
-  flex-shrink: 0;
-  transition:
-    background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Variant: surface (default) */
-.ayu-radio-circle--surface {
-  background-color: var(--bg-input);
-  border-color: var(--border-control);
-}
-
-.ayu-radio-circle--surface:hover:not(:disabled) {
-  border-color: var(--border-hover);
-  box-shadow: 0 0 0 3px var(--focus-ring);
-}
-
-.ayu-radio-circle--surface.ayu-radio-circle--checked {
-  background-color: var(--accent-primary);
-  border-color: transparent;
-}
-
-.ayu-radio-circle--surface.ayu-radio-circle--checked:hover:not(:disabled) {
-  background-color: var(--accent-primary-hover);
-  border-color: transparent;
-  box-shadow: 0 0 0 3px var(--focus-ring);
-}
-
-/* Variant: classic */
-.ayu-radio-circle--classic {
-  background-color: var(--bg-input);
-  border-color: var(--border-control);
-  box-shadow: inset 0 1px 2px var(--shadow-inset-control);
-}
-
-.ayu-radio-circle--classic::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background-image: linear-gradient(180deg, var(--classic-highlight) 0%, transparent 100%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ayu-radio-circle--classic:hover:not(:disabled) {
-  border-color: var(--border-hover);
-  box-shadow:
-    inset 0 1px 2px var(--shadow-inset-control),
-    0 0 0 3px var(--focus-ring);
-}
-
-.ayu-radio-circle--classic.ayu-radio-circle--checked {
-  background-color: var(--accent-primary);
-  border-color: transparent;
-  box-shadow:
-    inset 0 1px 0 var(--classic-highlight),
-    var(--shadow-1);
-}
-
-.ayu-radio-circle--classic.ayu-radio-circle--checked::before {
-  opacity: 1;
-}
-
-.ayu-radio-circle--classic.ayu-radio-circle--checked:hover:not(:disabled) {
-  background-color: var(--accent-primary-hover);
-  border-color: transparent;
-  box-shadow:
-    inset 0 1px 0 var(--classic-highlight),
-    0 0 0 3px var(--focus-ring);
-}
-
-/* Variant: soft (Radix Themes signature soft tinted circle + accent dot) */
-.ayu-radio-circle--soft {
-  background-color: var(--accent-primary-soft);
-  background-color: color-mix(in srgb, var(--accent-primary) 12%, transparent);
-  border-color: transparent;
-}
-
-.ayu-radio-circle--soft:hover:not(:disabled) {
-  background-color: var(--accent-primary-soft);
-  background-color: color-mix(in srgb, var(--accent-primary) 18%, transparent);
-  border-color: transparent;
-  box-shadow: 0 0 0 3px var(--focus-ring);
-}
-
-.ayu-radio-circle--soft.ayu-radio-circle--checked {
-  background-color: var(--accent-primary-soft);
-  background-color: color-mix(in srgb, var(--accent-primary) 26%, transparent);
-  border-color: transparent;
-}
-
-.ayu-radio-circle--soft.ayu-radio-circle--checked:hover:not(:disabled) {
-  background-color: var(--accent-primary-soft);
-  background-color: color-mix(in srgb, var(--accent-primary) 32%, transparent);
-  border-color: transparent;
-  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .ayu-radio-dot {
