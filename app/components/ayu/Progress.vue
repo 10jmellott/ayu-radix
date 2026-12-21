@@ -90,7 +90,7 @@ const percent = computed(() => {
 
 .ayu-progress__bar--indeterminate {
   width: 38%;
-  animation: ayu-progress-indeterminate 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: ayu-progress-indeterminate 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
   will-change: transform;
 }
 </style>

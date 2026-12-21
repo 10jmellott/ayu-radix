@@ -271,6 +271,6 @@ onBeforeUnmount(() => {
 .ayu-datalist__copy--copied {
   background-color: var(--status-success-soft);
   border-color: var(--status-success);
-  color: var(--status-success);
+  color: var(--status-success-text);
 }
 </style>

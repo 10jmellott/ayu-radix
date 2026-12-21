@@ -9,10 +9,12 @@ export type AyuBadgeTone =
   | 'info'
   | 'neutral'
 
+export type AyuBadgeVariant = 'solid' | 'soft' | 'surface' | 'outline'
+
 withDefaults(
   defineProps<{
     tone?: AyuBadgeTone
-    variant?: 'solid' | 'soft' | 'outline'
+    variant?: AyuBadgeVariant
     pill?: boolean
     dot?: boolean
     mono?: boolean
@@ -47,22 +49,41 @@ withDefaults(
 
 <style scoped>
 .ayu-badge {
+  /* Per-tone palette, filled in by the tone modifiers below */
+  --badge-tone: var(--border-hover);
+  --badge-soft: var(--bg-hover);
+  --badge-text: var(--text-primary);
+  --badge-on: var(--text-strong);
+
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  padding: var(--space-1) var(--space-2);
+  height: calc(20px * var(--ayu-scaling));
+  padding: 0 var(--space-2);
   border-radius: var(--radius-badge);
   font-family: var(--font-label);
   font-size: var(--text-label-sm);
-  line-height: var(--text-label-sm-lh);
+  line-height: 1;
+  letter-spacing: var(--text-label-sm-ls);
   font-weight: var(--font-weight-semibold);
   border: var(--border-width-thin) solid transparent;
   white-space: nowrap;
+  vertical-align: middle;
   transition:
     background-color var(--duration-state-change) var(--ease-out-expo),
     color var(--duration-state-change) var(--ease-out-expo),
     border-color var(--duration-state-change) var(--ease-out-expo);
+}
+
+/* Optical centering: trim the font's ascender/descender padding so the
+   cap height sits dead-center (Montserrat's ascent is much taller than its
+   descent, which otherwise pushes labels toward the top). */
+@supports (text-box: trim-both cap alphabetic) {
+  .ayu-badge {
+    text-box: trim-both cap alphabetic;
+  }
 }
 
 .ayu-badge--pill {
@@ -74,6 +95,7 @@ withDefaults(
   font-family: var(--font-code);
   font-size: var(--text-code-sm);
   font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
 }
 
 .ayu-badge__dot {
@@ -84,79 +106,83 @@ withDefaults(
   flex-shrink: 0;
 }
 
-/* Solid variants */
-.ayu-badge--solid.ayu-badge--primary {
-  background-color: var(--accent-primary);
-  color: var(--text-on-primary);
+/* Tones */
+.ayu-badge--primary {
+  --badge-tone: var(--accent-primary);
+  --badge-soft: var(--accent-primary-soft);
+  --badge-text: var(--accent-text);
+  --badge-on: var(--text-on-primary);
 }
-.ayu-badge--solid.ayu-badge--secondary {
-  background-color: var(--accent-secondary);
-  color: var(--text-on-secondary);
+.ayu-badge--secondary {
+  --badge-tone: var(--accent-secondary);
+  --badge-soft: var(--accent-secondary-soft);
+  --badge-text: var(--accent-secondary-text);
+  --badge-on: var(--text-on-secondary);
 }
-.ayu-badge--solid.ayu-badge--tertiary {
-  background-color: var(--accent-tertiary);
-  color: var(--text-on-tertiary);
+.ayu-badge--tertiary {
+  --badge-tone: var(--accent-tertiary);
+  --badge-soft: var(--accent-tertiary-soft);
+  --badge-text: var(--accent-tertiary-text);
+  --badge-on: var(--text-on-tertiary);
 }
-.ayu-badge--solid.ayu-badge--success {
-  background-color: var(--status-success);
-  color: var(--text-on-success);
+.ayu-badge--success {
+  --badge-tone: var(--status-success);
+  --badge-soft: var(--status-success-soft);
+  --badge-text: var(--status-success-text);
+  --badge-on: var(--text-on-success);
 }
-.ayu-badge--solid.ayu-badge--warning {
-  background-color: var(--status-warning);
-  color: var(--text-on-warning);
+.ayu-badge--warning {
+  --badge-tone: var(--status-warning);
+  --badge-soft: var(--status-warning-soft);
+  --badge-text: var(--status-warning-text);
+  --badge-on: var(--text-on-warning);
 }
-.ayu-badge--solid.ayu-badge--error {
-  background-color: var(--status-error);
-  color: var(--text-on-error);
+.ayu-badge--error {
+  --badge-tone: var(--status-error);
+  --badge-soft: var(--status-error-soft);
+  --badge-text: var(--status-error-text);
+  --badge-on: var(--text-on-error);
 }
-.ayu-badge--solid.ayu-badge--info {
-  background-color: var(--status-info);
-  color: var(--text-on-info);
+.ayu-badge--info {
+  --badge-tone: var(--status-info);
+  --badge-soft: var(--status-info-soft);
+  --badge-text: var(--status-info-text);
+  --badge-on: var(--text-on-info);
+}
+
+/* Solid: full tone fill, contrast-tuned on-tone text */
+.ayu-badge--solid {
+  background-color: var(--badge-tone);
+  color: var(--badge-on);
 }
 .ayu-badge--solid.ayu-badge--neutral {
-  background-color: var(--surface-panel-bg);
-  color: var(--text-primary);
-  border-color: var(--border-default);
+  background-color: var(--bg-active);
+  color: var(--text-strong);
 }
 
-/* Soft variants */
-.ayu-badge--soft.ayu-badge--primary {
-  background-color: var(--accent-primary-soft);
-  color: var(--text-strong);
-  border-color: var(--accent-primary);
-}
-.ayu-badge--soft.ayu-badge--success {
-  background-color: var(--status-success-soft);
-  color: var(--text-strong);
-  border-color: var(--status-success);
-}
-.ayu-badge--soft.ayu-badge--warning {
-  background-color: var(--status-warning-soft);
-  color: var(--text-strong);
-  border-color: var(--status-warning);
-}
-.ayu-badge--soft.ayu-badge--error {
-  background-color: var(--status-error-soft);
-  color: var(--text-strong);
-  border-color: var(--status-error);
-}
-.ayu-badge--soft.ayu-badge--info {
-  background-color: var(--status-info-soft);
-  color: var(--text-strong);
-  border-color: var(--status-info);
-}
-.ayu-badge--soft.ayu-badge--neutral,
-.ayu-badge--soft.ayu-badge--secondary,
-.ayu-badge--soft.ayu-badge--tertiary {
-  background-color: var(--surface-panel-bg);
-  color: var(--text-primary);
-  border-color: var(--border-default);
+/* Soft: tinted fill, tone-colored text, no border */
+.ayu-badge--soft {
+  background-color: var(--badge-soft);
+  color: var(--badge-text);
 }
 
-/* Outline variants */
+/* Surface: lighter tint + tone hairline border, tone-colored text */
+.ayu-badge--surface {
+  background-color: var(--badge-soft);
+  background-color: color-mix(in srgb, var(--badge-soft) 60%, var(--surface-card-bg));
+  border-color: var(--badge-tone);
+  border-color: color-mix(in srgb, var(--badge-tone) 55%, transparent);
+  color: var(--badge-text);
+}
+
+/* Outline: transparent, tone border, tone-colored text */
 .ayu-badge--outline {
   background-color: transparent;
-  color: var(--text-primary);
-  border-color: var(--border-default);
+  border-color: var(--badge-tone);
+  color: var(--badge-text);
+}
+.ayu-badge--outline.ayu-badge--neutral,
+.ayu-badge--surface.ayu-badge--neutral {
+  border-color: var(--border-control);
 }
 </style>

@@ -8,6 +8,7 @@ import AyuInput from '~/components/ayu/Input.vue'
 import AyuScrollArea from '~/components/ayu/ScrollArea.vue'
 import AyuSpinner from '~/components/ayu/Spinner.vue'
 import AyuSkeleton from '~/components/ayu/Skeleton.vue'
+import AyuBadge from '~/components/ayu/Badge.vue'
 
 describe('Ayu New & Enhanced Primitives', () => {
   beforeEach(() => {
@@ -356,7 +357,7 @@ describe('Ayu New & Enhanced Primitives', () => {
       expect(wrapper.attributes('aria-label')).toBe('Syncing tokens')
       expect(wrapper.classes()).toContain('ayu-spinner--size-2')
       expect(wrapper.classes()).toContain('ayu-spinner--md')
-      expect(wrapper.findAll('.ayu-spinner__leaf')).toHaveLength(8)
+      expect(wrapper.findAll('.ayu-spinner__arc')).toHaveLength(1)
 
       const cases: Array<[size: '1' | '2' | '3' | 'sm' | 'md' | 'lg', expectedSize: string, expectedLegacy: string]> = [
         ['1', 'ayu-spinner--size-1', 'ayu-spinner--sm'],
@@ -371,7 +372,7 @@ describe('Ayu New & Enhanced Primitives', () => {
         await wrapper.setProps({ size })
         expect(wrapper.classes()).toContain(expectedSize)
         expect(wrapper.classes()).toContain(expectedLegacy)
-        expect(wrapper.findAll('.ayu-spinner__leaf')).toHaveLength(8)
+        expect(wrapper.findAll('.ayu-spinner__arc')).toHaveLength(1)
       }
     })
 
@@ -385,12 +386,28 @@ describe('Ayu New & Enhanced Primitives', () => {
       expect(wrapper.find('.ayu-spinner-hidden').attributes('aria-hidden')).toBe('true')
       expect(wrapper.find('.ayu-spinner-hidden .btn-label').text()).toBe('Save changes')
       expect(wrapper.find('.ayu-spinner-overlay .ayu-spinner').classes()).toContain('ayu-spinner--size-1')
-      expect(wrapper.findAll('.ayu-spinner__leaf')).toHaveLength(8)
+      expect(wrapper.findAll('.ayu-spinner__arc')).toHaveLength(1)
 
       await wrapper.setProps({ loading: false })
       expect(wrapper.find('.ayu-spinner-wrapper').exists()).toBe(false)
       expect(wrapper.find('.ayu-spinner').exists()).toBe(false)
       expect(wrapper.find('.btn-label').text()).toBe('Save changes')
+    })
+  })
+
+  describe('AyuBadge', () => {
+    it('supports solid, soft, surface, and outline variants and only goes pill when asked', () => {
+      for (const variant of ['solid', 'soft', 'surface', 'outline'] as const) {
+        const wrapper = mount(AyuBadge, {
+          props: { variant, tone: 'success' },
+          slots: { default: 'Active' },
+        })
+        expect(wrapper.classes()).toContain(`ayu-badge--${variant}`)
+        expect(wrapper.classes()).toContain('ayu-badge--success')
+        expect(wrapper.classes()).not.toContain('ayu-badge--pill')
+      }
+      const pill = mount(AyuBadge, { props: { pill: true }, slots: { default: '3' } })
+      expect(pill.classes()).toContain('ayu-badge--pill')
     })
   })
 

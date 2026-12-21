@@ -38,15 +38,16 @@
   --accent-primary: #FFAA33;
   --accent-primary-hover: #F29818;
   --accent-primary-soft: rgba(255, 170, 51, 0.15);
-  --accent-text: #C47600;
+  --accent-text: #915500;
   --text-on-primary: #2B1700;
 
-  /* Readable Accent Text Tokens (WCAG AA on Light surfaces) */
-  --text-accent-blue: #1D7CC2;
-  --text-accent-purple: #7B4EA8;
-  --text-accent-green: #5A7A00;
-  --text-accent-cyan: #1D7F9E;
-  --text-accent-red: #C73636;
+  /* Readable Accent Text Tokens (WCAG AA on Light surfaces, on their -soft tints, and on hovered rows) */
+  --text-accent-blue: #17639A;
+  --text-accent-purple: #764BA1;
+  --text-accent-green: #4D6900;
+  --text-accent-cyan: #176880;
+  --text-accent-red: #BB3232;
+  --text-accent-orange: #9E470D;
 
   --accent-secondary: #399EE6;
   --accent-secondary-hover: #2589D2;
@@ -168,6 +169,7 @@
   --text-accent-green: #D5FF80;
   --text-accent-cyan: #5CCFE6;
   --text-accent-red: #FF6666;
+  --text-accent-orange: #FFAD66;
 
   --accent-secondary: #73D0FF;
   --accent-secondary-hover: #93DBFF;
@@ -289,6 +291,7 @@
   --text-accent-green: #AAD94C;
   --text-accent-cyan: #39BAE6;
   --text-accent-red: #D95757;
+  --text-accent-orange: #FF8F40;
 
   --accent-secondary: #59C2FF;
   --accent-secondary-hover: #7DCEFF;
@@ -369,6 +372,23 @@
 }
 
 /* ==========================================================================
+   Soft-Tone Text Aliases
+   Text placed on any `*-soft` background uses the readable variant of the
+   same hue (never the fixed black/white `--text-strong`). Declared on every
+   themed element so nested <AyuTheme> scopes resolve their own palette.
+   ========================================================================== */
+:root,
+[data-theme] {
+  --accent-secondary-text: var(--text-accent-blue);
+  --accent-tertiary-text: var(--text-accent-purple);
+  --status-success-text: var(--text-accent-green);
+  --status-warning-text: var(--text-accent-orange);
+  /* Error uses the emphasis red: the raw Mirage/Dark reds sit below 4.5:1 on their soft tints */
+  --status-error-text: var(--text-error-emphasis);
+  --status-info-text: var(--text-accent-cyan);
+}
+
+/* ==========================================================================
    Radix-style Accent Color Overrides (mapped strictly to Ayu semantic hues)
    Guarantees accessible contrast for --text-on-primary in every theme mode.
    ========================================================================== */
@@ -412,7 +432,7 @@
   --accent-primary: var(--status-error);
   --accent-primary-hover: var(--status-error-hover);
   --accent-primary-soft: var(--status-error-soft);
-  --accent-text: var(--text-accent-red);
+  --accent-text: var(--text-error-emphasis);
   --text-on-primary: var(--text-on-error);
   --row-selected: var(--status-error-soft);
 }

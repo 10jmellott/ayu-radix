@@ -75,7 +75,9 @@ const spinnerClasses = computed(() => [
           class="ayu-spinner"
           :class="spinnerClasses"
         >
-          <span v-for="leaf in 8" :key="leaf" class="ayu-spinner__leaf" aria-hidden="true" />
+          <svg class="ayu-spinner__arc" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9.5" pathLength="100" />
+          </svg>
           <span class="sr-only">{{ label }}</span>
         </span>
       </span>
@@ -90,7 +92,9 @@ const spinnerClasses = computed(() => [
     class="ayu-spinner"
     :class="spinnerClasses"
   >
-    <span v-for="leaf in 8" :key="leaf" class="ayu-spinner__leaf" aria-hidden="true" />
+    <svg class="ayu-spinner__arc" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="9.5" pathLength="100" />
+    </svg>
     <span class="sr-only">{{ label }}</span>
   </span>
 </template>
@@ -143,61 +147,19 @@ const spinnerClasses = computed(() => [
   height: calc(24px * var(--ayu-scaling, 1));
 }
 
-.ayu-spinner__leaf {
-  position: absolute;
-  top: 0;
-  left: calc(50% - 6.25%);
-  width: 12.5%;
-  height: 100%;
-  animation: ayu-spinner-leaf 800ms linear infinite;
-}
-
-.ayu-spinner__leaf::before {
-  content: '';
+.ayu-spinner__arc {
   display: block;
   width: 100%;
-  height: 30%;
-  border-radius: var(--radius-full);
-  background-color: currentColor;
+  height: 100%;
+  animation: ayu-spinner-rotate 750ms linear infinite;
+  transform-origin: 50% 50%;
 }
 
-.ayu-spinner__leaf:nth-child(1) {
-  transform: rotate(0deg);
-  animation-delay: -800ms;
-}
-
-.ayu-spinner__leaf:nth-child(2) {
-  transform: rotate(45deg);
-  animation-delay: -700ms;
-}
-
-.ayu-spinner__leaf:nth-child(3) {
-  transform: rotate(90deg);
-  animation-delay: -600ms;
-}
-
-.ayu-spinner__leaf:nth-child(4) {
-  transform: rotate(135deg);
-  animation-delay: -500ms;
-}
-
-.ayu-spinner__leaf:nth-child(5) {
-  transform: rotate(180deg);
-  animation-delay: -400ms;
-}
-
-.ayu-spinner__leaf:nth-child(6) {
-  transform: rotate(225deg);
-  animation-delay: -300ms;
-}
-
-.ayu-spinner__leaf:nth-child(7) {
-  transform: rotate(270deg);
-  animation-delay: -200ms;
-}
-
-.ayu-spinner__leaf:nth-child(8) {
-  transform: rotate(315deg);
-  animation-delay: -100ms;
+/* A single round-capped stroke covering ~28% of the circumference */
+.ayu-spinner__arc circle {
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 28 72;
 }
 </style>
