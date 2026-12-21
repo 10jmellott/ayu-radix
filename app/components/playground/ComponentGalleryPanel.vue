@@ -109,7 +109,7 @@ const galShip = ref('standard')
 const galRadioVariant = ref<RadioVariant>('surface')
 const galStrict = ref(true)
 const galSlider = ref(65)
-const galSliderVariant = ref<SliderVariant>('surface')
+const galSliderVariant = ref<SliderVariant>('soft')
 const galMiniTab = ref('overview')
 const galModalOpen = ref(false)
 const galSelectedRows = ref<string[]>(['prod'])
@@ -153,8 +153,8 @@ const radioVariantOptions = [
 ]
 
 const sliderVariantOptions = [
-  { value: 'surface', label: 'Surface' },
   { value: 'soft', label: 'Soft' },
+  { value: 'surface', label: 'Surface' },
 ]
 
 const toggleVariantOptions = [

@@ -23,7 +23,7 @@ const props = withDefaults(
     unit: '',
     showTicks: false,
     disabled: false,
-    variant: 'surface',
+    variant: 'soft',
   }
 )
 
@@ -247,13 +247,13 @@ function onHighInput(e: Event) {
   box-shadow: var(--shadow-1), 0 0 0 3px var(--focus-ring);
 }
 
-/* Variant: surface (default) */
+/* Variant: surface */
 .ayu-slider-field--surface {
   --slider-thumb-border: var(--accent-primary);
   --slider-thumb-border-hover: var(--accent-primary-hover);
 }
 
-/* Variant: soft (Radix Themes soft: tinted track + tinted range, accent-text thumb ring) */
+/* Variant: soft (default; Radix Themes soft: tinted track + tinted range, accent-text thumb ring) */
 .ayu-slider-field--soft {
   --slider-thumb-border: var(--accent-text, var(--accent-primary));
   --slider-thumb-border-hover: var(--accent-primary-hover);
