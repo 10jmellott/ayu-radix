@@ -83,7 +83,7 @@ async function copyThemeConfig() {
           <div class="app-brand__text">
             <AyuText variant="title-md" tone="strong">Ayu Radix</AyuText>
             <AyuText variant="code-sm" tone="muted">
-              Design System Template
+              Design System
             </AyuText>
           </div>
         </div>
