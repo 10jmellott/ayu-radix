@@ -8,10 +8,11 @@ It ships as two things: a static web app (`pnpm dev` / `pnpm generate`) and a st
 
 ## Key Features
 
-- **Tri-Mode Semantic Design System:** Switch live between **Light**, **Mirage**, and **Dark** appearances, **6 Ayu accent roles** (`amber`, `blue`, `purple`, `green`, `cyan`, `red`), **5 corner radii** (`none`, `small`, `medium`, `large`, `full`), **5 scaling factors** (`90%`–`110%`), and **Solid / Translucent** frosted-glass surfaces.
-- **38+ Custom Accessible Primitives:** Built from scratch with keyboard roving focus, ARIA semantics, and smooth GPU-friendly motion — including `Button`, `IconButton`, `Badge`, `Alert`, `Callout`, `Card`, `Avatar`, `AvatarGroup`, `Input`, `PasswordField`, `OtpField`, `Select` (custom + native), `Checkbox` (`classic`/`surface`/`soft` + indeterminate), `RadioGroup` (`classic`/`surface`/`soft`), `Switch`, `Slider` (`soft` default/`surface`, single + dual-thumb), `ToggleGroup` (4 variants + sliding highlight), `Toolbar`, `Tabs` (lazy + sliding underline), `Accordion`, `Collapsible`, `DropdownMenu`, `ContextMenu`, `Menubar`, `NavigationMenu`, `Popover`, `Tooltip`, `HoverCard`, `Dialog` (modal, alert, drawer), `Progress`, `Spinner`, `Skeleton`, `ScrollArea`, `Separator`, `AspectRatio`, `Table` (selectable, standard, striped), `DataList` (sizes `1`/`2`/`3`), `Code`, `Kbd`, and `ToastViewport`.
-- **Bring Your Own Icons:** `AyuIcon` ships 40+ built-in SVGs and hands any other name to the icon component you provide, with no icon package required.
-- **Auto-Generated Bundle & Architecture Telemetry:** Dedicated **Bundle & Files** tab populated automatically on build (`scripts/generate-bundle-report.mjs`) showing raw/gzip/brotli chunk sizes, lazy-split savings, and an indexed key-files explorer.
+- **Tri-mode theming:** Light, Mirage, and Dark, with live control over accent color, radius, scaling, and surface style.
+- **Accessible Vue components:** A full set of primitives with keyboard navigation, ARIA semantics, and smooth motion.
+- **No Radix runtime dependency:** Built natively for Nuxt 4 and Vue 3.
+- **Bring your own icons:** Common icons are built in, and any icon component can supply the rest.
+- **Built-in bundle report:** See chunk sizes and key files in the playground, refreshed on every build.
 
 ---
 
