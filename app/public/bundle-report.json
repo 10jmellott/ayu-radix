@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T23:22:52.295Z",
+  "generatedAt": "2026-12-21T23:29:44.747Z",
   "hasProductionBuild": true,
   "optimizations": [
     {
@@ -17,24 +17,24 @@
   ],
   "summary": {
     "totalAssets": 25,
-    "totalRawBytes": 525962,
-    "totalGzipBytes": 182142,
-    "totalBrotliBytes": 164146,
-    "initialRawBytes": 468020,
-    "initialGzipBytes": 137989,
+    "totalRawBytes": 525979,
+    "totalGzipBytes": 182146,
+    "totalBrotliBytes": 164059,
+    "initialRawBytes": 468037,
+    "initialGzipBytes": 137987,
     "initialJsGzipBytes": 117710,
     "lazyJsGzipBytes": 2865,
     "jsRawBytes": 356861,
     "jsGzipBytes": 120575,
-    "cssRawBytes": 122476,
-    "cssGzipBytes": 21915,
-    "entryCssGzipBytes": 20279,
+    "cssRawBytes": 122493,
+    "cssGzipBytes": 21913,
+    "entryCssGzipBytes": 20277,
     "lazyCssGzipBytes": 1636,
     "imageRawBytes": 41136,
     "imageGzipBytes": 37137,
     "totalSourceFiles": 77,
-    "totalSourceLines": 15423,
-    "totalSourceBytes": 480442
+    "totalSourceLines": 15430,
+    "totalSourceBytes": 480855
   },
   "categories": [
     {
@@ -59,23 +59,23 @@
       "category": "primitives",
       "files": 43,
       "lines": 6990,
-      "bytes": 177462
+      "bytes": 177481
     },
     {
       "category": "tooling-tests",
       "files": 17,
-      "lines": 3028,
-      "bytes": 117918
+      "lines": 3035,
+      "bytes": 118312
     }
   ],
   "assets": [
     {
-      "path": "_nuxt/g576yGv-.js",
+      "path": "_nuxt/Dmzre3tG.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 207228,
-      "gzipBytes": 75728,
-      "brotliBytes": 67319
+      "gzipBytes": 75726,
+      "brotliBytes": 67236
     },
     {
       "path": "images/ayu-landscape.jpg",
@@ -86,28 +86,28 @@
       "brotliBytes": 36347
     },
     {
-      "path": "_nuxt/B-kfkyJR.js",
+      "path": "_nuxt/IbD94vHg.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 42511,
-      "gzipBytes": 11100,
-      "brotliBytes": 9538
+      "gzipBytes": 11103,
+      "brotliBytes": 9530
     },
     {
-      "path": "_nuxt/DgIpuzj1.js",
+      "path": "_nuxt/C_hODNnU.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 35358,
-      "gzipBytes": 9542,
-      "brotliBytes": 8589
+      "gzipBytes": 9540,
+      "brotliBytes": 8583
     },
     {
-      "path": "_nuxt/7NNh5xiZ.js",
+      "path": "_nuxt/ayX2bJzO.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 24698,
-      "gzipBytes": 8126,
-      "brotliBytes": 7211
+      "gzipBytes": 8127,
+      "brotliBytes": 7219
     },
     {
       "path": "_nuxt/entry.Dqk2sO-6.css",
@@ -126,19 +126,19 @@
       "brotliBytes": 4985
     },
     {
-      "path": "_nuxt/DCXDXGCF.js",
+      "path": "_nuxt/3tzo9S5M.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 15719,
       "gzipBytes": 5519,
-      "brotliBytes": 4916
+      "brotliBytes": 4918
     },
     {
-      "path": "_nuxt/CYhkjhUT.js",
+      "path": "_nuxt/DwhYBQTN.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 11151,
-      "gzipBytes": 3342,
+      "gzipBytes": 3344,
       "brotliBytes": 2928
     },
     {
@@ -150,20 +150,20 @@
       "brotliBytes": 2631
     },
     {
-      "path": "_nuxt/DehDFcdv.js",
+      "path": "_nuxt/BdGWENFi.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 8634,
-      "gzipBytes": 2884,
-      "brotliBytes": 2613
+      "gzipBytes": 2883,
+      "brotliBytes": 2621
     },
     {
-      "path": "_nuxt/Input.BICz4Pey.css",
+      "path": "_nuxt/Input.DfROvrqA.css",
       "kind": "entry-css",
       "initial": true,
-      "rawBytes": 14196,
-      "gzipBytes": 2380,
-      "brotliBytes": 2060
+      "rawBytes": 14213,
+      "gzipBytes": 2378,
+      "brotliBytes": 2058
     },
     {
       "path": "_nuxt/D13XTypT.js",
@@ -174,12 +174,12 @@
       "brotliBytes": 1422
     },
     {
-      "path": "_nuxt/Bp-mT4Uw.js",
+      "path": "_nuxt/BlT8MhAI.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 4903,
-      "gzipBytes": 1469,
-      "brotliBytes": 1286
+      "gzipBytes": 1468,
+      "brotliBytes": 1288
     },
     {
       "path": "_nuxt/ComponentGalleryPanel.Uj4d4hTv.css",
@@ -202,8 +202,8 @@
       "kind": "html",
       "initial": true,
       "rawBytes": 2677,
-      "gzipBytes": 1001,
-      "brotliBytes": 788
+      "gzipBytes": 1005,
+      "brotliBytes": 790
     },
     {
       "path": "_nuxt/error-404.Cehzg1hk.css",
@@ -234,16 +234,16 @@
       "kind": "html",
       "initial": false,
       "rawBytes": 1406,
-      "gzipBytes": 757,
-      "brotliBytes": 573
+      "gzipBytes": 758,
+      "brotliBytes": 568
     },
     {
       "path": "404.html",
       "kind": "html",
       "initial": false,
       "rawBytes": 1406,
-      "gzipBytes": 757,
-      "brotliBytes": 573
+      "gzipBytes": 758,
+      "brotliBytes": 568
     },
     {
       "path": "_nuxt/error-500.BXblOSRX.css",
@@ -617,7 +617,7 @@
     {
       "path": "app/components/ayu/Progress.vue",
       "category": "primitives",
-      "bytes": 2556,
+      "bytes": 2575,
       "lines": 97,
       "description": "Custom accessible AyuProgress UI primitive using pure semantic tokens"
     },
@@ -713,18 +713,18 @@
       "description": "Zero-dependency Node script generating bundle & file telemetry"
     },
     {
+      "path": "tests/design-system.spec.ts",
+      "category": "tooling-tests",
+      "bytes": 10852,
+      "lines": 253,
+      "description": "Vitest unit & interaction test suite for design system"
+    },
+    {
       "path": "tests/form-controls.spec.ts",
       "category": "tooling-tests",
       "bytes": 10790,
       "lines": 293,
       "description": "Vitest unit & interaction test suite for form controls"
-    },
-    {
-      "path": "tests/design-system.spec.ts",
-      "category": "tooling-tests",
-      "bytes": 10458,
-      "lines": 246,
-      "description": "Vitest unit & interaction test suite for design system"
     },
     {
       "path": "scripts/build-design-system-pkg.mjs",

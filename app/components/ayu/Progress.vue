@@ -71,8 +71,8 @@ const percent = computed(() => {
   width: 100%;
   height: var(--space-2);
   border-radius: var(--radius-pill);
-  background-color: var(--surface-panel-bg);
-  border: var(--border-width-thin) solid var(--border-default);
+  background-color: var(--accent-primary-soft);
+  background-color: color-mix(in srgb, var(--accent-primary) 12%, transparent);
   overflow: hidden;
 }
 
