@@ -25,6 +25,65 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
+  --container-max: 1280px;
+
+  /* Radix 6-Step Base Radius Scale */
+  --radius-0: 0px;
+  --radius-1: 3px;
+  --radius-2: 4px;
+  --radius-3: 6px;
+  --radius-4: 8px;
+  --radius-5: 12px;
+  --radius-6: 16px;
+  --radius-full: 9999px;
+
+  /* Semantic Contextual Radius (default = medium) */
+  --radius-control: var(--radius-3);
+  --radius-panel: var(--radius-3);
+  --radius-card: var(--radius-4);
+  --radius-dialog: var(--radius-5);
+  --radius-checkbox: var(--radius-2);
+  --radius-badge: var(--radius-2);
+  --radius-tab: var(--radius-3);
+  --radius-menu-item: var(--radius-2);
+  --radius-toggle-item: 5px;
+  --radius-toggle-group: 8px;
+  --radius-pill: var(--radius-full);
+
+  /* Border Widths */
+  --border-width-thin: 1px;
+  --border-width-strong: 2px;
+
+  /* Motion Tokens */
+  --duration-state-change: calc(100ms / var(--ayu-motion-scale));
+  --duration-hover: calc(160ms / var(--ayu-motion-scale));
+  --duration-popover-enter: calc(160ms / var(--ayu-motion-scale));
+  --duration-surface-enter: calc(200ms / var(--ayu-motion-scale));
+  --duration-surface-exit: calc(150ms / var(--ayu-motion-scale));
+  --duration-theme-switch: calc(220ms / var(--ayu-motion-scale));
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-exit: cubic-bezier(0.3, 0, 1, 1);
+
+  /* Z-Index Layers */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-dropdown: 40;
+  --z-popover: 50;
+  --z-tooltip: 60;
+  --z-drawer: 70;
+  --z-modal: 80;
+  --z-toast: 90;
+}
+
+/* ==========================================================================
+   Scaled Tokens
+   Every token derived from --ayu-scaling is re-declared on [data-scaling] so
+   a nested <AyuTheme scaling="..."> recomputes them. Custom properties resolve
+   var() where they are declared, so declaring these on :root alone would
+   freeze them at the root scaling factor.
+   ========================================================================== */
+:root,
+[data-scaling] {
   /* Radix 9-Step Type Scale (dynamically scaled) */
   --text-step-1: calc(12px * var(--ayu-scaling));
   --text-step-2: calc(14px * var(--ayu-scaling));
@@ -106,34 +165,6 @@
 
   --page-margin: var(--space-5);
   --section-gap: var(--space-8);
-  --container-max: 1280px;
-
-  /* Radix 6-Step Base Radius Scale */
-  --radius-0: 0px;
-  --radius-1: 3px;
-  --radius-2: 4px;
-  --radius-3: 6px;
-  --radius-4: 8px;
-  --radius-5: 12px;
-  --radius-6: 16px;
-  --radius-full: 9999px;
-
-  /* Semantic Contextual Radius (default = medium) */
-  --radius-control: var(--radius-3);
-  --radius-panel: var(--radius-3);
-  --radius-card: var(--radius-4);
-  --radius-dialog: var(--radius-5);
-  --radius-checkbox: var(--radius-2);
-  --radius-badge: var(--radius-2);
-  --radius-tab: var(--radius-3);
-  --radius-menu-item: var(--radius-2);
-  --radius-toggle-item: 5px;
-  --radius-toggle-group: 8px;
-  --radius-pill: var(--radius-full);
-
-  /* Border Widths */
-  --border-width-thin: 1px;
-  --border-width-strong: 2px;
 
   /* Semantic Component Sizes */
   --control-height-sm: calc(28px * var(--ayu-scaling));
@@ -145,30 +176,11 @@
   --avatar-size-sm: calc(28px * var(--ayu-scaling));
   --avatar-size-md: calc(36px * var(--ayu-scaling));
   --avatar-size-lg: calc(44px * var(--ayu-scaling));
-
-  /* Motion Tokens */
-  --duration-state-change: calc(100ms / var(--ayu-motion-scale));
-  --duration-hover: calc(160ms / var(--ayu-motion-scale));
-  --duration-popover-enter: calc(160ms / var(--ayu-motion-scale));
-  --duration-surface-enter: calc(200ms / var(--ayu-motion-scale));
-  --duration-surface-exit: calc(150ms / var(--ayu-motion-scale));
-  --duration-theme-switch: calc(220ms / var(--ayu-motion-scale));
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-exit: cubic-bezier(0.3, 0, 1, 1);
-
-  /* Z-Index Layers */
-  --z-base: 1;
-  --z-sticky: 20;
-  --z-dropdown: 40;
-  --z-popover: 50;
-  --z-tooltip: 60;
-  --z-drawer: 70;
-  --z-modal: 80;
-  --z-toast: 90;
 }
 
 @media (max-width: 767px) {
-  :root {
+  :root,
+  [data-scaling] {
     --text-display-lg: calc(32px * var(--ayu-scaling));
     --text-display-lg-lh: calc(36px * var(--ayu-scaling));
     --text-display-lg-ls: -0.015em;
