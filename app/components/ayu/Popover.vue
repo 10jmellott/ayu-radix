@@ -31,7 +31,7 @@ const rootRef = useDismiss(close)
   <div ref="rootRef" class="ayu-popover">
     <button
       type="button"
-      class="ayu-popover__trigger ayu-trigger"
+      class="ayu-popover__trigger ayu-trigger ayu-btn-base ayu-variant-surface"
       aria-haspopup="dialog"
       :aria-expanded="open ? 'true' : 'false'"
       :aria-controls="`ayu-pop-${uid}`"

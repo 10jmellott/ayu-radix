@@ -241,33 +241,17 @@
 
 /* Shared hover / active row treatment (menus, listbox options, ghost buttons) */
 .ayu-menu-item:hover:not(:disabled, [aria-disabled='true']),
-.ayu-ghost-btn:hover:not(:disabled) {
+.ayu-ghost-btn:hover:not(:disabled),
+.ayu-variant-ghost:hover:not(:disabled) {
   background-color: var(--bg-hover);
   color: var(--text-strong);
 }
 
-/* Bordered secondary trigger (dropdown / popover) */
+/* Bordered secondary trigger (dropdown / popover): pair with ayu-btn-base ayu-variant-surface */
 .ayu-trigger {
-  display: inline-flex;
-  align-items: center;
   gap: var(--space-2);
   min-height: var(--control-height-md);
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-control);
-  border: var(--border-width-thin) solid var(--border-default);
-  background-color: var(--surface-panel-bg);
-  color: var(--text-primary);
-  cursor: pointer;
-  transition:
-    background-color var(--duration-hover) var(--ease-out-expo),
-    border-color var(--duration-hover) var(--ease-out-expo),
-    color var(--duration-hover) var(--ease-out-expo);
-}
-
-.ayu-trigger:hover {
-  background-color: var(--bg-hover);
-  border-color: var(--border-hover);
-  color: var(--text-strong);
 }
 
 /* Segmented bar (menubar / navigation menu) and its triggers */
@@ -304,4 +288,78 @@
 .ayu-bar__trigger[aria-expanded='true'] {
   background-color: var(--accent-primary);
   color: var(--text-on-primary);
+}
+
+/* Buttons: `ayu-btn-base ayu-variant-<solid|soft|surface|outline|ghost|destructive>` */
+.ayu-btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  border: var(--border-width-thin) solid transparent;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--duration-hover) var(--ease-out-expo),
+    border-color var(--duration-hover) var(--ease-out-expo),
+    color var(--duration-hover) var(--ease-out-expo),
+    transform var(--duration-state-change) var(--ease-out-expo),
+    box-shadow var(--duration-hover) var(--ease-out-expo);
+}
+
+.ayu-btn-base:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.ayu-variant-solid {
+  background-color: var(--accent-primary);
+  color: var(--text-on-primary);
+}
+
+.ayu-variant-solid:hover:not(:disabled) {
+  background-color: var(--accent-primary-hover);
+}
+
+.ayu-variant-soft {
+  background-color: var(--accent-primary-soft);
+  color: var(--text-strong);
+}
+
+.ayu-variant-soft:hover:not(:disabled) {
+  background-color: var(--accent-primary);
+  color: var(--text-on-primary);
+}
+
+.ayu-variant-surface {
+  background-color: var(--surface-panel-bg);
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+
+.ayu-variant-outline {
+  background-color: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-control);
+}
+
+.ayu-variant-surface:hover:not(:disabled),
+.ayu-variant-outline:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: var(--border-hover);
+  color: var(--text-strong);
+}
+
+.ayu-variant-ghost {
+  background-color: transparent;
+  color: var(--text-primary);
+}
+
+.ayu-variant-destructive {
+  background-color: var(--status-error);
+  color: var(--text-on-error);
+}
+
+.ayu-variant-destructive:hover:not(:disabled) {
+  background-color: var(--status-error-hover);
 }

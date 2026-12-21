@@ -60,7 +60,7 @@ const rootRef = useDismiss(() => {
   <div ref="rootRef" class="ayu-dropdown">
     <button
       type="button"
-      class="ayu-trigger"
+      class="ayu-trigger ayu-btn-base ayu-variant-surface"
       aria-haspopup="menu"
       :aria-expanded="open ? 'true' : 'false'"
       :aria-controls="`ayu-dd-${uid}`"

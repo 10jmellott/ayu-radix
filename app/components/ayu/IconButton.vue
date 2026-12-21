@@ -36,9 +36,10 @@ const isDisabled = computed(() => props.disabled || props.loading)
     :disabled="isDisabled"
     :aria-label="ariaLabel"
     :aria-busy="loading || undefined"
-    class="ayu-icon-btn"
+    class="ayu-icon-btn ayu-btn-base"
     :class="[
       `ayu-icon-btn--${variant}`,
+      `ayu-variant-${variant}`,
       `ayu-icon-btn--${size}`,
       radius ? `ayu-icon-btn--radius-${radius}` : undefined,
     ]"
@@ -50,26 +51,8 @@ const isDisabled = computed(() => props.disabled || props.loading)
 
 <style scoped>
 .ayu-icon-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   padding: 0;
-  border-radius: var(--radius-control);
-  border: var(--border-width-thin) solid transparent;
-  cursor: pointer;
   flex-shrink: 0;
-  user-select: none;
-  transition:
-    background-color var(--duration-hover) var(--ease-out-expo),
-    border-color var(--duration-hover) var(--ease-out-expo),
-    color var(--duration-hover) var(--ease-out-expo),
-    transform var(--duration-state-change) var(--ease-out-expo),
-    box-shadow var(--duration-hover) var(--ease-out-expo);
-}
-
-.ayu-icon-btn:disabled {
-  opacity: 0.48;
-  cursor: not-allowed;
 }
 
 .ayu-icon-btn:active:not(:disabled) {
@@ -98,63 +81,4 @@ const isDisabled = computed(() => props.disabled || props.loading)
 .ayu-icon-btn--radius-medium { border-radius: var(--radius-3); }
 .ayu-icon-btn--radius-large { border-radius: var(--radius-4); }
 .ayu-icon-btn--radius-full { border-radius: var(--radius-full); }
-
-/* Semantic Variants */
-.ayu-icon-btn--solid {
-  background-color: var(--accent-primary);
-  color: var(--text-on-primary);
-}
-.ayu-icon-btn--solid:hover:not(:disabled) {
-  background-color: var(--accent-primary-hover);
-}
-
-.ayu-icon-btn--soft {
-  background-color: var(--accent-primary-soft);
-  color: var(--text-strong);
-  border-color: transparent;
-}
-.ayu-icon-btn--soft:hover:not(:disabled) {
-  background-color: var(--accent-primary);
-  color: var(--text-on-primary);
-}
-
-.ayu-icon-btn--surface {
-  background-color: var(--surface-panel-bg);
-  color: var(--text-primary);
-  border-color: var(--border-default);
-}
-.ayu-icon-btn--surface:hover:not(:disabled) {
-  background-color: var(--bg-hover);
-  border-color: var(--border-hover);
-  color: var(--text-strong);
-}
-
-.ayu-icon-btn--outline {
-  background-color: transparent;
-  color: var(--text-primary);
-  border-color: var(--border-control);
-}
-.ayu-icon-btn--outline:hover:not(:disabled) {
-  background-color: var(--bg-hover);
-  border-color: var(--border-hover);
-  color: var(--text-strong);
-}
-
-.ayu-icon-btn--ghost {
-  background-color: transparent;
-  color: var(--text-primary);
-  border-color: transparent;
-}
-.ayu-icon-btn--ghost:hover:not(:disabled) {
-  background-color: var(--bg-hover);
-  color: var(--text-strong);
-}
-
-.ayu-icon-btn--destructive {
-  background-color: var(--status-error);
-  color: var(--text-on-error);
-}
-.ayu-icon-btn--destructive:hover:not(:disabled) {
-  background-color: var(--status-error-hover);
-}
 </style>
