@@ -905,6 +905,11 @@ onBeforeUnmount(() => {
   justify-content: space-between;
 }
 
+/* Opt out of the interactive card's hover lift */
+.set-card.ayu-card--interactive:hover {
+  transform: none;
+}
+
 .set-card__head {
   display: flex;
   align-items: flex-start;
