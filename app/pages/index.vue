@@ -29,11 +29,10 @@ const {
 const { runtimeInfo } = useTauriRuntime()
 const { push } = useToast()
 
-const activeTab = ref('workspace')
+const activeTab = ref('playground')
 
 const mainTabs = [
-  { id: 'workspace', label: 'Workspace', icon: 'dashboard' },
-  { id: 'components', label: 'Component States', icon: 'widgets' },
+  { id: 'playground', label: 'Playground', icon: 'dashboard' },
   { id: 'gallery', label: 'Component Gallery', icon: 'grid', badge: 38 },
   { id: 'icons', label: 'Icons', icon: 'sparkles', badge: '12 sets' },
   { id: 'tokens', label: 'Palette & Scale', icon: 'palette' },
@@ -93,7 +92,7 @@ async function copyThemeConfig() {
               </AyuBadge>
             </div>
             <AyuText variant="code-sm" tone="muted">
-              Nuxt 4 + Tauri v2 Design System Template
+              Design System Template
             </AyuText>
           </div>
         </div>
@@ -211,12 +210,8 @@ async function copyThemeConfig() {
         :tabs="mainTabs"
         aria-label="Playground views"
       >
-        <template #workspace>
-          <LazyWorkspacePanel />
-        </template>
-
-        <template #components>
-          <LazyComponentStatesPanel />
+        <template #playground>
+          <LazyPlaygroundPanel />
         </template>
 
         <template #gallery>

@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useAyuTheme } from '~/composables/useAyuTheme'
 import { useToast } from '~/composables/useToast'
 import type { AyuAvatarTone } from '~/components/ayu/Avatar.vue'
+import type { DropdownMenuItem } from '~/components/ayu/DropdownMenu.vue'
 
 type Category = 'all' | 'actions' | 'forms' | 'overlays' | 'data'
 type CalloutVariant = 'soft' | 'surface' | 'outline'
@@ -17,6 +19,7 @@ type DataListOrientation = 'horizontal' | 'vertical'
 type DataListSize = '1' | '2' | '3'
 
 const { push } = useToast()
+const { motionSpeed } = useAyuTheme()
 const landscapeUrl = useAssetUrl('images/ayu-landscape.jpg')
 
 const activeCategory = ref<Category>('all')
@@ -99,16 +102,31 @@ const galEmail = ref('')
 const galInputVariant = ref<InputVariant>('soft')
 const galInputSoft = ref('')
 const galInputSurface = ref('')
-const galInputInvalid = ref('not-an-email')
+const galSlug = ref('ayu-radix')
+const galSlugError = computed(() => {
+  if (!galSlug.value.length) return 'Slug is required'
+  if (/\s/.test(galSlug.value)) return 'Slugs cannot contain spaces'
+  if (!/^[a-z0-9-]+$/.test(galSlug.value)) return 'Use lowercase letters, numbers, and hyphens only'
+  return ''
+})
 const galCalloutVariant = ref<CalloutVariant>('soft')
 const galRegion = ref('us-east-1')
-const galCb1 = ref(true)
-const galCb2 = ref(false)
+const galNotifs = ref([
+  { id: 'email', label: 'Email alerts', on: true },
+  { id: 'digest', label: 'Weekly digest', on: false },
+  { id: 'security', label: 'Security events', on: true },
+])
+const galAllNotifs = computed(() => galNotifs.value.every((n) => n.on))
+const galSomeNotifs = computed(() => !galAllNotifs.value && galNotifs.value.some((n) => n.on))
+function toggleAllNotifs(on: boolean) {
+  galNotifs.value = galNotifs.value.map((n) => ({ ...n, on }))
+}
 const galCheckboxVariant = ref<CheckboxVariant>('soft')
-const galShip = ref('standard')
+const galDeployTarget = ref('prod')
 const galRadioVariant = ref<RadioVariant>('soft')
 const galStrict = ref(true)
 const galSlider = ref(65)
+const galRange = ref<[number, number]>([25, 75])
 const galSliderVariant = ref<SliderVariant>('soft')
 const galMiniTab = ref('overview')
 const galModalOpen = ref(false)
@@ -213,6 +231,33 @@ const galDataListItems = [
   { label: 'Company', value: 'WorkOS', href: 'https://workos.com' },
 ]
 
+const galDropdownItems: DropdownMenuItem[] = [
+  { id: 'duplicate', label: 'Duplicate', icon: 'copy', shortcut: '⌘D' },
+  {
+    id: 'export',
+    label: 'Export tokens',
+    icon: 'layers',
+    children: [
+      { id: 'export-css', label: 'CSS Variables (.css)' },
+      { id: 'export-json', label: 'Design Tokens (.json)' },
+    ],
+  },
+  { id: 'sep-1', separator: true },
+  { id: 'delete', label: 'Delete', icon: 'trash', danger: true },
+]
+
+const galTableColumns = [
+  { key: 'env', label: 'Environment' },
+  { key: 'region', label: 'Region', mono: true },
+  { key: 'version', label: 'Release', mono: true },
+  { key: 'status', label: 'Status' },
+]
+const galTableRows = [
+  { id: 'prod', env: 'Production', region: 'us-east-1', version: 'v2.4.0', status: 'Healthy', tone: 'success' as const },
+  { id: 'stage', env: 'Staging', region: 'eu-west-1', version: 'v2.5.0-rc1', status: 'Deploying', tone: 'info' as const },
+  { id: 'dev', env: 'Development', region: 'ap-northeast-1', version: 'main-8f2a', status: 'Paused', tone: 'warning' as const },
+]
+
 const galHorizontalTokens = [
   '--bg-canvas',
   '--bg-elevated',
@@ -303,8 +348,11 @@ const galNavItems = [
         <div class="wrap-sm">
           <AyuButton size="sm" variant="primary">Primary</AyuButton>
           <AyuButton size="sm" variant="secondary">Secondary</AyuButton>
+          <AyuButton size="sm" variant="soft">Soft</AyuButton>
           <AyuButton size="sm" variant="ghost">Ghost</AyuButton>
           <AyuButton size="sm" variant="destructive">Delete</AyuButton>
+          <AyuButton size="sm" variant="primary" disabled>Disabled</AyuButton>
+          <AyuButton size="sm" variant="secondary" loading>Saving</AyuButton>
           <AyuButton size="sm" variant="secondary" icon-only aria-label="Configure">
             <AyuIcon name="tune" size="sm" />
           </AyuButton>
@@ -503,22 +551,22 @@ const galNavItems = [
               aria-label="Surface variant input"
             />
           </div>
-          <div class="gal-two-col">
-            <AyuInput
-              v-model="galInputInvalid"
-              variant="surface"
-              size="sm"
-              error="Invalid email"
-              aria-label="Error state input"
-            />
-            <AyuInput
-              model-value="Read-only value"
-              variant="surface"
-              size="sm"
-              disabled
-              aria-label="Disabled state input"
-            />
-          </div>
+          <AyuInput
+            v-model="galSlug"
+            :variant="galInputVariant"
+            size="sm"
+            mono
+            label="Slug (type a space to see the error)"
+            :error="galSlugError"
+            helper-text="Valid lowercase slug"
+          />
+          <AyuInput
+            model-value="Disabled value"
+            :variant="galInputVariant"
+            size="sm"
+            disabled
+            aria-label="Disabled state input"
+          />
         </div>
       </AyuCard>
 
@@ -558,8 +606,22 @@ const galNavItems = [
           />
         </div>
         <div class="stack-xs">
-          <AyuCheckbox v-model="galCb1" :variant="galCheckboxVariant" label="Email notifications" />
-          <AyuCheckbox v-model="galCb2" :variant="galCheckboxVariant" label="Push alerts" />
+          <AyuCheckbox
+            :model-value="galAllNotifs"
+            :indeterminate="galSomeNotifs"
+            :variant="galCheckboxVariant"
+            label="All notifications (tri-state)"
+            @update:model-value="toggleAllNotifs"
+          />
+          <div class="gal-indent">
+            <AyuCheckbox
+              v-for="notif in galNotifs"
+              :key="notif.id"
+              v-model="notif.on"
+              :variant="galCheckboxVariant"
+              :label="notif.label"
+            />
+          </div>
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Multi-select boolean controls preserving distinct radius.
@@ -582,11 +644,13 @@ const galNavItems = [
           />
         </div>
         <AyuRadioGroup
-          v-model="galShip"
+          v-model="galDeployTarget"
+          legend="Deploy target"
           :variant="galRadioVariant"
           :options="[
-            { value: 'standard', label: 'Standard (5–7 days)' },
-            { value: 'express', label: 'Express (2–3 days)' },
+            { value: 'prod', label: 'Production', description: 'Zero-downtime rollout' },
+            { value: 'staging', label: 'Staging', description: 'Preview environment' },
+            { value: 'canary', label: 'Canary (10%)', description: 'Gradual traffic split' },
           ]"
         />
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
@@ -610,7 +674,7 @@ const galNavItems = [
       <AyuCard v-if="isVisible('slider')" variant="elevated" class="gal-card">
         <header class="gal-card-head">
           <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Slider</AyuText>
-          <AyuBadge tone="neutral" mono>{{ galSliderVariant }} · {{ galSlider }}%</AyuBadge>
+          <AyuBadge tone="neutral" mono>{{ galSliderVariant }}</AyuBadge>
         </header>
         <div class="gal-sub-control">
           <AyuToggleGroup
@@ -621,7 +685,20 @@ const galNavItems = [
             @update:model-value="galSliderVariant = $event as SliderVariant"
           />
         </div>
-        <AyuSlider v-model="galSlider" :variant="galSliderVariant" :min="0" :max="100" unit="%" />
+        <div class="stack-sm">
+          <AyuSlider v-model="galSlider" label="Continuous" :variant="galSliderVariant" unit="%" />
+          <AyuSlider v-model="galRange" label="Dual-thumb range" :variant="galSliderVariant" :step="5" unit="%" />
+          <AyuSlider
+            v-model="motionSpeed"
+            label="Animation speed (whole site)"
+            :variant="galSliderVariant"
+            :min="25"
+            :max="200"
+            :step="5"
+            unit="%"
+            show-ticks
+          />
+        </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Continuous, discrete, and dual-thumb range tracks.
         </AyuText>
@@ -663,11 +740,8 @@ const galNavItems = [
         <div>
           <AyuDropdownMenu
             label="Actions"
-            :items="[
-              { id: 'dup', label: 'Duplicate', shortcut: '⌘D' },
-              { id: 'del', label: 'Delete', danger: true },
-            ]"
-            @select="(id) => push({ title: `Selected: ${id}`, variant: id === 'del' ? 'error' : 'info' })"
+            :items="galDropdownItems"
+            @select="(id) => push({ title: `Selected: ${id}`, variant: id === 'delete' ? 'error' : 'info' })"
           />
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
@@ -743,61 +817,6 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 17. Table -->
-      <AyuCard v-if="isVisible('table')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Table</AyuText>
-          <AyuBadge tone="neutral" mono>{{ galTableMode }}</AyuBadge>
-        </header>
-        <div class="gal-sub-control">
-          <AyuToggleGroup
-            :model-value="galTableMode"
-            :options="tableModeOptions"
-            size="sm"
-            aria-label="Table variant"
-            @update:model-value="galTableMode = $event as TableMode"
-          />
-        </div>
-        <AyuTable
-          v-model:selected-ids="galSelectedRows"
-          :selectable="galTableMode === 'selectable'"
-          :striped="galTableMode === 'striped'"
-          :interactive="galTableMode !== 'selectable'"
-          compact
-          :columns="[
-            { key: 'env', label: 'Env' },
-            { key: 'region', label: 'Region', mono: true },
-          ]"
-          :rows="[
-            { id: 'prod', env: 'Prod', region: 'us-east-1' },
-            { id: 'stage', env: 'Stage', region: 'eu-west-1' },
-            { id: 'dev', env: 'Dev', region: 'ap-northeast-1' },
-          ]"
-        />
-        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-          {{
-            galTableMode === 'selectable'
-              ? 'Click anywhere in a row to toggle selection.'
-              : 'Clean non-selectable standard & zebra-striped tabular grids.'
-          }}
-        </AyuText>
-      </AyuCard>
-
-      <!-- 16. Typography -->
-      <AyuCard v-if="isVisible('typography')" variant="elevated" class="gal-card gal-span-all">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Typography &amp; Code</AyuText>
-          <AyuBadge tone="neutral" mono>Montserrat · Fira Code</AyuBadge>
-        </header>
-        <div class="gal-type-row">
-          <div class="stack-2xs">
-            <AyuText variant="headline-md" tone="strong">Montserrat Display &amp; UI</AyuText>
-            <AyuText variant="body-md">Clean geometric sans-serif across 9 dynamically scaled Radix type steps.</AyuText>
-          </div>
-          <AyuCode block>const theme = { ui: "Montserrat", mono: "Fira Code", modes: 3 };</AyuCode>
-        </div>
-      </AyuCard>
-
       <!-- 17. Accordion -->
       <AyuCard v-if="isVisible('accordion')" variant="elevated" class="gal-card">
         <header class="gal-card-head">
@@ -847,6 +866,60 @@ const galNavItems = [
               </AyuBadge>
             </div>
           </AyuAspectRatio>
+        </div>
+      </AyuCard>
+
+      <!-- 17. Table -->
+      <AyuCard v-if="isVisible('table')" variant="elevated" class="gal-card gal-span-all">
+        <header class="gal-card-head">
+          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Table</AyuText>
+          <AyuBadge tone="neutral" mono>{{ galTableMode === 'selectable' ? `${galSelectedRows.length} / ${galTableRows.length} selected` : galTableMode }}</AyuBadge>
+        </header>
+        <div class="gal-sub-control">
+          <AyuToggleGroup
+            :model-value="galTableMode"
+            :options="tableModeOptions"
+            size="sm"
+            aria-label="Table variant"
+            @update:model-value="galTableMode = $event as TableMode"
+          />
+        </div>
+        <AyuTable
+          v-model:selected-ids="galSelectedRows"
+          :selectable="galTableMode === 'selectable'"
+          :striped="galTableMode === 'striped'"
+          :interactive="galTableMode !== 'selectable'"
+          :columns="galTableColumns"
+          :rows="galTableRows"
+        >
+          <template #cell-env="{ value }">
+            <AyuText variant="label-lg" tone="strong">{{ value }}</AyuText>
+          </template>
+          <template #cell-status="{ row }">
+            <AyuBadge :tone="row.tone as 'success' | 'info' | 'warning'">{{ row.status }}</AyuBadge>
+          </template>
+        </AyuTable>
+        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
+          {{
+            galTableMode === 'selectable'
+              ? 'Click anywhere in a row to toggle selection.'
+              : 'Clean non-selectable standard & zebra-striped tabular grids.'
+          }}
+        </AyuText>
+      </AyuCard>
+
+      <!-- 16. Typography -->
+      <AyuCard v-if="isVisible('typography')" variant="elevated" class="gal-card gal-span-all">
+        <header class="gal-card-head">
+          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Typography &amp; Code</AyuText>
+          <AyuBadge tone="neutral" mono>Montserrat · Fira Code</AyuBadge>
+        </header>
+        <div class="gal-type-row">
+          <div class="stack-2xs">
+            <AyuText variant="headline-md" tone="strong">Montserrat Display &amp; UI</AyuText>
+            <AyuText variant="body-md">Clean geometric sans-serif across 9 dynamically scaled Radix type steps.</AyuText>
+          </div>
+          <AyuCode block>const theme = { ui: "Montserrat", mono: "Fira Code", modes: 3 };</AyuCode>
         </div>
       </AyuCard>
 
@@ -1051,6 +1124,10 @@ const galNavItems = [
           <AyuSkeleton :loading="galSkeletonLoading">
             <AyuButton variant="secondary" size="sm">Follow</AyuButton>
           </AyuSkeleton>
+        </div>
+        <div class="stack-xs">
+          <AyuSkeleton width="65%" height="12px" />
+          <AyuSkeleton width="42%" height="10px" />
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Semantic shimmer placeholders that preserve child geometry while loading.
@@ -1458,6 +1535,13 @@ const galNavItems = [
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-1);
+}
+
+.gal-indent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
 }
 
 .gal-two-col {
