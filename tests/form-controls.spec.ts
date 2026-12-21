@@ -41,6 +41,46 @@ describe('Ayu Form & Action Controls', () => {
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['valid-slug'])
   })
 
+  it('AyuInput forwards native attributes to the <input>, keeping class/style on the wrapper', () => {
+    const wrapper = mount(AyuInput, {
+      props: { label: 'Email' },
+      attrs: {
+        name: 'email',
+        autocomplete: 'email',
+        maxlength: '64',
+        required: true,
+        class: 'my-field',
+        style: 'margin-top: 4px;',
+        'data-testid': 'email-input',
+      },
+    })
+    const root = wrapper.element as HTMLElement
+    const input = wrapper.find('input')
+
+    expect(input.attributes('name')).toBe('email')
+    expect(input.attributes('autocomplete')).toBe('email')
+    expect(input.attributes('maxlength')).toBe('64')
+    expect(input.attributes('required')).toBeDefined()
+    expect(input.attributes('data-testid')).toBe('email-input')
+    expect(input.attributes('id')).toBeTruthy()
+    expect(input.classes()).toContain('ayu-input')
+    expect(input.classes()).not.toContain('my-field')
+
+    expect(root.classList.contains('ayu-field')).toBe(true)
+    expect(root.classList.contains('my-field')).toBe(true)
+    expect(root.getAttribute('style')).toContain('margin-top')
+    for (const name of ['name', 'autocomplete', 'maxlength', 'required', 'data-testid']) {
+      expect(root.hasAttribute(name)).toBe(false)
+    }
+  })
+
+  it('AyuInput forwards native listeners such as blur to the <input>', async () => {
+    let blurred = 0
+    const wrapper = mount(AyuInput, { attrs: { onBlur: () => { blurred++ } } })
+    await wrapper.find('input').trigger('blur')
+    expect(blurred).toBe(1)
+  })
+
   it('AyuPasswordField toggles visibility and updates aria-pressed', async () => {
     const wrapper = mount(AyuPasswordField, {
       props: { modelValue: 'secret123' },
