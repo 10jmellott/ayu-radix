@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, useId } from 'vue'
+import { computed, ref, useId } from 'vue'
+import { useDismiss } from '~/composables/useDismiss'
 import AyuIcon from './Icon.vue'
 
 export interface SelectOption {
@@ -34,7 +35,7 @@ const selectId = computed(() => `ayu-select-${uid}`)
 const listboxId = computed(() => `ayu-listbox-${uid}`)
 const open = ref(false)
 const activeIndex = ref(0)
-const rootRef = ref<HTMLElement | null>(null)
+const rootRef = useDismiss(() => (open.value = false), false)
 
 const selectedOption = computed(() =>
   props.options.find((opt) => opt.value === props.modelValue)
@@ -82,16 +83,6 @@ function onTriggerKeydown(event: KeyboardEvent) {
     open.value = false
   }
 }
-
-function onDocumentClick(event: MouseEvent) {
-  if (!open.value) return
-  if (rootRef.value && !rootRef.value.contains(event.target as Node)) {
-    open.value = false
-  }
-}
-
-onMounted(() => document.addEventListener('click', onDocumentClick))
-onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
 </script>
 
 <template>

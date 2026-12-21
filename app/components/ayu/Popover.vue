@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, useId } from 'vue'
+import { ref, useId } from 'vue'
+import { useDismiss } from '~/composables/useDismiss'
 import AyuIcon from './Icon.vue'
 
 withDefaults(
@@ -17,32 +18,13 @@ withDefaults(
 )
 
 const open = ref(false)
-const rootRef = ref<HTMLElement | null>(null)
 const uid = useId()
 
 function close() {
   open.value = false
 }
 
-function onDocumentClick(event: MouseEvent) {
-  if (open.value && rootRef.value && !rootRef.value.contains(event.target as Node)) {
-    open.value = false
-  }
-}
-
-function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') open.value = false
-}
-
-onMounted(() => {
-  document.addEventListener('click', onDocumentClick)
-  document.addEventListener('keydown', onKeydown)
-})
-
-onBeforeUnmount(() => {
-  document.removeEventListener('click', onDocumentClick)
-  document.removeEventListener('keydown', onKeydown)
-})
+const rootRef = useDismiss(close)
 </script>
 
 <template>

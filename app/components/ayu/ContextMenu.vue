@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { ref } from 'vue'
+import { useDismiss } from '~/composables/useDismiss'
 import AyuKbd from './Kbd.vue'
 
 export interface ContextMenuItem {
@@ -20,7 +21,7 @@ const emit = defineEmits<{
 
 const open = ref(false)
 const pos = ref({ x: 12, y: 36 })
-const rootRef = ref<HTMLElement | null>(null)
+const rootRef = useDismiss(() => (open.value = false))
 
 function onContextMenu(event: MouseEvent) {
   event.preventDefault()
@@ -39,26 +40,6 @@ function choose(id: string) {
   open.value = false
 }
 
-function onDocumentClick(event: MouseEvent) {
-  if (!open.value) return
-  if (rootRef.value && !rootRef.value.contains(event.target as Node)) {
-    open.value = false
-  }
-}
-
-function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') open.value = false
-}
-
-onMounted(() => {
-  document.addEventListener('click', onDocumentClick)
-  document.addEventListener('keydown', onKeydown)
-})
-
-onBeforeUnmount(() => {
-  document.removeEventListener('click', onDocumentClick)
-  document.removeEventListener('keydown', onKeydown)
-})
 </script>
 
 <template>

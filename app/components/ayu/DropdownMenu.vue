@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, useId } from 'vue'
+import { ref, useId } from 'vue'
+import { useDismiss } from '~/composables/useDismiss'
 import AyuIcon from './Icon.vue'
 import AyuKbd from './Kbd.vue'
 
@@ -31,7 +32,6 @@ const emit = defineEmits<{
 
 const open = ref(false)
 const openSubId = ref<string | null>(null)
-const rootRef = ref<HTMLElement | null>(null)
 const uid = useId()
 
 function toggle() {
@@ -50,29 +50,9 @@ function handleSelect(item: DropdownMenuItem) {
   openSubId.value = null
 }
 
-function onDocumentClick(event: MouseEvent) {
-  if (!open.value) return
-  if (rootRef.value && !rootRef.value.contains(event.target as Node)) {
-    open.value = false
-    openSubId.value = null
-  }
-}
-
-function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape' && open.value) {
-    open.value = false
-    openSubId.value = null
-  }
-}
-
-onMounted(() => {
-  document.addEventListener('click', onDocumentClick)
-  document.addEventListener('keydown', onKeydown)
-})
-
-onBeforeUnmount(() => {
-  document.removeEventListener('click', onDocumentClick)
-  document.removeEventListener('keydown', onKeydown)
+const rootRef = useDismiss(() => {
+  open.value = false
+  openSubId.value = null
 })
 </script>
 

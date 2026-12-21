@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { ref } from 'vue'
+import { useDismiss } from '~/composables/useDismiss'
 import AyuIcon from './Icon.vue'
 
 export interface NavMenuItem {
@@ -20,31 +21,12 @@ const emit = defineEmits<{
 }>()
 
 const activeId = ref<string | null>(null)
-const rootRef = ref<HTMLElement | null>(null)
+const rootRef = useDismiss(() => (activeId.value = null))
 
 function toggle(id: string) {
   activeId.value = activeId.value === id ? null : id
 }
 
-function onDocumentClick(event: MouseEvent) {
-  if (activeId.value && rootRef.value && !rootRef.value.contains(event.target as Node)) {
-    activeId.value = null
-  }
-}
-
-function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') activeId.value = null
-}
-
-onMounted(() => {
-  document.addEventListener('click', onDocumentClick)
-  document.addEventListener('keydown', onKeydown)
-})
-
-onBeforeUnmount(() => {
-  document.removeEventListener('click', onDocumentClick)
-  document.removeEventListener('keydown', onKeydown)
-})
 </script>
 
 <template>

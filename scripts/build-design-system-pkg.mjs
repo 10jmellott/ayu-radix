@@ -100,7 +100,7 @@ cpSync(
 )
 
 // 3. Copy ONLY design-system composables (exclude app-specific Tauri/asset helpers)
-const dsComposables = ['useAyuTheme.ts', 'useToast.ts']
+const dsComposables = ['useAyuTheme.ts', 'useToast.ts', 'useDismiss.ts']
 for (const file of dsComposables) {
   const src = readFileSync(join(ROOT, 'app', 'composables', file), 'utf8')
   writeFileSync(
@@ -134,6 +134,7 @@ const indexSource = `// ${packageName} — Ayu Radix Design System
 export * from './design-system/tokens'
 export { useAyuTheme } from './composables/useAyuTheme'
 export { useToast } from './composables/useToast'
+export { useDismiss } from './composables/useDismiss'
 export type { ToastItem, ToastVariant } from './composables/useToast'
 
 ${componentExports.join('\n')}
@@ -240,6 +241,7 @@ const pkgJson = {
     './tokens': './design-system/tokens.ts',
     './composables/useAyuTheme': './composables/useAyuTheme.ts',
     './composables/useToast': './composables/useToast.ts',
+    './composables/useDismiss': './composables/useDismiss.ts',
     './components/*': './components/*',
   },
   files: [

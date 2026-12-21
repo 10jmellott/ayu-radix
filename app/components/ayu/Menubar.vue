@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { ref } from 'vue'
+import { useDismiss } from '~/composables/useDismiss'
 import AyuKbd from './Kbd.vue'
 
 export interface MenubarSection {
@@ -17,7 +18,7 @@ const emit = defineEmits<{
 }>()
 
 const activeMenuId = ref<string | null>(null)
-const rootRef = ref<HTMLElement | null>(null)
+const rootRef = useDismiss(() => (activeMenuId.value = null), false)
 const triggerRefs = ref<HTMLButtonElement[]>([])
 
 function toggleMenu(id: string) {
@@ -52,14 +53,6 @@ function onTriggerKeydown(idx: number, event: KeyboardEvent) {
   }
 }
 
-function onDocumentClick(event: MouseEvent) {
-  if (activeMenuId.value && rootRef.value && !rootRef.value.contains(event.target as Node)) {
-    activeMenuId.value = null
-  }
-}
-
-onMounted(() => document.addEventListener('click', onDocumentClick))
-onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
 </script>
 
 <template>
