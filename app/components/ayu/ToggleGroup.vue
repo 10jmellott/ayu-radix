@@ -121,20 +121,26 @@ function onKeydown(event: KeyboardEvent) {
     box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Track variants */
+/* Track variants set the active ("on") chrome once; the sliding indicator and pressed
+   buttons (multiple mode / before measurement) both read it. */
 .ayu-toggle-group--solid {
-  background-color: var(--surface-panel-bg);
-  border-color: var(--border-default);
+  --tg-on-bg: var(--accent-primary);
+  --tg-on-fg: var(--text-on-primary);
 }
 
 .ayu-toggle-group--soft {
-  background-color: var(--surface-panel-bg);
   border-color: var(--border-subtle);
 }
 
+.ayu-toggle-group--soft,
+.ayu-toggle-group--ghost {
+  --tg-on-bg: var(--accent-primary-soft);
+}
+
 .ayu-toggle-group--surface {
-  background-color: var(--surface-panel-bg);
-  border-color: var(--border-default);
+  --tg-on-bg: var(--bg-elevated);
+  --tg-on-border: var(--accent-primary);
+  --tg-on-shadow: var(--shadow-1);
 }
 
 .ayu-toggle-group--ghost {
@@ -149,8 +155,10 @@ function onKeydown(event: KeyboardEvent) {
   left: 0;
   z-index: 0;
   box-sizing: border-box;
-  border: var(--border-width-thin) solid transparent;
+  border: var(--border-width-thin) solid var(--tg-on-border, transparent);
   border-radius: var(--radius-toggle-item, var(--radius-control));
+  background-color: var(--tg-on-bg);
+  box-shadow: var(--tg-on-shadow, none);
   pointer-events: none;
   transition:
     transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -160,27 +168,6 @@ function onKeydown(event: KeyboardEvent) {
     border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ayu-toggle-group__indicator--solid {
-  background-color: var(--accent-primary);
-  border-color: transparent;
-}
-
-.ayu-toggle-group__indicator--soft {
-  background-color: var(--accent-primary-soft);
-  border-color: transparent;
-}
-
-.ayu-toggle-group__indicator--surface {
-  background-color: var(--bg-elevated);
-  border-color: var(--accent-primary);
-  box-shadow: var(--shadow-1);
-}
-
-.ayu-toggle-group__indicator--ghost {
-  background-color: var(--accent-primary-soft);
-  border-color: transparent;
 }
 
 .ayu-toggle-btn {
@@ -223,34 +210,16 @@ function onKeydown(event: KeyboardEvent) {
   color: var(--text-strong);
 }
 
-/* Active button variant styles (used in multiple mode and before indicator measurement) */
-.ayu-toggle-group--solid .ayu-toggle-btn[aria-pressed='true'] {
-  background-color: var(--accent-primary);
-  border-color: transparent;
-  color: var(--text-on-primary);
+/* Active button chrome (multiple mode and before indicator measurement) */
+.ayu-toggle-btn[aria-pressed='true'] {
+  background-color: var(--tg-on-bg);
+  border-color: var(--tg-on-border, transparent);
+  color: var(--tg-on-fg, var(--accent-text, var(--accent-primary)));
+  box-shadow: var(--tg-on-shadow, none);
 }
 
 .ayu-toggle-group--solid .ayu-toggle-btn[aria-pressed='true']:hover {
   background-color: var(--accent-primary-hover);
-}
-
-.ayu-toggle-group--soft .ayu-toggle-btn[aria-pressed='true'] {
-  background-color: var(--accent-primary-soft);
-  border-color: transparent;
-  color: var(--accent-text, var(--accent-primary));
-}
-
-.ayu-toggle-group--surface .ayu-toggle-btn[aria-pressed='true'] {
-  background-color: var(--bg-elevated);
-  border-color: var(--accent-primary);
-  color: var(--accent-text, var(--accent-primary));
-  box-shadow: var(--shadow-1);
-}
-
-.ayu-toggle-group--ghost .ayu-toggle-btn[aria-pressed='true'] {
-  background-color: var(--accent-primary-soft);
-  border-color: transparent;
-  color: var(--accent-text, var(--accent-primary));
 }
 
 /* When the sliding indicator is active in single mode, let the indicator own the active chrome */
