@@ -32,7 +32,6 @@ const activeTab = ref('playground')
 const mainTabs = [
   { id: 'playground', label: 'Playground', icon: 'dashboard' },
   { id: 'gallery', label: 'Component Gallery', icon: 'grid', badge: 38 },
-  { id: 'icons', label: 'Icons', icon: 'sparkles', badge: '12 sets' },
   { id: 'tokens', label: 'Palette & Scale', icon: 'palette' },
   { id: 'bundle', label: 'Bundle & Files', icon: 'layers' },
 ]
@@ -208,10 +207,6 @@ async function copyThemeConfig() {
 
         <template #gallery>
           <LazyComponentGalleryPanel />
-        </template>
-
-        <template #icons>
-          <LazyIconsGalleryPanel />
         </template>
 
         <template #tokens>

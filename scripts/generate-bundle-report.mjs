@@ -86,7 +86,7 @@ const KNOWN_DESCRIPTIONS = {
   '.github/workflows/deploy-pages.yml': 'GitHub Actions workflow deploying the static SPA to GitHub Pages (/ayu-radix/)',
   'scripts/build-design-system-pkg.mjs': 'Stages the standalone design-system-only npm package into .pkg/ayu-radix',
   'app/composables/useAssetUrl.ts': 'Base-URL-aware public asset path resolver for GitHub Pages (/ayu-radix/) or a root deployment (/)',
-  'nuxt.config.ts': 'Nuxt 4 SPA, @nuxt/icon, and Vite es2022 build configuration',
+  'nuxt.config.ts': 'Nuxt 4 SPA and Vite es2022 build configuration',
   'package.json': 'Project manifest, pnpm scripts, and zero-Radix dependency list',
   'vitest.config.ts': 'Vitest + happy-dom unit test runner configuration',
   'scripts/generate-bundle-report.mjs': 'Zero-dependency Node script generating bundle & file telemetry',
@@ -98,12 +98,11 @@ const KNOWN_DESCRIPTIONS = {
   'app/assets/css/motion.css': 'GPU-friendly transitions, spinner/shimmer keyframes & reduced motion',
   'app/assets/css/base.css': 'Semantic reset, stable scrollbar gutter, typography & surface utilities',
   'app/design-system/tokens.ts': 'Typed token metadata for appearances, accents, spacing, typography & motion',
+  'app/composables/ayuIconRenderer.ts': 'Injection key for plugging an external icon component into AyuIcon',
   'app/composables/useAyuTheme.ts': 'Reactive theme provider state with localStorage & DOM data-* sync',
   'app/composables/useToast.ts': 'Global reactive notification toast queue composable',
-  'app/data/iconifySets.ts': '12 curated Iconify icon sets with 5-icon previews & offline fallback lists',
   'app/components/playground/PlaygroundPanel.vue': 'Interactive release console that uses every Ayu Radix primitive',
   'app/components/playground/ComponentGalleryPanel.vue': 'Searchable 38-component showcase across all Ayu Radix primitives',
-  'app/components/playground/IconsGalleryPanel.vue': 'Live Iconify explorer powered by @nuxt/icon with set browser & copy bar',
   'app/components/playground/PaletteScalePanel.vue': 'Live semantic swatches, syntax highlight preview, spacing & type scales',
   'app/components/playground/BundleReportPanel.vue': 'Auto-generated bundle size breakdown and key project file explorer',
 }
@@ -251,7 +250,7 @@ function buildReport() {
     optimizations: [
       {
         title: 'Lazy Tab Code-Splitting',
-        detail: 'AyuTabs lazy mode + Nuxt <Lazy*> panels defer non-active tabs (Gallery, Icons, Palette, Bundle) into on-demand chunks.',
+        detail: 'AyuTabs lazy mode + Nuxt <Lazy*> panels defer non-active tabs (Gallery, Palette, Bundle) into on-demand chunks.',
       },
       {
         title: '96% Landscape Image Compression',

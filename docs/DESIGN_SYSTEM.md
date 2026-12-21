@@ -42,3 +42,22 @@ Raw Ayu hex values exist **exclusively** inside `app/assets/css/theme.css` under
 - **Actions & Forms:** `AyuButton`, `AyuInput`, `AyuPasswordField`, `AyuOtpField`, `AyuSelect`, `AyuCheckbox`, `AyuRadioGroup`, `AyuSwitch`, `AyuSlider`, `AyuToggleGroup`, `AyuToolbar`
 - **Navigation & Overlays:** `AyuTabs`, `AyuAccordion`, `AyuCollapsible`, `AyuDropdownMenu`, `AyuContextMenu`, `AyuMenubar`, `AyuNavigationMenu`, `AyuPopover`, `AyuTooltip`, `AyuHoverCard`, `AyuDialog` (Modal, Alert Dialog & Drawer modes)
 - **Data & Identity:** `AyuCard`, `AyuAvatar`, `AyuTable`, `AyuDataList`
+
+## 3. Icons
+
+`AyuIcon`, and every `icon` prop, accepts the built-in names (`search`, `check`, `close`, ...). To use another icon library, provide one component that takes a `name` prop. It handles every name that isn't built in:
+
+```ts
+import { ayuIconRenderer } from '@<owner>/ayu-radix'
+
+// Vue
+app.provide(ayuIconRenderer, MyIcon)
+
+// Nuxt plugin
+export default defineNuxtPlugin((nuxtApp) => {
+  nuxtApp.vueApp.provide(ayuIconRenderer, MyIcon)
+})
+```
+
+- **Iconify names:** with `@nuxt/icon` installed, names such as `lucide:rocket` work without a renderer.
+- **Unknown names:** these show the `layers` icon and log a warning in development.
