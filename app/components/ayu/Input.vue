@@ -78,7 +78,7 @@ function onInput(event: Event) {
         :name="icon"
         :size="size === 'sm' ? 'sm' : 'md'"
         class="ayu-input-icon"
-        :class="`ayu-input-icon--${size}`"
+        :class="[`ayu-input-icon--${size}`, { 'ayu-input-icon--soft': variant === 'soft' }]"
       />
       <input
         v-bind="inputAttrs"
@@ -142,6 +142,11 @@ function onInput(event: Event) {
   left: var(--space-3);
   color: var(--text-muted);
   pointer-events: none;
+}
+
+/* Soft variant: the leading icon follows the accent, like the text and placeholder */
+.ayu-input-icon--soft {
+  color: var(--accent-text);
 }
 
 .ayu-input-icon--sm {

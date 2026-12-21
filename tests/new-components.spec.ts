@@ -305,6 +305,7 @@ describe('Ayu New & Enhanced Primitives', () => {
       expect(input.classes()).toContain('ayu-input--sm')
       expect(input.classes()).toContain('ayu-input--with-icon')
       expect(wrapper.find('.ayu-input-icon--sm').exists()).toBe(true)
+      expect(wrapper.find('.ayu-input-icon--soft').exists()).toBe(true)
 
       await input.setValue('accent')
       expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['accent'])
@@ -314,6 +315,7 @@ describe('Ayu New & Enhanced Primitives', () => {
       expect(input.classes()).toContain('ayu-input--lg')
       expect(input.classes()).toContain('ayu-input--mono')
       expect(wrapper.find('.ayu-input-icon--lg').exists()).toBe(true)
+      expect(wrapper.find('.ayu-input-icon--soft').exists()).toBe(false)
     })
   })
 
