@@ -86,21 +86,29 @@ function updateScrollEdges() {
 
 // Keep the active tab fully visible inside the horizontally scrolling tablist.
 // Adjusts scrollLeft directly (not scrollIntoView) so the page never jumps vertically.
+function prefersReducedMotion() {
+  return typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
 function revealActiveTab(behavior: ScrollBehavior = 'smooth') {
   const list = tablistRef.value
   const activeIdx = props.tabs.findIndex((tab) => tab.id === props.modelValue)
   const activeEl = activeIdx >= 0 ? tabRefs.value[activeIdx] : null
   if (!list || !activeEl || list.scrollWidth <= list.clientWidth) return
 
-  const pad = 24
   const start = activeEl.offsetLeft
   const end = start + activeEl.offsetWidth
+  // Breathing room around the revealed tab, clamped so a tab that fits is never clipped.
+  const pad = Math.min(24, Math.max(0, (list.clientWidth - activeEl.offsetWidth) / 2))
   let target = list.scrollLeft
   if (start - pad < list.scrollLeft) target = start - pad
   else if (end + pad > list.scrollLeft + list.clientWidth) target = end + pad - list.clientWidth
 
   if (target !== list.scrollLeft) {
-    if (typeof list.scrollTo === 'function') list.scrollTo({ left: target, behavior })
+    const resolved: ScrollBehavior = prefersReducedMotion() ? 'auto' : behavior
+    if (typeof list.scrollTo === 'function') list.scrollTo({ left: target, behavior: resolved })
     else list.scrollLeft = target
   }
 }
@@ -173,6 +181,7 @@ onMounted(() => {
   if (typeof ResizeObserver !== 'undefined' && tablistRef.value) {
     resizeObserver = new ResizeObserver(() => {
       refreshLayout()
+      revealActiveTab('auto')
     })
     resizeObserver.observe(tablistRef.value)
   }
