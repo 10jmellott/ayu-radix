@@ -3,7 +3,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   devtools: { enabled: false },
 
-  // Static SPA output works seamlessly for both Tauri desktop (file/asset protocol) and Web hosting
+  // Static SPA output for web hosting (GitHub Pages)
   ssr: false,
 
   // Nuxt 4 defaults srcDir to `app/`; public assets stay co-located under `app/public/`
@@ -50,7 +50,7 @@ export default defineNuxtConfig({
   app: {
     baseURL: process.env.NUXT_APP_BASE_URL || '/ayu-radix/',
     head: {
-      title: 'Ayu Radix — Nuxt + Tauri Design System Template',
+      title: 'Ayu Radix — Design System Template',
       htmlAttrs: {
         lang: 'en',
       },
@@ -60,7 +60,7 @@ export default defineNuxtConfig({
         {
           name: 'description',
           content:
-            'Tri-mode (Light, Mirage, Dark) Ayu Radix design system & Nuxt + Tauri v2 / Web template built with pure semantic CSS tokens.',
+            'Tri-mode (Light, Mirage, Dark) Ayu Radix design system for Vue 3 and Nuxt, built with pure semantic CSS tokens.',
         },
       ],
       link: [
@@ -86,20 +86,11 @@ export default defineNuxtConfig({
     },
   },
 
-  // Tauri v2 Vite server & lean production build configuration
   vite: {
-    clearScreen: false,
-    envPrefix: ['VITE_', 'TAURI_ENV_*'],
     build: {
       target: 'es2022',
       cssMinify: true,
       sourcemap: false,
-    },
-    server: {
-      strictPort: true,
-      watch: {
-        ignored: ['**/src-tauri/**'],
-      },
     },
   },
 

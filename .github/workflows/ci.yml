@@ -97,31 +97,3 @@ jobs:
           name: bundle-report
           path: .output/public/bundle-report.json
           retention-days: 14
-
-  tauri-rust-check:
-    name: Tauri v2 Rust Backend Check
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Install Linux Tauri system dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
-
-      - name: Setup Rust stable toolchain
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache Cargo dependencies
-        uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: src-tauri -> target
-
-      - name: Ensure frontendDist placeholder exists for tauri-build check
-        run: |
-          mkdir -p .output/public
-          if [ ! -f .output/public/index.html ]; then echo "<!doctype html>" > .output/public/index.html; fi
-
-      - name: Verify Tauri Rust backend compiles
-        run: cargo check --manifest-path src-tauri/Cargo.toml --locked

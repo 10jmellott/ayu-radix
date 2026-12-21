@@ -8,7 +8,6 @@ export type ProjectFileCategory =
   | 'primitives'
   | 'playground'
   | 'composables'
-  | 'tauri-backend'
   | 'tooling-tests'
 
 export interface BundleAssetEntry {
@@ -18,13 +17,6 @@ export interface BundleAssetEntry {
   rawBytes: number
   gzipBytes: number
   brotliBytes: number
-}
-
-export interface TauriArtifactEntry {
-  label: string
-  path: string
-  kind: 'binary' | 'installer'
-  bytes: number
 }
 
 export interface ProjectFileEntry {
@@ -76,12 +68,11 @@ export interface BundleReport {
   summary: BundleReportSummary
   categories: CategorySummary[]
   assets: BundleAssetEntry[]
-  tauriArtifacts: TauriArtifactEntry[]
   projectFiles: ProjectFileEntry[]
 }
 
 export const BUNDLE_REPORT_FALLBACK: BundleReport = {
-  generatedAt: '2026-12-21T20:49:55.358Z',
+  generatedAt: '2026-12-21T22:19:18.805Z',
   hasProductionBuild: true,
   optimizations: [],
   summary: {
@@ -107,6 +98,5 @@ export const BUNDLE_REPORT_FALLBACK: BundleReport = {
   },
   categories: [],
   assets: [],
-  tauriArtifacts: [],
   projectFiles: [],
 }
