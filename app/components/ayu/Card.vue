@@ -55,7 +55,6 @@ function onClick() {
     background-color var(--duration-hover) var(--ease-out-expo),
     border-color var(--duration-hover) var(--ease-out-expo),
     color var(--duration-theme-switch) var(--ease-out-expo),
-    transform var(--duration-hover) var(--ease-out-expo),
     box-shadow var(--duration-hover) var(--ease-out-expo);
 }
 
@@ -86,12 +85,7 @@ function onClick() {
 .ayu-card--interactive:hover {
   background-color: var(--bg-hover);
   border-color: var(--border-hover);
-  transform: translateY(-1px);
   box-shadow: var(--shadow-2);
-}
-
-.ayu-card--interactive:active {
-  transform: translateY(0);
 }
 
 .ayu-card--pad-none { padding: 0; }
