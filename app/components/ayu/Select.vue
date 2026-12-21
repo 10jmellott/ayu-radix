@@ -291,11 +291,13 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
   font-weight: var(--font-weight-medium);
 }
 
-.ayu-select-option--selected.ayu-select-option--active,
-.ayu-select-option--selected:hover {
+.ayu-select-option--selected.ayu-select-option--active:not(.ayu-select-option--disabled),
+.ayu-select-option--selected:hover:not(.ayu-select-option--disabled) {
+  /* Keep the soft fill (deeper tints drop accent text below 4.5:1) and mark
+     the active row with an inset accent hairline instead */
   background-color: var(--accent-primary-soft);
-  background-color: color-mix(in srgb, var(--accent-primary) 26%, transparent);
   color: var(--accent-text);
+  box-shadow: inset 0 0 0 var(--border-width-thin) var(--accent-primary);
 }
 
 .ayu-select-option--disabled {

@@ -206,7 +206,7 @@ function onInput(event: Event) {
 
 .ayu-input.ayu-input--soft::placeholder {
   color: var(--accent-text);
-  opacity: 0.6;
+  opacity: 1;
 }
 
 .ayu-input--soft:hover:not(:focus):not(:disabled):not(.ayu-input--error) {

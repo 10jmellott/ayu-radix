@@ -383,7 +383,8 @@
   --accent-tertiary-text: var(--text-accent-purple);
   --status-success-text: var(--text-accent-green);
   --status-warning-text: var(--text-accent-orange);
-  --status-error-text: var(--text-accent-red);
+  /* Error uses the emphasis red: the raw Mirage/Dark reds sit below 4.5:1 on their soft tints */
+  --status-error-text: var(--text-error-emphasis);
   --status-info-text: var(--text-accent-cyan);
 }
 
@@ -431,7 +432,7 @@
   --accent-primary: var(--status-error);
   --accent-primary-hover: var(--status-error-hover);
   --accent-primary-soft: var(--status-error-soft);
-  --accent-text: var(--text-accent-red);
+  --accent-text: var(--text-error-emphasis);
   --text-on-primary: var(--text-on-error);
   --row-selected: var(--status-error-soft);
 }
