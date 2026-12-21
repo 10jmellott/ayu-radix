@@ -3,20 +3,23 @@ import { computed, ref } from 'vue'
 import { useAyuTheme } from '~/composables/useAyuTheme'
 import { useToast } from '~/composables/useToast'
 import type { AyuAvatarTone } from '~/components/ayu/Avatar.vue'
+import type { AyuBadgeVariant } from '~/components/ayu/Badge.vue'
+import type { AyuButtonSize, AyuButtonVariant } from '~/components/ayu/Button.vue'
+import type { AyuCalloutVariant } from '~/components/ayu/Callout.vue'
+import type { AyuCheckboxVariant } from '~/components/ayu/Checkbox.vue'
+import type { AyuDataListOrientation } from '~/components/ayu/DataList.vue'
 import type { DropdownMenuItem } from '~/components/ayu/DropdownMenu.vue'
+import type { AyuIconButtonSize, AyuIconButtonVariant } from '~/components/ayu/IconButton.vue'
+import type { AyuInputVariant } from '~/components/ayu/Input.vue'
+import type { AyuRadioVariant } from '~/components/ayu/RadioGroup.vue'
+import type { AyuScrollOrientation } from '~/components/ayu/ScrollArea.vue'
+import type { AyuSliderVariant } from '~/components/ayu/Slider.vue'
+import type { AyuToggleVariant } from '~/components/ayu/ToggleGroup.vue'
+import type { ToastVariant } from '~/composables/useToast'
+import type { GalleryVariation } from './GalleryCardHead.vue'
 
 type Category = 'all' | 'actions' | 'forms' | 'overlays' | 'data'
-type CalloutVariant = 'soft' | 'surface' | 'outline'
-type InputVariant = 'soft' | 'surface'
-type CheckboxVariant = 'soft' | 'surface'
-type RadioVariant = 'soft' | 'surface'
-type SliderVariant = 'soft' | 'surface'
-type ToggleGroupVariant = 'solid' | 'soft' | 'surface' | 'ghost'
-type TableMode = 'selectable' | 'standard' | 'striped'
 type AspectRatioKey = '16:9' | '4:3' | '1:1' | '21:9' | '3:4'
-type ScrollOrientation = 'vertical' | 'horizontal' | 'both'
-type DataListOrientation = 'horizontal' | 'vertical'
-type DataListSize = '1' | '2' | '3'
 
 const { push } = useToast()
 const { motionSpeed } = useAyuTheme()
@@ -99,9 +102,6 @@ function isVisible(id: string) {
 
 // Local interactive states for gallery cards
 const galEmail = ref('')
-const galInputVariant = ref<InputVariant>('soft')
-const galInputSoft = ref('')
-const galInputSurface = ref('')
 const galSlug = ref('ayu-radix')
 const galSlugError = computed(() => {
   if (!galSlug.value.length) return 'Slug is required'
@@ -109,7 +109,6 @@ const galSlugError = computed(() => {
   if (!/^[a-z0-9-]+$/.test(galSlug.value)) return 'Use lowercase letters, numbers, and hyphens only'
   return ''
 })
-const galCalloutVariant = ref<CalloutVariant>('soft')
 const galRegion = ref('us-east-1')
 const galNotifs = ref([
   { id: 'email', label: 'Email alerts', on: true },
@@ -121,97 +120,196 @@ const galSomeNotifs = computed(() => !galAllNotifs.value && galNotifs.value.some
 function toggleAllNotifs(on: boolean) {
   galNotifs.value = galNotifs.value.map((n) => ({ ...n, on }))
 }
-const galCheckboxVariant = ref<CheckboxVariant>('soft')
 const galDeployTarget = ref('prod')
-const galRadioVariant = ref<RadioVariant>('soft')
 const galStrict = ref(true)
-const galSlider = ref(65)
+const galSliderValue = ref(65)
 const galRange = ref<[number, number]>([25, 75])
-const galSliderVariant = ref<SliderVariant>('soft')
 const galMiniTab = ref('overview')
 const galModalOpen = ref(false)
 const galSelectedRows = ref<string[]>(['prod'])
-const galTableMode = ref<TableMode>('selectable')
-const galAspectKey = ref<AspectRatioKey>('16:9')
-const galScrollOrientation = ref<ScrollOrientation>('vertical')
-const galDataListOrientation = ref<DataListOrientation>('horizontal')
-const galDataListSize = ref<DataListSize>('2')
 const galOtp = ref('482')
 const galSecret = ref('ayu_live_98f2a1')
 const galPopWidth = ref('1280px')
 const galAlign = ref('left')
-const galToggleVariant = ref<ToggleGroupVariant>('soft')
 const galFormat = ref<string[]>(['bold'])
 const galToastArchived = ref(true)
 const galSpinnerLoading = ref(true)
-const galSkeletonLoading = ref(true)
 
-const calloutVariantOptions = [
-  { value: 'soft', label: 'Soft' },
-  { value: 'surface', label: 'Surface' },
-  { value: 'outline', label: 'Outline' },
+// Card variations. Each demo's settings drive the control in its GalleryCardHead:
+// one variation renders as an inline toggle, several collapse into a popover.
+// Tones aren't variations here; cards show them side by side.
+function choices<const V extends string>(...values: V[]) {
+  return values.map((value) => ({ value, label: value.charAt(0).toUpperCase() + value.slice(1) }))
+}
+
+type ButtonSettings = { variant: AyuButtonVariant; size: AyuButtonSize }
+const galButton = ref<ButtonSettings>({ variant: 'soft', size: 'sm' })
+const buttonVariations: GalleryVariation<ButtonSettings>[] = [
+  { key: 'variant', label: 'Variant', options: choices('primary', 'secondary', 'soft', 'ghost', 'destructive') },
+  { key: 'size', label: 'Size', options: choices('sm', 'md', 'lg') },
 ]
 
-const inputVariantOptions = [
-  { value: 'soft', label: 'Soft' },
-  { value: 'surface', label: 'Surface' },
+type IconButtonSettings = { variant: AyuIconButtonVariant; size: AyuIconButtonSize; radius: 'theme' | 'full' }
+const galIconButton = ref<IconButtonSettings>({ variant: 'soft', size: 'md', radius: 'theme' })
+const iconButtonVariations: GalleryVariation<IconButtonSettings>[] = [
+  { key: 'variant', label: 'Variant', options: choices('solid', 'soft', 'surface', 'outline', 'ghost', 'destructive') },
+  { key: 'size', label: 'Size', options: choices('sm', 'md', 'lg') },
+  { key: 'radius', label: 'Radius', options: choices('theme', 'full') },
 ]
 
-const checkboxVariantOptions = [
-  { value: 'soft', label: 'Soft' },
-  { value: 'surface', label: 'Surface' },
+type BadgeSettings = { variant: AyuBadgeVariant }
+const galBadge = ref<BadgeSettings>({ variant: 'soft' })
+const badgeVariations: GalleryVariation<BadgeSettings>[] = [
+  { key: 'variant', label: 'Variant', options: choices('solid', 'soft', 'surface', 'outline') },
 ]
 
-const radioVariantOptions = [
-  { value: 'soft', label: 'Soft' },
-  { value: 'surface', label: 'Surface' },
+type CalloutSettings = { variant: AyuCalloutVariant }
+const galCallout = ref<CalloutSettings>({ variant: 'soft' })
+const calloutVariations: GalleryVariation<CalloutSettings>[] = [
+  { key: 'variant', label: 'Variant', options: choices('soft', 'surface', 'outline') },
 ]
 
-const sliderVariantOptions = [
-  { value: 'soft', label: 'Soft' },
-  { value: 'surface', label: 'Surface' },
+type InputSettings = { variant: AyuInputVariant }
+const galInput = ref<InputSettings>({ variant: 'soft' })
+const inputVariations: GalleryVariation<InputSettings>[] = [
+  { key: 'variant', label: 'Variant', options: choices('soft', 'surface') },
 ]
 
-const toggleVariantOptions = [
-  { value: 'soft', label: 'Soft' },
-  { value: 'solid', label: 'Solid' },
-  { value: 'surface', label: 'Surface' },
-  { value: 'ghost', label: 'Ghost' },
+type SelectSettings = { mode: 'custom' | 'native' }
+const galSelect = ref<SelectSettings>({ mode: 'custom' })
+const selectVariations: GalleryVariation<SelectSettings>[] = [
+  { key: 'mode', label: 'Mode', options: choices('custom', 'native') },
 ]
 
-const tableModeOptions = [
-  { value: 'selectable', label: 'Selectable' },
-  { value: 'standard', label: 'Standard' },
-  { value: 'striped', label: 'Striped' },
+type CheckboxSettings = { variant: AyuCheckboxVariant }
+const galCheckbox = ref<CheckboxSettings>({ variant: 'soft' })
+const checkboxVariations: GalleryVariation<CheckboxSettings>[] = [
+  { key: 'variant', label: 'Variant', options: choices('soft', 'surface') },
+]
+
+type RadioSettings = { variant: AyuRadioVariant }
+const galRadio = ref<RadioSettings>({ variant: 'soft' })
+const radioVariations: GalleryVariation<RadioSettings>[] = [
+  { key: 'variant', label: 'Variant', options: choices('soft', 'surface') },
+]
+
+type SliderSettings = { variant: AyuSliderVariant }
+const galSlider = ref<SliderSettings>({ variant: 'soft' })
+const sliderVariations: GalleryVariation<SliderSettings>[] = [
+  { key: 'variant', label: 'Variant', options: choices('soft', 'surface') },
+]
+
+type OverlaySettings = { dialog: 'modal' | 'alert' | 'drawer'; tooltip: 'top' | 'bottom' }
+const galOverlay = ref<OverlaySettings>({ dialog: 'modal', tooltip: 'top' })
+const overlayVariations: GalleryVariation<OverlaySettings>[] = [
+  { key: 'dialog', label: 'Dialog variant', options: choices('modal', 'alert', 'drawer') },
+  { key: 'tooltip', label: 'Tooltip placement', options: choices('top', 'bottom') },
+]
+
+type CardSettings = { variant: 'elevated' | 'panel' | 'interactive' }
+const galCard = ref<CardSettings>({ variant: 'interactive' })
+const cardVariations: GalleryVariation<CardSettings>[] = [
+  { key: 'variant', label: 'Variant', options: choices('elevated', 'panel', 'interactive') },
+]
+
+type AvatarSettings = { size: 'sm' | 'md' | 'lg' }
+const galAvatar = ref<AvatarSettings>({ size: 'md' })
+const avatarVariations: GalleryVariation<AvatarSettings>[] = [
+  { key: 'size', label: 'Size', options: choices('sm', 'md', 'lg') },
+]
+
+type AccordionSettings = { type: 'single' | 'multiple' }
+const galAccordion = ref<AccordionSettings>({ type: 'single' })
+const accordionVariations: GalleryVariation<AccordionSettings>[] = [
+  { key: 'type', label: 'Type', options: choices('single', 'multiple') },
+]
+
+type AspectSettings = { ratio: AspectRatioKey }
+const galAspect = ref<AspectSettings>({ ratio: '16:9' })
+const aspectVariations: GalleryVariation<AspectSettings>[] = [
+  { key: 'ratio', label: 'Ratio', options: choices('16:9', '4:3', '1:1', '21:9', '3:4') },
+]
+
+type TableSettings = { variant: 'surface' | 'ghost'; rows: 'selectable' | 'standard' | 'striped' }
+const galTable = ref<TableSettings>({ variant: 'surface', rows: 'selectable' })
+const tableVariations: GalleryVariation<TableSettings>[] = [
+  { key: 'variant', label: 'Variant', options: choices('surface', 'ghost') },
+  { key: 'rows', label: 'Rows', options: choices('selectable', 'standard', 'striped') },
+]
+
+type ProgressSettings = { mode: 'determinate' | 'indeterminate' }
+const galProgress = ref<ProgressSettings>({ mode: 'determinate' })
+const progressVariations: GalleryVariation<ProgressSettings>[] = [
+  { key: 'mode', label: 'Mode', options: choices('determinate', 'indeterminate') },
+]
+
+type SpinnerSettings = { size: '1' | '2' | '3' }
+const galSpinner = ref<SpinnerSettings>({ size: '2' })
+const spinnerVariations: GalleryVariation<SpinnerSettings>[] = [
+  { key: 'size', label: 'Size', options: choices('1', '2', '3') },
+]
+
+type SkeletonSettings = { state: 'loading' | 'loaded' }
+const galSkeleton = ref<SkeletonSettings>({ state: 'loading' })
+const skeletonVariations: GalleryVariation<SkeletonSettings>[] = [
+  { key: 'state', label: 'State', options: choices('loading', 'loaded') },
+]
+
+type ScrollSettings = { orientation: AyuScrollOrientation }
+const galScroll = ref<ScrollSettings>({ orientation: 'vertical' })
+const scrollVariations: GalleryVariation<ScrollSettings>[] = [
+  { key: 'orientation', label: 'Orientation', options: choices('vertical', 'horizontal', 'both') },
+]
+
+type SeparatorSettings = { orientation: 'horizontal' | 'vertical' }
+const galSeparator = ref<SeparatorSettings>({ orientation: 'horizontal' })
+const separatorVariations: GalleryVariation<SeparatorSettings>[] = [
+  { key: 'orientation', label: 'Orientation', options: choices('horizontal', 'vertical') },
+]
+
+type ToastSettings = { variant: ToastVariant }
+const galToast = ref<ToastSettings>({ variant: 'info' })
+const toastVariations: GalleryVariation<ToastSettings>[] = [
+  { key: 'variant', label: 'Variant', options: choices('info', 'success', 'warning', 'error') },
+]
+
+type ToggleSettings = { variant: AyuToggleVariant; size: 'sm' | 'md' }
+const galToggle = ref<ToggleSettings>({ variant: 'soft', size: 'md' })
+const toggleVariations: GalleryVariation<ToggleSettings>[] = [
+  { key: 'variant', label: 'Variant', options: choices('soft', 'solid', 'surface', 'ghost') },
+  { key: 'size', label: 'Size', options: choices('sm', 'md') },
+]
+
+type DataListSettings = { orientation: AyuDataListOrientation; size: '1' | '2' | '3' }
+const galDataList = ref<DataListSettings>({ orientation: 'horizontal', size: '2' })
+const dataListVariations: GalleryVariation<DataListSettings>[] = [
+  { key: 'orientation', label: 'Orientation', options: choices('horizontal', 'vertical') },
+  { key: 'size', label: 'Size', options: choices('1', '2', '3') },
+]
+
+type KbdSettings = { size: 'sm' | 'md' }
+const galKbd = ref<KbdSettings>({ size: 'sm' })
+const kbdVariations: GalleryVariation<KbdSettings>[] = [
+  { key: 'size', label: 'Size', options: choices('sm', 'md') },
 ]
 
 const aspectRatioOptions = [
-  { value: '16:9', label: '16:9', ratio: 16 / 9, display: '16 / 9', caption: 'Widescreen' },
-  { value: '4:3', label: '4:3', ratio: 4 / 3, display: '4 / 3', caption: 'Classic' },
-  { value: '1:1', label: '1:1', ratio: 1, display: '1 / 1', caption: 'Square' },
-  { value: '21:9', label: '21:9', ratio: 21 / 9, display: '21 / 9', caption: 'Ultrawide' },
-  { value: '3:4', label: '3:4', ratio: 3 / 4, display: '3 / 4', caption: 'Portrait' },
+  { value: '16:9', label: '16:9', ratio: 16 / 9, caption: 'Widescreen' },
+  { value: '4:3', label: '4:3', ratio: 4 / 3, caption: 'Classic' },
+  { value: '1:1', label: '1:1', ratio: 1, caption: 'Square' },
+  { value: '21:9', label: '21:9', ratio: 21 / 9, caption: 'Ultrawide' },
+  { value: '3:4', label: '3:4', ratio: 3 / 4, caption: 'Portrait' },
 ] as const
 
 const activeAspectRatio = computed(
-  () => aspectRatioOptions.find((r) => r.value === galAspectKey.value) ?? aspectRatioOptions[0]
+  () => aspectRatioOptions.find((r) => r.value === galAspect.value.ratio) ?? aspectRatioOptions[0]
 )
 
-const scrollOrientationOptions = [
-  { value: 'vertical', label: 'Vertical' },
-  { value: 'horizontal', label: 'Horizontal' },
-  { value: 'both', label: 'Both' },
-]
-
-const dataListOrientationOptions = [
-  { value: 'horizontal', label: 'Horizontal' },
-  { value: 'vertical', label: 'Vertical' },
-]
-
-const dataListSizeOptions = [
-  { value: '1', label: '1' },
-  { value: '2', label: '2' },
-  { value: '3', label: '3' },
+const galIconActions = [
+  { icon: 'sparkles', label: 'Generate' },
+  { icon: 'search', label: 'Search' },
+  { icon: 'copy', label: 'Copy token' },
+  { icon: 'edit', label: 'Edit item' },
 ]
 
 const galAvatarTeam: { name: string; tone: AyuAvatarTone }[] = [
@@ -341,19 +439,12 @@ const galNavItems = [
     <div v-else class="gal-grid">
       <!-- 1. Button -->
       <AyuCard v-if="isVisible('button')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Button</AyuText>
-          <AyuBadge tone="neutral" mono>5 variants</AyuBadge>
-        </header>
+        <GalleryCardHead v-model="galButton" title="Button" :variations="buttonVariations" />
         <div class="wrap-sm">
-          <AyuButton size="sm" variant="primary">Primary</AyuButton>
-          <AyuButton size="sm" variant="secondary">Secondary</AyuButton>
-          <AyuButton size="sm" variant="soft">Soft</AyuButton>
-          <AyuButton size="sm" variant="ghost">Ghost</AyuButton>
-          <AyuButton size="sm" variant="destructive">Delete</AyuButton>
-          <AyuButton size="sm" variant="primary" disabled>Disabled</AyuButton>
-          <AyuButton size="sm" variant="secondary" loading>Saving</AyuButton>
-          <AyuButton size="sm" variant="secondary" icon-only aria-label="Configure">
+          <AyuButton v-bind="galButton">Deploy</AyuButton>
+          <AyuButton v-bind="galButton" disabled>Disabled</AyuButton>
+          <AyuButton v-bind="galButton" loading>Saving</AyuButton>
+          <AyuButton v-bind="galButton" icon-only aria-label="Configure">
             <AyuIcon name="tune" size="sm" />
           </AyuButton>
         </div>
@@ -364,69 +455,28 @@ const galNavItems = [
 
       <!-- 2. Icon Button -->
       <AyuCard v-if="isVisible('icon-button')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Icon Button</AyuText>
-          <AyuBadge tone="neutral" mono>6 variants · 3 sizes</AyuBadge>
-        </header>
-        <div class="stack-sm">
-          <div class="wrap-sm">
-            <AyuIconButton
-              variant="solid"
-              aria-label="Sparkles action"
-              @click="push({ title: 'Solid icon button', variant: 'info' })"
-            >
-              <AyuIcon name="sparkles" size="sm" />
-            </AyuIconButton>
-            <AyuIconButton
-              variant="soft"
-              aria-label="Search action"
-              @click="push({ title: 'Soft icon button', variant: 'info' })"
-            >
-              <AyuIcon name="search" size="sm" />
-            </AyuIconButton>
-            <AyuIconButton
-              variant="surface"
-              aria-label="Tune settings"
-              @click="push({ title: 'Surface icon button', variant: 'info' })"
-            >
-              <AyuIcon name="tune" size="sm" />
-            </AyuIconButton>
-            <AyuIconButton
-              variant="outline"
-              aria-label="Copy token"
-              @click="push({ title: 'Outline icon button', variant: 'info' })"
-            >
-              <AyuIcon name="copy" size="sm" />
-            </AyuIconButton>
-            <AyuIconButton
-              variant="ghost"
-              aria-label="Edit item"
-              @click="push({ title: 'Ghost icon button', variant: 'info' })"
-            >
-              <AyuIcon name="edit" size="sm" />
-            </AyuIconButton>
-            <AyuIconButton
-              variant="destructive"
-              aria-label="Delete item"
-              @click="push({ title: 'Destructive icon button', variant: 'error' })"
-            >
-              <AyuIcon name="trash" size="sm" />
-            </AyuIconButton>
-          </div>
-          <div class="wrap-sm">
-            <AyuIconButton variant="soft" size="sm" aria-label="Small icon button">
-              <AyuIcon name="layers" size="sm" />
-            </AyuIconButton>
-            <AyuIconButton variant="soft" size="md" aria-label="Medium icon button">
-              <AyuIcon name="layers" size="md" />
-            </AyuIconButton>
-            <AyuIconButton variant="soft" size="lg" aria-label="Large icon button">
-              <AyuIcon name="layers" size="lg" />
-            </AyuIconButton>
-            <AyuIconButton variant="solid" size="md" radius="full" aria-label="Full radius icon button">
-              <AyuIcon name="check" size="sm" />
-            </AyuIconButton>
-          </div>
+        <GalleryCardHead v-model="galIconButton" title="Icon Button" :variations="iconButtonVariations" />
+        <div class="wrap-sm">
+          <AyuIconButton
+            v-for="action in galIconActions"
+            :key="action.icon"
+            :variant="galIconButton.variant"
+            :size="galIconButton.size"
+            :radius="galIconButton.radius === 'full' ? 'full' : undefined"
+            :aria-label="action.label"
+            @click="push({ title: action.label, variant: 'info' })"
+          >
+            <AyuIcon :name="action.icon" :size="galIconButton.size" />
+          </AyuIconButton>
+          <AyuIconButton
+            :variant="galIconButton.variant"
+            :size="galIconButton.size"
+            :radius="galIconButton.radius === 'full' ? 'full' : undefined"
+            aria-label="Disabled action"
+            disabled
+          >
+            <AyuIcon name="layers" :size="galIconButton.size" />
+          </AyuIconButton>
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Dedicated square &amp; circular icon triggers across sm, md, and lg scales.
@@ -435,40 +485,30 @@ const galNavItems = [
 
       <!-- 3. Badge -->
       <AyuCard v-if="isVisible('badge')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Badge</AyuText>
-          <AyuBadge tone="neutral" mono>4 variants</AyuBadge>
-        </header>
-        <div
-          v-for="badgeVariant in (['solid', 'soft', 'surface', 'outline'] as const)"
-          :key="badgeVariant"
-          class="wrap-sm"
-        >
+        <GalleryCardHead v-model="galBadge" title="Badge" :variations="badgeVariations" />
+        <div class="wrap-sm">
           <AyuBadge
             v-for="badgeTone in (['primary', 'success', 'warning', 'error', 'info', 'neutral'] as const)"
             :key="badgeTone"
             :tone="badgeTone"
-            :variant="badgeVariant"
+            :variant="galBadge.variant"
           >
             {{ badgeTone }}
           </AyuBadge>
         </div>
         <div class="wrap-sm">
-          <AyuBadge tone="primary" pill>12</AyuBadge>
-          <AyuBadge tone="info" variant="soft" mono>v2.4.0</AyuBadge>
-          <AyuBadge tone="success" variant="outline" dot>Online</AyuBadge>
+          <AyuBadge tone="primary" :variant="galBadge.variant" pill>12</AyuBadge>
+          <AyuBadge tone="info" :variant="galBadge.variant" mono>v2.4.0</AyuBadge>
+          <AyuBadge tone="success" :variant="galBadge.variant" dot>Online</AyuBadge>
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-          Solid, soft, surface, and outline across tones. Corners follow the theme radius; <code>pill</code> forces a capsule.
+          Six semantic tones per variant. Corners follow the theme radius; <code>pill</code> forces a capsule.
         </AyuText>
       </AyuCard>
 
       <!-- 4. Alert -->
       <AyuCard v-if="isVisible('alert')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Alert</AyuText>
-          <AyuBadge tone="neutral" mono>banner</AyuBadge>
-        </header>
+        <GalleryCardHead title="Alert" />
         <div class="stack-xs">
           <AyuAlert tone="info">Settings saved to workspace.</AyuAlert>
           <AyuAlert tone="warning">API token expires in 3 days.</AyuAlert>
@@ -480,30 +520,18 @@ const galNavItems = [
 
       <!-- 5. Callout -->
       <AyuCard v-if="isVisible('callout')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Callout</AyuText>
-          <AyuBadge tone="neutral" mono>{{ galCalloutVariant }}</AyuBadge>
-        </header>
-        <div class="gal-sub-control">
-          <AyuToggleGroup
-            :model-value="galCalloutVariant"
-            :options="calloutVariantOptions"
-            size="sm"
-            aria-label="Callout visual variant"
-            @update:model-value="galCalloutVariant = $event as CalloutVariant"
-          />
-        </div>
+        <GalleryCardHead v-model="galCallout" title="Callout" :variations="calloutVariations" />
         <div class="stack-xs">
-          <AyuCallout tone="info" :variant="galCalloutVariant" size="sm">
+          <AyuCallout tone="info" :variant="galCallout.variant" size="sm">
             Synced across Light, Mirage &amp; Dark palettes.
           </AyuCallout>
-          <AyuCallout tone="success" :variant="galCalloutVariant" size="sm">
+          <AyuCallout tone="success" :variant="galCallout.variant" size="sm">
             All tokens pass WCAG AA contrast.
           </AyuCallout>
-          <AyuCallout tone="warning" :variant="galCalloutVariant" size="sm">
+          <AyuCallout tone="warning" :variant="galCallout.variant" size="sm">
             Token rotation recommended in 3 days.
           </AyuCallout>
-          <AyuCallout tone="error" :variant="galCalloutVariant" size="sm">
+          <AyuCallout tone="error" :variant="galCallout.variant" size="sm">
             Registry webhook failed to verify.
           </AyuCallout>
         </div>
@@ -511,49 +539,20 @@ const galNavItems = [
 
       <!-- 6. Input Field -->
       <AyuCard v-if="isVisible('input')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Input Field</AyuText>
-          <AyuBadge tone="neutral" mono>{{ galInputVariant }} · states</AyuBadge>
-        </header>
-        <div class="gal-sub-control">
-          <AyuToggleGroup
-            :model-value="galInputVariant"
-            :options="inputVariantOptions"
-            size="sm"
-            aria-label="Input variant"
-            @update:model-value="galInputVariant = $event as InputVariant"
-          />
-        </div>
+        <GalleryCardHead v-model="galInput" title="Input Field" :variations="inputVariations" />
         <div class="stack-xs">
           <AyuInput
             v-model="galEmail"
-            :variant="galInputVariant"
+            :variant="galInput.variant"
             size="sm"
             type="email"
             icon="mail"
             placeholder="team@ayuradix.dev"
             aria-label="Workspace email"
           />
-          <div class="gal-two-col">
-            <AyuInput
-              v-model="galInputSoft"
-              variant="soft"
-              size="sm"
-              icon="search"
-              placeholder="Soft variant"
-              aria-label="Soft variant input"
-            />
-            <AyuInput
-              v-model="galInputSurface"
-              variant="surface"
-              size="sm"
-              placeholder="Surface variant"
-              aria-label="Surface variant input"
-            />
-          </div>
           <AyuInput
             v-model="galSlug"
-            :variant="galInputVariant"
+            :variant="galInput.variant"
             size="sm"
             mono
             label="Slug (type a space to see the error)"
@@ -562,7 +561,7 @@ const galNavItems = [
           />
           <AyuInput
             model-value="Disabled value"
-            :variant="galInputVariant"
+            :variant="galInput.variant"
             size="sm"
             disabled
             aria-label="Disabled state input"
@@ -572,12 +571,10 @@ const galNavItems = [
 
       <!-- 5. Select -->
       <AyuCard v-if="isVisible('select')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Select</AyuText>
-          <AyuBadge tone="neutral" mono>native · custom</AyuBadge>
-        </header>
+        <GalleryCardHead v-model="galSelect" title="Select" :variations="selectVariations" />
         <AyuSelect
           v-model="galRegion"
+          :mode="galSelect.mode"
           label="Default region"
           :options="[
             { value: 'us-east-1', label: 'United States (us-east-1)' },
@@ -592,24 +589,12 @@ const galNavItems = [
 
       <!-- 6. Checkbox -->
       <AyuCard v-if="isVisible('checkbox')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Checkbox</AyuText>
-          <AyuBadge tone="neutral" mono>{{ galCheckboxVariant }}</AyuBadge>
-        </header>
-        <div class="gal-sub-control">
-          <AyuToggleGroup
-            :model-value="galCheckboxVariant"
-            :options="checkboxVariantOptions"
-            size="sm"
-            aria-label="Checkbox visual variant"
-            @update:model-value="galCheckboxVariant = $event as CheckboxVariant"
-          />
-        </div>
+        <GalleryCardHead v-model="galCheckbox" title="Checkbox" :variations="checkboxVariations" />
         <div class="stack-xs">
           <AyuCheckbox
             :model-value="galAllNotifs"
             :indeterminate="galSomeNotifs"
-            :variant="galCheckboxVariant"
+            :variant="galCheckbox.variant"
             label="All notifications (tri-state)"
             @update:model-value="toggleAllNotifs"
           />
@@ -618,7 +603,7 @@ const galNavItems = [
               v-for="notif in galNotifs"
               :key="notif.id"
               v-model="notif.on"
-              :variant="galCheckboxVariant"
+              :variant="galCheckbox.variant"
               :label="notif.label"
             />
           </div>
@@ -630,23 +615,11 @@ const galNavItems = [
 
       <!-- 7. Radio -->
       <AyuCard v-if="isVisible('radio')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Radio</AyuText>
-          <AyuBadge tone="neutral" mono>{{ galRadioVariant }}</AyuBadge>
-        </header>
-        <div class="gal-sub-control">
-          <AyuToggleGroup
-            :model-value="galRadioVariant"
-            :options="radioVariantOptions"
-            size="sm"
-            aria-label="Radio visual variant"
-            @update:model-value="galRadioVariant = $event as RadioVariant"
-          />
-        </div>
+        <GalleryCardHead v-model="galRadio" title="Radio" :variations="radioVariations" />
         <AyuRadioGroup
           v-model="galDeployTarget"
           legend="Deploy target"
-          :variant="galRadioVariant"
+          :variant="galRadio.variant"
           :options="[
             { value: 'prod', label: 'Production', description: 'Zero-downtime rollout' },
             { value: 'staging', label: 'Staging', description: 'Preview environment' },
@@ -660,10 +633,7 @@ const galNavItems = [
 
       <!-- 8. Switch / Toggle -->
       <AyuCard v-if="isVisible('switch')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Switch</AyuText>
-          <AyuBadge tone="neutral" mono>binary</AyuBadge>
-        </header>
+        <GalleryCardHead title="Switch" />
         <AyuSwitch v-model="galStrict" label="Enable strict mode" />
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Immediate binary switch with 180ms thumb slide.
@@ -672,26 +642,14 @@ const galNavItems = [
 
       <!-- 9. Slider -->
       <AyuCard v-if="isVisible('slider')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Slider</AyuText>
-          <AyuBadge tone="neutral" mono>{{ galSliderVariant }}</AyuBadge>
-        </header>
-        <div class="gal-sub-control">
-          <AyuToggleGroup
-            :model-value="galSliderVariant"
-            :options="sliderVariantOptions"
-            size="sm"
-            aria-label="Slider visual variant"
-            @update:model-value="galSliderVariant = $event as SliderVariant"
-          />
-        </div>
+        <GalleryCardHead v-model="galSlider" title="Slider" :variations="sliderVariations" />
         <div class="stack-sm">
-          <AyuSlider v-model="galSlider" label="Continuous" :variant="galSliderVariant" unit="%" />
-          <AyuSlider v-model="galRange" label="Dual-thumb range" :variant="galSliderVariant" :step="5" unit="%" />
+          <AyuSlider v-model="galSliderValue" label="Continuous" :variant="galSlider.variant" unit="%" />
+          <AyuSlider v-model="galRange" label="Dual-thumb range" :variant="galSlider.variant" :step="5" unit="%" />
           <AyuSlider
             v-model="motionSpeed"
             label="Animation speed (whole site)"
-            :variant="galSliderVariant"
+            :variant="galSlider.variant"
             :min="25"
             :max="200"
             :step="5"
@@ -706,10 +664,7 @@ const galNavItems = [
 
       <!-- 10. Tabs -->
       <AyuCard v-if="isVisible('tabs')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Tabs</AyuText>
-          <AyuBadge tone="neutral" mono>horizontal</AyuBadge>
-        </header>
+        <GalleryCardHead title="Tabs" />
         <AyuTabs
           v-model="galMiniTab"
           compact
@@ -733,10 +688,7 @@ const galNavItems = [
 
       <!-- 11. Dropdown Menu -->
       <AyuCard v-if="isVisible('dropdown')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Dropdown Menu</AyuText>
-          <AyuBadge tone="neutral" mono>menu</AyuBadge>
-        </header>
+        <GalleryCardHead title="Dropdown Menu" />
         <div>
           <AyuDropdownMenu
             label="Actions"
@@ -751,13 +703,10 @@ const galNavItems = [
 
       <!-- 12. Modal & Tooltip -->
       <AyuCard v-if="isVisible('modal')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Modal &amp; Tooltip</AyuText>
-          <AyuBadge tone="neutral" mono>overlay</AyuBadge>
-        </header>
+        <GalleryCardHead v-model="galOverlay" title="Modal &amp; Tooltip" :variations="overlayVariations" />
         <div class="wrap-sm">
           <AyuButton size="sm" variant="primary" @click="galModalOpen = true">Open Dialog</AyuButton>
-          <AyuTooltip content="Quick semantic hint">
+          <AyuTooltip content="Quick semantic hint" :placement="galOverlay.tooltip">
             <AyuButton size="sm" variant="secondary">Tooltip</AyuButton>
           </AyuTooltip>
         </div>
@@ -768,12 +717,9 @@ const galNavItems = [
 
       <!-- 13. Card -->
       <AyuCard v-if="isVisible('card')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Card</AyuText>
-          <AyuBadge tone="neutral" mono>interactive</AyuBadge>
-        </header>
+        <GalleryCardHead v-model="galCard" title="Card" :variations="cardVariations" />
         <AyuCard
-          variant="interactive"
+          :variant="galCard.variant"
           padding="sm"
           @activate="push({ title: 'Design Tokens opened', variant: 'info' })"
         >
@@ -782,33 +728,31 @@ const galNavItems = [
               <AyuText variant="label-md" tone="strong">Design Tokens</AyuText>
               <AyuText variant="body-sm" tone="muted">Updated 2m ago</AyuText>
             </div>
-            <AyuIcon name="arrowRight" size="md" />
+            <AyuIcon v-if="galCard.variant === 'interactive'" name="arrowRight" size="md" />
           </div>
         </AyuCard>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-          Elevated, panel, and interactive surface containers.
+          Surface containers; interactive cards act as a single button.
         </AyuText>
       </AyuCard>
 
       <!-- 16. Avatar -->
       <AyuCard v-if="isVisible('avatar')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Avatar</AyuText>
-          <AyuBadge tone="neutral" mono>editable · group</AyuBadge>
-        </header>
+        <GalleryCardHead v-model="galAvatar" title="Avatar" :variations="avatarVariations" />
         <div class="stack-sm">
           <div class="wrap-sm">
-            <AyuAvatar name="Emmeline Labrie" tone="primary" />
-            <AyuAvatar name="Zac Wight" tone="secondary" />
+            <AyuAvatar name="Emmeline Labrie" tone="primary" :size="galAvatar.size" />
+            <AyuAvatar name="Zac Wight" tone="secondary" :size="galAvatar.size" />
             <AyuAvatar
               name="Alex Kim"
               tone="neutral"
+              :size="galAvatar.size"
               editable
               @edit="push({ title: 'Avatar picker opened', variant: 'info' })"
             />
           </div>
           <div class="gal-avatar-group-row">
-            <AyuAvatarGroup :items="galAvatarTeam" :max="4" size="md" />
+            <AyuAvatarGroup :items="galAvatarTeam" :max="4" :size="galAvatar.size" />
             <AyuText variant="code-sm" tone="muted">6 members · max 4</AyuText>
           </div>
         </div>
@@ -819,11 +763,11 @@ const galNavItems = [
 
       <!-- 17. Accordion -->
       <AyuCard v-if="isVisible('accordion')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Accordion</AyuText>
-          <AyuBadge tone="neutral" mono>single</AyuBadge>
-        </header>
+        <GalleryCardHead v-model="galAccordion" title="Accordion" :variations="accordionVariations" />
+        <!-- Keyed so switching type resets which panels are open -->
         <AyuAccordion
+          :key="galAccordion.type"
+          :type="galAccordion.type"
           :default-open="['a11y']"
           :items="[
             { id: 'a11y', title: 'Is it accessible?', content: 'Yes. WAI-ARIA pattern with ArrowUp / ArrowDown navigation.' },
@@ -834,24 +778,12 @@ const galNavItems = [
 
       <!-- 20. Aspect Ratio -->
       <AyuCard v-if="isVisible('aspect-ratio')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Aspect Ratio</AyuText>
-          <AyuBadge tone="neutral" mono>{{ activeAspectRatio.display }}</AyuBadge>
-        </header>
-        <div class="gal-sub-control">
-          <AyuToggleGroup
-            :model-value="galAspectKey"
-            :options="aspectRatioOptions.map((r) => ({ value: r.value, label: r.label }))"
-            size="sm"
-            aria-label="Aspect ratio preset"
-            @update:model-value="galAspectKey = $event as AspectRatioKey"
-          />
-        </div>
+        <GalleryCardHead v-model="galAspect" title="Aspect Ratio" :variations="aspectVariations" />
         <div
           class="gal-ratio-frame"
           :class="{
-            'gal-ratio-frame--portrait': galAspectKey === '3:4',
-            'gal-ratio-frame--square': galAspectKey === '1:1',
+            'gal-ratio-frame--portrait': galAspect.ratio === '3:4',
+            'gal-ratio-frame--square': galAspect.ratio === '1:1',
           }"
         >
           <AyuAspectRatio :ratio="activeAspectRatio.ratio">
@@ -871,24 +803,13 @@ const galNavItems = [
 
       <!-- 17. Table -->
       <AyuCard v-if="isVisible('table')" variant="elevated" class="gal-card gal-span-all">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Table</AyuText>
-          <AyuBadge tone="neutral" mono>{{ galTableMode === 'selectable' ? `${galSelectedRows.length} / ${galTableRows.length} selected` : galTableMode }}</AyuBadge>
-        </header>
-        <div class="gal-sub-control">
-          <AyuToggleGroup
-            :model-value="galTableMode"
-            :options="tableModeOptions"
-            size="sm"
-            aria-label="Table variant"
-            @update:model-value="galTableMode = $event as TableMode"
-          />
-        </div>
+        <GalleryCardHead v-model="galTable" title="Table" :variations="tableVariations" />
         <AyuTable
           v-model:selected-ids="galSelectedRows"
-          :selectable="galTableMode === 'selectable'"
-          :striped="galTableMode === 'striped'"
-          :interactive="galTableMode !== 'selectable'"
+          :variant="galTable.variant"
+          :selectable="galTable.rows === 'selectable'"
+          :striped="galTable.rows === 'striped'"
+          :interactive="galTable.rows !== 'selectable'"
           :columns="galTableColumns"
           :rows="galTableRows"
         >
@@ -901,8 +822,8 @@ const galNavItems = [
         </AyuTable>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           {{
-            galTableMode === 'selectable'
-              ? 'Click anywhere in a row to toggle selection.'
+            galTable.rows === 'selectable'
+              ? `Click anywhere in a row to toggle selection. ${galSelectedRows.length} of ${galTableRows.length} selected.`
               : 'Clean non-selectable standard & zebra-striped tabular grids.'
           }}
         </AyuText>
@@ -910,10 +831,7 @@ const galNavItems = [
 
       <!-- 16. Typography -->
       <AyuCard v-if="isVisible('typography')" variant="elevated" class="gal-card gal-span-all">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Typography &amp; Code</AyuText>
-          <AyuBadge tone="neutral" mono>Montserrat · Fira Code</AyuBadge>
-        </header>
+        <GalleryCardHead title="Typography &amp; Code" />
         <div class="gal-type-row">
           <div class="stack-2xs">
             <AyuText variant="headline-md" tone="strong">Montserrat Display &amp; UI</AyuText>
@@ -925,10 +843,7 @@ const galNavItems = [
 
       <!-- 21. Collapsible -->
       <AyuCard v-if="isVisible('collapsible')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Collapsible</AyuText>
-          <AyuBadge tone="neutral" mono>standard</AyuBadge>
-        </header>
+        <GalleryCardHead title="Collapsible" />
         <AyuCollapsible title="@ayu-theme starred 3 repos">
           <div class="gal-repo-pill ayu-text-code-sm">ayu-radix/primitives</div>
           <div class="gal-repo-pill ayu-text-code-sm">ayu-radix/nuxt-tauri</div>
@@ -938,10 +853,7 @@ const galNavItems = [
 
       <!-- 20. Context Menu -->
       <AyuCard v-if="isVisible('context-menu')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Context Menu</AyuText>
-          <AyuBadge tone="neutral" mono>right-click</AyuBadge>
-        </header>
+        <GalleryCardHead title="Context Menu" />
         <AyuContextMenu
           :items="[
             { id: 'back', label: 'Back', shortcut: '⌘[' },
@@ -957,10 +869,7 @@ const galNavItems = [
 
       <!-- 21. Hover Card -->
       <AyuCard v-if="isVisible('hover-card')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Hover Card</AyuText>
-          <AyuBadge tone="neutral" mono>hover</AyuBadge>
-        </header>
+        <GalleryCardHead title="Hover Card" />
         <div>
           <AyuHoverCard>
             <template #trigger>
@@ -984,10 +893,7 @@ const galNavItems = [
 
       <!-- 22. Menubar -->
       <AyuCard v-if="isVisible('menubar')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Menubar</AyuText>
-          <AyuBadge tone="neutral" mono>desktop</AyuBadge>
-        </header>
+        <GalleryCardHead title="Menubar" />
         <AyuMenubar
           :menus="galMenubar"
           @select="(m, i) => push({ title: `${m} → ${i}`, variant: 'info' })"
@@ -999,10 +905,7 @@ const galNavItems = [
 
       <!-- 23. Navigation Menu -->
       <AyuCard v-if="isVisible('nav-menu')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Navigation Menu</AyuText>
-          <AyuBadge tone="neutral" mono>standard</AyuBadge>
-        </header>
+        <GalleryCardHead title="Navigation Menu" />
         <AyuNavigationMenu
           :items="galNavItems"
           @navigate="(id) => push({ title: `Navigated to ${id}`, variant: 'info' })"
@@ -1014,10 +917,7 @@ const galNavItems = [
 
       <!-- 24. OTP Field -->
       <AyuCard v-if="isVisible('otp')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">OTP Field</AyuText>
-          <AyuBadge tone="neutral" mono>6-digit</AyuBadge>
-        </header>
+        <GalleryCardHead title="OTP Field" />
         <AyuOtpField
           v-model="galOtp"
           @complete="(code) => push({ title: `OTP verified: ${code}`, variant: 'success' })"
@@ -1029,10 +929,7 @@ const galNavItems = [
 
       <!-- 25. Password Field -->
       <AyuCard v-if="isVisible('password')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Password Field</AyuText>
-          <AyuBadge tone="neutral" mono>toggle</AyuBadge>
-        </header>
+        <GalleryCardHead title="Password Field" />
         <AyuPasswordField v-model="galSecret" aria-label="API Secret" />
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Accessible visibility toggle with Fira Code masking.
@@ -1041,10 +938,7 @@ const galNavItems = [
 
       <!-- 26. Popover -->
       <AyuCard v-if="isVisible('popover')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Popover</AyuText>
-          <AyuBadge tone="neutral" mono>with-form</AyuBadge>
-        </header>
+        <GalleryCardHead title="Popover" />
         <div>
           <AyuPopover label="Dimensions" icon="tune" title="Container Width">
             <AyuInput v-model="galPopWidth" label="Max Width" mono />
@@ -1057,41 +951,26 @@ const galNavItems = [
 
       <!-- 27. Progress -->
       <AyuCard v-if="isVisible('progress')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Progress</AyuText>
-          <AyuBadge tone="neutral" mono>det · indet</AyuBadge>
-        </header>
-        <div class="stack-sm">
-          <AyuProgress :value="68" label="Syncing tokens" show-value tone="primary" />
-          <AyuProgress indeterminate tone="secondary" label="Background build" />
-        </div>
+        <GalleryCardHead v-model="galProgress" title="Progress" :variations="progressVariations" />
+        <AyuProgress
+          :indeterminate="galProgress.mode === 'indeterminate'"
+          :value="68"
+          label="Syncing tokens"
+          show-value
+        />
       </AyuCard>
 
       <!-- 28. Spinner -->
       <AyuCard v-if="isVisible('spinner')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Spinner</AyuText>
-          <AyuBadge tone="neutral" mono>3 sizes · overlay</AyuBadge>
-        </header>
+        <GalleryCardHead v-model="galSpinner" title="Spinner" :variations="spinnerVariations" />
         <div class="stack-sm">
-          <div class="gal-spinner-sizes">
-            <div class="gal-spinner-sample">
-              <AyuSpinner size="1" label="Spinner size 1" />
-              <AyuText variant="code-sm" tone="muted">1</AyuText>
-            </div>
-            <div class="gal-spinner-sample">
-              <AyuSpinner size="2" label="Spinner size 2" />
-              <AyuText variant="code-sm" tone="muted">2</AyuText>
-            </div>
-            <div class="gal-spinner-sample">
-              <AyuSpinner size="3" label="Spinner size 3" />
-              <AyuText variant="code-sm" tone="muted">3</AyuText>
-            </div>
+          <div class="gal-spinner-stage">
+            <AyuSpinner :size="galSpinner.size" />
           </div>
           <div class="gal-loader-demo">
             <AyuSwitch v-model="galSpinnerLoading" label="Loading" />
             <AyuButton variant="secondary" size="sm">
-              <AyuSpinner :loading="galSpinnerLoading" size="1">Save changes</AyuSpinner>
+              <AyuSpinner :loading="galSpinnerLoading" :size="galSpinner.size">Save changes</AyuSpinner>
             </AyuButton>
           </div>
         </div>
@@ -1102,26 +981,20 @@ const galNavItems = [
 
       <!-- 29. Skeleton -->
       <AyuCard v-if="isVisible('skeleton')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Skeleton</AyuText>
-          <AyuBadge tone="neutral" mono>{{ galSkeletonLoading ? 'loading' : 'loaded' }}</AyuBadge>
-        </header>
-        <div class="gal-sub-control">
-          <AyuSwitch v-model="galSkeletonLoading" label="Loading" />
-        </div>
+        <GalleryCardHead v-model="galSkeleton" title="Skeleton" :variations="skeletonVariations" />
         <div class="gal-skeleton-profile">
-          <AyuSkeleton :loading="galSkeletonLoading" circle>
+          <AyuSkeleton :loading="galSkeleton.state === 'loading'" circle>
             <AyuAvatar name="Emmeline Labrie" tone="primary" size="md" />
           </AyuSkeleton>
           <div class="gal-skeleton-meta">
-            <AyuSkeleton :loading="galSkeletonLoading">
+            <AyuSkeleton :loading="galSkeleton.state === 'loading'">
               <AyuText variant="label-md" tone="strong">Emmeline Labrie</AyuText>
             </AyuSkeleton>
-            <AyuSkeleton :loading="galSkeletonLoading">
+            <AyuSkeleton :loading="galSkeleton.state === 'loading'">
               <AyuText variant="body-sm" tone="muted">emmeline@ayuradix.dev</AyuText>
             </AyuSkeleton>
           </div>
-          <AyuSkeleton :loading="galSkeletonLoading">
+          <AyuSkeleton :loading="galSkeleton.state === 'loading'">
             <AyuButton variant="secondary" size="sm">Follow</AyuButton>
           </AyuSkeleton>
         </div>
@@ -1136,21 +1009,9 @@ const galNavItems = [
 
       <!-- 30. Scroll Area -->
       <AyuCard v-if="isVisible('scroll-area')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Scroll Area</AyuText>
-          <AyuBadge tone="neutral" mono>{{ galScrollOrientation }}</AyuBadge>
-        </header>
-        <div class="gal-sub-control">
-          <AyuToggleGroup
-            :model-value="galScrollOrientation"
-            :options="scrollOrientationOptions"
-            size="sm"
-            aria-label="Scroll area orientation"
-            @update:model-value="galScrollOrientation = $event as ScrollOrientation"
-          />
-        </div>
-        <AyuScrollArea :orientation="galScrollOrientation" max-height="128px" type="always">
-          <div v-if="galScrollOrientation === 'vertical'" class="gal-scroll-list">
+        <GalleryCardHead v-model="galScroll" title="Scroll Area" :variations="scrollVariations" />
+        <AyuScrollArea :orientation="galScroll.orientation" max-height="128px" type="always">
+          <div v-if="galScroll.orientation === 'vertical'" class="gal-scroll-list">
             <div class="gal-scroll-row ayu-text-label-md ayu-strong">Release Tags</div>
             <div class="gal-scroll-row ayu-text-code-sm">v2.0.0 — Translucent Glass &amp; Icons</div>
             <div class="gal-scroll-row ayu-text-code-sm">v1.4.0 — Ayu Mirage</div>
@@ -1159,7 +1020,7 @@ const galNavItems = [
             <div class="gal-scroll-row ayu-text-code-sm">v1.3.0 — Motion Guide</div>
           </div>
 
-          <div v-else-if="galScrollOrientation === 'horizontal'" class="gal-scroll-horiz">
+          <div v-else-if="galScroll.orientation === 'horizontal'" class="gal-scroll-horiz">
             <AyuBadge
               v-for="tok in galHorizontalTokens"
               :key="tok"
@@ -1193,29 +1054,24 @@ const galNavItems = [
 
       <!-- 29. Separator -->
       <AyuCard v-if="isVisible('separator')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Separator</AyuText>
-          <AyuBadge tone="neutral" mono>horiz · vert</AyuBadge>
-        </header>
-        <div class="stack-xs">
+        <GalleryCardHead v-model="galSeparator" title="Separator" :variations="separatorVariations" />
+        <div v-if="galSeparator.orientation === 'horizontal'" class="stack-xs">
           <AyuText variant="label-md" tone="strong">Ayu Radix</AyuText>
           <AyuSeparator orientation="horizontal" />
-          <div class="wrap-sm">
-            <AyuText variant="body-sm">Docs</AyuText>
-            <AyuSeparator orientation="vertical" />
-            <AyuText variant="body-sm">Tokens</AyuText>
-            <AyuSeparator orientation="vertical" />
-            <AyuText variant="body-sm">Changelog</AyuText>
-          </div>
+          <AyuText variant="body-sm">Tri-mode design system</AyuText>
+        </div>
+        <div v-else class="wrap-sm">
+          <AyuText variant="body-sm">Docs</AyuText>
+          <AyuSeparator orientation="vertical" />
+          <AyuText variant="body-sm">Tokens</AyuText>
+          <AyuSeparator orientation="vertical" />
+          <AyuText variant="body-sm">Changelog</AyuText>
         </div>
       </AyuCard>
 
       <!-- 30. Toast -->
       <AyuCard v-if="isVisible('toast')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Toast</AyuText>
-          <AyuBadge tone="neutral" mono>action</AyuBadge>
-        </header>
+        <GalleryCardHead v-model="galToast" title="Toast" :variations="toastVariations" />
         <div v-if="galToastArchived" class="gal-toast-inline">
           <div class="stack-2xs">
             <AyuText variant="label-md" tone="strong">Token archived</AyuText>
@@ -1226,7 +1082,7 @@ const galNavItems = [
             variant="primary"
             @click="
               galToastArchived = false;
-              push({ title: 'Token restored', description: 'Restored to active palette.', variant: 'success' })
+              push({ title: 'Token restored', description: 'Restored to active palette.', variant: galToast.variant })
             "
           >
             Undo
@@ -1238,7 +1094,7 @@ const galNavItems = [
             variant="secondary"
             @click="
               galToastArchived = true;
-              push({ title: 'Live toast triggered', description: 'Rendered in AyuToastViewport.', variant: 'info' })
+              push({ title: 'Live toast triggered', description: 'Rendered in AyuToastViewport.', variant: galToast.variant })
             "
           >
             Show Toast
@@ -1251,22 +1107,11 @@ const galNavItems = [
 
       <!-- 31. Toggle Group -->
       <AyuCard v-if="isVisible('toggle-group')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Toggle Group</AyuText>
-          <AyuBadge tone="neutral" mono>{{ galToggleVariant }}</AyuBadge>
-        </header>
-        <div class="gal-sub-control gal-sub-control--scroll">
-          <AyuToggleGroup
-            :model-value="galToggleVariant"
-            :options="toggleVariantOptions"
-            size="sm"
-            aria-label="Toggle group visual variant"
-            @update:model-value="galToggleVariant = $event as ToggleGroupVariant"
-          />
-        </div>
+        <GalleryCardHead v-model="galToggle" title="Toggle Group" :variations="toggleVariations" />
         <AyuToggleGroup
           v-model="galAlign"
-          :variant="galToggleVariant"
+          :variant="galToggle.variant"
+          :size="galToggle.size"
           aria-label="Text alignment"
           :options="[
             { value: 'left', label: 'Align left', icon: 'alignLeft', iconOnly: true },
@@ -1275,16 +1120,13 @@ const galNavItems = [
           ]"
         />
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-          Segmented single or multi-select toggle group across 4 visual variants.
+          Segmented single or multi-select toggle group with a sliding highlight.
         </AyuText>
       </AyuCard>
 
       <!-- 32. Toolbar -->
       <AyuCard v-if="isVisible('toolbar')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Toolbar</AyuText>
-          <AyuBadge tone="neutral" mono>roving focus</AyuBadge>
-        </header>
+        <GalleryCardHead title="Toolbar" />
         <AyuToolbar>
           <AyuToggleGroup
             v-model="galFormat"
@@ -1306,50 +1148,28 @@ const galNavItems = [
 
       <!-- 35. Data List -->
       <AyuCard v-if="isVisible('datalist')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Data List</AyuText>
-          <AyuBadge tone="neutral" mono>{{ galDataListOrientation }} · size {{ galDataListSize }}</AyuBadge>
-        </header>
-        <div class="gal-sub-control">
-          <AyuToggleGroup
-            :model-value="galDataListOrientation"
-            :options="dataListOrientationOptions"
-            size="sm"
-            aria-label="Data list orientation"
-            @update:model-value="galDataListOrientation = $event as DataListOrientation"
-          />
-          <AyuToggleGroup
-            :model-value="galDataListSize"
-            :options="dataListSizeOptions"
-            size="sm"
-            aria-label="Data list size"
-            @update:model-value="galDataListSize = $event as DataListSize"
-          />
-        </div>
+        <GalleryCardHead v-model="galDataList" title="Data List" :variations="dataListVariations" />
         <AyuDataList
           :items="galDataListItems"
-          :orientation="galDataListOrientation"
-          :size="galDataListSize"
+          :orientation="galDataList.orientation"
+          :size="galDataList.size"
         />
       </AyuCard>
 
       <!-- 36. Kbd & Code -->
       <AyuCard v-if="isVisible('kbd')" variant="elevated" class="gal-card">
-        <header class="gal-card-head">
-          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Kbd &amp; Code</AyuText>
-          <AyuBadge tone="neutral" mono>shortcuts</AyuBadge>
-        </header>
+        <GalleryCardHead v-model="galKbd" title="Kbd &amp; Code" :variations="kbdVariations" />
         <div class="stack-sm">
           <div class="wrap-sm">
-            <AyuKbd>⌘</AyuKbd>
-            <AyuKbd>Shift</AyuKbd>
-            <AyuKbd>P</AyuKbd>
+            <AyuKbd :size="galKbd.size">⌘</AyuKbd>
+            <AyuKbd :size="galKbd.size">Shift</AyuKbd>
+            <AyuKbd :size="galKbd.size">P</AyuKbd>
             <AyuSeparator orientation="vertical" />
-            <AyuKbd>⌘</AyuKbd>
-            <AyuKbd>K</AyuKbd>
+            <AyuKbd :size="galKbd.size">⌘</AyuKbd>
+            <AyuKbd :size="galKbd.size">K</AyuKbd>
           </div>
           <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-            Run <AyuCode>pnpm tauri:dev</AyuCode> to launch the desktop shell.
+            Run <AyuCode :size="galKbd.size">pnpm tauri:dev</AyuCode> to launch the desktop shell.
           </AyuText>
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
@@ -1361,11 +1181,13 @@ const galNavItems = [
     <!-- Gallery Dialog -->
     <AyuDialog
       v-model="galModalOpen"
+      :variant="galOverlay.dialog"
       title="Ayu Radix Dialog"
       description="Accessible modal overlay built with pure semantic tokens."
     >
       <AyuText as="p" variant="body-md" class="no-m">
-        Press Escape or click outside to dismiss. Focus automatically returns to the Open Dialog button.
+        {{ galOverlay.dialog === 'alert' ? 'Alerts need an explicit choice, so only the button dismisses them.' : 'Press Escape or click outside to dismiss.' }}
+        Focus automatically returns to the Open Dialog button.
       </AyuText>
       <template #footer="{ close }">
         <AyuButton variant="primary" @click="close">Done</AyuButton>
@@ -1407,7 +1229,7 @@ const galNavItems = [
 
 .gal-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   align-items: stretch;
 }
@@ -1431,11 +1253,9 @@ const galNavItems = [
   justify-content: space-between;
 }
 
-.gal-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
+/* Keep an open popover or menu above a neighboring card that is hovered (z-index 15 in AyuCard) */
+.gal-card:has([aria-haspopup][aria-expanded='true']) {
+  z-index: 16;
 }
 
 .no-m { margin: 0; }
@@ -1479,34 +1299,15 @@ const galNavItems = [
   align-items: center;
 }
 
-.gal-sub-control {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.gal-sub-control--scroll {
-  max-width: 100%;
-  overflow-x: auto;
-  flex-wrap: nowrap;
-  padding-bottom: var(--space-0-5);
-}
-
-.gal-spinner-sizes {
+.gal-spinner-stage {
   display: flex;
   align-items: center;
-  gap: var(--space-5);
-  padding: var(--space-3);
+  justify-content: center;
+  /* Fixed to the largest spinner so changing size never moves the card */
+  min-height: var(--space-8);
   border-radius: var(--radius-panel);
   background-color: var(--surface-panel-bg);
   border: var(--border-width-thin) solid var(--border-subtle);
-}
-
-.gal-spinner-sample {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
   color: var(--text-strong);
 }
 
@@ -1542,12 +1343,6 @@ const galNavItems = [
   flex-direction: column;
   gap: var(--space-2);
   padding-left: var(--space-5);
-}
-
-.gal-two-col {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
 }
 
 .gal-avatar-group-row {
