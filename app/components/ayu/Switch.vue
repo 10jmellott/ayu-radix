@@ -72,14 +72,14 @@ function toggle() {
   width: calc(44px * var(--ayu-scaling));
   height: calc(24px * var(--ayu-scaling));
   padding: calc(3px * var(--ayu-scaling));
-  border: var(--border-width-thin) solid var(--border-control);
+  border: none;
   border-radius: var(--radius-full);
-  background-color: var(--bg-hover);
+  background-color: var(--accent-primary-soft);
+  background-color: color-mix(in srgb, var(--accent-primary) 12%, transparent);
   cursor: pointer;
   flex-shrink: 0;
   transition:
     background-color 180ms var(--ease-out-expo),
-    border-color 180ms var(--ease-out-expo),
     box-shadow var(--duration-hover) var(--ease-out-expo);
 }
 
@@ -92,8 +92,6 @@ function toggle() {
 }
 
 .ayu-switch--checked {
-  /* The fill already paints under the border; a second color on the same curve leaves a fringe */
-  border-color: transparent;
   background-color: var(--accent-primary);
 }
 
@@ -107,7 +105,7 @@ function toggle() {
 }
 
 .ayu-switch--checked .ayu-switch__thumb {
-  /* Travel = track width − 2×padding − 2×border − thumb (44 − 6 − 2 − 18 = 18px at 100%) */
-  transform: translateX(calc(20px * var(--ayu-scaling) - 2 * var(--border-width-thin)));
+  /* Travel = track width − 2×padding − thumb (44 − 6 − 18 = 20px at 100%) */
+  transform: translateX(calc(20px * var(--ayu-scaling)));
 }
 </style>
