@@ -86,6 +86,7 @@ describe('Ayu Overlays, Navigation & Data Primitives', () => {
     const indicator = wrapper.find('.ayu-tablist__indicator')
     expect(indicator.exists()).toBe(true)
     expect(indicator.attributes('aria-hidden')).toBe('true')
+    expect(wrapper.find('.ayu-tablist-track > [role="tablist"]').exists()).toBe(true)
 
     const tabs = wrapper.findAll('[role="tab"]')
     expect(tabs).toHaveLength(3)

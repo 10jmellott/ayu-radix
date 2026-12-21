@@ -201,44 +201,46 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="ayu-tabs">
-    <div
-      ref="tablistRef"
-      role="tablist"
-      :aria-label="ariaLabel"
-      class="ayu-tablist"
-      :class="{
-        'ayu-tablist--compact': compact,
-        'ayu-tablist--fade-start': canScrollStart,
-        'ayu-tablist--fade-end': canScrollEnd,
-      }"
-      @scroll.passive="updateScrollEdges"
-    >
-      <button
-        v-for="(tab, idx) in tabs"
-        :id="`${uid}-tab-${tab.id}`"
-        :key="tab.id"
-        :ref="(el) => setTabRef(el, idx)"
-        type="button"
-        role="tab"
-        :aria-selected="tab.id === modelValue ? 'true' : 'false'"
-        :aria-controls="`${uid}-panel-${tab.id}`"
-        :tabindex="tab.id === modelValue ? 0 : -1"
-        class="ayu-tab"
-        :class="{ 'ayu-tab--compact': compact }"
-        @click="selectTab(tab.id)"
-        @keydown="onKeydown(idx, $event)"
+    <div class="ayu-tablist-track">
+      <div
+        ref="tablistRef"
+        role="tablist"
+        :aria-label="ariaLabel"
+        class="ayu-tablist"
+        :class="{
+          'ayu-tablist--compact': compact,
+          'ayu-tablist--fade-start': canScrollStart,
+          'ayu-tablist--fade-end': canScrollEnd,
+        }"
+        @scroll.passive="updateScrollEdges"
       >
-        <AyuIcon v-if="tab.icon" :name="tab.icon" size="md" />
-        <span>{{ tab.label }}</span>
-        <span v-if="tab.badge !== undefined" class="ayu-tab__badge ayu-text-code-sm tabular-nums">
-          {{ tab.badge }}
-        </span>
-      </button>
-      <span
-        class="ayu-tablist__indicator"
-        aria-hidden="true"
-        :style="indicatorStyle"
-      />
+        <button
+          v-for="(tab, idx) in tabs"
+          :id="`${uid}-tab-${tab.id}`"
+          :key="tab.id"
+          :ref="(el) => setTabRef(el, idx)"
+          type="button"
+          role="tab"
+          :aria-selected="tab.id === modelValue ? 'true' : 'false'"
+          :aria-controls="`${uid}-panel-${tab.id}`"
+          :tabindex="tab.id === modelValue ? 0 : -1"
+          class="ayu-tab"
+          :class="{ 'ayu-tab--compact': compact }"
+          @click="selectTab(tab.id)"
+          @keydown="onKeydown(idx, $event)"
+        >
+          <AyuIcon v-if="tab.icon" :name="tab.icon" size="md" />
+          <span>{{ tab.label }}</span>
+          <span v-if="tab.badge !== undefined" class="ayu-tab__badge ayu-text-code-sm tabular-nums">
+            {{ tab.badge }}
+          </span>
+        </button>
+        <span
+          class="ayu-tablist__indicator"
+          aria-hidden="true"
+          :style="indicatorStyle"
+        />
+      </div>
     </div>
 
     <div
@@ -266,9 +268,19 @@ onBeforeUnmount(() => {
 }
 
 /*
+ * Full-width underline that the selected tab's indicator slides along. It lives
+ * outside the scrolling tablist, which would otherwise clip the overlap and fade
+ * the line with its edge mask.
+ */
+.ayu-tablist-track {
+  min-width: 0;
+  border-bottom: var(--border-width-strong) solid var(--border-control);
+}
+
+/*
  * Single-row, horizontally scrolling tablist (Radix Themes behavior).
- * The baseline is an inset shadow rather than border-bottom so the indicator
- * can sit at bottom: 0 without being clipped by the scroll container.
+ * The bottom padding reserves the indicator's row and the matching negative
+ * margin pulls that row onto the track, so both lines share the same pixels.
  */
 .ayu-tablist {
   --tablist-fade: var(--space-6);
@@ -283,7 +295,8 @@ onBeforeUnmount(() => {
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  box-shadow: inset 0 calc(-1 * var(--border-width-thin)) 0 0 var(--border-subtle);
+  padding-bottom: var(--border-width-strong);
+  margin-bottom: calc(-1 * var(--border-width-strong));
 }
 
 .ayu-tablist::-webkit-scrollbar {
@@ -337,7 +350,7 @@ onBeforeUnmount(() => {
   border: none;
   border-radius: var(--radius-tab, var(--radius-3)) var(--radius-tab, var(--radius-3)) 0 0;
   background-color: transparent;
-  color: var(--text-primary);
+  color: var(--text-tab-inactive);
   font-family: var(--font-label);
   font-size: var(--text-label-lg);
   font-weight: var(--font-weight-semibold);
