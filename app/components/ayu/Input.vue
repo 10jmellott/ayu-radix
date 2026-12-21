@@ -38,7 +38,7 @@ const props = withDefaults(
     error: undefined,
     disabled: false,
     mono: false,
-    variant: 'soft',
+    variant: 'surface',
     size: 'md',
     inputmode: undefined,
     id: undefined,

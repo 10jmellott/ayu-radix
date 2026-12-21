@@ -290,7 +290,7 @@ describe('Ayu New & Enhanced Primitives', () => {
   })
 
   describe('AyuInput variants and sizes', () => {
-    it('defaults to soft and applies soft and surface variants alongside sm and lg sizes', async () => {
+    it('applies soft and surface variants alongside sm and lg sizes', async () => {
       const wrapper = mount(AyuInput, {
         props: {
           modelValue: '',
@@ -451,7 +451,7 @@ describe('Ayu New & Enhanced Primitives', () => {
   })
 
   describe('Soft default variant', () => {
-    it('renders Button, IconButton, Badge, and Input as soft when no variant is passed', () => {
+    it('renders Button, IconButton, and Badge as soft, and Input as surface, when no variant is passed', () => {
       expect(mount(AyuButton, { slots: { default: 'Save' } }).classes()).toContain('ayu-btn--soft')
       expect(
         mount(AyuIconButton, { props: { ariaLabel: 'Refresh' }, slots: { default: 'R' } }).classes()
@@ -459,7 +459,7 @@ describe('Ayu New & Enhanced Primitives', () => {
       expect(mount(AyuBadge, { slots: { default: 'New' } }).classes()).toContain('ayu-badge--soft')
       expect(
         mount(AyuInput, { props: { modelValue: '' } }).find('input').classes()
-      ).toContain('ayu-input--soft')
+      ).toContain('ayu-input--surface')
     })
   })
 })
