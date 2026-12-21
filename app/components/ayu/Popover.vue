@@ -49,7 +49,7 @@ onBeforeUnmount(() => {
   <div ref="rootRef" class="ayu-popover">
     <button
       type="button"
-      class="ayu-popover__trigger"
+      class="ayu-popover__trigger ayu-trigger"
       aria-haspopup="dialog"
       :aria-expanded="open ? 'true' : 'false'"
       :aria-controls="`ayu-pop-${uid}`"
@@ -63,14 +63,14 @@ onBeforeUnmount(() => {
       v-if="open"
       :id="`ayu-pop-${uid}`"
       role="dialog"
-      class="ayu-popover__panel ayu-anim-popover"
+      class="ayu-popover__panel ayu-overlay ayu-anim-popover"
       :class="`ayu-popover__panel--${align}`"
     >
       <div v-if="title" class="ayu-popover__header">
         <span class="ayu-text-label-lg ayu-strong">{{ title }}</span>
         <button
           type="button"
-          class="ayu-popover__close"
+          class="ayu-popover__close ayu-ghost-btn"
           aria-label="Close popover"
           @click="close"
         >
@@ -88,36 +88,9 @@ onBeforeUnmount(() => {
   display: inline-flex;
 }
 
-.ayu-popover__trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--control-height-md);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-control);
-  border: var(--border-width-thin) solid var(--border-default);
-  background-color: var(--surface-panel-bg);
-  color: var(--text-primary);
-  cursor: pointer;
-  transition: background-color var(--duration-hover) var(--ease-out-expo), border-color var(--duration-hover) var(--ease-out-expo), color var(--duration-hover) var(--ease-out-expo);
-}
-
-.ayu-popover__trigger:hover {
-  background-color: var(--bg-hover);
-  border-color: var(--border-hover);
-  color: var(--text-strong);
-}
-
 .ayu-popover__panel {
-  position: absolute;
   top: calc(100% + var(--space-2));
-  z-index: var(--z-popover);
   min-width: 240px;
-  padding: var(--space-3);
-  border-radius: var(--radius-panel);
-  background-color: var(--bg-overlay);
-  border: var(--border-width-thin) solid var(--border-control);
-  box-shadow: var(--shadow-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -131,20 +104,5 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-}
-
-.ayu-popover__close {
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  border-radius: var(--radius-control);
-  padding: var(--space-1);
-  display: inline-flex;
-  cursor: pointer;
-}
-
-.ayu-popover__close:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-strong);
 }
 </style>

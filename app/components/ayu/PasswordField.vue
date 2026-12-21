@@ -41,7 +41,7 @@ const visible = ref(false)
     <template #trailing>
       <button
         type="button"
-        class="ayu-pw-toggle"
+        class="ayu-pw-toggle ayu-ghost-btn"
         :disabled="disabled"
         :aria-pressed="visible ? 'true' : 'false'"
         :aria-label="visible ? 'Hide password' : 'Show password'"
@@ -57,22 +57,5 @@ const visible = ref(false)
 .ayu-pw-toggle {
   position: absolute;
   right: var(--space-1);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-1);
-  border: none;
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition:
-    background-color var(--duration-hover) var(--ease-out-expo),
-    color var(--duration-hover) var(--ease-out-expo);
-}
-
-.ayu-pw-toggle:hover:not(:disabled) {
-  background-color: var(--bg-hover);
-  color: var(--text-strong);
 }
 </style>

@@ -64,7 +64,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
 
 <template>
   <div ref="rootRef" class="ayu-menubar-wrap">
-    <div role="menubar" aria-label="Application menu" class="ayu-menubar">
+    <div role="menubar" aria-label="Application menu" class="ayu-menubar ayu-bar">
       <div v-for="(menu, idx) in menus" :key="menu.id" class="ayu-menubar__slot">
         <button
           :ref="(el) => { if (el) triggerRefs[idx] = el as HTMLButtonElement }"
@@ -73,7 +73,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
           aria-haspopup="menu"
           :aria-expanded="activeMenuId === menu.id ? 'true' : 'false'"
           :aria-pressed="activeMenuId === menu.id ? 'true' : 'false'"
-          class="ayu-menubar__trigger"
+          class="ayu-menubar__trigger ayu-bar__trigger"
           @click="toggleMenu(menu.id)"
           @mouseenter="onHoverMenu(menu.id)"
           @keydown="onTriggerKeydown(idx, $event)"
@@ -84,14 +84,14 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
         <div
           v-if="activeMenuId === menu.id"
           role="menu"
-          class="ayu-menubar__dropdown ayu-anim-popover"
+          class="ayu-menubar__dropdown ayu-overlay ayu-overlay--menu ayu-anim-popover"
         >
           <button
             v-for="item in menu.items"
             :key="item.id"
             type="button"
             role="menuitem"
-            class="ayu-menubar__item"
+            class="ayu-menubar__item ayu-menu-item"
             @click="choose(menu.id, item.id)"
           >
             <span>{{ item.label }}</span>
@@ -108,77 +108,17 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
   display: inline-flex;
 }
 
-.ayu-menubar {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-1);
-  border-radius: var(--radius-control);
-  background-color: var(--surface-panel-bg);
-  border: var(--border-width-thin) solid var(--border-default);
-}
-
 .ayu-menubar__slot {
   position: relative;
 }
 
-.ayu-menubar__trigger {
-  padding: var(--space-1) var(--space-3);
-  border: none;
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--text-primary);
-  font-family: var(--font-label);
-  font-size: var(--text-label-md);
-  font-weight: var(--font-weight-medium);
-  cursor: pointer;
-  transition: background-color var(--duration-hover) var(--ease-out-expo), color var(--duration-hover) var(--ease-out-expo);
-}
-
-.ayu-menubar__trigger:hover:not([aria-expanded='true']) {
-  background-color: var(--bg-hover);
-  color: var(--text-strong);
-}
-
-.ayu-menubar__trigger[aria-expanded='true'] {
-  background-color: var(--accent-primary);
-  color: var(--text-on-primary);
-}
-
 .ayu-menubar__dropdown {
-  position: absolute;
   left: 0;
   top: calc(100% + var(--space-1));
-  z-index: var(--z-dropdown);
   min-width: 184px;
-  padding: var(--space-1);
-  border-radius: var(--radius-panel);
-  background-color: var(--bg-overlay);
-  border: var(--border-width-thin) solid var(--border-control);
-  box-shadow: var(--shadow-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-0-5);
 }
 
 .ayu-menubar__item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-2);
-  border: none;
-  border-radius: var(--radius-menu-item, var(--radius-2));
-  background: transparent;
-  color: var(--text-primary);
-  font-size: var(--text-body-sm);
-  cursor: pointer;
-  text-align: left;
-  transition: background-color var(--duration-state-change) var(--ease-out-expo), color var(--duration-state-change) var(--ease-out-expo);
-}
-
-.ayu-menubar__item:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-strong);
+  padding-inline: var(--space-2);
 }
 </style>

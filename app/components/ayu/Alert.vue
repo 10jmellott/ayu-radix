@@ -34,7 +34,7 @@ const emit = defineEmits<{
     <button
       v-if="dismissible"
       type="button"
-      class="ayu-alert__dismiss"
+      class="ayu-alert__dismiss ayu-ghost-btn"
       aria-label="Dismiss alert"
       @click="emit('dismiss')"
     >
@@ -77,19 +77,6 @@ const emit = defineEmits<{
 }
 
 .ayu-alert__dismiss {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-1);
-  border: none;
-  border-radius: var(--radius-control);
-  background: transparent;
   color: var(--text-strong);
-  cursor: pointer;
-  transition: background-color var(--duration-hover) var(--ease-out-expo);
-}
-
-.ayu-alert__dismiss:hover {
-  background-color: var(--bg-hover);
 }
 </style>

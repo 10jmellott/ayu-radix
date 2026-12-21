@@ -59,7 +59,7 @@ onBeforeUnmount(clearTimer)
     <div
       v-if="open"
       role="dialog"
-      class="ayu-hovercard__panel ayu-anim-popover"
+      class="ayu-hovercard__panel ayu-overlay ayu-anim-popover"
       @mouseenter="scheduleOpen"
       @mouseleave="scheduleClose"
     >
@@ -76,15 +76,9 @@ onBeforeUnmount(clearTimer)
 }
 
 .ayu-hovercard__panel {
-  position: absolute;
   left: 0;
   top: calc(100% + var(--space-2));
   z-index: var(--z-modal);
   width: 272px;
-  padding: var(--space-3);
-  border-radius: var(--radius-panel);
-  background-color: var(--bg-overlay);
-  border: var(--border-width-thin) solid var(--border-control);
-  box-shadow: var(--shadow-4);
 }
 </style>

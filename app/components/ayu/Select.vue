@@ -148,7 +148,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
         v-if="open"
         :id="listboxId"
         role="listbox"
-        class="ayu-select-listbox ayu-anim-popover"
+        class="ayu-select-listbox ayu-overlay ayu-overlay--menu ayu-anim-popover"
       >
         <li
           v-for="(opt, idx) in options"
@@ -156,7 +156,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
           role="option"
           :aria-selected="opt.value === modelValue ? 'true' : 'false'"
           :aria-disabled="opt.disabled ? 'true' : undefined"
-          class="ayu-select-option"
+          class="ayu-select-option ayu-menu-item"
           :class="{
             'ayu-select-option--selected': opt.value === modelValue,
             'ayu-select-option--active': idx === activeIndex,
@@ -227,40 +227,17 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
 }
 
 .ayu-select-listbox {
-  position: absolute;
   left: 0;
   right: 0;
   top: calc(100% + var(--space-1));
-  z-index: var(--z-dropdown);
-  list-style: none;
-  margin: 0;
-  padding: var(--space-1);
-  border-radius: var(--radius-panel);
-  background-color: var(--bg-overlay);
-  border: var(--border-width-thin) solid var(--border-control);
-  box-shadow: var(--shadow-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-0-5);
 }
 
 .ayu-select-option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-menu-item, var(--radius-2));
-  color: var(--text-primary);
   font-size: var(--text-body-md);
-  cursor: pointer;
-  transition:
-    background-color var(--duration-state-change) var(--ease-out-expo),
-    color var(--duration-state-change) var(--ease-out-expo);
 }
 
-.ayu-select-option--active:not(.ayu-select-option--disabled),
-.ayu-select-option:hover:not(.ayu-select-option--disabled) {
+.ayu-select-option--active:not(.ayu-select-option--disabled) {
   background-color: var(--bg-hover);
   color: var(--text-strong);
 }

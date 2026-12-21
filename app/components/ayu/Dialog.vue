@@ -100,7 +100,7 @@ onBeforeUnmount(() => {
           <button
             v-if="variant !== 'alert'"
             type="button"
-            class="ayu-dialog-close"
+            class="ayu-dialog-close ayu-ghost-btn"
             aria-label="Close dialog"
             @click="close"
           >
@@ -180,22 +180,6 @@ onBeforeUnmount(() => {
 .ayu-dialog-title,
 .ayu-dialog-desc {
   margin: 0;
-}
-
-.ayu-dialog-close {
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  border-radius: var(--radius-control);
-  padding: var(--space-1);
-  display: inline-flex;
-  cursor: pointer;
-  transition: background-color var(--duration-hover) var(--ease-out-expo), color var(--duration-hover) var(--ease-out-expo);
-}
-
-.ayu-dialog-close:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-strong);
 }
 
 .ayu-dialog-body {

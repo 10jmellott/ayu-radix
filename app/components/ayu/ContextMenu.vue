@@ -75,7 +75,7 @@ onBeforeUnmount(() => {
     <div
       v-if="open"
       role="menu"
-      class="ayu-context-menu ayu-anim-popover"
+      class="ayu-context-menu ayu-overlay ayu-overlay--menu ayu-anim-popover"
       :style="{ left: `${pos.x}px`, top: `${pos.y}px` }"
     >
       <button
@@ -83,7 +83,7 @@ onBeforeUnmount(() => {
         :key="item.id"
         type="button"
         role="menuitem"
-        class="ayu-context-item"
+        class="ayu-context-item ayu-menu-item"
         :class="{ 'ayu-context-item--danger': item.danger }"
         @click="choose(item.id)"
       >
@@ -117,37 +117,11 @@ onBeforeUnmount(() => {
 }
 
 .ayu-context-menu {
-  position: absolute;
-  z-index: var(--z-dropdown);
   min-width: 176px;
-  padding: var(--space-1);
-  border-radius: var(--radius-panel);
-  background-color: var(--bg-overlay);
-  border: var(--border-width-thin) solid var(--border-control);
-  box-shadow: var(--shadow-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-0-5);
 }
 
 .ayu-context-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-2);
-  border: none;
-  border-radius: var(--radius-menu-item, var(--radius-2));
-  background: transparent;
-  color: var(--text-primary);
-  font-size: var(--text-body-sm);
-  cursor: pointer;
-  transition: background-color var(--duration-state-change) var(--ease-out-expo), color var(--duration-state-change) var(--ease-out-expo);
-}
-
-.ayu-context-item:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-strong);
+  padding-inline: var(--space-2);
 }
 
 .ayu-context-item--danger {
