@@ -230,14 +230,16 @@ describe('Ayu component geometry contracts', () => {
     const track = px(/\.ayu-switch\s*\{[^}]*width:\s*calc\((\d+)px/)
     const pad = px(/\.ayu-switch\s*\{[^}]*padding:\s*calc\((\d+)px/)
     const thumb = px(/\.ayu-switch__thumb\s*\{[^}]*width:\s*calc\((\d+)px/)
-    const border = 1 // --border-width-thin
-    const travel = style.match(/translateX\(calc\((\d+)px \* var\(--ayu-scaling\) - 2 \* var\(--border-width-thin\)\)\)/)
+    const travel = style.match(/translateX\(calc\((\d+)px \* var\(--ayu-scaling\)\)\)/)
     expect(travel, 'checked thumb transform').toBeTruthy()
-    expect(Number(travel![1]) - 2 * border).toBe(track - 2 * pad - 2 * border - thumb)
+    expect(Number(travel![1])).toBe(track - 2 * pad - thumb)
   })
 
-  it('drops the Switch outline when checked so it does not fringe the accent fill', () => {
+  it('keeps the Switch track borderless with a soft accent fill when off', () => {
     const style = css('app/components/ayu/Switch.vue').split('<style')[1] ?? ''
-    expect(style).toMatch(/\.ayu-switch--checked\s*\{[^}]*border-color:\s*transparent/)
+    const track = style.match(/\.ayu-switch\s*\{([^}]*)\}/)?.[1] ?? ''
+    expect(track).toMatch(/border:\s*none/)
+    expect(track).toContain('color-mix(in srgb, var(--accent-primary) 12%, transparent)')
+    expect(style).not.toMatch(/border-color|--border-/)
   })
 })
