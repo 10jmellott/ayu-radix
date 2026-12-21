@@ -100,7 +100,7 @@ cpSync(
 )
 
 // 3. Copy ONLY design-system composables (exclude app-specific Tauri/asset helpers)
-const dsComposables = ['useAyuTheme.ts', 'useToast.ts', 'useDismiss.ts']
+const dsComposables = ['useAyuTheme.ts', 'useToast.ts', 'useDismiss.ts', 'useIndicator.ts', 'rovingFocus.ts']
 for (const file of dsComposables) {
   const src = readFileSync(join(ROOT, 'app', 'composables', file), 'utf8')
   writeFileSync(
@@ -135,6 +135,8 @@ export * from './design-system/tokens'
 export { useAyuTheme } from './composables/useAyuTheme'
 export { useToast } from './composables/useToast'
 export { useDismiss } from './composables/useDismiss'
+export { useIndicator } from './composables/useIndicator'
+export { rovingFocus } from './composables/rovingFocus'
 export type { ToastItem, ToastVariant } from './composables/useToast'
 
 ${componentExports.join('\n')}
@@ -242,6 +244,8 @@ const pkgJson = {
     './composables/useAyuTheme': './composables/useAyuTheme.ts',
     './composables/useToast': './composables/useToast.ts',
     './composables/useDismiss': './composables/useDismiss.ts',
+    './composables/useIndicator': './composables/useIndicator.ts',
+    './composables/rovingFocus': './composables/rovingFocus.ts',
     './components/*': './components/*',
   },
   files: [
@@ -292,6 +296,20 @@ const forbiddenDirs = ['playground', 'src-tauri', 'tests', 'pages']
 for (const dir of forbiddenDirs) {
   if (existsSync(join(OUT_DIR, dir))) {
     throw new Error(`Design system package must not contain ${dir}`)
+  }
+}
+
+// Every relative import inside the staged package must resolve (catches composables or
+// components that were added to app/ but not staged above).
+for (const dir of ['components', 'composables']) {
+  for (const file of readdirSync(join(OUT_DIR, dir))) {
+    const src = readFileSync(join(OUT_DIR, dir, file), 'utf8')
+    for (const [, spec] of src.matchAll(/from ['"](\.{1,2}\/[^'"]+)['"]/g)) {
+      const target = resolve(OUT_DIR, dir, spec)
+      if (![target, `${target}.ts`].some((candidate) => existsSync(candidate))) {
+        throw new Error(`Design system package import "${spec}" in ${dir}/${file} does not resolve`)
+      }
+    }
   }
 }
 

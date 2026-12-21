@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { rovingFocus } from '~/composables/rovingFocus'
 
 withDefaults(
   defineProps<{
@@ -10,27 +10,13 @@ withDefaults(
   }
 )
 
-const toolbarRef = ref<HTMLElement | null>(null)
-
 function onKeydown(event: KeyboardEvent) {
-  if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
-  const root = toolbarRef.value
-  if (!root) return
-  const focusables = Array.from(
-    root.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]')
-  )
-  const idx = focusables.indexOf(document.activeElement as HTMLElement)
-  if (idx === -1) return
-  event.preventDefault()
-  const dir = event.key === 'ArrowRight' ? 1 : -1
-  const next = (idx + dir + focusables.length) % focusables.length
-  focusables[next]?.focus()
+  rovingFocus(event, event.currentTarget as HTMLElement, 'button:not(:disabled), a[href]', 'x')
 }
 </script>
 
 <template>
   <div
-    ref="toolbarRef"
     role="toolbar"
     :aria-label="ariaLabel"
     class="ayu-toolbar"

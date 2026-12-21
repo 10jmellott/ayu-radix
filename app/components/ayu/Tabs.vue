@@ -1,15 +1,8 @@
 <script setup lang="ts">
-import {
-  computed,
-  nextTick,
-  onBeforeUnmount,
-  onMounted,
-  ref,
-  useId,
-  watch,
-  type ComponentPublicInstance,
-} from 'vue'
+import { ref, useId, watch } from 'vue'
 import AyuIcon from './Icon.vue'
+import { rovingFocus } from '~/composables/rovingFocus'
+import { useIndicator } from '~/composables/useIndicator'
 
 export interface TabItem {
   id: string
@@ -40,113 +33,30 @@ const emit = defineEmits<{
 }>()
 
 const uid = useId()
-const tablistRef = ref<HTMLElement | null>(null)
-const tabRefs = ref<(HTMLButtonElement | null)[]>([])
-
-const indicatorLeft = ref(0)
-const indicatorWidth = ref(0)
-const indicatorVisible = ref(false)
-
-let resizeObserver: ResizeObserver | null = null
-let isMounted = false
-
-const indicatorStyle = computed(() => ({
-  transform: `translateX(${indicatorLeft.value}px)`,
-  width: `${indicatorWidth.value}px`,
-  opacity: indicatorVisible.value ? '1' : '0',
-}))
-
-function setTabRef(el: Element | ComponentPublicInstance | null, idx: number) {
-  tabRefs.value[idx] = el ? (el as HTMLButtonElement) : null
-}
-
-function updateIndicator() {
-  const activeIdx = props.tabs.findIndex((tab) => tab.id === props.modelValue)
-  const activeEl = activeIdx >= 0 ? tabRefs.value[activeIdx] : null
-
-  if (!activeEl || activeEl.offsetWidth === 0) {
-    indicatorVisible.value = false
-    return
-  }
-
-  indicatorLeft.value = activeEl.offsetLeft
-  indicatorWidth.value = activeEl.offsetWidth
-  indicatorVisible.value = true
-}
+const { root: tablistRef, style: indicatorStyle } = useIndicator('[aria-selected="true"]', [
+  () => props.modelValue,
+  () => props.tabs,
+  () => props.compact,
+])
 
 function selectTab(id: string) {
   emit('update:modelValue', id)
 }
 
-function onKeydown(index: number, event: KeyboardEvent) {
-  const total = props.tabs.length
-  let nextIdx = -1
-  if (event.key === 'ArrowRight') nextIdx = (index + 1) % total
-  else if (event.key === 'ArrowLeft') nextIdx = (index - 1 + total) % total
-  else if (event.key === 'Home') nextIdx = 0
-  else if (event.key === 'End') nextIdx = total - 1
-
-  if (nextIdx >= 0) {
-    event.preventDefault()
-    const target = props.tabs[nextIdx]
-    if (target) {
-      selectTab(target.id)
-      tabRefs.value[nextIdx]?.focus()
-    }
-  }
+function onKeydown(event: KeyboardEvent) {
+  const next = rovingFocus(event, tablistRef.value, '[role="tab"]', 'x', true)
+  const target = props.tabs[next]
+  if (target) selectTab(target.id)
 }
 
 watch(
   () => props.modelValue,
   (nextId) => {
     if (nextId && !visitedTabs.value.has(nextId)) {
-      const next = new Set(visitedTabs.value)
-      next.add(nextId)
-      visitedTabs.value = next
+      visitedTabs.value = new Set(visitedTabs.value).add(nextId)
     }
-    void nextTick(updateIndicator)
   }
 )
-
-watch(
-  () => props.tabs,
-  (nextTabs) => {
-    tabRefs.value.length = nextTabs.length
-    void nextTick(updateIndicator)
-  },
-  { deep: true }
-)
-
-watch(
-  () => props.compact,
-  () => {
-    void nextTick(updateIndicator)
-  }
-)
-
-onMounted(() => {
-  isMounted = true
-  void nextTick(updateIndicator)
-
-  if (typeof ResizeObserver !== 'undefined' && tablistRef.value) {
-    resizeObserver = new ResizeObserver(() => {
-      updateIndicator()
-    })
-    resizeObserver.observe(tablistRef.value)
-  }
-
-  if (typeof document !== 'undefined' && 'fonts' in document && document.fonts?.ready) {
-    void document.fonts.ready.then(() => {
-      if (isMounted) updateIndicator()
-    })
-  }
-})
-
-onBeforeUnmount(() => {
-  isMounted = false
-  resizeObserver?.disconnect()
-  resizeObserver = null
-})
 </script>
 
 <template>
@@ -159,10 +69,9 @@ onBeforeUnmount(() => {
       :class="{ 'ayu-tablist--compact': compact }"
     >
       <button
-        v-for="(tab, idx) in tabs"
+        v-for="tab in tabs"
         :id="`${uid}-tab-${tab.id}`"
         :key="tab.id"
-        :ref="(el) => setTabRef(el, idx)"
         type="button"
         role="tab"
         :aria-selected="tab.id === modelValue ? 'true' : 'false'"
@@ -171,7 +80,7 @@ onBeforeUnmount(() => {
         class="ayu-tab"
         :class="{ 'ayu-tab--compact': compact }"
         @click="selectTab(tab.id)"
-        @keydown="onKeydown(idx, $event)"
+        @keydown="onKeydown"
       >
         <AyuIcon v-if="tab.icon" :name="tab.icon" size="md" />
         <span>{{ tab.label }}</span>

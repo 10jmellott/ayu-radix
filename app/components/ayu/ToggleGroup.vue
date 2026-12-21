@@ -1,14 +1,7 @@
 <script setup lang="ts">
-import {
-  computed,
-  nextTick,
-  onBeforeUnmount,
-  onMounted,
-  ref,
-  watch,
-  type ComponentPublicInstance,
-} from 'vue'
 import AyuIcon from './Icon.vue'
+import { rovingFocus } from '~/composables/rovingFocus'
+import { useIndicator } from '~/composables/useIndicator'
 
 export interface ToggleOption {
   value: string
@@ -40,54 +33,20 @@ const emit = defineEmits<{
   'update:modelValue': [value: string | string[]]
 }>()
 
-const groupRef = ref<HTMLElement | null>(null)
-const btnRefs = ref<(HTMLButtonElement | null)[]>([])
-
-const indicatorLeft = ref(0)
-const indicatorTop = ref(0)
-const indicatorWidth = ref(0)
-const indicatorHeight = ref(0)
-const indicatorReady = ref(false)
-
-let resizeObserver: ResizeObserver | null = null
-let isMounted = false
-
-const indicatorStyle = computed(() => ({
-  transform: `translate(${indicatorLeft.value}px, ${indicatorTop.value}px)`,
-  width: `${indicatorWidth.value}px`,
-  height: `${indicatorHeight.value}px`,
-  opacity: indicatorReady.value ? '1' : '0',
-}))
-
-function setBtnRef(el: Element | ComponentPublicInstance | null, idx: number) {
-  btnRefs.value[idx] = el ? (el as HTMLButtonElement) : null
-}
+const {
+  root: groupRef,
+  style: indicatorStyle,
+  visible: indicatorReady,
+} = useIndicator(
+  '[aria-pressed="true"]',
+  [() => props.modelValue, () => props.options, () => props.type, () => props.size, () => props.variant],
+  true
+)
 
 function isPressed(val: string): boolean {
   return Array.isArray(props.modelValue)
     ? props.modelValue.includes(val)
     : props.modelValue === val
-}
-
-function updateIndicator() {
-  if (props.type !== 'single') {
-    indicatorReady.value = false
-    return
-  }
-
-  const activeIdx = props.options.findIndex((opt) => isPressed(opt.value))
-  const activeEl = activeIdx >= 0 ? btnRefs.value[activeIdx] : null
-
-  if (!activeEl || activeEl.offsetWidth === 0) {
-    indicatorReady.value = false
-    return
-  }
-
-  indicatorLeft.value = activeEl.offsetLeft
-  indicatorTop.value = activeEl.offsetTop
-  indicatorWidth.value = activeEl.offsetWidth
-  indicatorHeight.value = activeEl.offsetHeight
-  indicatorReady.value = true
 }
 
 function toggle(val: string) {
@@ -102,65 +61,9 @@ function toggle(val: string) {
   }
 }
 
-function onKeydown(index: number, event: KeyboardEvent) {
-  if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-    event.preventDefault()
-    const nextIdx = (index + 1) % props.options.length
-    btnRefs.value[nextIdx]?.focus()
-  } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-    event.preventDefault()
-    const prevIdx = (index - 1 + props.options.length) % props.options.length
-    btnRefs.value[prevIdx]?.focus()
-  }
+function onKeydown(event: KeyboardEvent) {
+  rovingFocus(event, groupRef.value, 'button')
 }
-
-watch(
-  () => props.modelValue,
-  () => {
-    void nextTick(updateIndicator)
-  },
-  { deep: true }
-)
-
-watch(
-  () => props.options,
-  (nextOptions) => {
-    btnRefs.value.length = nextOptions.length
-    void nextTick(updateIndicator)
-  },
-  { deep: true }
-)
-
-watch(
-  () => [props.type, props.size, props.variant],
-  () => {
-    void nextTick(updateIndicator)
-  }
-)
-
-onMounted(() => {
-  isMounted = true
-  void nextTick(updateIndicator)
-
-  if (typeof ResizeObserver !== 'undefined' && groupRef.value) {
-    resizeObserver = new ResizeObserver(() => {
-      updateIndicator()
-    })
-    resizeObserver.observe(groupRef.value)
-  }
-
-  if (typeof document !== 'undefined' && 'fonts' in document && document.fonts?.ready) {
-    void document.fonts.ready.then(() => {
-      if (isMounted) updateIndicator()
-    })
-  }
-})
-
-onBeforeUnmount(() => {
-  isMounted = false
-  resizeObserver?.disconnect()
-  resizeObserver = null
-})
 </script>
 
 <template>
@@ -182,16 +85,15 @@ onBeforeUnmount(() => {
       aria-hidden="true"
     />
     <button
-      v-for="(opt, idx) in options"
+      v-for="opt in options"
       :key="opt.value"
-      :ref="(el) => setBtnRef(el, idx)"
       type="button"
       :aria-pressed="isPressed(opt.value) ? 'true' : 'false'"
       :aria-label="opt.iconOnly ? opt.label : undefined"
       class="ayu-toggle-btn"
       :class="`ayu-toggle-btn--${size}`"
       @click="toggle(opt.value)"
-      @keydown="onKeydown(idx, $event)"
+      @keydown="onKeydown"
     >
       <AyuIcon v-if="opt.icon" :name="opt.icon" size="sm" />
       <span v-if="!opt.iconOnly">{{ opt.label }}</span>

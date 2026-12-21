@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { rovingFocus } from '~/composables/rovingFocus'
 
 export interface RadioOption {
   value: string
@@ -29,32 +29,15 @@ const emit = defineEmits<{
   'update:modelValue': [value: string]
 }>()
 
-const itemRefs = ref<HTMLButtonElement[]>([])
 
 function selectOption(opt: RadioOption) {
   if (opt.disabled) return
   emit('update:modelValue', opt.value)
 }
 
-function onKeydown(index: number, event: KeyboardEvent) {
-  const keysNext = ['ArrowDown', 'ArrowRight']
-  const keysPrev = ['ArrowUp', 'ArrowLeft']
-  if (!keysNext.includes(event.key) && !keysPrev.includes(event.key)) return
-  event.preventDefault()
-
-  const dir = keysNext.includes(event.key) ? 1 : -1
-  const total = props.options.length
-  let nextIdx = (index + dir + total) % total
-  let guard = 0
-  while (props.options[nextIdx]?.disabled && guard < total) {
-    nextIdx = (nextIdx + dir + total) % total
-    guard++
-  }
-  const opt = props.options[nextIdx]
-  if (opt && !opt.disabled) {
-    emit('update:modelValue', opt.value)
-    itemRefs.value[nextIdx]?.focus()
-  }
+function onKeydown(event: KeyboardEvent) {
+  const opt = props.options[rovingFocus(event, '[role="radiogroup"]', '[role="radio"]')]
+  if (opt) selectOption(opt)
 }
 </script>
 
@@ -65,14 +48,13 @@ function onKeydown(index: number, event: KeyboardEvent) {
     </legend>
     <div class="ayu-radio-list" :class="`ayu-radio-list--${orientation}`">
       <div
-        v-for="(opt, idx) in options"
+        v-for="opt in options"
         :key="opt.value"
         class="ayu-radio-item"
         :class="{ 'ayu-radio-item--disabled': opt.disabled }"
         @click="selectOption(opt)"
       >
         <button
-          :ref="(el) => { if (el) itemRefs[idx] = el as HTMLButtonElement }"
           type="button"
           role="radio"
           :disabled="opt.disabled"
@@ -84,7 +66,7 @@ function onKeydown(index: number, event: KeyboardEvent) {
             `ayu-control--${variant}`,
             { 'ayu-control--checked': opt.value === modelValue },
           ]"
-          @keydown="onKeydown(idx, $event)"
+          @keydown="onKeydown"
         >
           <span
             class="ayu-radio-dot"

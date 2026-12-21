@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { rovingFocus } from '~/composables/rovingFocus'
 import { useDismiss } from '~/composables/useDismiss'
 import AyuKbd from './Kbd.vue'
 
@@ -19,7 +20,6 @@ const emit = defineEmits<{
 
 const activeMenuId = ref<string | null>(null)
 const rootRef = useDismiss(() => (activeMenuId.value = null), false)
-const triggerRefs = ref<HTMLButtonElement[]>([])
 
 function toggleMenu(id: string) {
   activeMenuId.value = activeMenuId.value === id ? null : id
@@ -36,31 +36,18 @@ function choose(menuId: string, itemId: string) {
   activeMenuId.value = null
 }
 
-function onTriggerKeydown(idx: number, event: KeyboardEvent) {
-  const total = props.menus.length
-  if (event.key === 'ArrowRight') {
-    event.preventDefault()
-    const next = (idx + 1) % total
-    triggerRefs.value[next]?.focus()
-    if (activeMenuId.value) activeMenuId.value = props.menus[next]?.id ?? null
-  } else if (event.key === 'ArrowLeft') {
-    event.preventDefault()
-    const prev = (idx - 1 + total) % total
-    triggerRefs.value[prev]?.focus()
-    if (activeMenuId.value) activeMenuId.value = props.menus[prev]?.id ?? null
-  } else if (event.key === 'Escape') {
-    activeMenuId.value = null
-  }
+function onTriggerKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') activeMenuId.value = null
+  const next = rovingFocus(event, rootRef.value, '.ayu-menubar__trigger', 'x')
+  if (next >= 0 && activeMenuId.value) activeMenuId.value = props.menus[next]?.id ?? null
 }
-
 </script>
 
 <template>
   <div ref="rootRef" class="ayu-menubar-wrap">
     <div role="menubar" aria-label="Application menu" class="ayu-menubar ayu-bar">
-      <div v-for="(menu, idx) in menus" :key="menu.id" class="ayu-menubar__slot">
+      <div v-for="menu in menus" :key="menu.id" class="ayu-menubar__slot">
         <button
-          :ref="(el) => { if (el) triggerRefs[idx] = el as HTMLButtonElement }"
           type="button"
           role="menuitem"
           aria-haspopup="menu"
@@ -69,7 +56,7 @@ function onTriggerKeydown(idx: number, event: KeyboardEvent) {
           class="ayu-menubar__trigger ayu-bar__trigger"
           @click="toggleMenu(menu.id)"
           @mouseenter="onHoverMenu(menu.id)"
-          @keydown="onTriggerKeydown(idx, $event)"
+          @keydown="onTriggerKeydown"
         >
           {{ menu.label }}
         </button>

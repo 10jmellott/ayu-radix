@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue'
 import AyuIcon from './Icon.vue'
+import { rovingFocus } from '~/composables/rovingFocus'
 
 export interface AccordionItem {
   id: string
@@ -22,7 +23,6 @@ const props = withDefaults(
 
 const uid = useId()
 const openIds = ref<string[]>([...props.defaultOpen])
-const triggerRefs = ref<HTMLButtonElement[]>([])
 
 function isOpen(id: string) {
   return openIds.value.includes(id)
@@ -38,31 +38,23 @@ function toggle(id: string) {
   }
 }
 
-function onKeydown(index: number, event: KeyboardEvent) {
-  const total = props.items.length
-  if (event.key === 'ArrowDown') {
-    event.preventDefault()
-    triggerRefs.value[(index + 1) % total]?.focus()
-  } else if (event.key === 'ArrowUp') {
-    event.preventDefault()
-    triggerRefs.value[(index - 1 + total) % total]?.focus()
-  }
+function onKeydown(event: KeyboardEvent) {
+  rovingFocus(event, '.ayu-accordion', ':scope > * > h3 > button', 'y')
 }
 </script>
 
 <template>
   <div class="ayu-accordion">
-    <div v-for="(item, idx) in items" :key="item.id" class="ayu-accordion__item">
+    <div v-for="item in items" :key="item.id" class="ayu-accordion__item">
       <h3 class="ayu-accordion__heading">
         <button
           :id="`${uid}-trigger-${item.id}`"
-          :ref="(el) => { if (el) triggerRefs[idx] = el as HTMLButtonElement }"
           type="button"
           class="ayu-accordion__trigger"
           :aria-expanded="isOpen(item.id) ? 'true' : 'false'"
           :aria-controls="`${uid}-panel-${item.id}`"
           @click="toggle(item.id)"
-          @keydown="onKeydown(idx, $event)"
+          @keydown="onKeydown"
         >
           <span class="ayu-text-label-md ayu-strong">{{ item.title }}</span>
           <AyuIcon
