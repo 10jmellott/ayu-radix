@@ -113,9 +113,12 @@ function revealActiveTab(behavior: ScrollBehavior = 'smooth') {
   }
 }
 
+// Re-measure after any layout change (resize, tabs/labels changing, fonts loading)
+// and keep the selection in view, since earlier tabs may have shifted it.
 function refreshLayout() {
   updateIndicator()
   updateScrollEdges()
+  revealActiveTab('auto')
 }
 
 function selectTab(id: string) {
@@ -173,15 +176,11 @@ watch(
 
 onMounted(() => {
   isMounted = true
-  void nextTick(() => {
-    refreshLayout()
-    revealActiveTab('auto')
-  })
+  void nextTick(refreshLayout)
 
   if (typeof ResizeObserver !== 'undefined' && tablistRef.value) {
     resizeObserver = new ResizeObserver(() => {
       refreshLayout()
-      revealActiveTab('auto')
     })
     resizeObserver.observe(tablistRef.value)
   }
