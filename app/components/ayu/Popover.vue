@@ -18,10 +18,15 @@ withDefaults(
 
 const open = ref(false)
 const rootRef = ref<HTMLElement | null>(null)
+const triggerRef = ref<HTMLButtonElement | null>(null)
 const uid = useId()
 
 function close() {
+  if (!open.value) return
+  // The panel unmounts on close, so hand focus back rather than dropping it on <body>
+  const hadFocus = rootRef.value?.contains(document.activeElement)
   open.value = false
+  if (hadFocus) triggerRef.value?.focus()
 }
 
 function onDocumentClick(event: MouseEvent) {
@@ -31,7 +36,7 @@ function onDocumentClick(event: MouseEvent) {
 }
 
 function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') open.value = false
+  if (event.key === 'Escape') close()
 }
 
 onMounted(() => {
@@ -48,6 +53,7 @@ onBeforeUnmount(() => {
 <template>
   <div ref="rootRef" class="ayu-popover">
     <button
+      ref="triggerRef"
       type="button"
       class="ayu-popover__trigger"
       aria-haspopup="dialog"
