@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T19:14:28.658Z",
+  "generatedAt": "2026-12-21T20:40:10.467Z",
   "hasProductionBuild": true,
   "optimizations": [
     {
@@ -22,14 +22,14 @@
   "summary": {
     "totalAssets": 48,
     "totalRawBytes": 606884,
-    "totalGzipBytes": 214388,
-    "totalBrotliBytes": 192422,
+    "totalGzipBytes": 214398,
+    "totalBrotliBytes": 192410,
     "initialRawBytes": 545978,
-    "initialGzipBytes": 169778,
-    "initialJsGzipBytes": 144504,
+    "initialGzipBytes": 169786,
+    "initialJsGzipBytes": 144512,
     "lazyJsGzipBytes": 2866,
     "jsRawBytes": 424340,
-    "jsGzipBytes": 147370,
+    "jsGzipBytes": 147378,
     "cssRawBytes": 132958,
     "cssGzipBytes": 26910,
     "entryCssGzipBytes": 25274,
@@ -37,8 +37,8 @@
     "imageRawBytes": 41136,
     "imageGzipBytes": 37137,
     "totalSourceFiles": 82,
-    "totalSourceLines": 17112,
-    "totalSourceBytes": 516194
+    "totalSourceLines": 17106,
+    "totalSourceBytes": 515996
   },
   "categories": [
     {
@@ -74,18 +74,18 @@
     {
       "category": "tooling-tests",
       "files": 15,
-      "lines": 2899,
-      "bytes": 116015
+      "lines": 2893,
+      "bytes": 115817
     }
   ],
   "assets": [
     {
-      "path": "_nuxt/RTCV8U8l.js",
+      "path": "_nuxt/DfEib9Qm.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 220980,
-      "gzipBytes": 80994,
-      "brotliBytes": 71748
+      "gzipBytes": 81002,
+      "brotliBytes": 71729
     },
     {
       "path": "images/ayu-landscape.jpg",
@@ -96,12 +96,12 @@
       "brotliBytes": 36347
     },
     {
-      "path": "_nuxt/CdTUeeMh.js",
+      "path": "_nuxt/DQFLsDna.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 60849,
-      "gzipBytes": 14517,
-      "brotliBytes": 12560
+      "gzipBytes": 14516,
+      "brotliBytes": 12553
     },
     {
       "path": "_nuxt/Vv6tZ6xe.js",
@@ -112,20 +112,20 @@
       "brotliBytes": 6856
     },
     {
-      "path": "_nuxt/DZuUQkul.js",
+      "path": "_nuxt/CkTXk45g.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 23168,
       "gzipBytes": 7034,
-      "brotliBytes": 6169
+      "brotliBytes": 6168
     },
     {
-      "path": "_nuxt/CBuob_tS.js",
+      "path": "_nuxt/DbjYHVzp.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 16646,
-      "gzipBytes": 5863,
-      "brotliBytes": 5232
+      "gzipBytes": 5864,
+      "brotliBytes": 5231
     },
     {
       "path": "_nuxt/entry.TZ9GHL15.css",
@@ -136,20 +136,20 @@
       "brotliBytes": 4919
     },
     {
-      "path": "_nuxt/DPIz58i4.js",
+      "path": "_nuxt/BykuQPMi.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 12441,
-      "gzipBytes": 4029,
-      "brotliBytes": 3466
+      "gzipBytes": 4028,
+      "brotliBytes": 3479
     },
     {
-      "path": "_nuxt/EHX9Mk3a.js",
+      "path": "_nuxt/BWCKp3SZ.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 12100,
-      "gzipBytes": 3634,
-      "brotliBytes": 3196
+      "gzipBytes": 3632,
+      "brotliBytes": 3195
     },
     {
       "path": "_nuxt/ComponentGalleryPanel.egGk-v_6.css",
@@ -192,12 +192,12 @@
       "brotliBytes": 2370
     },
     {
-      "path": "_nuxt/C_0y4vgK.js",
+      "path": "_nuxt/C4V94tx4.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 6666,
       "gzipBytes": 2459,
-      "brotliBytes": 2135
+      "brotliBytes": 2137
     },
     {
       "path": "_nuxt/BAQVauu0.js",
@@ -248,11 +248,11 @@
       "brotliBytes": 1247
     },
     {
-      "path": "_nuxt/B6em2EoN.js",
+      "path": "_nuxt/Oc5KLTwV.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 4013,
-      "gzipBytes": 1314,
+      "gzipBytes": 1316,
       "brotliBytes": 1194
     },
     {
@@ -260,8 +260,8 @@
       "kind": "html",
       "initial": true,
       "rawBytes": 4678,
-      "gzipBytes": 1275,
-      "brotliBytes": 1048
+      "gzipBytes": 1277,
+      "brotliBytes": 1051
     },
     {
       "path": "_nuxt/CSOWbk9R.js",
@@ -272,12 +272,12 @@
       "brotliBytes": 989
     },
     {
-      "path": "_nuxt/BitDONar.js",
+      "path": "_nuxt/D1wpJJuh.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 2253,
-      "gzipBytes": 1112,
-      "brotliBytes": 995
+      "gzipBytes": 1113,
+      "brotliBytes": 996
     },
     {
       "path": "_nuxt/Table.hYYhZeMo.css",
@@ -333,7 +333,7 @@
       "initial": false,
       "rawBytes": 1886,
       "gzipBytes": 848,
-      "brotliBytes": 657
+      "brotliBytes": 656
     },
     {
       "path": "404.html",
@@ -341,7 +341,7 @@
       "initial": false,
       "rawBytes": 1886,
       "gzipBytes": 848,
-      "brotliBytes": 657
+      "brotliBytes": 656
     },
     {
       "path": "_nuxt/RadioGroup.CXGXOhhZ.css",
@@ -987,7 +987,7 @@
     {
       "path": "README.md",
       "category": "tooling-tests",
-      "bytes": 6427,
+      "bytes": 6380,
       "lines": 108,
       "description": "Human onboarding guide, feature overview, quick-start commands & template usage"
     },
@@ -1001,8 +1001,8 @@
     {
       "path": ".github/workflows/ci.yml",
       "category": "tooling-tests",
-      "bytes": 4040,
-      "lines": 134,
+      "bytes": 3889,
+      "lines": 128,
       "description": "GitHub Actions merge gates (unit tests, typecheck, web build & Tauri Rust check)"
     },
     {
