@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T23:18:03.914Z",
+  "generatedAt": "2026-12-21T23:22:52.295Z",
   "hasProductionBuild": true,
   "optimizations": [
     {
@@ -17,15 +17,15 @@
   ],
   "summary": {
     "totalAssets": 25,
-    "totalRawBytes": 525927,
-    "totalGzipBytes": 182120,
-    "totalBrotliBytes": 164030,
-    "initialRawBytes": 467985,
-    "initialGzipBytes": 137969,
-    "initialJsGzipBytes": 117690,
+    "totalRawBytes": 525962,
+    "totalGzipBytes": 182142,
+    "totalBrotliBytes": 164146,
+    "initialRawBytes": 468020,
+    "initialGzipBytes": 137989,
+    "initialJsGzipBytes": 117710,
     "lazyJsGzipBytes": 2865,
-    "jsRawBytes": 356826,
-    "jsGzipBytes": 120555,
+    "jsRawBytes": 356861,
+    "jsGzipBytes": 120575,
     "cssRawBytes": 122476,
     "cssGzipBytes": 21915,
     "entryCssGzipBytes": 20279,
@@ -34,7 +34,7 @@
     "imageGzipBytes": 37137,
     "totalSourceFiles": 77,
     "totalSourceLines": 15423,
-    "totalSourceBytes": 480407
+    "totalSourceBytes": 480442
   },
   "categories": [
     {
@@ -53,7 +53,7 @@
       "category": "playground",
       "files": 7,
       "lines": 3882,
-      "bytes": 135471
+      "bytes": 135506
     },
     {
       "category": "primitives",
@@ -70,12 +70,12 @@
   ],
   "assets": [
     {
-      "path": "_nuxt/D3VTqne1.js",
+      "path": "_nuxt/g576yGv-.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 207228,
       "gzipBytes": 75728,
-      "brotliBytes": 67246
+      "brotliBytes": 67319
     },
     {
       "path": "images/ayu-landscape.jpg",
@@ -86,28 +86,28 @@
       "brotliBytes": 36347
     },
     {
-      "path": "_nuxt/CYiMAEMC.js",
+      "path": "_nuxt/B-kfkyJR.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 42511,
-      "gzipBytes": 11101,
-      "brotliBytes": 9528
+      "gzipBytes": 11100,
+      "brotliBytes": 9538
     },
     {
-      "path": "_nuxt/EyS2gr42.js",
+      "path": "_nuxt/DgIpuzj1.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 35358,
       "gzipBytes": 9542,
-      "brotliBytes": 8584
+      "brotliBytes": 8589
     },
     {
-      "path": "_nuxt/B00nJqku.js",
+      "path": "_nuxt/7NNh5xiZ.js",
       "kind": "entry-js",
       "initial": true,
-      "rawBytes": 24663,
-      "gzipBytes": 8104,
-      "brotliBytes": 7192
+      "rawBytes": 24698,
+      "gzipBytes": 8126,
+      "brotliBytes": 7211
     },
     {
       "path": "_nuxt/entry.Dqk2sO-6.css",
@@ -126,20 +126,20 @@
       "brotliBytes": 4985
     },
     {
-      "path": "_nuxt/CIWq4o-N.js",
+      "path": "_nuxt/DCXDXGCF.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 15719,
-      "gzipBytes": 5517,
+      "gzipBytes": 5519,
       "brotliBytes": 4916
     },
     {
-      "path": "_nuxt/CkS-dp0Y.js",
+      "path": "_nuxt/CYhkjhUT.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 11151,
-      "gzipBytes": 3345,
-      "brotliBytes": 2927
+      "gzipBytes": 3342,
+      "brotliBytes": 2928
     },
     {
       "path": "_nuxt/pages.YB_StVAj.css",
@@ -174,12 +174,12 @@
       "brotliBytes": 1422
     },
     {
-      "path": "_nuxt/BrlA-8ux.js",
+      "path": "_nuxt/Bp-mT4Uw.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 4903,
       "gzipBytes": 1469,
-      "brotliBytes": 1284
+      "brotliBytes": 1286
     },
     {
       "path": "_nuxt/ComponentGalleryPanel.Uj4d4hTv.css",
@@ -202,8 +202,8 @@
       "kind": "html",
       "initial": true,
       "rawBytes": 2677,
-      "gzipBytes": 999,
-      "brotliBytes": 791
+      "gzipBytes": 1001,
+      "brotliBytes": 788
     },
     {
       "path": "_nuxt/error-404.Cehzg1hk.css",
@@ -214,12 +214,12 @@
       "brotliBytes": 767
     },
     {
-      "path": "_nuxt/PlaygroundPanel.DDFaG-4K.css",
+      "path": "_nuxt/PlaygroundPanel.BN9xpTe9.css",
       "kind": "entry-css",
       "initial": true,
       "rawBytes": 2787,
       "gzipBytes": 812,
-      "brotliBytes": 667
+      "brotliBytes": 668
     },
     {
       "path": "_nuxt/PaletteScalePanel.D_EHm4Ak.css",
@@ -235,7 +235,7 @@
       "initial": false,
       "rawBytes": 1406,
       "gzipBytes": 757,
-      "brotliBytes": 569
+      "brotliBytes": 573
     },
     {
       "path": "404.html",
@@ -243,7 +243,7 @@
       "initial": false,
       "rawBytes": 1406,
       "gzipBytes": 757,
-      "brotliBytes": 569
+      "brotliBytes": 573
     },
     {
       "path": "_nuxt/error-500.BXblOSRX.css",
@@ -351,7 +351,7 @@
     {
       "path": "app/components/playground/PlaygroundPanel.vue",
       "category": "playground",
-      "bytes": 39818,
+      "bytes": 39853,
       "lines": 1112,
       "description": "Interactive release console that uses every Ayu Radix primitive"
     },
