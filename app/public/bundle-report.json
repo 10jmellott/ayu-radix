@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T22:36:39.413Z",
+  "generatedAt": "2026-12-21T22:48:39.026Z",
   "hasProductionBuild": true,
   "optimizations": [
     {
@@ -18,14 +18,14 @@
   "summary": {
     "totalAssets": 25,
     "totalRawBytes": 524935,
-    "totalGzipBytes": 181968,
-    "totalBrotliBytes": 164035,
+    "totalGzipBytes": 181990,
+    "totalBrotliBytes": 163947,
     "initialRawBytes": 466966,
-    "initialGzipBytes": 137809,
-    "initialJsGzipBytes": 117525,
+    "initialGzipBytes": 137824,
+    "initialJsGzipBytes": 117540,
     "lazyJsGzipBytes": 2865,
     "jsRawBytes": 355959,
-    "jsGzipBytes": 120390,
+    "jsGzipBytes": 120405,
     "cssRawBytes": 122324,
     "cssGzipBytes": 21920,
     "entryCssGzipBytes": 20284,
@@ -33,8 +33,8 @@
     "imageRawBytes": 41136,
     "imageGzipBytes": 37137,
     "totalSourceFiles": 77,
-    "totalSourceLines": 15313,
-    "totalSourceBytes": 478510
+    "totalSourceLines": 15385,
+    "totalSourceBytes": 478796
   },
   "categories": [
     {
@@ -64,18 +64,18 @@
     {
       "category": "tooling-tests",
       "files": 17,
-      "lines": 2949,
-      "bytes": 117248
+      "lines": 3021,
+      "bytes": 117534
     }
   ],
   "assets": [
     {
-      "path": "_nuxt/e3Om6lv6.js",
+      "path": "_nuxt/CjHa16yM.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 207246,
-      "gzipBytes": 75730,
-      "brotliBytes": 67343
+      "gzipBytes": 75733,
+      "brotliBytes": 67236
     },
     {
       "path": "images/ayu-landscape.jpg",
@@ -86,28 +86,28 @@
       "brotliBytes": 36347
     },
     {
-      "path": "_nuxt/DgiDyOi1.js",
+      "path": "_nuxt/DuNarMku.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 42508,
-      "gzipBytes": 11096,
-      "brotliBytes": 9518
+      "gzipBytes": 11098,
+      "brotliBytes": 9526
     },
     {
-      "path": "_nuxt/ClEkb0Ba.js",
+      "path": "_nuxt/aF8z4oDx.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 35358,
-      "gzipBytes": 9540,
+      "gzipBytes": 9542,
       "brotliBytes": 8582
     },
     {
-      "path": "_nuxt/CQ06lbBA.js",
+      "path": "_nuxt/DA8z9H6k.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 24663,
-      "gzipBytes": 8102,
-      "brotliBytes": 7191
+      "gzipBytes": 8106,
+      "brotliBytes": 7194
     },
     {
       "path": "_nuxt/entry.Dqk2sO-6.css",
@@ -126,20 +126,20 @@
       "brotliBytes": 5001
     },
     {
-      "path": "_nuxt/D1tuaRya.js",
+      "path": "_nuxt/DIUuCVKu.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 15728,
-      "gzipBytes": 5523,
-      "brotliBytes": 4921
+      "gzipBytes": 5524,
+      "brotliBytes": 4920
     },
     {
-      "path": "_nuxt/CAUVVlSh.js",
+      "path": "_nuxt/Bep4XmRQ.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 11151,
-      "gzipBytes": 3344,
-      "brotliBytes": 2926
+      "gzipBytes": 3345,
+      "brotliBytes": 2925
     },
     {
       "path": "_nuxt/pages.BywxB_Qn.css",
@@ -174,12 +174,12 @@
       "brotliBytes": 1422
     },
     {
-      "path": "_nuxt/cULszTsV.js",
+      "path": "_nuxt/CMWMDGBM.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 4015,
-      "gzipBytes": 1308,
-      "brotliBytes": 1173
+      "gzipBytes": 1310,
+      "brotliBytes": 1177
     },
     {
       "path": "_nuxt/ComponentGalleryPanel.DILoD88V.css",
@@ -202,7 +202,7 @@
       "kind": "html",
       "initial": true,
       "rawBytes": 2686,
-      "gzipBytes": 1001,
+      "gzipBytes": 1004,
       "brotliBytes": 789
     },
     {
@@ -234,16 +234,16 @@
       "kind": "html",
       "initial": false,
       "rawBytes": 1415,
-      "gzipBytes": 760,
-      "brotliBytes": 573
+      "gzipBytes": 762,
+      "brotliBytes": 576
     },
     {
       "path": "404.html",
       "kind": "html",
       "initial": false,
       "rawBytes": 1415,
-      "gzipBytes": 760,
-      "brotliBytes": 573
+      "gzipBytes": 762,
+      "brotliBytes": 576
     },
     {
       "path": "_nuxt/error-500.BXblOSRX.css",
@@ -708,7 +708,7 @@
     {
       "path": "scripts/generate-bundle-report.mjs",
       "category": "tooling-tests",
-      "bytes": 14651,
+      "bytes": 14658,
       "lines": 414,
       "description": "Zero-dependency Node script generating bundle & file telemetry"
     },
@@ -743,9 +743,9 @@
     {
       "path": "README.md",
       "category": "tooling-tests",
-      "bytes": 5434,
-      "lines": 97,
-      "description": "Human onboarding guide, feature overview, quick-start commands & template usage"
+      "bytes": 5713,
+      "lines": 169,
+      "description": "Human onboarding guide, feature overview, package install steps & development commands"
     },
     {
       "path": "REVIEW.md",
