@@ -46,6 +46,8 @@ const tabRefs = ref<(HTMLButtonElement | null)[]>([])
 const indicatorLeft = ref(0)
 const indicatorWidth = ref(0)
 const indicatorVisible = ref(false)
+const canScrollStart = ref(false)
+const canScrollEnd = ref(false)
 
 let resizeObserver: ResizeObserver | null = null
 let isMounted = false
@@ -72,6 +74,40 @@ function updateIndicator() {
   indicatorLeft.value = activeEl.offsetLeft
   indicatorWidth.value = activeEl.offsetWidth
   indicatorVisible.value = true
+}
+
+function updateScrollEdges() {
+  const list = tablistRef.value
+  if (!list) return
+  const maxScroll = list.scrollWidth - list.clientWidth
+  canScrollStart.value = list.scrollLeft > 1
+  canScrollEnd.value = list.scrollLeft < maxScroll - 1
+}
+
+// Keep the active tab fully visible inside the horizontally scrolling tablist.
+// Adjusts scrollLeft directly (not scrollIntoView) so the page never jumps vertically.
+function revealActiveTab(behavior: ScrollBehavior = 'smooth') {
+  const list = tablistRef.value
+  const activeIdx = props.tabs.findIndex((tab) => tab.id === props.modelValue)
+  const activeEl = activeIdx >= 0 ? tabRefs.value[activeIdx] : null
+  if (!list || !activeEl || list.scrollWidth <= list.clientWidth) return
+
+  const pad = 24
+  const start = activeEl.offsetLeft
+  const end = start + activeEl.offsetWidth
+  let target = list.scrollLeft
+  if (start - pad < list.scrollLeft) target = start - pad
+  else if (end + pad > list.scrollLeft + list.clientWidth) target = end + pad - list.clientWidth
+
+  if (target !== list.scrollLeft) {
+    if (typeof list.scrollTo === 'function') list.scrollTo({ left: target, behavior })
+    else list.scrollLeft = target
+  }
+}
+
+function refreshLayout() {
+  updateIndicator()
+  updateScrollEdges()
 }
 
 function selectTab(id: string) {
@@ -104,7 +140,10 @@ watch(
       next.add(nextId)
       visitedTabs.value = next
     }
-    void nextTick(updateIndicator)
+    void nextTick(() => {
+      updateIndicator()
+      revealActiveTab()
+    })
   }
 )
 
@@ -112,7 +151,7 @@ watch(
   () => props.tabs,
   (nextTabs) => {
     tabRefs.value.length = nextTabs.length
-    void nextTick(updateIndicator)
+    void nextTick(refreshLayout)
   },
   { deep: true }
 )
@@ -120,24 +159,27 @@ watch(
 watch(
   () => props.compact,
   () => {
-    void nextTick(updateIndicator)
+    void nextTick(refreshLayout)
   }
 )
 
 onMounted(() => {
   isMounted = true
-  void nextTick(updateIndicator)
+  void nextTick(() => {
+    refreshLayout()
+    revealActiveTab('auto')
+  })
 
   if (typeof ResizeObserver !== 'undefined' && tablistRef.value) {
     resizeObserver = new ResizeObserver(() => {
-      updateIndicator()
+      refreshLayout()
     })
     resizeObserver.observe(tablistRef.value)
   }
 
   if (typeof document !== 'undefined' && 'fonts' in document && document.fonts?.ready) {
     void document.fonts.ready.then(() => {
-      if (isMounted) updateIndicator()
+      if (isMounted) refreshLayout()
     })
   }
 })
@@ -156,7 +198,12 @@ onBeforeUnmount(() => {
       role="tablist"
       :aria-label="ariaLabel"
       class="ayu-tablist"
-      :class="{ 'ayu-tablist--compact': compact }"
+      :class="{
+        'ayu-tablist--compact': compact,
+        'ayu-tablist--fade-start': canScrollStart,
+        'ayu-tablist--fade-end': canScrollEnd,
+      }"
+      @scroll.passive="updateScrollEdges"
     >
       <button
         v-for="(tab, idx) in tabs"
@@ -207,15 +254,50 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: var(--space-5);
   width: 100%;
+  min-width: 0;
 }
 
+/*
+ * Single-row, horizontally scrolling tablist (Radix Themes behavior).
+ * The baseline is an inset shadow rather than border-bottom so the indicator
+ * can sit at bottom: 0 without being clipped by the scroll container.
+ */
 .ayu-tablist {
+  --tablist-fade: var(--space-6);
   position: relative;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: var(--space-2);
-  border-bottom: var(--border-width-thin) solid var(--border-subtle);
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: inset 0 calc(-1 * var(--border-width-thin)) 0 0 var(--border-subtle);
+}
+
+.ayu-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.ayu-tablist--fade-start {
+  mask-image: linear-gradient(to right, transparent, black var(--tablist-fade));
+}
+
+.ayu-tablist--fade-end {
+  mask-image: linear-gradient(to left, transparent, black var(--tablist-fade));
+}
+
+.ayu-tablist--fade-start.ayu-tablist--fade-end {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--tablist-fade),
+    black calc(100% - var(--tablist-fade)),
+    transparent
+  );
 }
 
 .ayu-tablist--compact {
@@ -224,7 +306,7 @@ onBeforeUnmount(() => {
 
 .ayu-tablist__indicator {
   position: absolute;
-  bottom: -1px;
+  bottom: 0;
   left: 0;
   height: var(--border-width-strong);
   background-color: var(--accent-primary);
@@ -239,8 +321,10 @@ onBeforeUnmount(() => {
 .ayu-tab {
   position: relative;
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: var(--space-2);
+  white-space: nowrap;
   padding: var(--space-2) var(--space-4);
   border: none;
   border-radius: var(--radius-tab, var(--radius-3)) var(--radius-tab, var(--radius-3)) 0 0;
@@ -258,6 +342,11 @@ onBeforeUnmount(() => {
 .ayu-tab--compact {
   padding: var(--space-1) var(--space-3);
   font-size: var(--text-label-md);
+}
+
+/* Inset ring: the default outer focus ring would be clipped by the scroll container. */
+.ayu-tab:focus-visible {
+  box-shadow: inset 0 0 0 var(--border-width-strong) var(--focus-ring);
 }
 
 .ayu-tab:hover:not([aria-selected='true']) {
