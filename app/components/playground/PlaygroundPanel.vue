@@ -2,7 +2,6 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { AYU_APPEARANCES, AYU_PANEL_BACKGROUNDS, type AyuAppearance, type AyuPanelBackground } from '~/design-system/tokens'
 import { useAyuTheme } from '~/composables/useAyuTheme'
-import { useTauriRuntime } from '~/composables/useTauriRuntime'
 import { useToast, type ToastVariant } from '~/composables/useToast'
 import type { AyuAvatarTone } from '~/components/ayu/Avatar.vue'
 import type { AyuBadgeTone } from '~/components/ayu/Badge.vue'
@@ -36,7 +35,6 @@ interface ActivityEntry {
 }
 
 const { appearance, panelBackground } = useAyuTheme()
-const { runtimeInfo } = useTauriRuntime()
 const { push } = useToast()
 const landscapeUrl = useAssetUrl('images/ayu-landscape.jpg')
 
@@ -926,10 +924,6 @@ onBeforeUnmount(() => {
           <AyuText variant="body-md">{{ item.label }}</AyuText>
           <AyuKbd size="md">{{ item.key }}</AyuKbd>
         </div>
-        <AyuSeparator />
-        <AyuText variant="body-sm" tone="muted">
-          Running as {{ runtimeInfo.runtime }} on {{ runtimeInfo.platform }}, v{{ runtimeInfo.appVersion }}
-        </AyuText>
       </div>
     </AyuDialog>
   </section>

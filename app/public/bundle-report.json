@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T22:24:55.687Z",
+  "generatedAt": "2026-12-21T22:26:13.203Z",
   "hasProductionBuild": true,
   "optimizations": [
     {
@@ -13,51 +13,47 @@
     {
       "title": "Zero Radix NPM Runtime",
       "detail": "All 38 primitives are native Vue SFCs powered by CSS custom properties — zero @radix-ui/* or UI runtime bloat."
-    },
-    {
-      "title": "Lean Tauri v2 Release Profile",
-      "detail": "Cargo release enables LTO, symbol stripping, single codegen-unit, panic=abort, and opt-level=\"s\"."
     }
   ],
   "summary": {
-    "totalAssets": 36,
-    "totalRawBytes": 605403,
-    "totalGzipBytes": 211056,
-    "totalBrotliBytes": 189861,
-    "initialRawBytes": 545532,
-    "initialGzipBytes": 166605,
-    "initialJsGzipBytes": 143881,
+    "totalAssets": 35,
+    "totalRawBytes": 602545,
+    "totalGzipBytes": 210032,
+    "totalBrotliBytes": 188973,
+    "initialRawBytes": 542995,
+    "initialGzipBytes": 165620,
+    "initialJsGzipBytes": 142950,
     "lazyJsGzipBytes": 2865,
-    "jsRawBytes": 425330,
-    "jsGzipBytes": 146746,
-    "cssRawBytes": 131522,
-    "cssGzipBytes": 24360,
-    "entryCssGzipBytes": 22724,
+    "jsRawBytes": 422857,
+    "jsGzipBytes": 145815,
+    "cssRawBytes": 131458,
+    "cssGzipBytes": 24306,
+    "entryCssGzipBytes": 22670,
     "lazyCssGzipBytes": 1636,
     "imageRawBytes": 41136,
     "imageGzipBytes": 37137,
-    "totalSourceFiles": 83,
-    "totalSourceLines": 17413,
-    "totalSourceBytes": 535314
+    "totalSourceFiles": 77,
+    "totalSourceLines": 17060,
+    "totalSourceBytes": 523436
   },
   "categories": [
     {
       "category": "composables",
-      "files": 4,
-      "lines": 284,
-      "bytes": 6851
+      "files": 3,
+      "lines": 211,
+      "bytes": 5016
     },
     {
       "category": "design-system",
       "files": 6,
       "lines": 1281,
-      "bytes": 43482
+      "bytes": 43465
     },
     {
       "category": "playground",
       "files": 9,
-      "lines": 5721,
-      "bytes": 183810
+      "lines": 5672,
+      "bytes": 181913
     },
     {
       "category": "primitives",
@@ -66,26 +62,20 @@
       "bytes": 177056
     },
     {
-      "category": "tauri-backend",
-      "files": 5,
-      "lines": 121,
-      "bytes": 2880
-    },
-    {
       "category": "tooling-tests",
       "files": 16,
-      "lines": 3026,
-      "bytes": 121235
+      "lines": 2916,
+      "bytes": 115986
     }
   ],
   "assets": [
     {
-      "path": "_nuxt/DLMub0Fc.js",
+      "path": "_nuxt/CSSI-L-y.js",
       "kind": "entry-js",
       "initial": true,
-      "rawBytes": 221007,
-      "gzipBytes": 81014,
-      "brotliBytes": 71660
+      "rawBytes": 219937,
+      "gzipBytes": 80640,
+      "brotliBytes": 71405
     },
     {
       "path": "images/ayu-landscape.jpg",
@@ -96,43 +86,43 @@
       "brotliBytes": 36347
     },
     {
-      "path": "_nuxt/BLjGi9Yy.js",
+      "path": "_nuxt/DEVDuz7A.js",
       "kind": "entry-js",
       "initial": true,
-      "rawBytes": 42579,
-      "gzipBytes": 11122,
+      "rawBytes": 42564,
+      "gzipBytes": 11118,
       "brotliBytes": 9547
     },
     {
-      "path": "_nuxt/DHt8Y2f4.js",
+      "path": "_nuxt/CtKQJdYv.js",
       "kind": "entry-js",
       "initial": true,
-      "rawBytes": 32672,
-      "gzipBytes": 8758,
-      "brotliBytes": 7886
+      "rawBytes": 34619,
+      "gzipBytes": 9382,
+      "brotliBytes": 8463
     },
     {
-      "path": "_nuxt/mXFK-s0t.js",
+      "path": "_nuxt/DneTpjD-.js",
       "kind": "entry-js",
       "initial": true,
-      "rawBytes": 24905,
-      "gzipBytes": 8186,
-      "brotliBytes": 7258
+      "rawBytes": 24709,
+      "gzipBytes": 8127,
+      "brotliBytes": 7204
     },
     {
-      "path": "_nuxt/Cux39as8.js",
+      "path": "_nuxt/DNeGH4se.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 19365,
       "gzipBytes": 7422,
-      "brotliBytes": 6848
+      "brotliBytes": 6849
     },
     {
-      "path": "_nuxt/DHoconcS.js",
+      "path": "_nuxt/B7PK-VQJ.js",
       "kind": "entry-js",
       "initial": true,
-      "rawBytes": 23136,
-      "gzipBytes": 7023,
+      "rawBytes": 23131,
+      "gzipBytes": 7031,
       "brotliBytes": 6162
     },
     {
@@ -144,71 +134,71 @@
       "brotliBytes": 4919
     },
     {
-      "path": "_nuxt/D6hKq6ss.js",
+      "path": "_nuxt/W9ZKFk49.js",
       "kind": "entry-js",
       "initial": true,
-      "rawBytes": 16215,
-      "gzipBytes": 5661,
-      "brotliBytes": 5071
+      "rawBytes": 15974,
+      "gzipBytes": 5575,
+      "brotliBytes": 4991
     },
     {
-      "path": "_nuxt/Dialog.BmC4QddC.css",
+      "path": "_nuxt/Dialog.Cekay8Vh.css",
       "kind": "entry-css",
       "initial": true,
-      "rawBytes": 38633,
-      "gzipBytes": 5041,
-      "brotliBytes": 4459
+      "rawBytes": 41791,
+      "gzipBytes": 5436,
+      "brotliBytes": 4795
     },
     {
-      "path": "_nuxt/DVsvqUil.js",
+      "path": "_nuxt/vceMmwT8.js",
       "kind": "entry-js",
       "initial": true,
-      "rawBytes": 12019,
-      "gzipBytes": 3608,
-      "brotliBytes": 3171
+      "rawBytes": 11187,
+      "gzipBytes": 3361,
+      "brotliBytes": 2941
     },
     {
-      "path": "_nuxt/pages.CKksBynO.css",
+      "path": "_nuxt/pages.cGrPc5Lh.css",
       "kind": "entry-css",
       "initial": true,
-      "rawBytes": 17951,
-      "gzipBytes": 3015,
-      "brotliBytes": 2646
+      "rawBytes": 17887,
+      "gzipBytes": 3009,
+      "brotliBytes": 2630
     },
     {
-      "path": "_nuxt/C8c5_Xil.js",
+      "path": "_nuxt/CO5Xabbk.js",
       "kind": "entry-js",
       "initial": true,
-      "rawBytes": 8123,
-      "gzipBytes": 2846,
-      "brotliBytes": 2585
+      "rawBytes": 5635,
+      "gzipBytes": 2701,
+      "brotliBytes": 2507
     },
     {
-      "path": "_nuxt/D6Wu95PT.js",
-      "kind": "entry-js",
-      "initial": true,
-      "rawBytes": 5625,
-      "gzipBytes": 2709,
-      "brotliBytes": 2525
-    },
-    {
-      "path": "_nuxt/Table.D4nPevyQ.css",
-      "kind": "entry-css",
-      "initial": true,
-      "rawBytes": 13548,
-      "gzipBytes": 2306,
-      "brotliBytes": 1997
-    },
-    {
-      "path": "_nuxt/Ql6vp3n3.js",
+      "path": "_nuxt/NfKElzqD.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 5231,
-      "gzipBytes": 2293,
-      "brotliBytes": 2093
+      "gzipBytes": 2294,
+      "brotliBytes": 2099
     },
     {
-      "path": "_nuxt/B_DF5vI0.js",
+      "path": "_nuxt/Q0N_nINf.js",
+      "kind": "entry-js",
+      "initial": true,
+      "rawBytes": 6152,
+      "gzipBytes": 2165,
+      "brotliBytes": 1968
+    },
+    {
+      "path": "_nuxt/Table.BaMGGgW4.css",
+      "kind": "entry-css",
+      "initial": true,
+      "rawBytes": 10390,
+      "gzipBytes": 1862,
+      "brotliBytes": 1602
+    },
+    {
+      "path": "_nuxt/T-hv6v4U.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 4001,
@@ -224,44 +214,44 @@
       "brotliBytes": 1450
     },
     {
-      "path": "_nuxt/Cx0cOAvk.js",
+      "path": "_nuxt/CskEGHBU.js",
       "kind": "entry-js",
       "initial": true,
-      "rawBytes": 4018,
-      "gzipBytes": 1319,
-      "brotliBytes": 1192
+      "rawBytes": 4013,
+      "gzipBytes": 1320,
+      "brotliBytes": 1202
     },
     {
-      "path": "_nuxt/ComponentGalleryPanel.CBCeJ7C4.css",
+      "path": "_nuxt/ComponentGalleryPanel.DILoD88V.css",
       "kind": "entry-css",
       "initial": true,
       "rawBytes": 5689,
       "gzipBytes": 1243,
-      "brotliBytes": 1085
+      "brotliBytes": 1083
     },
     {
-      "path": "_nuxt/DdJM9Ag7.js",
+      "path": "_nuxt/BUgLzsEc.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 2661,
       "gzipBytes": 1165,
-      "brotliBytes": 991
+      "brotliBytes": 986
     },
     {
-      "path": "_nuxt/Cjy8dhK1.js",
+      "path": "_nuxt/B6a77klH.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 2593,
       "gzipBytes": 1122,
-      "brotliBytes": 1017
+      "brotliBytes": 1020
     },
     {
       "path": "index.html",
       "kind": "html",
       "initial": true,
-      "rawBytes": 3643,
-      "gzipBytes": 1121,
-      "brotliBytes": 913
+      "rawBytes": 3536,
+      "gzipBytes": 1114,
+      "brotliBytes": 901
     },
     {
       "path": "_nuxt/error-404.rnMnoS2z.css",
@@ -283,25 +273,25 @@
       "path": "200.html",
       "kind": "html",
       "initial": false,
-      "rawBytes": 1886,
-      "gzipBytes": 846,
-      "brotliBytes": 656
+      "rawBytes": 1779,
+      "gzipBytes": 830,
+      "brotliBytes": 637
     },
     {
       "path": "404.html",
       "kind": "html",
       "initial": false,
-      "rawBytes": 1886,
-      "gzipBytes": 846,
-      "brotliBytes": 656
+      "rawBytes": 1779,
+      "gzipBytes": 830,
+      "brotliBytes": 637
     },
     {
-      "path": "_nuxt/PlaygroundPanel.UdMhrqHO.css",
+      "path": "_nuxt/PlaygroundPanel.DDFaG-4K.css",
       "kind": "entry-css",
       "initial": true,
       "rawBytes": 2787,
       "gzipBytes": 812,
-      "brotliBytes": 675
+      "brotliBytes": 667
     },
     {
       "path": "_nuxt/PaletteScalePanel.Cl8aVFt4.css",
@@ -328,20 +318,20 @@
       "brotliBytes": 488
     },
     {
-      "path": "_nuxt/BundleReportPanel.jiPJN4Hc.css",
+      "path": "_nuxt/BundleReportPanel.DYoD8kcO.css",
       "kind": "entry-css",
       "initial": true,
       "rawBytes": 1733,
-      "gzipBytes": 502,
+      "gzipBytes": 503,
       "brotliBytes": 436
     },
     {
-      "path": "_nuxt/Cm7erP6j.js",
+      "path": "_nuxt/CyWR-2qE.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 836,
-      "gzipBytes": 471,
-      "brotliBytes": 414
+      "gzipBytes": 473,
+      "brotliBytes": 420
     },
     {
       "path": "favicon.svg",
@@ -358,17 +348,8 @@
       "rawBytes": 249,
       "gzipBytes": 219,
       "brotliBytes": 167
-    },
-    {
-      "path": "_nuxt/CwxXejkd.js",
-      "kind": "entry-js",
-      "initial": true,
-      "rawBytes": 95,
-      "gzipBytes": 108,
-      "brotliBytes": 97
     }
   ],
-  "tauriArtifacts": [],
   "projectFiles": [
     {
       "path": "app/composables/useAyuTheme.ts",
@@ -376,13 +357,6 @@
       "bytes": 3326,
       "lines": 138,
       "description": "Reactive theme provider state with localStorage & DOM data-* sync"
-    },
-    {
-      "path": "app/composables/useTauriRuntime.ts",
-      "category": "composables",
-      "bytes": 1849,
-      "lines": 73,
-      "description": "Unified Tauri v2 IPC & Web SPA runtime detection with graceful fallback"
     },
     {
       "path": "app/composables/useToast.ts",
@@ -394,9 +368,9 @@
     {
       "path": "app/composables/useAssetUrl.ts",
       "category": "composables",
-      "bytes": 509,
+      "bytes": 523,
       "lines": 17,
-      "description": "Base-URL-aware public asset path resolver for GitHub Pages (/ayu-radix/) & Tauri (/)"
+      "description": "Base-URL-aware public asset path resolver for GitHub Pages (/ayu-radix/) or a root deployment (/)"
     },
     {
       "path": "app/assets/css/theme.css",
@@ -415,7 +389,7 @@
     {
       "path": "app/design-system/tokens.ts",
       "category": "design-system",
-      "bytes": 8036,
+      "bytes": 8030,
       "lines": 129,
       "description": "Typed token metadata for appearances, accents, spacing, typography & motion"
     },
@@ -429,7 +403,7 @@
     {
       "path": "docs/DESIGN_SYSTEM.md",
       "category": "design-system",
-      "bytes": 3621,
+      "bytes": 3610,
       "lines": 45,
       "description": "Canonical Ayu Radix design system specification & component inventory"
     },
@@ -443,15 +417,15 @@
     {
       "path": "app/components/playground/ComponentGalleryPanel.vue",
       "category": "playground",
-      "bytes": 57863,
+      "bytes": 57845,
       "lines": 1467,
       "description": "Searchable 38-component showcase across all Ayu Radix primitives"
     },
     {
       "path": "app/components/playground/PlaygroundPanel.vue",
       "category": "playground",
-      "bytes": 40125,
-      "lines": 1118,
+      "bytes": 39818,
+      "lines": 1112,
       "description": "Interactive release console that uses every Ayu Radix primitive"
     },
     {
@@ -464,8 +438,8 @@
     {
       "path": "app/components/playground/BundleReportPanel.vue",
       "category": "playground",
-      "bytes": 16267,
-      "lines": 513,
+      "bytes": 15364,
+      "lines": 491,
       "description": "Auto-generated bundle size breakdown and key project file explorer"
     },
     {
@@ -478,8 +452,8 @@
     {
       "path": "app/pages/index.vue",
       "category": "playground",
-      "bytes": 11031,
-      "lines": 423,
+      "bytes": 10550,
+      "lines": 409,
       "description": "Interactive playground shell with lazy-loaded tabs and theme customizer"
     },
     {
@@ -499,9 +473,9 @@
     {
       "path": "app/app.vue",
       "category": "playground",
-      "bytes": 737,
-      "lines": 31,
-      "description": "Root Nuxt shell wiring <AyuTheme>, Tauri runtime sync, and toast viewport"
+      "bytes": 549,
+      "lines": 24,
+      "description": "Root Nuxt shell wiring <AyuTheme>, document title sync, and toast viewport"
     },
     {
       "path": "app/components/ayu/Tabs.vue",
@@ -805,41 +779,6 @@
       "description": "Custom accessible AyuAspectRatio UI primitive using pure semantic tokens"
     },
     {
-      "path": "src-tauri/src/lib.rs",
-      "category": "tauri-backend",
-      "bytes": 1016,
-      "lines": 36,
-      "description": "Native Rust commands (get_system_info, sync_window_theme) & app builder"
-    },
-    {
-      "path": "src-tauri/tauri.conf.json",
-      "category": "tauri-backend",
-      "bytes": 773,
-      "lines": 37,
-      "description": "Tauri v2 window, bundle targets (MSI/NSIS), and frontendDist config"
-    },
-    {
-      "path": "src-tauri/Cargo.toml",
-      "category": "tauri-backend",
-      "bytes": 553,
-      "lines": 26,
-      "description": "Tauri v2 Rust crate manifest with LTO/strip/opt-level=\"s\" release profile"
-    },
-    {
-      "path": "src-tauri/capabilities/default.json",
-      "category": "tauri-backend",
-      "bytes": 420,
-      "lines": 16,
-      "description": "Tauri v2 window security permissions capability manifest"
-    },
-    {
-      "path": "src-tauri/src/main.rs",
-      "category": "tauri-backend",
-      "bytes": 118,
-      "lines": 6,
-      "description": "Windows release desktop entrypoint delegating to ayu_radix_nuxt_tauri_lib"
-    },
-    {
       "path": "tests/new-components.spec.ts",
       "category": "tooling-tests",
       "bytes": 19916,
@@ -856,8 +795,8 @@
     {
       "path": "scripts/generate-bundle-report.mjs",
       "category": "tooling-tests",
-      "bytes": 16912,
-      "lines": 467,
+      "bytes": 14796,
+      "lines": 415,
       "description": "Zero-dependency Node script generating bundle & file telemetry"
     },
     {
@@ -877,37 +816,30 @@
     {
       "path": "scripts/build-design-system-pkg.mjs",
       "category": "tooling-tests",
-      "bytes": 8943,
+      "bytes": 8898,
       "lines": 297,
       "description": "Stages the standalone design-system-only npm package into .pkg/ayu-radix"
     },
     {
       "path": "AGENTS.md",
       "category": "tooling-tests",
-      "bytes": 8731,
-      "lines": 76,
+      "bytes": 8544,
+      "lines": 75,
       "description": "AI coding agent invariants, semantic token conventions & verification checklist"
     },
     {
       "path": "README.md",
       "category": "tooling-tests",
-      "bytes": 6381,
-      "lines": 108,
+      "bytes": 5519,
+      "lines": 97,
       "description": "Human onboarding guide, feature overview, quick-start commands & template usage"
     },
     {
       "path": "REVIEW.md",
       "category": "tooling-tests",
-      "bytes": 4958,
-      "lines": 72,
+      "bytes": 4526,
+      "lines": 70,
       "description": "Code review risk matrix, merge-blocking invariants & review output rubric"
-    },
-    {
-      "path": ".github/workflows/ci.yml",
-      "category": "tooling-tests",
-      "bytes": 3889,
-      "lines": 128,
-      "description": "GitHub Actions merge gates (unit tests, typecheck, web build & Tauri Rust check)"
     },
     {
       "path": "tests/gallery-card-head.spec.ts",
@@ -917,25 +849,25 @@
       "description": "Vitest unit & interaction test suite for gallery card head"
     },
     {
+      "path": ".github/workflows/ci.yml",
+      "category": "tooling-tests",
+      "bytes": 2950,
+      "lines": 100,
+      "description": "GitHub Actions merge gates (unit tests, typecheck & web build)"
+    },
+    {
       "path": "nuxt.config.ts",
       "category": "tooling-tests",
-      "bytes": 3031,
-      "lines": 118,
-      "description": "Nuxt 4 SPA, @nuxt/icon, Vite es2022 build & Tauri dev server configuration"
+      "bytes": 2722,
+      "lines": 109,
+      "description": "Nuxt 4 SPA, @nuxt/icon, and Vite es2022 build configuration"
     },
     {
       "path": ".github/workflows/publish-design-system.yml",
       "category": "tooling-tests",
-      "bytes": 2407,
+      "bytes": 2399,
       "lines": 79,
       "description": "GitHub Actions workflow publishing ONLY the design system to GitHub Packages npm"
-    },
-    {
-      "path": "package.json",
-      "category": "tooling-tests",
-      "bytes": 1409,
-      "lines": 42,
-      "description": "Project manifest, pnpm scripts, and zero-Radix dependency list"
     },
     {
       "path": ".github/workflows/deploy-pages.yml",
@@ -943,6 +875,13 @@
       "bytes": 1376,
       "lines": 65,
       "description": "GitHub Actions workflow deploying the static SPA to GitHub Pages (/ayu-radix/)"
+    },
+    {
+      "path": "package.json",
+      "category": "tooling-tests",
+      "bytes": 1058,
+      "lines": 35,
+      "description": "Project manifest, pnpm scripts, and zero-Radix dependency list"
     },
     {
       "path": "vitest.config.ts",

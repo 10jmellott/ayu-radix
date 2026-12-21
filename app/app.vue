@@ -1,18 +1,11 @@
 <script setup lang="ts">
-import { onMounted, watch } from 'vue'
+import { computed } from 'vue'
 import { useAyuTheme } from '~/composables/useAyuTheme'
-import { useTauriRuntime } from '~/composables/useTauriRuntime'
 
 const { appearance, accentColor, radius, scaling, panelBackground } = useAyuTheme()
-const { loadRuntimeInfo, syncWindowTheme } = useTauriRuntime()
 
-onMounted(async () => {
-  await loadRuntimeInfo()
-  await syncWindowTheme(appearance.value)
-})
-
-watch(appearance, (next) => {
-  syncWindowTheme(next)
+useHead({
+  title: computed(() => `Ayu Radix (${appearance.value}) — Design System Template`),
 })
 </script>
 

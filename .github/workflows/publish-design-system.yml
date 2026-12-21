@@ -72,7 +72,7 @@ jobs:
                 "",
                 `- **Package:** \`${pkg.name}@${pkg.version}\``,
                 `- **Registry:** \`${pkg.publishConfig.registry}\``,
-                `- **Contents:** CSS semantic tokens, typed token metadata, composables, Nuxt module, and \`Ayu*\` UI primitives (excludes playground & Tauri files).`,
+                `- **Contents:** CSS semantic tokens, typed token metadata, composables, Nuxt module, and \`Ayu*\` UI primitives (excludes playground files).`,
               ].join("\n") + "\n"
             );
           '

@@ -3,6 +3,5 @@ node_modules/
 .output/
 .pkg/
 dist
-src-tauri/target/
 *.log
 .DS_Store

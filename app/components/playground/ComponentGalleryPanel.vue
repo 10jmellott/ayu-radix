@@ -846,7 +846,7 @@ const galNavItems = [
         <GalleryCardHead title="Collapsible" />
         <AyuCollapsible title="@ayu-theme starred 3 repos">
           <div class="gal-repo-pill ayu-text-code-sm">ayu-radix/primitives</div>
-          <div class="gal-repo-pill ayu-text-code-sm">ayu-radix/nuxt-tauri</div>
+          <div class="gal-repo-pill ayu-text-code-sm">ayu-radix/nuxt</div>
           <div class="gal-repo-pill ayu-text-code-sm">ayu-theme/colors</div>
         </AyuCollapsible>
       </AyuCard>
@@ -899,7 +899,7 @@ const galNavItems = [
           @select="(m, i) => push({ title: `${m} → ${i}`, variant: 'info' })"
         />
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-          Desktop application menu strip for Tauri &amp; web apps.
+          Desktop-style application menu strip for web apps.
         </AyuText>
       </AyuCard>
 
@@ -1169,7 +1169,7 @@ const galNavItems = [
             <AyuKbd :size="galKbd.size">K</AyuKbd>
           </div>
           <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-            Run <AyuCode :size="galKbd.size">pnpm tauri:dev</AyuCode> to launch the desktop shell.
+            Run <AyuCode :size="galKbd.size">pnpm dev</AyuCode> to start the web playground.
           </AyuText>
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">

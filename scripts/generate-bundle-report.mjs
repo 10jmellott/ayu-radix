@@ -13,7 +13,6 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const PUBLIC_OUT = join(ROOT, '.output', 'public')
-const TAURI_RELEASE = join(ROOT, 'src-tauri', 'target', 'release')
 
 function toPosix(p) {
   return p.split('\\').join('/')
@@ -82,17 +81,17 @@ const KNOWN_DESCRIPTIONS = {
   'README.md': 'Human onboarding guide, feature overview, quick-start commands & template usage',
   'AGENTS.md': 'AI coding agent invariants, semantic token conventions & verification checklist',
   'REVIEW.md': 'Code review risk matrix, merge-blocking invariants & review output rubric',
-  '.github/workflows/ci.yml': 'GitHub Actions merge gates (unit tests, typecheck, web build & Tauri Rust check)',
+  '.github/workflows/ci.yml': 'GitHub Actions merge gates (unit tests, typecheck & web build)',
   '.github/workflows/publish-design-system.yml': 'GitHub Actions workflow publishing ONLY the design system to GitHub Packages npm',
   '.github/workflows/deploy-pages.yml': 'GitHub Actions workflow deploying the static SPA to GitHub Pages (/ayu-radix/)',
   'scripts/build-design-system-pkg.mjs': 'Stages the standalone design-system-only npm package into .pkg/ayu-radix',
-  'app/composables/useAssetUrl.ts': 'Base-URL-aware public asset path resolver for GitHub Pages (/ayu-radix/) & Tauri (/)',
-  'nuxt.config.ts': 'Nuxt 4 SPA, @nuxt/icon, Vite es2022 build & Tauri dev server configuration',
+  'app/composables/useAssetUrl.ts': 'Base-URL-aware public asset path resolver for GitHub Pages (/ayu-radix/) or a root deployment (/)',
+  'nuxt.config.ts': 'Nuxt 4 SPA, @nuxt/icon, and Vite es2022 build configuration',
   'package.json': 'Project manifest, pnpm scripts, and zero-Radix dependency list',
   'vitest.config.ts': 'Vitest + happy-dom unit test runner configuration',
   'scripts/generate-bundle-report.mjs': 'Zero-dependency Node script generating bundle & file telemetry',
   'docs/DESIGN_SYSTEM.md': 'Canonical Ayu Radix design system specification & component inventory',
-  'app/app.vue': 'Root Nuxt shell wiring <AyuTheme>, Tauri runtime sync, and toast viewport',
+  'app/app.vue': 'Root Nuxt shell wiring <AyuTheme>, document title sync, and toast viewport',
   'app/pages/index.vue': 'Interactive playground shell with lazy-loaded tabs and theme customizer',
   'app/assets/css/tokens.css': 'Dynamic Radix 9-step typography/spacing, contextual & concentric radii',
   'app/assets/css/theme.css': 'Tri-mode Light/Mirage/Dark semantic palette, accents & glass tokens',
@@ -100,7 +99,6 @@ const KNOWN_DESCRIPTIONS = {
   'app/assets/css/base.css': 'Semantic reset, stable scrollbar gutter, typography & surface utilities',
   'app/design-system/tokens.ts': 'Typed token metadata for appearances, accents, spacing, typography & motion',
   'app/composables/useAyuTheme.ts': 'Reactive theme provider state with localStorage & DOM data-* sync',
-  'app/composables/useTauriRuntime.ts': 'Unified Tauri v2 IPC & Web SPA runtime detection with graceful fallback',
   'app/composables/useToast.ts': 'Global reactive notification toast queue composable',
   'app/data/iconifySets.ts': '12 curated Iconify icon sets with 5-icon previews & offline fallback lists',
   'app/components/playground/PlaygroundPanel.vue': 'Interactive release console that uses every Ayu Radix primitive',
@@ -108,11 +106,6 @@ const KNOWN_DESCRIPTIONS = {
   'app/components/playground/IconsGalleryPanel.vue': 'Live Iconify explorer powered by @nuxt/icon with set browser & copy bar',
   'app/components/playground/PaletteScalePanel.vue': 'Live semantic swatches, syntax highlight preview, spacing & type scales',
   'app/components/playground/BundleReportPanel.vue': 'Auto-generated bundle size breakdown and key project file explorer',
-  'src-tauri/Cargo.toml': 'Tauri v2 Rust crate manifest with LTO/strip/opt-level="s" release profile',
-  'src-tauri/tauri.conf.json': 'Tauri v2 window, bundle targets (MSI/NSIS), and frontendDist config',
-  'src-tauri/src/lib.rs': 'Native Rust commands (get_system_info, sync_window_theme) & app builder',
-  'src-tauri/src/main.rs': 'Windows release desktop entrypoint delegating to ayu_radix_nuxt_tauri_lib',
-  'src-tauri/capabilities/default.json': 'Tauri v2 window security permissions capability manifest',
 }
 
 function describeFile(relPath, category) {
@@ -142,7 +135,6 @@ function categorizeSourceFile(relPath) {
   ) {
     return 'playground'
   }
-  if (relPath.startsWith('src-tauri/')) return 'tauri-backend'
   return 'tooling-tests'
 }
 
@@ -169,28 +161,6 @@ function collectBundleAssets() {
   return assets
 }
 
-function collectTauriArtifacts() {
-  const candidates = [
-    { label: 'Windows Executable (.exe)', rel: 'ayu-radix-nuxt-tauri.exe', kind: 'binary' },
-    { label: 'MSI Installer (.msi)', rel: 'bundle/msi/Ayu Radix_1.0.0_x64_en-US.msi', kind: 'installer' },
-    { label: 'NSIS Setup (.exe)', rel: 'bundle/nsis/Ayu Radix_1.0.0_x64-setup.exe', kind: 'installer' },
-  ]
-  const out = []
-  for (const c of candidates) {
-    const full = join(TAURI_RELEASE, c.rel)
-    if (existsSync(full)) {
-      const st = statSync(full)
-      out.push({
-        label: c.label,
-        path: `src-tauri/target/release/${c.rel}`,
-        kind: c.kind,
-        bytes: st.size,
-      })
-    }
-  }
-  return out
-}
-
 function collectProjectFiles() {
   const ignoreDirs = new Set([
     'node_modules',
@@ -198,8 +168,6 @@ function collectProjectFiles() {
     '.output',
     '.pkg',
     'dist',
-    'target',
-    'gen',
     'icons',
     'images',
     '.git',
@@ -207,8 +175,6 @@ function collectProjectFiles() {
 
   const roots = [
     join(ROOT, 'app'),
-    join(ROOT, 'src-tauri', 'src'),
-    join(ROOT, 'src-tauri', 'capabilities'),
     join(ROOT, 'docs'),
     join(ROOT, 'scripts'),
     join(ROOT, 'tests'),
@@ -224,8 +190,6 @@ function collectProjectFiles() {
     join(ROOT, 'nuxt.config.ts'),
     join(ROOT, 'package.json'),
     join(ROOT, 'vitest.config.ts'),
-    join(ROOT, 'src-tauri', 'Cargo.toml'),
-    join(ROOT, 'src-tauri', 'tauri.conf.json'),
   ]
 
   const found = new Set()
@@ -261,7 +225,6 @@ function collectProjectFiles() {
 
 function buildReport() {
   const assets = collectBundleAssets()
-  const tauriArtifacts = collectTauriArtifacts()
   const projectFiles = collectProjectFiles()
 
   const sum = (list, key) => list.reduce((acc, item) => acc + item[key], 0)
@@ -298,10 +261,6 @@ function buildReport() {
         title: 'Zero Radix NPM Runtime',
         detail: 'All 38 primitives are native Vue SFCs powered by CSS custom properties — zero @radix-ui/* or UI runtime bloat.',
       },
-      {
-        title: 'Lean Tauri v2 Release Profile',
-        detail: 'Cargo release enables LTO, symbol stripping, single codegen-unit, panic=abort, and opt-level="s".',
-      },
     ],
     summary: {
       totalAssets: assets.length,
@@ -326,7 +285,6 @@ function buildReport() {
     },
     categories: Array.from(categoryMap.values()),
     assets,
-    tauriArtifacts,
     projectFiles,
   }
 }
@@ -355,7 +313,6 @@ export type ProjectFileCategory =
   | 'primitives'
   | 'playground'
   | 'composables'
-  | 'tauri-backend'
   | 'tooling-tests'
 
 export interface BundleAssetEntry {
@@ -365,13 +322,6 @@ export interface BundleAssetEntry {
   rawBytes: number
   gzipBytes: number
   brotliBytes: number
-}
-
-export interface TauriArtifactEntry {
-  label: string
-  path: string
-  kind: 'binary' | 'installer'
-  bytes: number
 }
 
 export interface ProjectFileEntry {
@@ -423,7 +373,6 @@ export interface BundleReport {
   summary: BundleReportSummary
   categories: CategorySummary[]
   assets: BundleAssetEntry[]
-  tauriArtifacts: TauriArtifactEntry[]
   projectFiles: ProjectFileEntry[]
 }
 
@@ -454,7 +403,6 @@ export const BUNDLE_REPORT_FALLBACK: BundleReport = {
   },
   categories: [],
   assets: [],
-  tauriArtifacts: [],
   projectFiles: [],
 }
 `
