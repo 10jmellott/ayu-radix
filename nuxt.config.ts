@@ -34,7 +34,7 @@ export default defineNuxtConfig({
   app: {
     baseURL: process.env.NUXT_APP_BASE_URL || '/ayu-radix/',
     head: {
-      title: 'Ayu Radix — Design System Template',
+      title: 'Ayu Radix — Design System',
       htmlAttrs: {
         lang: 'en',
       },

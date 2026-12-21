@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T23:17:02.713Z",
+  "generatedAt": "2026-12-21T23:22:52.295Z",
   "hasProductionBuild": true,
   "optimizations": [
     {
@@ -17,24 +17,24 @@
   ],
   "summary": {
     "totalAssets": 25,
-    "totalRawBytes": 524982,
-    "totalGzipBytes": 182006,
-    "totalBrotliBytes": 164072,
-    "initialRawBytes": 467013,
-    "initialGzipBytes": 137843,
-    "initialJsGzipBytes": 117571,
+    "totalRawBytes": 525962,
+    "totalGzipBytes": 182142,
+    "totalBrotliBytes": 164146,
+    "initialRawBytes": 468020,
+    "initialGzipBytes": 137989,
+    "initialJsGzipBytes": 117710,
     "lazyJsGzipBytes": 2865,
-    "jsRawBytes": 356000,
-    "jsGzipBytes": 120436,
-    "cssRawBytes": 122330,
-    "cssGzipBytes": 21908,
-    "entryCssGzipBytes": 20272,
+    "jsRawBytes": 356861,
+    "jsGzipBytes": 120575,
+    "cssRawBytes": 122476,
+    "cssGzipBytes": 21915,
+    "entryCssGzipBytes": 20279,
     "lazyCssGzipBytes": 1636,
     "imageRawBytes": 41136,
     "imageGzipBytes": 37137,
     "totalSourceFiles": 77,
-    "totalSourceLines": 15393,
-    "totalSourceBytes": 479222
+    "totalSourceLines": 15423,
+    "totalSourceBytes": 480442
   },
   "categories": [
     {
@@ -52,8 +52,8 @@
     {
       "category": "playground",
       "files": 7,
-      "lines": 3852,
-      "bytes": 134277
+      "lines": 3882,
+      "bytes": 135506
     },
     {
       "category": "primitives",
@@ -65,17 +65,17 @@
       "category": "tooling-tests",
       "files": 17,
       "lines": 3028,
-      "bytes": 117927
+      "bytes": 117918
     }
   ],
   "assets": [
     {
-      "path": "_nuxt/CoQHy_lo.js",
+      "path": "_nuxt/g576yGv-.js",
       "kind": "entry-js",
       "initial": true,
-      "rawBytes": 207246,
-      "gzipBytes": 75735,
-      "brotliBytes": 67360
+      "rawBytes": 207228,
+      "gzipBytes": 75728,
+      "brotliBytes": 67319
     },
     {
       "path": "images/ayu-landscape.jpg",
@@ -86,28 +86,28 @@
       "brotliBytes": 36347
     },
     {
-      "path": "_nuxt/BgpTFnYH.js",
+      "path": "_nuxt/B-kfkyJR.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 42511,
-      "gzipBytes": 11102,
-      "brotliBytes": 9527
+      "gzipBytes": 11100,
+      "brotliBytes": 9538
     },
     {
-      "path": "_nuxt/Qpgb-ZoF.js",
+      "path": "_nuxt/DgIpuzj1.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 35358,
-      "gzipBytes": 9543,
-      "brotliBytes": 8588
+      "gzipBytes": 9542,
+      "brotliBytes": 8589
     },
     {
-      "path": "_nuxt/B3aoUICX.js",
+      "path": "_nuxt/7NNh5xiZ.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 24698,
-      "gzipBytes": 8127,
-      "brotliBytes": 7205
+      "gzipBytes": 8126,
+      "brotliBytes": 7211
     },
     {
       "path": "_nuxt/entry.Dqk2sO-6.css",
@@ -126,28 +126,28 @@
       "brotliBytes": 4985
     },
     {
-      "path": "_nuxt/BC6LJuQY.js",
+      "path": "_nuxt/DCXDXGCF.js",
       "kind": "entry-js",
       "initial": true,
-      "rawBytes": 15728,
-      "gzipBytes": 5525,
-      "brotliBytes": 4928
+      "rawBytes": 15719,
+      "gzipBytes": 5519,
+      "brotliBytes": 4916
     },
     {
-      "path": "_nuxt/BJ03GCHV.js",
+      "path": "_nuxt/CYhkjhUT.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 11151,
-      "gzipBytes": 3344,
-      "brotliBytes": 2925
+      "gzipBytes": 3342,
+      "brotliBytes": 2928
     },
     {
-      "path": "_nuxt/pages.BywxB_Qn.css",
+      "path": "_nuxt/pages.YB_StVAj.css",
       "kind": "entry-css",
       "initial": true,
       "rawBytes": 17887,
       "gzipBytes": 3009,
-      "brotliBytes": 2634
+      "brotliBytes": 2631
     },
     {
       "path": "_nuxt/DehDFcdv.js",
@@ -174,12 +174,12 @@
       "brotliBytes": 1422
     },
     {
-      "path": "_nuxt/CCbhI4Oo.js",
+      "path": "_nuxt/Bp-mT4Uw.js",
       "kind": "entry-js",
       "initial": true,
-      "rawBytes": 4015,
-      "gzipBytes": 1311,
-      "brotliBytes": 1174
+      "rawBytes": 4903,
+      "gzipBytes": 1469,
+      "brotliBytes": 1286
     },
     {
       "path": "_nuxt/ComponentGalleryPanel.Uj4d4hTv.css",
@@ -201,9 +201,9 @@
       "path": "index.html",
       "kind": "html",
       "initial": true,
-      "rawBytes": 2686,
-      "gzipBytes": 1003,
-      "brotliBytes": 795
+      "rawBytes": 2677,
+      "gzipBytes": 1001,
+      "brotliBytes": 788
     },
     {
       "path": "_nuxt/error-404.Cehzg1hk.css",
@@ -222,27 +222,27 @@
       "brotliBytes": 668
     },
     {
-      "path": "_nuxt/PaletteScalePanel.Cl8aVFt4.css",
+      "path": "_nuxt/PaletteScalePanel.D_EHm4Ak.css",
       "kind": "entry-css",
       "initial": true,
-      "rawBytes": 3175,
-      "gzipBytes": 798,
-      "brotliBytes": 679
+      "rawBytes": 3321,
+      "gzipBytes": 805,
+      "brotliBytes": 683
     },
     {
       "path": "200.html",
       "kind": "html",
       "initial": false,
-      "rawBytes": 1415,
-      "gzipBytes": 761,
+      "rawBytes": 1406,
+      "gzipBytes": 757,
       "brotliBytes": 573
     },
     {
       "path": "404.html",
       "kind": "html",
       "initial": false,
-      "rawBytes": 1415,
-      "gzipBytes": 761,
+      "rawBytes": 1406,
+      "gzipBytes": 757,
       "brotliBytes": 573
     },
     {
@@ -365,15 +365,15 @@
     {
       "path": "app/pages/index.vue",
       "category": "playground",
-      "bytes": 10396,
+      "bytes": 10387,
       "lines": 404,
       "description": "Interactive playground shell with lazy-loaded tabs and theme customizer"
     },
     {
       "path": "app/components/playground/PaletteScalePanel.vue",
       "category": "playground",
-      "bytes": 7534,
-      "lines": 258,
+      "bytes": 8781,
+      "lines": 288,
       "description": "Live semantic swatches, syntax highlight preview, spacing & type scales"
     },
     {
@@ -386,7 +386,7 @@
     {
       "path": "app/app.vue",
       "category": "playground",
-      "bytes": 549,
+      "bytes": 540,
       "lines": 24,
       "description": "Root Nuxt shell wiring <AyuTheme>, document title sync, and toast viewport"
     },
@@ -785,7 +785,7 @@
     {
       "path": "nuxt.config.ts",
       "category": "tooling-tests",
-      "bytes": 2323,
+      "bytes": 2314,
       "lines": 93,
       "description": "Nuxt 4 SPA and Vite es2022 build configuration"
     },
