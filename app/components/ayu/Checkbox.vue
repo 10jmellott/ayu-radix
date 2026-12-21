@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import AyuIcon from './Icon.vue'
+import '~/assets/css/primitives/control.css'
 
 export type AyuCheckboxVariant = 'surface' | 'classic' | 'soft'
 

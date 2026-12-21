@@ -28,7 +28,7 @@ Violating any of these will fail automated tests (`tests/design-system.spec.ts`)
   - `--radius-checkbox`: stays distinct from circular `Radio` even in `radius="full"`.
 - **`app/assets/css/base.css`** — Keeps `html { scrollbar-gutter: stable; overflow-y: scroll; }` to eliminate horizontal page shift between tall and short tabs.
 - **`app/assets/css/primitives.css`** — Shared component primitives reused by 2+ components, so each `.vue` keeps only its deltas in scoped styles. Reuse these before writing new rules:
-  - `.ayu-tone-<tone>` sets `--tone` / `--tone-on` / `--tone-soft` (Badge, Callout, Avatar, Alert, Progress, Toast).
+  - `.ayu-intent-<tone>` sets `--tone` / `--tone-on` / `--tone-soft` (Badge, Callout, Avatar, Alert, Progress, Toast).
   - `.ayu-control` + `--<surface|classic|soft>` + `--checked` (Checkbox box, Radio circle).
   - `.ayu-field-control` (Input, OTP slots, Select); error inputs opt out of hover via `[aria-invalid='true']`.
   - `.ayu-overlay` / `.ayu-overlay--menu` / `.ayu-menu-item` (popovers, hover cards, menus, listboxes); `.ayu-bar` / `.ayu-bar__trigger` (Menubar, NavigationMenu); `.ayu-ghost-btn` (close / dismiss / reveal buttons).

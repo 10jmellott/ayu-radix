@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import AyuSpinner from './Spinner.vue'
+import '~/assets/css/primitives/button.css'
 
 export type AyuIconButtonVariant = 'solid' | 'soft' | 'surface' | 'outline' | 'ghost' | 'destructive'
 export type AyuIconButtonSize = 'sm' | 'md' | 'lg'

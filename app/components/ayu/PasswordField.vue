@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import AyuIcon from './Icon.vue'
 import AyuInput from './Input.vue'
+import '~/assets/css/primitives/ghost-button.css'
 
 withDefaults(
   defineProps<{

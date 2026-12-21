@@ -3,6 +3,7 @@ import { ref, useId } from 'vue'
 import { useDismiss } from '~/composables/useDismiss'
 import AyuIcon from './Icon.vue'
 import AyuKbd from './Kbd.vue'
+import '~/assets/css/primitives/overlay.css'
 
 export interface DropdownMenuItem {
   id: string
@@ -60,7 +61,7 @@ const rootRef = useDismiss(() => {
   <div ref="rootRef" class="ayu-dropdown">
     <button
       type="button"
-      class="ayu-trigger ayu-btn-base ayu-variant-surface"
+      class="ayu-trigger"
       aria-haspopup="menu"
       :aria-expanded="open ? 'true' : 'false'"
       :aria-controls="`ayu-dd-${uid}`"

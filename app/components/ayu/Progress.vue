@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import '~/assets/css/primitives/intent.css'
 
 const props = withDefaults(
   defineProps<{
@@ -41,7 +42,7 @@ const percent = computed(() => {
       <div
         class="ayu-progress__bar"
         :class="[
-          `ayu-tone-${tone}`,
+          `ayu-intent-${tone}`,
           { 'ayu-progress__bar--indeterminate': indeterminate },
         ]"
         :style="indeterminate ? undefined : { width: `${percent}%` }"

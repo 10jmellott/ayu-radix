@@ -1,0 +1,26 @@
+/* Ayu Radix shared primitive — imported by Input, OtpField, Select. Token-only, `.ayu-` prefixed. */
+
+/* Text-entry field chrome (Input, OTP slots, Select trigger/native).
+   Hover/focus stay at modest specificity so component variants can refine them. */
+.ayu-field-control {
+  border-radius: var(--radius-control);
+  border: var(--border-width-thin) solid var(--border-default);
+  background-color: var(--bg-input);
+  color: var(--text-strong);
+  transition:
+    background-color var(--duration-hover) var(--ease-out-expo),
+    border-color var(--duration-hover) var(--ease-out-expo),
+    box-shadow var(--duration-hover) var(--ease-out-expo),
+    color var(--duration-hover) var(--ease-out-expo);
+}
+
+.ayu-field-control:hover:not(:focus):not(:disabled):not([aria-invalid='true']) {
+  background-color: var(--bg-input-hover);
+  border-color: var(--border-hover);
+}
+
+.ayu-field-control:focus {
+  outline: none;
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}

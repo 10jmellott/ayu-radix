@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
 import AyuIcon from './Icon.vue'
+import '~/assets/css/primitives/ghost-button.css'
 
 const props = withDefaults(
   defineProps<{

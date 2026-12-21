@@ -2,6 +2,8 @@
 import { ref, useId } from 'vue'
 import { useDismiss } from '~/composables/useDismiss'
 import AyuIcon from './Icon.vue'
+import '~/assets/css/primitives/overlay.css'
+import '~/assets/css/primitives/ghost-button.css'
 
 withDefaults(
   defineProps<{
@@ -28,7 +30,7 @@ const rootRef = useDismiss(close)
   <div ref="rootRef" class="ayu-popover">
     <button
       type="button"
-      class="ayu-popover__trigger ayu-trigger ayu-btn-base ayu-variant-surface"
+      class="ayu-popover__trigger ayu-trigger"
       aria-haspopup="dialog"
       :aria-expanded="open ? 'true' : 'false'"
       :aria-controls="`ayu-pop-${uid}`"

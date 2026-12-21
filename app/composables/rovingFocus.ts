@@ -14,26 +14,26 @@ export function rovingFocus(
   axis?: 'x' | 'y',
   homeEnd = false
 ): number {
-  const scope = typeof root === 'string' ? (event.target as Element).closest(root) : root
-  if (event.defaultPrevented) return -1
-  const items = scope ? Array.from(scope.querySelectorAll<HTMLElement>(selector)) : []
+  const target = event.target as HTMLButtonElement
+  const scope = typeof root === 'string' ? target.closest(root) : root
+  const items = [...(scope?.querySelectorAll<HTMLButtonElement>(selector) ?? [])]
   const total = items.length
-  const from = items.indexOf(event.target as HTMLElement)
-  const { key } = event
+  const key = event.key
+  let next = items.indexOf(target)
   const step =
     (axis !== 'y' && key === 'ArrowRight') || (axis !== 'x' && key === 'ArrowDown') ? 1
       : (axis !== 'y' && key === 'ArrowLeft') || (axis !== 'x' && key === 'ArrowUp') ? -1
         : 0
-  let next = homeEnd && key === 'Home' ? 0 : homeEnd && key === 'End' ? total - 1 : -1
-  if (from < 0 || (!step && next < 0)) return -1
+  if (event.defaultPrevented || next < 0) return -1
   if (step) {
-    next = from
-    for (let guard = 0; guard < total; guard++) {
-      next = (next + step + total) % total
-      if (!(items[next] as HTMLButtonElement).disabled) break
-    }
+    // advance at least once, then past disabled items (bounded to one lap)
+    for (let lap = total; lap-- && ((next = (next + step + total) % total), items[next]!.disabled); );
+  } else if (homeEnd && (key === 'Home' || key === 'End')) {
+    next = key === 'Home' ? 0 : total - 1
+  } else {
+    return -1
   }
   event.preventDefault()
-  items[next]?.focus()
+  items[next]!.focus()
   return next
 }

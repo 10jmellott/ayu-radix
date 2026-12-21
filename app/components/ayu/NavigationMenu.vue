@@ -2,6 +2,8 @@
 import { ref } from 'vue'
 import { useDismiss } from '~/composables/useDismiss'
 import AyuIcon from './Icon.vue'
+import '~/assets/css/primitives/overlay.css'
+import '~/assets/css/primitives/bar.css'
 
 export interface NavMenuItem {
   id: string

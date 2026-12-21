@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import '~/assets/css/primitives/field.css'
 
 const props = withDefaults(
   defineProps<{

@@ -8,16 +8,15 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, type WatchS
  */
 export function useIndicator(selector: string, sources: WatchSource[], fill = false) {
   const root = ref<HTMLElement | null>(null)
-  const box = ref({ x: 0, y: 0, w: 0, h: 0 })
+  const box = ref([0, 0, 0, 0])
   const visible = ref(false)
   let observer: ResizeObserver | undefined
   let mounted = false
 
   function update() {
     const el = root.value?.querySelector<HTMLElement>(selector)
-    visible.value = Boolean(el?.offsetWidth)
-    if (el && visible.value) {
-      box.value = { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight }
+    if ((visible.value = !!el?.offsetWidth)) {
+      box.value = [el!.offsetLeft, el!.offsetTop, el!.offsetWidth, el!.offsetHeight]
     }
   }
 
@@ -40,11 +39,11 @@ export function useIndicator(selector: string, sources: WatchSource[], fill = fa
   })
 
   const style = computed(() => {
-    const { x, y, w, h } = box.value
+    const [x, y, w, h] = box.value
     return {
       transform: fill ? `translate(${x}px, ${y}px)` : `translateX(${x}px)`,
       width: `${w}px`,
-      ...(fill ? { height: `${h}px` } : {}),
+      height: fill ? `${h}px` : undefined,
       opacity: visible.value ? '1' : '0',
     }
   })

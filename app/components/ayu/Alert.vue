@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import AyuIcon from './Icon.vue'
+import '~/assets/css/primitives/intent.css'
+import '~/assets/css/primitives/ghost-button.css'
 
 export type AyuAlertTone = 'info' | 'success' | 'warning' | 'error'
 
@@ -22,7 +24,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div role="alert" class="ayu-alert" :class="`ayu-tone-${tone}`">
+  <div role="alert" class="ayu-alert" :class="`ayu-intent-${tone}`">
     <div class="ayu-alert__content">
       <AyuIcon :name="tone" size="md" class="ayu-alert__icon" />
       <div class="ayu-alert__body">

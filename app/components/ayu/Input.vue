@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue'
 import AyuIcon from './Icon.vue'
+import '~/assets/css/primitives/field.css'
 
 export type AyuInputVariant = 'surface' | 'classic' | 'soft'
 export type AyuInputSize = 'sm' | 'md' | 'lg'

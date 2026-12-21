@@ -33,7 +33,6 @@ export default defineNuxtConfig({
     '~/assets/css/theme.css',
     '~/assets/css/motion.css',
     '~/assets/css/base.css',
-    '~/assets/css/primitives.css',
   ],
 
   components: [

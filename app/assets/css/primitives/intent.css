@@ -1,0 +1,42 @@
+/* Ayu Radix shared primitive — imported by Badge, Callout, Avatar, Alert, Progress, ToastViewport. Token-only, `.ayu-` prefixed. */
+
+/* Tones: add `ayu-intent-<tone>` and read --tone (solid fill / accent),
+   --tone-on (text on solid fill) and --tone-soft (tinted fill). */
+.ayu-intent-primary {
+  --tone: var(--accent-primary);
+  --tone-on: var(--text-on-primary);
+  --tone-soft: var(--accent-primary-soft);
+}
+.ayu-intent-secondary {
+  --tone: var(--accent-secondary);
+  --tone-on: var(--text-on-secondary);
+}
+.ayu-intent-tertiary {
+  --tone: var(--accent-tertiary);
+  --tone-on: var(--text-on-tertiary);
+}
+.ayu-intent-info {
+  --tone: var(--status-info);
+  --tone-on: var(--text-on-info);
+  --tone-soft: var(--status-info-soft);
+}
+.ayu-intent-success {
+  --tone: var(--status-success);
+  --tone-on: var(--text-on-success);
+  --tone-soft: var(--status-success-soft);
+}
+.ayu-intent-warning {
+  --tone: var(--status-warning);
+  --tone-on: var(--text-on-warning);
+  --tone-soft: var(--status-warning-soft);
+}
+.ayu-intent-error {
+  --tone: var(--status-error);
+  --tone-on: var(--text-on-error);
+  --tone-soft: var(--status-error-soft);
+}
+.ayu-intent-neutral {
+  --tone: var(--surface-panel-bg);
+  --tone-on: var(--text-primary);
+  --tone-soft: var(--surface-panel-bg);
+}

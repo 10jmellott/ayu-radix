@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { rovingFocus } from '~/composables/rovingFocus'
+import '~/assets/css/primitives/control.css'
 
 export interface RadioOption {
   value: string

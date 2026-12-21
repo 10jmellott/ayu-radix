@@ -2,6 +2,8 @@
 import { computed, ref, useId } from 'vue'
 import { useDismiss } from '~/composables/useDismiss'
 import AyuIcon from './Icon.vue'
+import '~/assets/css/primitives/field.css'
+import '~/assets/css/primitives/overlay.css'
 
 export interface SelectOption {
   value: string

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import AyuSpinner from './Spinner.vue'
+import '~/assets/css/primitives/button.css'
 
 export type AyuButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive' | 'soft'
 export type AyuButtonSize = 'sm' | 'md' | 'lg'
@@ -25,9 +26,6 @@ const props = withDefaults(
 )
 
 const isDisabled = computed(() => props.disabled || props.loading)
-
-// Button keeps its historical variant names; map them onto the shared variant set
-const SHARED_VARIANT: Partial<Record<AyuButtonVariant, string>> = { primary: 'solid', secondary: 'surface' }
 </script>
 
 <template>
@@ -38,8 +36,7 @@ const SHARED_VARIANT: Partial<Record<AyuButtonVariant, string>> = { primary: 'so
     :aria-busy="loading || undefined"
     class="ayu-btn ayu-btn-base"
     :class="[
-      `ayu-btn--${variant}`,
-      `ayu-variant-${SHARED_VARIANT[variant] ?? variant}`,
+      `ayu-variant-${variant}`,
       `ayu-btn--${size}`,
       {
         'ayu-btn--icon-only': iconOnly,

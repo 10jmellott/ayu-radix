@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useDismiss } from '~/composables/useDismiss'
 import AyuKbd from './Kbd.vue'
+import '~/assets/css/primitives/overlay.css'
 
 export interface ContextMenuItem {
   id: string

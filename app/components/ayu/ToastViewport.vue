@@ -2,6 +2,7 @@
 import { useToast } from '~/composables/useToast'
 import AyuButton from './Button.vue'
 import AyuIcon from './Icon.vue'
+import '~/assets/css/primitives/intent.css'
 
 const { toasts, dismiss } = useToast()
 
@@ -23,7 +24,7 @@ function handleAction(id: string, fn?: () => void) {
       :key="toast.id"
       role="status"
       class="ayu-toast ayu-anim-surface"
-      :class="`ayu-tone-${toast.variant}`"
+      :class="`ayu-intent-${toast.variant}`"
     >
       <div class="ayu-toast__body">
         <div class="ayu-text-label-lg ayu-strong">{{ toast.title }}</div>

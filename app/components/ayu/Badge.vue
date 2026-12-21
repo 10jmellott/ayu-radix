@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import '~/assets/css/primitives/intent.css'
 export type AyuBadgeTone =
   | 'primary'
   | 'secondary'
@@ -31,7 +32,7 @@ withDefaults(
     class="ayu-badge tabular-nums"
     :class="[
       `ayu-badge--${tone}`,
-      `ayu-tone-${tone}`,
+      `ayu-intent-${tone}`,
       `ayu-badge--${variant}`,
       {
         'ayu-badge--pill': pill,

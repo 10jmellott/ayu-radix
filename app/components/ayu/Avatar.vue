@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import AyuIcon from './Icon.vue'
+import '~/assets/css/primitives/intent.css'
 
 export type AyuAvatarTone = 'primary' | 'secondary' | 'tertiary' | 'info' | 'warning' | 'success' | 'neutral'
 
@@ -44,7 +45,7 @@ const initials = computed(() => {
     class="ayu-avatar"
     :class="[
       `ayu-avatar--${size}`,
-      `ayu-tone-${tone}`,
+      `ayu-intent-${tone}`,
       { 'ayu-avatar--editable': editable },
     ]"
     @click="editable && emit('edit')"
@@ -103,7 +104,7 @@ const initials = computed(() => {
   font-size: var(--text-label-lg);
 }
 
-.ayu-avatar.ayu-tone-neutral {
+.ayu-avatar.ayu-intent-neutral {
   color: var(--text-strong);
   border-color: var(--border-default);
 }

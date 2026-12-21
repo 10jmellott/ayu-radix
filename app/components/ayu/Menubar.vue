@@ -3,6 +3,8 @@ import { ref } from 'vue'
 import { rovingFocus } from '~/composables/rovingFocus'
 import { useDismiss } from '~/composables/useDismiss'
 import AyuKbd from './Kbd.vue'
+import '~/assets/css/primitives/overlay.css'
+import '~/assets/css/primitives/bar.css'
 
 export interface MenubarSection {
   id: string

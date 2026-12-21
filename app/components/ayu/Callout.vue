@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import AyuIcon from './Icon.vue'
+import '~/assets/css/primitives/intent.css'
 
 export type AyuCalloutTone = 'primary' | 'info' | 'success' | 'warning' | 'error' | 'neutral'
 export type AyuCalloutVariant = 'soft' | 'surface' | 'outline'
@@ -38,7 +39,7 @@ const ariaRole = computed(() =>
     class="ayu-callout"
     :class="[
       `ayu-callout--${tone}`,
-      `ayu-tone-${tone}`,
+      `ayu-intent-${tone}`,
       `ayu-callout--${variant}`,
       `ayu-callout--${size}`,
       { 'ayu-callout--high-contrast': highContrast },
