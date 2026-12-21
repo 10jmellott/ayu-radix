@@ -79,6 +79,7 @@ function toggle() {
   flex-shrink: 0;
   transition:
     background-color 180ms var(--ease-out-expo),
+    border-color 180ms var(--ease-out-expo),
     box-shadow var(--duration-hover) var(--ease-out-expo);
 }
 
@@ -91,6 +92,8 @@ function toggle() {
 }
 
 .ayu-switch--checked {
+  /* The fill already paints under the border; a second color on the same curve leaves a fringe */
+  border-color: transparent;
   background-color: var(--accent-primary);
 }
 

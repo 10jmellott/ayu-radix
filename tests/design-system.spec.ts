@@ -235,4 +235,9 @@ describe('Ayu component geometry contracts', () => {
     expect(travel, 'checked thumb transform').toBeTruthy()
     expect(Number(travel![1]) - 2 * border).toBe(track - 2 * pad - 2 * border - thumb)
   })
+
+  it('drops the Switch outline when checked so it does not fringe the accent fill', () => {
+    const style = css('app/components/ayu/Switch.vue').split('<style')[1] ?? ''
+    expect(style).toMatch(/\.ayu-switch--checked\s*\{[^}]*border-color:\s*transparent/)
+  })
 })
