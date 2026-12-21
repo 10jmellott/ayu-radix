@@ -201,6 +201,12 @@ function onInput(event: Event) {
 .ayu-input--soft {
   background-color: var(--accent-primary-soft);
   border-color: transparent;
+  color: var(--accent-text);
+}
+
+.ayu-input.ayu-input--soft::placeholder {
+  color: var(--accent-text);
+  opacity: 0.6;
 }
 
 .ayu-input--soft:hover:not(:focus):not(:disabled):not(.ayu-input--error) {
@@ -210,6 +216,7 @@ function onInput(event: Event) {
 
 .ayu-input--soft:focus {
   background-color: var(--bg-input);
+  color: var(--text-strong);
 }
 
 .ayu-input--mono {
@@ -252,7 +259,7 @@ function onInput(event: Event) {
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-badge);
   background-color: var(--status-error-soft);
-  color: var(--text-error-emphasis);
+  color: var(--status-error-text);
   font-weight: var(--font-weight-medium);
 }
 

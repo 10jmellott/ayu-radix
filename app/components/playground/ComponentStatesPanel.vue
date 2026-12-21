@@ -94,10 +94,10 @@ const tableRows = [
       <AyuSeparator />
       <div class="wrap-row">
         <AyuBadge tone="primary" pill>3</AyuBadge>
-        <AyuBadge tone="success" pill>Active</AyuBadge>
-        <AyuBadge tone="info" pill mono>v2.4.0</AyuBadge>
-        <AyuBadge tone="warning" variant="soft" pill>Pending</AyuBadge>
-        <AyuBadge tone="success" variant="outline" pill dot>Live status</AyuBadge>
+        <AyuBadge tone="success">Active</AyuBadge>
+        <AyuBadge tone="info" variant="surface" mono>v2.4.0</AyuBadge>
+        <AyuBadge tone="warning" variant="soft">Pending</AyuBadge>
+        <AyuBadge tone="success" variant="outline" dot>Live status</AyuBadge>
         <AyuKbd>⌘K</AyuKbd>
       </div>
     </AyuCard>
@@ -207,7 +207,7 @@ const tableRows = [
           <AyuText variant="label-lg" tone="strong">{{ value }}</AyuText>
         </template>
         <template #cell-status="{ row }">
-          <AyuBadge :tone="row.tone as 'success' | 'info' | 'warning'" pill>
+          <AyuBadge :tone="row.tone as 'success' | 'info' | 'warning'" variant="soft">
             {{ row.status }}
           </AyuBadge>
         </template>

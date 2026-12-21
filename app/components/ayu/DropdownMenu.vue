@@ -255,13 +255,13 @@ onBeforeUnmount(() => {
 
 .ayu-menu__item--danger {
   background-color: var(--status-error-soft);
-  color: var(--text-error-emphasis);
+  color: var(--status-error-text);
   font-weight: var(--font-weight-medium);
 }
 
 .ayu-menu__item--danger:hover:not(:disabled) {
   background-color: var(--status-error-soft-hover);
-  color: var(--text-error-emphasis);
+  color: var(--status-error-text);
 }
 
 .ayu-menu__item:disabled {

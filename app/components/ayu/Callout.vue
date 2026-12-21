@@ -149,12 +149,12 @@ const ariaRole = computed(() =>
 }
 
 /* Semantic tone variable (zero hex literals) */
-.ayu-callout--primary { --callout-tone: var(--accent-primary); }
-.ayu-callout--info { --callout-tone: var(--status-info); }
-.ayu-callout--success { --callout-tone: var(--status-success); }
-.ayu-callout--warning { --callout-tone: var(--status-warning); }
-.ayu-callout--error { --callout-tone: var(--status-error); }
-.ayu-callout--neutral { --callout-tone: var(--border-hover); }
+.ayu-callout--primary { --callout-tone: var(--accent-primary); --callout-text: var(--accent-text); }
+.ayu-callout--info { --callout-tone: var(--status-info); --callout-text: var(--status-info-text); }
+.ayu-callout--success { --callout-tone: var(--status-success); --callout-text: var(--status-success-text); }
+.ayu-callout--warning { --callout-tone: var(--status-warning); --callout-text: var(--status-warning-text); }
+.ayu-callout--error { --callout-tone: var(--status-error); --callout-text: var(--status-error-text); }
+.ayu-callout--neutral { --callout-tone: var(--border-hover); --callout-text: var(--text-strong); }
 
 /* Tone icon accents (default contrast) */
 .ayu-callout__icon {
@@ -168,6 +168,7 @@ const ariaRole = computed(() =>
 .ayu-callout--soft {
   border-color: transparent;
   box-shadow: none;
+  color: var(--callout-text);
 }
 .ayu-callout--soft.ayu-callout--primary {
   background-color: var(--accent-primary-soft);
@@ -195,6 +196,7 @@ const ariaRole = computed(() =>
   border-color: var(--border-default);
   border-color: color-mix(in srgb, var(--callout-tone) 42%, var(--border-default));
   box-shadow: var(--shadow-1);
+  color: var(--callout-text);
 }
 
 /* Outline variant: transparent background + 1px crisp tone border */

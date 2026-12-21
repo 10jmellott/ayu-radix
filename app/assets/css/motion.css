@@ -48,16 +48,13 @@
 }
 
 @keyframes ayu-progress-indeterminate {
+  /* Constant-width bar sweeps fully off-left to fully off-right.
+     The bar is 38% of the track, so 100% / 0.38 ≈ 263% clears the far edge. */
   0% {
-    transform: translateX(-120%) scaleX(0.5);
-    animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.8);
-  }
-  50% {
-    transform: translateX(85%) scaleX(0.9);
-    animation-timing-function: cubic-bezier(0.2, 0.2, 0.7, 1);
+    transform: translateX(-100%);
   }
   100% {
-    transform: translateX(290%) scaleX(0.5);
+    transform: translateX(263%);
   }
 }
 
@@ -85,12 +82,12 @@
   }
 }
 
-@keyframes ayu-spinner-leaf {
-  0% {
-    opacity: 1;
+@keyframes ayu-spinner-rotate {
+  from {
+    transform: rotate(0deg);
   }
-  100% {
-    opacity: 0.18;
+  to {
+    transform: rotate(360deg);
   }
 }
 

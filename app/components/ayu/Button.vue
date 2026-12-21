@@ -154,7 +154,7 @@ const isDisabled = computed(() => props.disabled || props.loading)
 
 .ayu-btn--soft {
   background-color: var(--accent-primary-soft);
-  color: var(--text-strong);
+  color: var(--accent-text);
   border-color: transparent;
 }
 .ayu-btn--soft:hover:not(:disabled) {

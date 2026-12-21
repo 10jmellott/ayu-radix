@@ -286,8 +286,16 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
 }
 
 .ayu-select-option--selected {
-  color: var(--text-strong);
+  background-color: var(--accent-primary-soft);
+  color: var(--accent-text);
   font-weight: var(--font-weight-medium);
+}
+
+.ayu-select-option--selected.ayu-select-option--active,
+.ayu-select-option--selected:hover {
+  background-color: var(--accent-primary-soft);
+  background-color: color-mix(in srgb, var(--accent-primary) 26%, transparent);
+  color: var(--accent-text);
 }
 
 .ayu-select-option--disabled {

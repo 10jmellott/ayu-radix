@@ -385,16 +385,29 @@ const galNavItems = [
       <AyuCard v-if="isVisible('badge')" variant="elevated" class="gal-card">
         <header class="gal-card-head">
           <AyuText as="h2" variant="title-md" tone="strong" class="no-m">Badge</AyuText>
-          <AyuBadge tone="neutral" mono>numeric · dot</AyuBadge>
+          <AyuBadge tone="neutral" mono>4 variants</AyuBadge>
         </header>
+        <div
+          v-for="badgeVariant in (['solid', 'soft', 'surface', 'outline'] as const)"
+          :key="badgeVariant"
+          class="wrap-sm"
+        >
+          <AyuBadge
+            v-for="badgeTone in (['primary', 'success', 'warning', 'error', 'info', 'neutral'] as const)"
+            :key="badgeTone"
+            :tone="badgeTone"
+            :variant="badgeVariant"
+          >
+            {{ badgeTone }}
+          </AyuBadge>
+        </div>
         <div class="wrap-sm">
           <AyuBadge tone="primary" pill>12</AyuBadge>
-          <AyuBadge tone="success" pill>Active</AyuBadge>
-          <AyuBadge tone="info" pill mono>v2.4.0</AyuBadge>
-          <AyuBadge tone="success" variant="outline" pill dot>Online</AyuBadge>
+          <AyuBadge tone="info" variant="soft" mono>v2.4.0</AyuBadge>
+          <AyuBadge tone="success" variant="outline" dot>Online</AyuBadge>
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-          Status pills, version tags, and presence dots.
+          Solid, soft, surface, and outline across tones. Corners follow the theme radius; <code>pill</code> forces a capsule.
         </AyuText>
       </AyuCard>
 
@@ -997,7 +1010,7 @@ const galNavItems = [
           </div>
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-          Radix 8-leaf indicator with layout-preserving button loading overlay.
+          Single rotating arc with layout-preserving button loading overlay.
         </AyuText>
       </AyuCard>
 

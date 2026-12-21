@@ -70,21 +70,30 @@ const iconName = computed(() => {
 .ayu-alert--info {
   background-color: var(--status-info-soft);
   border-color: var(--status-info);
+  color: var(--status-info-text);
 }
 
 .ayu-alert--success {
   background-color: var(--status-success-soft);
   border-color: var(--status-success);
+  color: var(--status-success-text);
 }
 
 .ayu-alert--warning {
   background-color: var(--status-warning-soft);
   border-color: var(--status-warning);
+  color: var(--status-warning-text);
 }
 
 .ayu-alert--error {
   background-color: var(--status-error-soft);
   border-color: var(--status-error);
+  color: var(--status-error-text);
+}
+
+/* Text on the soft tint follows the tone, not the fixed strong foreground */
+.ayu-alert__body .ayu-strong {
+  color: inherit;
 }
 
 .ayu-alert__content {
@@ -95,7 +104,7 @@ const iconName = computed(() => {
 }
 
 .ayu-alert__icon {
-  color: var(--text-strong);
+  color: currentColor;
 }
 
 .ayu-alert__body {
@@ -112,7 +121,7 @@ const iconName = computed(() => {
   border: none;
   border-radius: var(--radius-control);
   background: transparent;
-  color: var(--text-strong);
+  color: inherit;
   cursor: pointer;
   transition: background-color var(--duration-hover) var(--ease-out-expo);
 }
