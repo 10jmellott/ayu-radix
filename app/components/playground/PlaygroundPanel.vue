@@ -953,7 +953,11 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  /* Menus open over the cards below even when the pointer is elsewhere */
+}
+
+/* Keep open menus above the cards below. The extra classes outrank the z-index
+   Card sets on hover and focus, which would otherwise tie with a hovered card. */
+.pg .pg-bar.ayu-card {
   z-index: 16;
 }
 
