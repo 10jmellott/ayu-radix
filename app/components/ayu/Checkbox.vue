@@ -13,13 +13,7 @@ const props = withDefaults(
     ariaLabel?: string
     variant?: AyuCheckboxVariant
   }>(),
-  {
-    modelValue: false,
-    indeterminate: false,
-    label: undefined,
-    disabled: false,
-    ariaLabel: undefined,
-    variant: 'surface',
+  {    variant: 'surface',
   }
 )
 

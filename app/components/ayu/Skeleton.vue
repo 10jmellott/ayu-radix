@@ -15,11 +15,7 @@ const props = withDefaults(
     loading?: boolean
     radius?: AyuSkeletonRadius
   }>(),
-  {
-    width: undefined,
-    height: undefined,
-    circle: false,
-    loading: true,
+  {    loading: true,
     radius: undefined,
   }
 )

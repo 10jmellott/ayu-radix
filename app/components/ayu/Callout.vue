@@ -19,8 +19,6 @@ const props = withDefaults(
     tone: 'info',
     variant: 'soft',
     size: 'md',
-    icon: undefined,
-    highContrast: false,
     title: undefined,
   }
 )

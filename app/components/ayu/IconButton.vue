@@ -19,10 +19,6 @@ const props = withDefaults(
   {
     variant: 'solid',
     size: 'md',
-    ariaLabel: undefined,
-    disabled: false,
-    loading: false,
-    radius: undefined,
     type: 'button',
   }
 )

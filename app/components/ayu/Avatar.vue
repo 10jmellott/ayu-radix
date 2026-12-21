@@ -12,9 +12,7 @@ const props = withDefaults(
     tone?: AyuAvatarTone
     editable?: boolean
   }>(),
-  {
-    src: undefined,
-    size: 'md',
+  {    size: 'md',
     tone: 'primary',
     editable: false,
   }

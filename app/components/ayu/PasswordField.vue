@@ -13,9 +13,7 @@ withDefaults(
   }>(),
   {
     modelValue: '',
-    label: undefined,
     placeholder: 'Enter secret...',
-    disabled: false,
     ariaLabel: 'Password',
   }
 )

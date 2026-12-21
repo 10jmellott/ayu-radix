@@ -21,7 +21,6 @@ const props = withDefaults(
   }>(),
   {
     ariaLabel: 'Tabs',
-    compact: false,
     lazy: false,
   }
 )

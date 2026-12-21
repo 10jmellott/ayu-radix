@@ -11,7 +11,6 @@ withDefaults(
   }>(),
   {
     maxHeight: '160px',
-    maxWidth: undefined,
     orientation: 'vertical',
     type: 'auto',
   }

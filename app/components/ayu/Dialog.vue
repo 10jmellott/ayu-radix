@@ -9,9 +9,7 @@ const props = withDefaults(
     description?: string
     variant?: 'modal' | 'alert' | 'drawer'
   }>(),
-  {
-    description: undefined,
-    variant: 'modal',
+  {    variant: 'modal',
   }
 )
 

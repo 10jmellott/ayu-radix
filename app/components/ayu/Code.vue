@@ -4,9 +4,7 @@ withDefaults(
     block?: boolean
     size?: 'sm' | 'md'
   }>(),
-  {
-    block: false,
-    size: 'sm',
+  {    size: 'sm',
   }
 )
 </script>

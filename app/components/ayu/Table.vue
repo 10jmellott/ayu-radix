@@ -24,12 +24,8 @@ const props = withDefaults(
     striped?: boolean
     interactive?: boolean
   }>(),
-  {
-    selectable: false,
-    selectedIds: () => [],
-    compact: false,
+  {    selectedIds: () => [],
     variant: 'surface',
-    striped: false,
     interactive: false,
   }
 )

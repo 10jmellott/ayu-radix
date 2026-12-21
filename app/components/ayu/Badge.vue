@@ -20,8 +20,6 @@ withDefaults(
   {
     tone: 'neutral',
     variant: 'solid',
-    pill: false,
-    dot: false,
     mono: false,
   }
 )

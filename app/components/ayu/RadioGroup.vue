@@ -18,9 +18,7 @@ const props = withDefaults(
     orientation?: 'vertical' | 'horizontal'
     variant?: AyuRadioVariant
   }>(),
-  {
-    legend: undefined,
-    orientation: 'vertical',
+  {    orientation: 'vertical',
     variant: 'surface',
   }
 )

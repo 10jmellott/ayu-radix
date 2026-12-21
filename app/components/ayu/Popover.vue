@@ -10,10 +10,7 @@ withDefaults(
     title?: string
     align?: 'left' | 'right'
   }>(),
-  {
-    icon: undefined,
-    title: undefined,
-    align: 'left',
+  {    align: 'left',
   }
 )
 

@@ -20,10 +20,6 @@ const props = withDefaults(
     variant: 'primary',
     size: 'md',
     type: 'button',
-    disabled: false,
-    loading: false,
-    iconOnly: false,
-    block: false,
     ariaLabel: undefined,
   }
 )

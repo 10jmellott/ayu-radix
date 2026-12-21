@@ -18,9 +18,7 @@ const props = withDefaults(
     mode?: 'custom' | 'native'
     disabled?: boolean
   }>(),
-  {
-    label: undefined,
-    placeholder: 'Select an option',
+  {    placeholder: 'Select an option',
     mode: 'custom',
     disabled: false,
   }

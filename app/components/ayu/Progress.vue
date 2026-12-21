@@ -13,9 +13,7 @@ const props = withDefaults(
   {
     value: 0,
     max: 100,
-    indeterminate: false,
     tone: 'primary',
-    label: undefined,
     showValue: false,
   }
 )

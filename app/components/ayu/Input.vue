@@ -24,18 +24,9 @@ const props = withDefaults(
   }>(),
   {
     modelValue: '',
-    label: undefined,
     type: 'text',
-    placeholder: undefined,
-    icon: undefined,
-    helperText: undefined,
-    error: undefined,
-    disabled: false,
-    mono: false,
     variant: 'surface',
     size: 'md',
-    inputmode: undefined,
-    id: undefined,
     ariaLabel: undefined,
   }
 )

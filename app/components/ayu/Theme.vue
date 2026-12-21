@@ -17,13 +17,7 @@ const props = withDefaults(
     panelBackground?: AyuPanelBackground
     hasBackground?: boolean
   }>(),
-  {
-    appearance: undefined,
-    accentColor: undefined,
-    radius: undefined,
-    scaling: undefined,
-    panelBackground: undefined,
-    hasBackground: true,
+  {    hasBackground: true,
   }
 )
 

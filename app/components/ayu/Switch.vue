@@ -7,11 +7,7 @@ const props = withDefaults(
     disabled?: boolean
     ariaLabel?: string
   }>(),
-  {
-    label: undefined,
-    description: undefined,
-    disabled: false,
-    ariaLabel: 'Toggle switch',
+  {    ariaLabel: 'Toggle switch',
   }
 )
 

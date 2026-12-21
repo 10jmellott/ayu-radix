@@ -11,7 +11,6 @@ withDefaults(
   }>(),
   {
     tone: 'info',
-    title: undefined,
     dismissible: false,
   }
 )
