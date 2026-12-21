@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T20:44:03.223Z",
+  "generatedAt": "2026-12-21T20:49:55.358Z",
   "hasProductionBuild": true,
   "optimizations": [
     {
@@ -22,14 +22,14 @@
   "summary": {
     "totalAssets": 36,
     "totalRawBytes": 611414,
-    "totalGzipBytes": 211174,
-    "totalBrotliBytes": 189859,
+    "totalGzipBytes": 211157,
+    "totalBrotliBytes": 189877,
     "initialRawBytes": 551543,
-    "initialGzipBytes": 166699,
-    "initialJsGzipBytes": 144035,
+    "initialGzipBytes": 166688,
+    "initialJsGzipBytes": 144024,
     "lazyJsGzipBytes": 2865,
     "jsRawBytes": 431349,
-    "jsGzipBytes": 146900,
+    "jsGzipBytes": 146889,
     "cssRawBytes": 131514,
     "cssGzipBytes": 24300,
     "entryCssGzipBytes": 22664,
@@ -37,8 +37,8 @@
     "imageRawBytes": 41136,
     "imageGzipBytes": 37137,
     "totalSourceFiles": 81,
-    "totalSourceLines": 17434,
-    "totalSourceBytes": 534197
+    "totalSourceLines": 17428,
+    "totalSourceBytes": 534046
   },
   "categories": [
     {
@@ -74,18 +74,18 @@
     {
       "category": "tooling-tests",
       "files": 15,
-      "lines": 2944,
-      "bytes": 117815
+      "lines": 2938,
+      "bytes": 117664
     }
   ],
   "assets": [
     {
-      "path": "_nuxt/BiBgxE2W.js",
+      "path": "_nuxt/XG1b6S-0.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 220989,
-      "gzipBytes": 81006,
-      "brotliBytes": 71698
+      "gzipBytes": 81005,
+      "brotliBytes": 71721
     },
     {
       "path": "images/ayu-landscape.jpg",
@@ -96,12 +96,12 @@
       "brotliBytes": 36347
     },
     {
-      "path": "_nuxt/BzKRyXOv.js",
+      "path": "_nuxt/B1aI2PTh.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 48716,
-      "gzipBytes": 11214,
-      "brotliBytes": 9500
+      "gzipBytes": 11215,
+      "brotliBytes": 9505
     },
     {
       "path": "_nuxt/JZE34PYz.js",
@@ -112,12 +112,12 @@
       "brotliBytes": 7936
     },
     {
-      "path": "_nuxt/9YLVo5ks.js",
+      "path": "_nuxt/DJNiajrA.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 24905,
-      "gzipBytes": 8192,
-      "brotliBytes": 7269
+      "gzipBytes": 8194,
+      "brotliBytes": 7266
     },
     {
       "path": "_nuxt/BkWYhjq8.js",
@@ -128,12 +128,12 @@
       "brotliBytes": 6845
     },
     {
-      "path": "_nuxt/isY6SRiy.js",
+      "path": "_nuxt/B85ayNo5.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 23141,
-      "gzipBytes": 7034,
-      "brotliBytes": 6168
+      "gzipBytes": 7032,
+      "brotliBytes": 6179
     },
     {
       "path": "_nuxt/entry.TZ9GHL15.css",
@@ -144,11 +144,11 @@
       "brotliBytes": 4919
     },
     {
-      "path": "_nuxt/IT07hjjz.js",
+      "path": "_nuxt/TxxtaqCN.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 16100,
-      "gzipBytes": 5646,
+      "gzipBytes": 5639,
       "brotliBytes": 5051
     },
     {
@@ -160,12 +160,12 @@
       "brotliBytes": 4459
     },
     {
-      "path": "_nuxt/a9kHEFEk.js",
+      "path": "_nuxt/erFbx8AX.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 12019,
-      "gzipBytes": 3612,
-      "brotliBytes": 3176
+      "gzipBytes": 3610,
+      "brotliBytes": 3177
     },
     {
       "path": "_nuxt/pages.DumJ3Qcx.css",
@@ -176,11 +176,11 @@
       "brotliBytes": 2643
     },
     {
-      "path": "_nuxt/ikU6jR1E.js",
+      "path": "_nuxt/DmkBD8ZV.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 8123,
-      "gzipBytes": 2866,
+      "gzipBytes": 2865,
       "brotliBytes": 2597
     },
     {
@@ -224,12 +224,12 @@
       "brotliBytes": 1450
     },
     {
-      "path": "_nuxt/QK5FqWDD.js",
+      "path": "_nuxt/CCLsg4h0.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 4018,
-      "gzipBytes": 1312,
-      "brotliBytes": 1188
+      "gzipBytes": 1311,
+      "brotliBytes": 1184
     },
     {
       "path": "_nuxt/ComponentGalleryPanel.CmWQ9NnU.css",
@@ -252,8 +252,8 @@
       "kind": "html",
       "initial": true,
       "rawBytes": 3643,
-      "gzipBytes": 1139,
-      "brotliBytes": 912
+      "gzipBytes": 1133,
+      "brotliBytes": 909
     },
     {
       "path": "_nuxt/YVAIBqoP.js",
@@ -285,7 +285,7 @@
       "initial": false,
       "rawBytes": 1886,
       "gzipBytes": 849,
-      "brotliBytes": 660
+      "brotliBytes": 654
     },
     {
       "path": "404.html",
@@ -293,7 +293,7 @@
       "initial": false,
       "rawBytes": 1886,
       "gzipBytes": 849,
-      "brotliBytes": 660
+      "brotliBytes": 654
     },
     {
       "path": "_nuxt/PlaygroundPanel.UdMhrqHO.css",
@@ -898,8 +898,8 @@
     {
       "path": ".github/workflows/ci.yml",
       "category": "tooling-tests",
-      "bytes": 4040,
-      "lines": 134,
+      "bytes": 3889,
+      "lines": 128,
       "description": "GitHub Actions merge gates (unit tests, typecheck, web build & Tauri Rust check)"
     },
     {
