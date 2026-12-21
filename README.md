@@ -77,7 +77,7 @@ ayu-radix-nuxt-tauri/
 │   ├── components/
 │   │   ├── ayu/             # 30+ reusable Ayu* primitives (auto-imported by Nuxt)
 │   │   └── playground/      # Lazy-loaded playground tabs (Workspace, Gallery, Icons, Bundle, etc.)
-│   ├── composables/         # useAyuTheme, useTauriRuntime, useToast
+│   ├── composables/         # useAyuTheme, useToast, useDismiss, useIndicator, rovingFocus, useTauriRuntime
 │   ├── data/                # Iconify sets metadata & auto-generated bundle report schema
 │   ├── design-system/       # Typed design token definitions
 │   ├── pages/index.vue      # Main playground shell & Theme Customizer

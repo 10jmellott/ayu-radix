@@ -27,6 +27,13 @@ Violating any of these will fail automated tests (`tests/design-system.spec.ts`)
   - `--radius-toggle-group` / `--radius-toggle-item`: optically concentric (`outer = inner + 3px` padding).
   - `--radius-checkbox`: stays distinct from circular `Radio` even in `radius="full"`.
 - **`app/assets/css/base.css`** — Keeps `html { scrollbar-gutter: stable; overflow-y: scroll; }` to eliminate horizontal page shift between tall and short tabs.
+- **`app/assets/css/primitives.css`** — Shared component primitives reused by 2+ components, so each `.vue` keeps only its deltas in scoped styles. Reuse these before writing new rules:
+  - `.ayu-tone-<tone>` sets `--tone` / `--tone-on` / `--tone-soft` (Badge, Callout, Avatar, Alert, Progress, Toast).
+  - `.ayu-control` + `--<surface|classic|soft>` + `--checked` (Checkbox box, Radio circle).
+  - `.ayu-field-control` (Input, OTP slots, Select); error inputs opt out of hover via `[aria-invalid='true']`.
+  - `.ayu-overlay` / `.ayu-overlay--menu` / `.ayu-menu-item` (popovers, hover cards, menus, listboxes); `.ayu-bar` / `.ayu-bar__trigger` (Menubar, NavigationMenu); `.ayu-ghost-btn` (close / dismiss / reveal buttons).
+  - `.ayu-btn-base` + `.ayu-variant-<solid|soft|surface|outline|ghost|destructive>` (Button, IconButton, `.ayu-trigger`).
+  - Keep test-pinned component classes (e.g. `ayu-checkbox--surface`, `ayu-icon-btn--solid`) alongside the shared ones. Shared rules are global (0,1,0)–(0,3,0) specificity while scoped rules gain an attribute selector, so a component that must outrank a shared state (e.g. `Input`'s `:focus` over its variant borders) re-asserts it in scoped CSS.
 
 ---
 
@@ -35,7 +42,7 @@ Violating any of these will fail automated tests (`tests/design-system.spec.ts`)
 - **Auto-Import Naming:** Files in `app/components/ayu/<Name>.vue` auto-import as `<Ayu<Name>>`; files in `app/components/playground/<Name>.vue` auto-import as `<Name>` or `<Lazy<Name>>`.
 - **Zero Layout Shift Controls:**
   - `Checkbox.vue` must preserve constant `2px` `border-box` dimensions (`border-color: transparent` when checked) and keep its checkmark indicator mounted (`opacity`/`scale` transition) so selectable `Table` rows never shift height (`deltaHeight === 0`).
-  - `Tabs.vue` keeps constant `font-weight: var(--font-weight-semibold)` across active & inactive tabs (`deltaWidth === 0`) and animates `.ayu-tablist__indicator` via `offsetLeft`/`offsetWidth` + `ResizeObserver`.
+  - `Tabs.vue` keeps constant `font-weight: var(--font-weight-semibold)` across active & inactive tabs (`deltaWidth === 0`) and animates `.ayu-tablist__indicator` via `useIndicator` (`offsetLeft`/`offsetWidth` + `ResizeObserver`).
 - **Smooth CSS Transitions:**
   - Never snap `background-image` directly on `Classic` controls (`Checkbox`, `Radio`); render the bevel gradient on a `::before` pseudo-element transitioning `opacity: 0 → 1` so `background-color` glides smoothly underneath.
   - Use CSS Grid `grid-template-rows: 0fr → 1fr` for height-animated disclosures (`Accordion`, `Collapsible`).
@@ -43,7 +50,8 @@ Violating any of these will fail automated tests (`tests/design-system.spec.ts`)
 - **Lazy Code-Splitting:** Keep top-level playground tabs wrapped in `<AyuTabs lazy>` with `<Lazy*>` components in `app/pages/index.vue` so non-active tabs (`ComponentGalleryPanel`, `IconsGalleryPanel`, `PaletteScalePanel`, `BundleReportPanel`) remain deferred async chunks.
 - **Public Dir:** `dir.public` is pinned to `app/public` in `nuxt.config.ts` (Nuxt 4 defaults to root `public/`). Keep static assets there.
 - **Base Path & Public Assets:** Default `app.baseURL` in `nuxt.config.ts` is `/ayu-radix/` (for GitHub Pages), overridden to `/` in Tauri production builds via `pnpm generate:tauri`. Always resolve `app/public/` files through `useAssetUrl(...)` — never hardcode root-relative `/images/...` or `/bundle-report.json` paths.
-- **Design System Package Isolation:** `scripts/build-design-system-pkg.mjs` stages **only** `app/assets/css/`, `app/design-system/tokens.ts`, `app/composables/{useAyuTheme,useToast}.ts`, and `app/components/ayu/*.vue` into `.pkg/ayu-radix/` (rewriting `~/` aliases to relative imports). Keep `app/components/ayu/` free of imports from `playground/`, `useTauriRuntime`, or `useAssetUrl` so the published `@<owner>/ayu-radix` package stays 100% standalone.
+- **Design System Package Isolation:** `scripts/build-design-system-pkg.mjs` stages **only** `app/assets/css/`, `app/design-system/tokens.ts`, `app/composables/{useAyuTheme,useToast,useDismiss,useIndicator,rovingFocus}.ts`, and `app/components/ayu/*.vue` into `.pkg/ayu-radix/` (rewriting `~/` aliases to relative imports). Keep `app/components/ayu/` free of imports from `playground/`, `useTauriRuntime`, or `useAssetUrl` so the published `@<owner>/ayu-radix` package stays 100% standalone. The build fails if any relative import in the staged components/composables doesn't resolve, so add new shared composables to `dsComposables` in that script.
+- **Shared Behaviour Composables:** Use `useDismiss` (outside-click/Escape), `useIndicator` (sliding indicator) and `rovingFocus` (arrow-key focus) instead of hand-rolling document listeners, `ResizeObserver` measurement, or per-item template ref arrays.
 - **Static SPA & `@nuxt/icon` Compatibility:**
   - This project uses `ssr: false` for Tauri + static web parity and `@nuxt/icon` (`2.x` for Nuxt 4).
   - Keep `icon: { provider: 'iconify', mode: 'svg', serverBundle: 'remote' }` and the `nitro:config` virtual `#nuxt-icon-server-bundle` stub in `nuxt.config.ts`. Removing that stub causes Node 24 on Windows to fail `nuxt generate` with `createRequire('file:///_entry.js')`.
