@@ -41,10 +41,11 @@ Violating any of these will fail automated tests (`tests/design-system.spec.ts`)
   - Use CSS Grid `grid-template-rows: 0fr → 1fr` for height-animated disclosures (`Accordion`, `Collapsible`).
   - Elevate `.ayu-card:hover, .ayu-card:focus-within { z-index: 15; }` so popovers, hover cards, and dropdowns inside cards never paint underneath sibling cards.
 - **Lazy Code-Splitting:** Keep top-level playground tabs wrapped in `<AyuTabs lazy>` with `<Lazy*>` components in `app/pages/index.vue` so non-active tabs (`ComponentGalleryPanel`, `IconsGalleryPanel`, `PaletteScalePanel`, `BundleReportPanel`) remain deferred async chunks.
+- **Public Dir:** `dir.public` is pinned to `app/public` in `nuxt.config.ts` (Nuxt 4 defaults to root `public/`). Keep static assets there.
 - **Base Path & Public Assets:** Default `app.baseURL` in `nuxt.config.ts` is `/ayu-radix/` (for GitHub Pages), overridden to `/` in Tauri production builds via `pnpm generate:tauri`. Always resolve `app/public/` files through `useAssetUrl(...)` — never hardcode root-relative `/images/...` or `/bundle-report.json` paths.
 - **Design System Package Isolation:** `scripts/build-design-system-pkg.mjs` stages **only** `app/assets/css/`, `app/design-system/tokens.ts`, `app/composables/{useAyuTheme,useToast}.ts`, and `app/components/ayu/*.vue` into `.pkg/ayu-radix/` (rewriting `~/` aliases to relative imports). Keep `app/components/ayu/` free of imports from `playground/`, `useTauriRuntime`, or `useAssetUrl` so the published `@<owner>/ayu-radix` package stays 100% standalone.
 - **Static SPA & `@nuxt/icon` Compatibility:**
-  - This project uses `ssr: false` for Tauri + static web parity and `@nuxt/icon` (`1.x` for Nuxt 3).
+  - This project uses `ssr: false` for Tauri + static web parity and `@nuxt/icon` (`2.x` for Nuxt 4).
   - Keep `icon: { provider: 'iconify', mode: 'svg', serverBundle: 'remote' }` and the `nitro:config` virtual `#nuxt-icon-server-bundle` stub in `nuxt.config.ts`. Removing that stub causes Node 24 on Windows to fail `nuxt generate` with `createRequire('file:///_entry.js')`.
   - `AyuIcon.vue` renders built-in offline SVG paths for short names and safely resolves `@nuxt/icon`'s `<Icon>` when `name.includes(':')` (falling back cleanly in Vitest without Nuxt runtime).
 - **Tauri IPC Safety:** Always guard `@tauri-apps/api/*` calls behind runtime detection (`'__TAURI_INTERNALS__' in window`) and dynamic `import(...)` inside `useTauriRuntime.ts` so the web build never crashes or eagerly pulls desktop modules.
@@ -65,7 +66,7 @@ Violating any of these will fail automated tests (`tests/design-system.spec.ts`)
 Run and confirm all gates pass before reporting completion:
 
 1. `pnpm test` — Vitest unit, interaction, and architectural contract suites (checks zero hex literals, zero Radix npm packages, token integrity, and component behavior).
-2. `pnpm typecheck` — Strict Nuxt/Vue TypeScript check (`0` errors; `src-tauri` is excluded in `tsconfig.json`).
+2. `pnpm typecheck` — Strict Nuxt/Vue TypeScript check (`0` errors). Nuxt 4 uses project references (`tsconfig.json` → `.nuxt/tsconfig.{app,server,shared,node}.json`); `tests/` is added to the app project and `vitest.config.ts` to the node project via `typescript.tsConfig` / `typescript.nodeTsConfig` in `nuxt.config.ts`. `src-tauri` is outside every project.
 3. `pnpm generate` — Confirms static SPA generation and refreshes `bundle-report.json` cleanly.
 4. For visual/UI changes: verify live on `http://localhost:3456/ayu-radix/` across **Light**, **Mirage**, and **Dark** themes (check contrast, hover/focus states, zero console errors, zero layout jumps).
 5. For `src-tauri/` edits: run `cargo check --manifest-path src-tauri/Cargo.toml`.

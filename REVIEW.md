@@ -1,6 +1,6 @@
 # REVIEW.md
 
-Code review protocol for reviewing agents evaluating pull requests and diffs in **Ayu Radix (Nuxt 3 + Tauri v2)** for **risk, regressions, and architectural impact**.
+Code review protocol for reviewing agents evaluating pull requests and diffs in **Ayu Radix (Nuxt 4 + Tauri v2)** for **risk, regressions, and architectural impact**.
 
 ---
 
