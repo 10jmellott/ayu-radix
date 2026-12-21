@@ -37,7 +37,7 @@ Reject / request changes if **any** item below fails:
 - [ ] **Reduced motion:** New animations honor `prefers-reduced-motion: reduce` and animate GPU-friendly properties (`transform`, `opacity`, semantic colors).
 
 ### D. Scope & Security
-- [ ] **Web & package only:** No desktop-shell code or dependencies (e.g. Tauri) are added.
+- [ ] **Web & package only:** No native or desktop-shell code or dependencies are added.
 - [ ] **No unsafe HTML injection:** Avoid `v-html` with untrusted/user-supplied strings (only static compile-time icon paths in `AyuIcon.vue` are permitted).
 
 ### E. CI & Verification Gates
