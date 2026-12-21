@@ -124,7 +124,8 @@ const tableRows = [
       />
       <AyuSlider
         v-model="rangeBudget"
-        label="Dual-thumb budget range"
+        label="Dual-thumb budget range (soft)"
+        variant="soft"
         :min="0"
         :max="100"
         :step="5"

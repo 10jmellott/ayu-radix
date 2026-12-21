@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
+export type AyuSliderVariant = 'surface' | 'soft'
+
 const props = withDefaults(
   defineProps<{
     modelValue: number | [number, number]
@@ -11,6 +13,7 @@ const props = withDefaults(
     unit?: string
     showTicks?: boolean
     disabled?: boolean
+    variant?: AyuSliderVariant
   }>(),
   {
     min: 0,
@@ -20,6 +23,7 @@ const props = withDefaults(
     unit: '',
     showTicks: false,
     disabled: false,
+    variant: 'surface',
   }
 )
 
@@ -67,7 +71,10 @@ function onHighInput(e: Event) {
 </script>
 
 <template>
-  <div class="ayu-slider-field">
+  <div
+    class="ayu-slider-field"
+    :class="[`ayu-slider-field--${variant}`, { 'ayu-slider-field--disabled': disabled }]"
+  >
     <div v-if="label" class="ayu-slider-header">
       <span class="ayu-text-label-md ayu-strong">{{ label }}</span>
       <span class="ayu-text-code-sm ayu-muted tabular-nums">{{ displayText }}</span>
@@ -190,29 +197,77 @@ function onHighInput(e: Event) {
   pointer-events: auto;
 }
 
+.ayu-slider-input:disabled {
+  cursor: not-allowed;
+}
+
+.ayu-slider-field--disabled .ayu-slider-track-wrap {
+  opacity: 0.5;
+}
+
+/* Thumb — hover mirrors Checkbox/Radio: hover border tone + 3px focus-ring halo, no scale */
 .ayu-slider-input::-webkit-slider-thumb {
   appearance: none;
+  box-sizing: border-box;
   width: calc(16px * var(--ayu-scaling));
   height: calc(16px * var(--ayu-scaling));
   border-radius: var(--radius-full);
   background-color: var(--bg-elevated);
-  border: 2px solid var(--accent-primary);
+  border: 2px solid var(--slider-thumb-border);
   box-shadow: var(--shadow-1);
-  transition: transform var(--duration-state-change) var(--ease-out-expo), box-shadow var(--duration-hover) var(--ease-out-expo);
-}
-
-.ayu-slider-input:hover::-webkit-slider-thumb {
-  transform: scale(1.12);
-  box-shadow: 0 0 0 4px var(--focus-ring);
+  transition:
+    border-color var(--duration-hover) var(--ease-out-expo),
+    box-shadow var(--duration-hover) var(--ease-out-expo);
 }
 
 .ayu-slider-input::-moz-range-thumb {
+  box-sizing: border-box;
   width: calc(16px * var(--ayu-scaling));
   height: calc(16px * var(--ayu-scaling));
   border-radius: var(--radius-full);
   background-color: var(--bg-elevated);
-  border: 2px solid var(--accent-primary);
+  border: 2px solid var(--slider-thumb-border);
   box-shadow: var(--shadow-1);
+  transition:
+    border-color var(--duration-hover) var(--ease-out-expo),
+    box-shadow var(--duration-hover) var(--ease-out-expo);
+}
+
+/*
+ * Range inputs are pointer-events: none (only their thumbs are hit-testable),
+ * so input:hover only fires for the thumb actually under the pointer.
+ */
+.ayu-slider-input:hover:not(:disabled)::-webkit-slider-thumb {
+  border-color: var(--slider-thumb-border-hover);
+  box-shadow: var(--shadow-1), 0 0 0 3px var(--focus-ring);
+}
+
+.ayu-slider-input:hover:not(:disabled)::-moz-range-thumb {
+  border-color: var(--slider-thumb-border-hover);
+  box-shadow: var(--shadow-1), 0 0 0 3px var(--focus-ring);
+}
+
+/* Variant: surface (default) */
+.ayu-slider-field--surface {
+  --slider-thumb-border: var(--accent-primary);
+  --slider-thumb-border-hover: var(--accent-primary-hover);
+}
+
+/* Variant: soft (Radix Themes soft: tinted track + tinted range, accent-text thumb ring) */
+.ayu-slider-field--soft {
+  --slider-thumb-border: var(--accent-text, var(--accent-primary));
+  --slider-thumb-border-hover: var(--accent-primary-hover);
+}
+
+.ayu-slider-field--soft .ayu-slider-track {
+  background-color: var(--accent-primary-soft);
+  background-color: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+  border-color: transparent;
+}
+
+.ayu-slider-field--soft .ayu-slider-range {
+  background-color: var(--accent-primary-soft);
+  background-color: color-mix(in srgb, var(--accent-primary) 45%, transparent);
 }
 
 .ayu-slider-ticks {
