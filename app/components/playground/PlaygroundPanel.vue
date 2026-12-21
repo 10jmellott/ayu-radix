@@ -54,7 +54,7 @@ const seedReleases = (): Release[] => [
     version: 'v2.5.0',
     summary: 'Soft variants by default',
     notes: [
-      { id: 'soft', title: 'Soft is the default variant', content: 'Buttons, inputs, checkboxes, radios, and sliders all start soft.' },
+      { id: 'soft', title: 'Soft is the default variant', content: 'Buttons, checkboxes, radios, and sliders all start soft. Inputs keep the surface default.' },
       { id: 'contrast', title: 'Contrast fixes in Light', content: 'Tone text on soft tints clears 4.5:1 on hovered rows and panels.' },
     ],
   },
