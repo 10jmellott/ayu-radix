@@ -1,4 +1,4 @@
-# Ayu Radix — Nuxt 4 + Tauri v2 Design System & Template
+# Ayu Radix
 
 **Ayu Radix** is a tri-mode (**Light**, **Mirage**, **Dark**) design system and starter template pairing the warm, eye-comfortable **Ayu** color palettes with **Radix UI**'s structural rigor, 9-step scales, and WAI-ARIA accessibility — engineered natively in **Nuxt 4 + Vue 3 + TypeScript + Tauri v2** with zero `@radix-ui/*` runtime packages.
 
