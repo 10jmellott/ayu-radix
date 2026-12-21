@@ -104,6 +104,7 @@ function toggle() {
 }
 
 .ayu-switch--checked .ayu-switch__thumb {
-  transform: translateX(calc(20px * var(--ayu-scaling)));
+  /* Travel = track width − 2×padding − 2×border − thumb (44 − 6 − 2 − 18 = 18px at 100%) */
+  transform: translateX(calc(20px * var(--ayu-scaling) - 2 * var(--border-width-thin)));
 }
 </style>

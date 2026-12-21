@@ -212,3 +212,38 @@ describe('Ayu Radix Design System Contract', () => {
     expect(report.projectFiles.some((f) => f.path === 'nuxt.config.ts')).toBe(true)
   })
 })
+
+describe('Ayu component geometry contracts', () => {
+  const css = (path: string) =>
+    readFileSync(join(ROOT, ...path.split('/')), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+
+  it('re-declares every --ayu-scaling-derived token on [data-scaling] so nested <AyuTheme scaling> works', () => {
+    const tokens = css('app/assets/css/tokens.css')
+    const blocks = [...tokens.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+    for (const [, selector = '', body = ''] of blocks) {
+      if (!body.includes('var(--ayu-scaling)')) continue
+      expect(selector, `block declaring scaled tokens: ${selector.trim()}`).toContain('[data-scaling]')
+    }
+    expect(tokens).toMatch(/:root,\s*\[data-scaling\]\s*\{[^}]*--space-4:/)
+    expect(tokens).toMatch(/:root,\s*\[data-scaling\]\s*\{[^}]*--text-body-md:/)
+  })
+
+  it('centers the tooltip with `translate` so the enter animation transform cannot override it', () => {
+    const style = css('app/components/ayu/Tooltip.vue').split('<style')[1] ?? ''
+    const rule = style.match(/\.ayu-tooltip\s*\{([^}]*)\}/)?.[1] ?? ''
+    expect(rule).toMatch(/translate:\s*-50%/)
+    expect(rule).not.toMatch(/(^|[^-])transform:/)
+  })
+
+  it('moves the Switch thumb exactly to the inner track edge when checked', () => {
+    const style = css('app/components/ayu/Switch.vue').split('<style')[1] ?? ''
+    const px = (re: RegExp) => Number(style.match(re)?.[1])
+    const track = px(/\.ayu-switch\s*\{[^}]*width:\s*calc\((\d+)px/)
+    const pad = px(/\.ayu-switch\s*\{[^}]*padding:\s*calc\((\d+)px/)
+    const thumb = px(/\.ayu-switch__thumb\s*\{[^}]*width:\s*calc\((\d+)px/)
+    const border = 1 // --border-width-thin
+    const travel = style.match(/translateX\(calc\((\d+)px \* var\(--ayu-scaling\) - 2 \* var\(--border-width-thin\)\)\)/)
+    expect(travel, 'checked thumb transform').toBeTruthy()
+    expect(Number(travel![1]) - 2 * border).toBe(track - 2 * pad - 2 * border - thumb)
+  })
+})

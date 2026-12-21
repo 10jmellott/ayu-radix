@@ -65,7 +65,9 @@ function onKeydown(event: KeyboardEvent) {
 .ayu-tooltip {
   position: absolute;
   left: 50%;
-  transform: translateX(-50%);
+  /* `translate` composes with the enter animation's `transform: scale()`;
+     a `transform: translateX(-50%)` here would be overridden by the keyframes. */
+  translate: -50% 0;
   z-index: var(--z-tooltip);
   white-space: nowrap;
   padding: var(--space-1) var(--space-3);

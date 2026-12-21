@@ -1,6 +1,12 @@
 <script setup lang="ts">
-import { computed, useId } from 'vue'
+import { computed, useAttrs, useId } from 'vue'
 import AyuIcon from './Icon.vue'
+
+// Native input attributes (name, autocomplete, maxlength, required, listeners…)
+// belong on the <input>; only class and style stay on the outer field wrapper.
+defineOptions({
+  inheritAttrs: false,
+})
 
 export type AyuInputVariant = 'surface' | 'classic' | 'soft'
 export type AyuInputSize = 'sm' | 'md' | 'lg'
@@ -44,6 +50,13 @@ const emit = defineEmits<{
   'update:modelValue': [value: string]
 }>()
 
+const attrs = useAttrs()
+const rootAttrs = computed(() => ({ class: attrs.class, style: attrs.style }))
+const inputAttrs = computed(() => {
+  const { class: _class, style: _style, ...rest } = attrs
+  return rest
+})
+
 const uid = useId()
 const inputId = computed(() => props.id ?? `ayu-input-${uid}`)
 const descId = computed(() => `${inputId.value}-desc`)
@@ -55,7 +68,7 @@ function onInput(event: Event) {
 </script>
 
 <template>
-  <div class="ayu-field">
+  <div class="ayu-field" v-bind="rootAttrs">
     <label v-if="label" :for="inputId" class="ayu-text-label-md ayu-strong">
       {{ label }}
     </label>
@@ -68,6 +81,7 @@ function onInput(event: Event) {
         :class="`ayu-input-icon--${size}`"
       />
       <input
+        v-bind="inputAttrs"
         :id="inputId"
         :type="type"
         :value="modelValue"
