@@ -1,6 +1,6 @@
 # REVIEW.md
 
-Code review protocol for reviewing agents evaluating pull requests and diffs in **Ayu Radix (Nuxt 4 + Tauri v2)** for **risk, regressions, and architectural impact**.
+Code review protocol for reviewing agents evaluating pull requests and diffs in **Ayu Radix (Nuxt 4)** for **risk, regressions, and architectural impact**.
 
 ---
 
@@ -10,7 +10,7 @@ Classify every change by its highest-risk touched surface before reviewing detai
 
 | Risk Tier | Touched Paths | Primary Failure Modes |
 | :--- | :--- | :--- |
-| **Critical** | `package.json`, `pnpm-lock.yaml`, `nuxt.config.ts`, `src-tauri/capabilities/*`, `src-tauri/tauri.conf.json`, `src-tauri/src/*` | Forbidden Radix dependency introduced; `nuxt generate` / Nitro prerender broken on Windows/Node 24; overly broad Tauri desktop permissions; broken Web SPA fallback; bundle bloat. |
+| **Critical** | `package.json`, `pnpm-lock.yaml`, `nuxt.config.ts`, `scripts/build-design-system-pkg.mjs` | Forbidden Radix dependency introduced; `nuxt generate` / Nitro prerender broken on Windows/Node 24; app-only code leaking into the npm package; bundle bloat. |
 | **High** | `app/assets/css/theme.css`, `app/assets/css/tokens.css`, `app/assets/css/base.css`, `app/components/ayu/*` | Contrast failure in Light, Mirage, or Dark mode; broken `--accent-text` or `--border-control` legibility; layout shift (tab switch, table row selection, checkbox toggle); broken keyboard/ARIA accessibility; stacking/z-index clipping on overlays. |
 | **Medium** | `app/pages/index.vue`, `app/composables/*`, `scripts/generate-bundle-report.mjs`, `app/components/playground/*` | Eager import defeating lazy tab code-splitting; stale/broken `bundle-report.json` schema; runtime fetch errors; missing offline fallback in Icons Explorer. |
 | **Low** | `docs/*`, `README.md`, `tests/*` | Outdated instructions, weakened test assertions, or unverified test skips. |
@@ -36,16 +36,14 @@ Reject / request changes if **any** item below fails:
 - [ ] **WAI-ARIA & keyboard navigation:** Interactive primitives preserve required `role`, `aria-selected`, `aria-checked` (including `mixed`), `aria-expanded`, `aria-pressed`, `aria-invalid`, Escape dismissal, focus restoration (`Dialog`), and roving arrow-key navigation (`Tabs`, `RadioGroup`, `ToggleGroup`, `Toolbar`, `Accordion`, `Menubar`, `Select`).
 - [ ] **Reduced motion:** New animations honor `prefers-reduced-motion: reduce` and animate GPU-friendly properties (`transform`, `opacity`, semantic colors).
 
-### D. Web / Tauri Parity & Security
-- [ ] **Web fallback safety:** Any Tauri IPC invocation is gated behind runtime detection and dynamic import so standard browser builds never throw.
-- [ ] **Least-privilege capabilities:** Changes to `src-tauri/capabilities/*.json` grant only the minimum permissions required; no wildcard filesystem/shell permissions without explicit justification.
+### D. Scope & Security
+- [ ] **Web & package only:** No desktop-shell code or dependencies (e.g. Tauri) are added.
 - [ ] **No unsafe HTML injection:** Avoid `v-html` with untrusted/user-supplied strings (only static compile-time icon paths in `AyuIcon.vue` are permitted).
 
 ### E. CI & Verification Gates
 - [ ] `pnpm test` passes with zero skipped or weakened contract assertions.
 - [ ] `pnpm typecheck` exits `0`.
 - [ ] `pnpm generate` succeeds (including `scripts/generate-bundle-report.mjs`).
-- [ ] If `src-tauri/` changed: `cargo check --manifest-path src-tauri/Cargo.toml` succeeds.
 
 ---
 

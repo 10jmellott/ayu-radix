@@ -135,7 +135,6 @@ const CATEGORY_LABELS: Record<ProjectFileCategory, string> = {
   primitives: 'UI Primitives',
   playground: 'Playground',
   composables: 'Composables',
-  'tauri-backend': 'Tauri Rust',
   'tooling-tests': 'Tooling & Tests',
 }
 
@@ -145,7 +144,6 @@ const fileCategoryOptions = computed(() => [
   { value: 'primitives', label: 'Primitives' },
   { value: 'playground', label: 'Playground' },
   { value: 'composables', label: 'Composables' },
-  { value: 'tauri-backend', label: 'Tauri Rust' },
   { value: 'tooling-tests', label: 'Tooling & Tests' },
 ])
 
@@ -186,26 +184,16 @@ function categoryBadgeTone(cat: ProjectFileCategory): AyuBadgeTone {
     case 'primitives': return 'secondary'
     case 'playground': return 'tertiary'
     case 'composables': return 'info'
-    case 'tauri-backend': return 'warning'
     default: return 'neutral'
   }
 }
-
-const tauriDataItems = computed(() =>
-  report.value.tauriArtifacts.map((item) => ({
-    label: item.label,
-    value: `${formatBytes(item.bytes)} (${item.path.split('/').pop()})`,
-    mono: true,
-    badgeTone: item.kind === 'binary' ? ('primary' as const) : ('success' as const),
-  }))
-)
 </script>
 
 <template>
   <div class="br-root">
     <!-- Auto-generation callout -->
     <AyuCallout tone="info" variant="surface" title="Auto-Generated Build & Architecture Telemetry">
-      Metrics below are computed directly from <AyuCode>.output/public</AyuCode>, <AyuCode>src-tauri/target/release</AyuCode>, and the live source tree via <AyuCode>scripts/generate-bundle-report.mjs</AyuCode> (runs automatically on <AyuCode>pnpm generate</AyuCode> / <AyuCode>pnpm build</AyuCode> or on demand via <AyuCode>pnpm report:bundle</AyuCode>). Last generated: <AyuText variant="code-sm" tone="strong">{{ formattedDate }}</AyuText>.
+      Metrics below are computed directly from <AyuCode>.output/public</AyuCode> and the live source tree via <AyuCode>scripts/generate-bundle-report.mjs</AyuCode> (runs automatically on <AyuCode>pnpm generate</AyuCode> / <AyuCode>pnpm build</AyuCode> or on demand via <AyuCode>pnpm report:bundle</AyuCode>). Last generated: <AyuText variant="code-sm" tone="strong">{{ formattedDate }}</AyuText>.
     </AyuCallout>
 
     <!-- KPI Strip -->
@@ -271,7 +259,7 @@ const tauriDataItems = computed(() =>
       </AyuCard>
     </div>
 
-    <!-- Breakdown + Optimizations / Tauri -->
+    <!-- Breakdown + Optimizations -->
     <div class="br-two-col">
       <AyuCard variant="elevated">
         <header class="br-head">
@@ -310,16 +298,6 @@ const tauriDataItems = computed(() =>
               <AyuText variant="body-sm" tone="muted">{{ opt.detail }}</AyuText>
             </div>
           </div>
-        </AyuCard>
-
-        <AyuCard v-if="tauriDataItems.length > 0" variant="elevated">
-          <header class="br-head">
-            <AyuText as="h2" variant="title-lg" tone="strong" class="no-m">
-              Tauri v2 Release Artifacts
-            </AyuText>
-            <AyuBadge tone="warning" mono>LTO · strip · opt-s</AyuBadge>
-          </header>
-          <AyuDataList :items="tauriDataItems" size="1" />
         </AyuCard>
       </div>
     </div>
@@ -368,7 +346,7 @@ const tauriDataItems = computed(() =>
             Key Project Files
           </AyuText>
           <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-            Auto-indexed source inventory across design tokens, primitives, playground views, Tauri Rust, and tests.
+            Auto-indexed source inventory across design tokens, primitives, playground views, and tests.
           </AyuText>
         </div>
         <div class="br-file-search">

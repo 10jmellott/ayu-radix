@@ -221,7 +221,7 @@ describe('Ayu Radix Design System Contract', () => {
     expect(report.generatedAt).toBeTruthy()
     expect(report.summary.totalSourceFiles).toBeGreaterThan(40)
     expect(report.summary.totalSourceLines).toBeGreaterThan(2000)
-    expect(report.optimizations.length).toBeGreaterThanOrEqual(4)
+    expect(report.optimizations.length).toBeGreaterThanOrEqual(3)
     expect(report.projectFiles.some((f) => f.path === 'nuxt.config.ts')).toBe(true)
   })
 })

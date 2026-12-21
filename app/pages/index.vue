@@ -13,7 +13,6 @@ import {
   type AyuScaling,
 } from '~/design-system/tokens'
 import { useAyuTheme } from '~/composables/useAyuTheme'
-import { useTauriRuntime } from '~/composables/useTauriRuntime'
 import { useToast } from '~/composables/useToast'
 
 const {
@@ -26,7 +25,6 @@ const {
   resetTheme,
 } = useAyuTheme()
 
-const { runtimeInfo } = useTauriRuntime()
 const { push } = useToast()
 
 const activeTab = ref('playground')
@@ -84,13 +82,7 @@ async function copyThemeConfig() {
             <AyuIcon name="layers" size="md" />
           </div>
           <div class="app-brand__text">
-            <div class="app-brand__row">
-              <AyuText variant="title-md" tone="strong">Ayu Radix</AyuText>
-              <AyuBadge tone="neutral" mono>
-                <AyuIcon :name="runtimeInfo.isTauri ? 'desktop' : 'globe'" size="sm" />
-                <span>{{ runtimeInfo.runtime }}</span>
-              </AyuBadge>
-            </div>
+            <AyuText variant="title-md" tone="strong">Ayu Radix</AyuText>
             <AyuText variant="code-sm" tone="muted">
               Design System Template
             </AyuText>
@@ -177,7 +169,7 @@ async function copyThemeConfig() {
             Interactive Ayu × Radix UI Playground
           </AyuText>
           <AyuText as="p" variant="body-lg" class="hero-lead no-m">
-            Switch between Ayu Light, Mirage, and Dark palettes, accent roles, corner radii, and Radix scaling in real time. Every primitive uses pure semantic CSS variables for crisp contrast across Web and Tauri desktop.
+            Switch between Ayu Light, Mirage, and Dark palettes, accent roles, corner radii, and Radix scaling in real time. Every primitive uses pure semantic CSS variables for crisp contrast in every mode.
           </AyuText>
         </div>
 
@@ -290,12 +282,6 @@ async function copyThemeConfig() {
 .app-brand__text {
   display: flex;
   flex-direction: column;
-}
-
-.app-brand__row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
 }
 
 .app-controls {

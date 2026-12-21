@@ -4,7 +4,7 @@
  * and a Nuxt auto-registration module) into `.pkg/ayu-radix/` for publishing
  * to the GitHub Packages npm registry (`https://npm.pkg.github.com`).
  *
- * Strictly excludes playground views, Tauri Rust files, static demo media, and tests.
+ * Strictly excludes playground views, static demo media, and tests.
  */
 
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -99,7 +99,7 @@ cpSync(
   join(OUT_DIR, 'design-system', 'tokens.ts')
 )
 
-// 3. Copy ONLY design-system composables (exclude app-specific Tauri/asset helpers)
+// 3. Copy ONLY design-system composables (exclude app-specific asset helpers)
 const dsComposables = ['useAyuTheme.ts', 'useToast.ts']
 for (const file of dsComposables) {
   const src = readFileSync(join(ROOT, 'app', 'composables', file), 'utf8')
@@ -283,8 +283,8 @@ const pkgJson = {
 
 writeFileSync(join(OUT_DIR, 'package.json'), JSON.stringify(pkgJson, null, 2) + '\n', 'utf8')
 
-// Safety verification: assert no playground, Tauri, or test files leaked into the package
-const forbiddenDirs = ['playground', 'src-tauri', 'tests', 'pages']
+// Safety verification: assert no playground or test files leaked into the package
+const forbiddenDirs = ['playground', 'tests', 'pages']
 for (const dir of forbiddenDirs) {
   if (existsSync(join(OUT_DIR, dir))) {
     throw new Error(`Design system package must not contain ${dir}`)
