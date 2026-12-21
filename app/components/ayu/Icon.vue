@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, getCurrentInstance, resolveDynamicComponent } from 'vue'
+import { computed, getCurrentInstance, inject, warn, watchEffect } from 'vue'
+import { ayuIconRenderer } from '~/composables/ayuIconRenderer'
 
 const ICONS: Record<string, string> = {
   layers: '<path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/>',
@@ -56,24 +57,32 @@ const props = withDefaults(
   }
 )
 
-const isIconify = computed(() => props.name.includes(':'))
+const isBuiltIn = computed(() => Object.hasOwn(ICONS, props.name))
 
+const providedRenderer = inject(ayuIconRenderer, null)
 const instance = getCurrentInstance()
-const nuxtIconComponent = computed(() => {
-  if (!isIconify.value) return null
-  const registered = instance?.appContext.components?.Icon
-  if (registered) return registered
-  const resolved = resolveDynamicComponent('Icon')
-  return typeof resolved === 'string' ? null : resolved
+
+const externalRenderer = computed(() => {
+  if (isBuiltIn.value) return null
+  if (providedRenderer) return providedRenderer
+  // Iconify-style names fall back to a globally registered <Icon>, such as the one from @nuxt/icon
+  return props.name.includes(':') ? (instance?.appContext.components.Icon ?? null) : null
 })
 
-const svgMarkup = computed(() => ICONS[props.name] ?? ICONS.layers)
+// Vue's `warn` is a no-op in production builds
+watchEffect(() => {
+  if (!isBuiltIn.value && !externalRenderer.value) {
+    warn(`[AyuIcon] Unknown icon "${props.name}". Use a built-in name or provide a renderer with ayuIconRenderer.`)
+  }
+})
+
+const svgMarkup = computed(() => isBuiltIn.value ? ICONS[props.name] : ICONS.layers)
 </script>
 
 <template>
   <component
-    :is="nuxtIconComponent"
-    v-if="isIconify && nuxtIconComponent"
+    :is="externalRenderer"
+    v-if="externalRenderer"
     :name="name"
     class="ayu-icon"
     :class="`ayu-icon--${size}`"
@@ -83,7 +92,7 @@ const svgMarkup = computed(() => ICONS[props.name] ?? ICONS.layers)
     v-else
     class="ayu-icon"
     :class="`ayu-icon--${size}`"
-    :data-icon-name="isIconify ? name : undefined"
+    :data-icon-name="isBuiltIn ? undefined : name"
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"

@@ -12,7 +12,6 @@ import {
   SEMANTIC_COLOR_TOKENS,
   SPACING_TOKENS,
 } from '~/design-system/tokens'
-import { ICONIFY_SETS } from '~/data/iconifySets'
 import type { BundleReport } from '~/data/bundleReport.generated'
 
 const ROOT = process.cwd()
@@ -139,7 +138,7 @@ describe('Ayu Radix Design System Contract', () => {
     expect(normalizedPaths.some((p) => p.endsWith('/app/components/ayu/Callout.vue'))).toBe(true)
     expect(normalizedPaths.some((p) => p.endsWith('/app/components/ayu/IconButton.vue'))).toBe(true)
     expect(normalizedPaths.some((p) => p.endsWith('/app/components/ayu/AvatarGroup.vue'))).toBe(true)
-    expect(normalizedPaths.some((p) => p.endsWith('/app/components/playground/IconsGalleryPanel.vue'))).toBe(true)
+    expect(normalizedPaths.some((p) => p.endsWith('/app/components/playground/PlaygroundPanel.vue'))).toBe(true)
     expect(normalizedPaths.some((p) => p.endsWith('/app/pages/index.vue'))).toBe(true)
 
     const hexRegex = /#[0-9a-fA-F]{3,8}\b/g
@@ -164,29 +163,6 @@ describe('Ayu Radix Design System Contract', () => {
     }
 
     expect(violations).toEqual([])
-  })
-
-  it('defines 12 Iconify sets with exactly 5 previewIcons and at least 20 sampleIcons each', () => {
-    expect(ICONIFY_SETS).toHaveLength(12)
-
-    const prefixes = new Set(ICONIFY_SETS.map((s) => s.prefix))
-    expect(prefixes.size).toBe(12)
-
-    for (const set of ICONIFY_SETS) {
-      expect(set.prefix.length).toBeGreaterThan(0)
-      expect(set.name.length).toBeGreaterThan(0)
-      expect(set.previewIcons).toHaveLength(5)
-      for (const icon of set.previewIcons) {
-        expect(typeof icon).toBe('string')
-        expect(icon.trim().length).toBeGreaterThan(0)
-      }
-      expect(set.sampleIcons.length).toBeGreaterThanOrEqual(20)
-      expect(new Set(set.sampleIcons).size).toBe(set.sampleIcons.length)
-      for (const icon of set.sampleIcons) {
-        expect(typeof icon).toBe('string')
-        expect(icon.trim().length).toBeGreaterThan(0)
-      }
-    }
   })
 
   it('uses every Ayu primitive in the Playground example', () => {

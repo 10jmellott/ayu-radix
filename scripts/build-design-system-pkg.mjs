@@ -100,7 +100,7 @@ cpSync(
 )
 
 // 3. Copy ONLY design-system composables (exclude app-specific asset helpers)
-const dsComposables = ['useAyuTheme.ts', 'useToast.ts']
+const dsComposables = ['ayuIconRenderer.ts', 'useAyuTheme.ts', 'useToast.ts']
 for (const file of dsComposables) {
   const src = readFileSync(join(ROOT, 'app', 'composables', file), 'utf8')
   writeFileSync(
@@ -132,6 +132,7 @@ const componentExports = componentFiles.map((file) => {
 
 const indexSource = `// ${packageName} — Ayu Radix Design System
 export * from './design-system/tokens'
+export { ayuIconRenderer } from './composables/ayuIconRenderer'
 export { useAyuTheme } from './composables/useAyuTheme'
 export { useToast } from './composables/useToast'
 export type { ToastItem, ToastVariant } from './composables/useToast'
@@ -236,6 +237,7 @@ const pkgJson = {
     './motion.css': './css/motion.css',
     './base.css': './css/base.css',
     './tokens': './design-system/tokens.ts',
+    './composables/ayuIconRenderer': './composables/ayuIconRenderer.ts',
     './composables/useAyuTheme': './composables/useAyuTheme.ts',
     './composables/useToast': './composables/useToast.ts',
     './components/*': './components/*',

@@ -41,15 +41,13 @@ Violating any of these will fail automated tests (`tests/design-system.spec.ts`)
 - **Smooth CSS Transitions:**
   - Use CSS Grid `grid-template-rows: 0fr → 1fr` for height-animated disclosures (`Accordion`, `Collapsible`).
   - Elevate `.ayu-card:hover, .ayu-card:focus-within { z-index: 15; }` so popovers, hover cards, and dropdowns inside cards never paint underneath sibling cards.
-- **Lazy Code-Splitting:** Keep top-level playground tabs wrapped in `<AyuTabs lazy>` with `<Lazy*>` components in `app/pages/index.vue` so non-active tabs (`ComponentGalleryPanel`, `IconsGalleryPanel`, `PaletteScalePanel`, `BundleReportPanel`) remain deferred async chunks.
+- **Lazy Code-Splitting:** Keep top-level playground tabs wrapped in `<AyuTabs lazy>` with `<Lazy*>` components in `app/pages/index.vue` so non-active tabs (`ComponentGalleryPanel`, `PaletteScalePanel`, `BundleReportPanel`) remain deferred async chunks.
 - **Playground Coverage:** `PlaygroundPanel.vue` is one working example that must use every `Ayu*` primitive. When you add a component, use it there too; `tests/design-system.spec.ts` fails if one is missing.
 - **Public Dir:** `dir.public` is pinned to `app/public` in `nuxt.config.ts` (Nuxt 4 defaults to root `public/`). Keep static assets there.
 - **Base Path & Public Assets:** Default `app.baseURL` in `nuxt.config.ts` is `/ayu-radix/` (for GitHub Pages), overridable with the `NUXT_APP_BASE_URL` environment variable. Always resolve `app/public/` files through `useAssetUrl(...)` — never hardcode root-relative `/images/...` or `/bundle-report.json` paths.
 - **Design System Package Isolation:** `scripts/build-design-system-pkg.mjs` stages **only** `app/assets/css/`, `app/design-system/tokens.ts`, `app/composables/{useAyuTheme,useToast}.ts`, and `app/components/ayu/*.vue` into `.pkg/ayu-radix/` (rewriting `~/` aliases to relative imports). Keep `app/components/ayu/` free of imports from `playground/` or `useAssetUrl` so the published `@<owner>/ayu-radix` package stays 100% standalone.
-- **Static SPA & `@nuxt/icon` Compatibility:**
-  - This project uses `ssr: false` for static web hosting and `@nuxt/icon` (`2.x` for Nuxt 4).
-  - Keep `icon: { provider: 'iconify', mode: 'svg', serverBundle: 'remote' }` and the `nitro:config` virtual `#nuxt-icon-server-bundle` stub in `nuxt.config.ts`. Removing that stub causes Node 24 on Windows to fail `nuxt generate` with `createRequire('file:///_entry.js')`.
-  - `AyuIcon.vue` renders built-in offline SVG paths for short names and safely resolves `@nuxt/icon`'s `<Icon>` when `name.includes(':')` (falling back cleanly in Vitest without Nuxt runtime).
+- **Static SPA:** This project uses `ssr: false` for static web hosting.
+- **No Icon Package Dependency:** `Icon.vue` renders built-in SVG paths first, then the component provided through `ayuIconRenderer`, then (for names containing `:`) a globally registered `<Icon>` such as `@nuxt/icon`'s. Unknown names show the `layers` icon and warn in development. Don't add `@nuxt/icon` or an icon set to this repo; components should only use built-in names.
 - **Web & Package Only:** This repo ships a static web app and an npm package. Don't add desktop-shell code or dependencies (e.g. Tauri); a desktop wrapper belongs in a separate project that consumes the package.
 
 ---

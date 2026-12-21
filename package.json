@@ -17,7 +17,6 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@nuxt/icon": "2.6.5",
     "nuxt": "^4.7.1",
     "vue": "^3.5.48",
     "vue-router": "^5.7.6"

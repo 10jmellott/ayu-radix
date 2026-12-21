@@ -12,22 +12,6 @@ export default defineNuxtConfig({
     public: 'app/public',
   },
 
-  modules: ['@nuxt/icon'],
-
-  icon: {
-    provider: 'iconify',
-    mode: 'svg',
-    serverBundle: 'remote',
-  },
-
-  // Static SPA uses client-side Iconify SVG fetching; avoid unused server bundle require() in prerender
-  hooks: {
-    'nitro:config'(nitroConfig) {
-      nitroConfig.virtual ||= {}
-      nitroConfig.virtual['#nuxt-icon-server-bundle'] = 'export const collections = {};'
-    },
-  },
-
   css: [
     '~/assets/css/tokens.css',
     '~/assets/css/theme.css',
