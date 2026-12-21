@@ -8,7 +8,7 @@ export interface RadioOption {
   disabled?: boolean
 }
 
-export type AyuRadioVariant = 'surface' | 'classic' | 'soft'
+export type AyuRadioVariant = 'surface' | 'soft'
 
 const props = withDefaults(
   defineProps<{
@@ -21,7 +21,7 @@ const props = withDefaults(
   {
     legend: undefined,
     orientation: 'vertical',
-    variant: 'surface',
+    variant: 'soft',
   }
 )
 
@@ -167,7 +167,7 @@ function onKeydown(index: number, event: KeyboardEvent) {
     box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Variant: surface (default) */
+/* Variant: surface */
 .ayu-radio-circle--surface {
   background-color: var(--bg-input);
   border-color: var(--border-control);
@@ -189,52 +189,7 @@ function onKeydown(index: number, event: KeyboardEvent) {
   box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
-/* Variant: classic */
-.ayu-radio-circle--classic {
-  background-color: var(--bg-input);
-  border-color: var(--border-control);
-  box-shadow: inset 0 1px 2px var(--shadow-inset-control);
-}
-
-.ayu-radio-circle--classic::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background-image: linear-gradient(180deg, var(--classic-highlight) 0%, transparent 100%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ayu-radio-circle--classic:hover:not(:disabled) {
-  border-color: var(--border-hover);
-  box-shadow:
-    inset 0 1px 2px var(--shadow-inset-control),
-    0 0 0 3px var(--focus-ring);
-}
-
-.ayu-radio-circle--classic.ayu-radio-circle--checked {
-  background-color: var(--accent-primary);
-  border-color: transparent;
-  box-shadow:
-    inset 0 1px 0 var(--classic-highlight),
-    var(--shadow-1);
-}
-
-.ayu-radio-circle--classic.ayu-radio-circle--checked::before {
-  opacity: 1;
-}
-
-.ayu-radio-circle--classic.ayu-radio-circle--checked:hover:not(:disabled) {
-  background-color: var(--accent-primary-hover);
-  border-color: transparent;
-  box-shadow:
-    inset 0 1px 0 var(--classic-highlight),
-    0 0 0 3px var(--focus-ring);
-}
-
-/* Variant: soft (Radix Themes signature soft tinted circle + accent dot) */
+/* Variant: soft (default; Radix Themes signature soft tinted circle + accent dot) */
 .ayu-radio-circle--soft {
   background-color: var(--accent-primary-soft);
   background-color: color-mix(in srgb, var(--accent-primary) 12%, transparent);
@@ -280,8 +235,7 @@ function onKeydown(index: number, event: KeyboardEvent) {
     background-color 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.ayu-radio-dot--surface,
-.ayu-radio-dot--classic {
+.ayu-radio-dot--surface {
   background-color: var(--radio-dot-white);
   box-shadow: var(--radio-dot-shadow);
 }

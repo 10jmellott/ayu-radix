@@ -98,8 +98,6 @@
   --shadow-2: 0 2px 6px rgba(11, 14, 20, 0.08);
   --shadow-3: 0 6px 18px rgba(11, 14, 20, 0.12);
   --shadow-4: 0 12px 32px rgba(11, 14, 20, 0.16);
-  --classic-highlight: rgba(255, 255, 255, 0.35);
-  --shadow-inset-control: rgba(11, 14, 20, 0.14);
 
   /* Ayu 10-Role Syntax Palette */
   --syn-tag: #55B4D4;
@@ -220,8 +218,6 @@
   --shadow-2: 0 4px 12px rgba(12, 15, 22, 0.45);
   --shadow-3: 0 8px 24px rgba(12, 15, 22, 0.58);
   --shadow-4: 0 16px 40px rgba(12, 15, 22, 0.72);
-  --classic-highlight: rgba(255, 255, 255, 0.22);
-  --shadow-inset-control: rgba(0, 0, 0, 0.35);
 
   /* Ayu 10-Role Syntax Palette */
   --syn-tag: #5CCFE6;
@@ -342,8 +338,6 @@
   --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.48);
   --shadow-3: 0 8px 24px rgba(0, 0, 0, 0.6);
   --shadow-4: 0 16px 40px rgba(0, 0, 0, 0.75);
-  --classic-highlight: rgba(255, 255, 255, 0.22);
-  --shadow-inset-control: rgba(0, 0, 0, 0.5);
 
   /* Ayu 10-Role Syntax Palette */
   --syn-tag: #39BAE6;

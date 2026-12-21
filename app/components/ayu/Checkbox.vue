@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import AyuIcon from './Icon.vue'
 
-export type AyuCheckboxVariant = 'surface' | 'classic' | 'soft'
+export type AyuCheckboxVariant = 'surface' | 'soft'
 
 const props = withDefaults(
   defineProps<{
@@ -19,7 +19,7 @@ const props = withDefaults(
     label: undefined,
     disabled: false,
     ariaLabel: undefined,
-    variant: 'surface',
+    variant: 'soft',
   }
 )
 
@@ -111,7 +111,7 @@ function toggle() {
     color 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Variant: surface (default) */
+/* Variant: surface */
 .ayu-checkbox--surface {
   background-color: var(--bg-input);
   border-color: var(--border-control);
@@ -135,54 +135,7 @@ function toggle() {
   box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
-/* Variant: classic */
-.ayu-checkbox--classic {
-  background-color: var(--bg-input);
-  border-color: var(--border-control);
-  color: var(--text-on-primary);
-  box-shadow: inset 0 1px 2px var(--shadow-inset-control);
-}
-
-.ayu-checkbox--classic::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background-image: linear-gradient(180deg, var(--classic-highlight) 0%, transparent 100%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ayu-checkbox--classic:hover:not(:disabled) {
-  border-color: var(--border-hover);
-  box-shadow:
-    inset 0 1px 2px var(--shadow-inset-control),
-    0 0 0 3px var(--focus-ring);
-}
-
-.ayu-checkbox--classic.ayu-checkbox--checked {
-  background-color: var(--accent-primary);
-  border-color: transparent;
-  color: var(--text-on-primary);
-  box-shadow:
-    inset 0 1px 0 var(--classic-highlight),
-    var(--shadow-1);
-}
-
-.ayu-checkbox--classic.ayu-checkbox--checked::before {
-  opacity: 1;
-}
-
-.ayu-checkbox--classic.ayu-checkbox--checked:hover:not(:disabled) {
-  background-color: var(--accent-primary-hover);
-  border-color: transparent;
-  box-shadow:
-    inset 0 1px 0 var(--classic-highlight),
-    0 0 0 3px var(--focus-ring);
-}
-
-/* Variant: soft */
+/* Variant: soft (default) */
 .ayu-checkbox--soft {
   background-color: var(--accent-primary-soft);
   background-color: color-mix(in srgb, var(--accent-primary) 12%, transparent);

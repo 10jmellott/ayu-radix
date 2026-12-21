@@ -21,7 +21,7 @@ Violating any of these will fail automated tests (`tests/design-system.spec.ts`)
   - **Accent Text (`--accent-text`):** Use for colored text and Soft control dots (e.g. active tab labels, Soft Radio/Checkbox indicators). Unlike `--accent-primary`, `--accent-text` is contrast-tuned for readability on light surfaces.
   - **Soft-Tone Text (`--accent-secondary-text`, `--accent-tertiary-text`, `--status-{success,warning,error,info}-text`):** Any text, icon, or label sitting on a `*-soft` background must use the matching tone text token (or `--accent-text` for the primary accent) — never `--text-strong`/`--text-primary`. These resolve to the readable `--text-accent-*` hue per theme (darker in Light, the raw solid hue in Mirage/Dark).
   - **Fixed Swatches (`--swatch-*`):** Use ONLY for palette/accent picker dots so they never change color when `[data-accent]` overrides `--accent-primary`.
-  - **Controls & Overlays:** Use `--border-control` (not `--border-default`) for interactive form control outlines (`Checkbox`, `Radio`, `Switch`), `--bg-overlay` for floating menus/popovers/hover cards, `--radio-dot-white` for `Classic`/`Surface` radio dots across all 3 themes, and `--backdrop-blur-glass` for frosted elements.
+  - **Controls & Overlays:** Use `--border-control` (not `--border-default`) for interactive form control outlines (`Checkbox`, `Radio`, `Switch`), `--bg-overlay` for floating menus/popovers/hover cards, `--radio-dot-white` for `Surface` radio dots across all 3 themes, and `--backdrop-blur-glass` for frosted elements.
 - **`app/assets/css/tokens.css`** — Defines dynamically scaled spacing (`--space-1`..`--space-9`) and 9-step typography multiplied by `--ayu-scaling`, plus contextual & concentric radii:
   - `--radius-tab`: capped at `8px` in `radius="full"` (tabs must never become 9999px arches).
   - `--radius-menu-item`: concentric with `--radius-panel`, capped at `8px` in `radius="full"`.
@@ -34,11 +34,11 @@ Violating any of these will fail automated tests (`tests/design-system.spec.ts`)
 ## 3. Component & Performance Conventions
 
 - **Auto-Import Naming:** Files in `app/components/ayu/<Name>.vue` auto-import as `<Ayu<Name>>`; files in `app/components/playground/<Name>.vue` auto-import as `<Name>` or `<Lazy<Name>>`.
+- **Variant Defaults:** Every component that offers a `soft` variant (`Button`, `IconButton`, `Badge`, `Callout`, `Checkbox`, `RadioGroup`, `Input`, `ToggleGroup`) defaults to `variant: 'soft'`. There is no `classic` variant; don't reintroduce one.
 - **Zero Layout Shift Controls:**
   - `Checkbox.vue` must preserve constant `2px` `border-box` dimensions (`border-color: transparent` when checked) and keep its checkmark indicator mounted (`opacity`/`scale` transition) so selectable `Table` rows never shift height (`deltaHeight === 0`).
   - `Tabs.vue` keeps constant `font-weight: var(--font-weight-semibold)` across active & inactive tabs (`deltaWidth === 0`) and animates `.ayu-tablist__indicator` via `offsetLeft`/`offsetWidth` + `ResizeObserver`.
 - **Smooth CSS Transitions:**
-  - Never snap `background-image` directly on `Classic` controls (`Checkbox`, `Radio`); render the bevel gradient on a `::before` pseudo-element transitioning `opacity: 0 → 1` so `background-color` glides smoothly underneath.
   - Use CSS Grid `grid-template-rows: 0fr → 1fr` for height-animated disclosures (`Accordion`, `Collapsible`).
   - Elevate `.ayu-card:hover, .ayu-card:focus-within { z-index: 15; }` so popovers, hover cards, and dropdowns inside cards never paint underneath sibling cards.
 - **Lazy Code-Splitting:** Keep top-level playground tabs wrapped in `<AyuTabs lazy>` with `<Lazy*>` components in `app/pages/index.vue` so non-active tabs (`ComponentGalleryPanel`, `IconsGalleryPanel`, `PaletteScalePanel`, `BundleReportPanel`) remain deferred async chunks.

@@ -8,7 +8,7 @@ defineOptions({
   inheritAttrs: false,
 })
 
-export type AyuInputVariant = 'surface' | 'classic' | 'soft'
+export type AyuInputVariant = 'surface' | 'soft'
 export type AyuInputSize = 'sm' | 'md' | 'lg'
 
 const props = withDefaults(
@@ -38,7 +38,7 @@ const props = withDefaults(
     error: undefined,
     disabled: false,
     mono: false,
-    variant: 'surface',
+    variant: 'soft',
     size: 'md',
     inputmode: undefined,
     id: undefined,
@@ -209,12 +209,6 @@ function onInput(event: Event) {
 .ayu-input--surface {
   background-color: var(--bg-input);
   border-color: var(--border-default);
-}
-
-.ayu-input--classic {
-  background-color: var(--bg-input);
-  border-color: var(--border-control);
-  box-shadow: inset 0 1px 2px var(--border-subtle);
 }
 
 .ayu-input--soft {
