@@ -256,7 +256,8 @@ function onHighInput(e: Event) {
 /* Variant: soft (default; Radix Themes soft: tinted track + tinted range, accent-text thumb ring) */
 .ayu-slider-field--soft {
   --slider-thumb-border: var(--accent-text, var(--accent-primary));
-  --slider-thumb-border-hover: var(--accent-primary-hover);
+  /* Keep the contrast-tuned ring on hover (like Soft Checkbox/Radio indicators) */
+  --slider-thumb-border-hover: var(--accent-text, var(--accent-primary));
 }
 
 .ayu-slider-field--soft .ayu-slider-track {
