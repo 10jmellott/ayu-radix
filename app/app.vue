@@ -5,7 +5,7 @@ import { useAyuTheme } from '~/composables/useAyuTheme'
 const { appearance, accentColor, radius, scaling, panelBackground } = useAyuTheme()
 
 useHead({
-  title: computed(() => `Ayu Radix (${appearance.value}) — Design System Template`),
+  title: computed(() => `Ayu Radix (${appearance.value}) — Design System`),
 })
 </script>
 
