@@ -83,6 +83,11 @@ function select(key: string, value: string | string[]) {
   gap: var(--space-1);
 }
 
+/* Stay on the right edge when wrapped, so the right-aligned panel can't open off-screen */
+.gal-card-head__popover {
+  margin-inline-start: auto;
+}
+
 .gal-card-head__popover :deep(.ayu-popover__panel) {
   width: max-content;
   max-width: min(320px, 80vw);

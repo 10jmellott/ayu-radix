@@ -62,4 +62,25 @@ describe('GalleryCardHead', () => {
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([{ variant: 'soft', size: 'md' }])
     expect(wrapper.find('[role="dialog"]').exists()).toBe(true)
   })
+
+  it.each(['Escape', 'close button'])('returns focus to the trigger when closed with %s', async (how) => {
+    const wrapper = mount(GalleryCardHead, {
+      props: {
+        title: 'Button',
+        modelValue: { variant: 'soft', size: 'sm' },
+        variations: [variant, size],
+      },
+      global,
+      attachTo: document.body,
+    })
+    const trigger = wrapper.get('.ayu-popover__trigger')
+    await trigger.trigger('click')
+    const inside = wrapper.get<HTMLButtonElement>(how === 'Escape' ? '.ayu-toggle-btn' : '.ayu-popover__close')
+    inside.element.focus()
+    await inside.trigger(how === 'Escape' ? 'keydown' : 'click', { key: 'Escape' })
+
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+    expect(document.activeElement).toBe(trigger.element)
+    wrapper.unmount()
+  })
 })
