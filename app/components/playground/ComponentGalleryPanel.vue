@@ -170,9 +170,9 @@ const calloutVariations: GalleryVariation<CalloutSettings>[] = [
 ]
 
 type InputSettings = { variant: AyuInputVariant }
-const galInput = ref<InputSettings>({ variant: 'soft' })
+const galInput = ref<InputSettings>({ variant: 'surface' })
 const inputVariations: GalleryVariation<InputSettings>[] = [
-  { key: 'variant', label: 'Variant', options: choices('soft', 'surface') },
+  { key: 'variant', label: 'Variant', options: choices('surface', 'soft') },
 ]
 
 type SelectSettings = { mode: 'custom' | 'native' }

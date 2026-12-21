@@ -34,7 +34,7 @@ Violating any of these will fail automated tests (`tests/design-system.spec.ts`)
 ## 3. Component & Performance Conventions
 
 - **Auto-Import Naming:** Files in `app/components/ayu/<Name>.vue` auto-import as `<Ayu<Name>>`; files in `app/components/playground/<Name>.vue` auto-import as `<Name>` or `<Lazy<Name>>`.
-- **Variant Defaults:** Every component that offers a `soft` variant (`Button`, `IconButton`, `Badge`, `Callout`, `Checkbox`, `RadioGroup`, `Input`, `ToggleGroup`) defaults to `variant: 'soft'`. There is no `classic` variant; don't reintroduce one.
+- **Variant Defaults:** Every component that offers a `soft` variant (`Button`, `IconButton`, `Badge`, `Callout`, `Checkbox`, `RadioGroup`, `ToggleGroup`) defaults to `variant: 'soft'`. `Input` is the exception and defaults to `variant: 'surface'`. There is no `classic` variant; don't reintroduce one.
 - **Zero Layout Shift Controls:**
   - `Checkbox.vue` must preserve constant `2px` `border-box` dimensions (`border-color: transparent` when checked) and keep its checkmark indicator mounted (`opacity`/`scale` transition) so selectable `Table` rows never shift height (`deltaHeight === 0`).
   - `Tabs.vue` keeps constant `font-weight: var(--font-weight-semibold)` across active & inactive tabs (`deltaWidth === 0`) and animates `.ayu-tablist__indicator` via `offsetLeft`/`offsetWidth` + `ResizeObserver`.
