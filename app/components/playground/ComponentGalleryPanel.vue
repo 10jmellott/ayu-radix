@@ -5,10 +5,10 @@ import type { AyuAvatarTone } from '~/components/ayu/Avatar.vue'
 
 type Category = 'all' | 'actions' | 'forms' | 'overlays' | 'data'
 type CalloutVariant = 'soft' | 'surface' | 'outline'
-type InputVariant = 'surface' | 'soft' | 'classic'
-type CheckboxVariant = 'classic' | 'surface' | 'soft'
-type RadioVariant = 'classic' | 'surface' | 'soft'
-type SliderVariant = 'surface' | 'soft'
+type InputVariant = 'soft' | 'surface'
+type CheckboxVariant = 'soft' | 'surface'
+type RadioVariant = 'soft' | 'surface'
+type SliderVariant = 'soft' | 'surface'
 type ToggleGroupVariant = 'solid' | 'soft' | 'surface' | 'ghost'
 type TableMode = 'selectable' | 'standard' | 'striped'
 type AspectRatioKey = '16:9' | '4:3' | '1:1' | '21:9' | '3:4'
@@ -34,10 +34,10 @@ const catalog: GalleryMeta[] = [
   { id: 'badge', category: 'actions', keywords: 'badge numeric dot pill status' },
   { id: 'alert', category: 'actions', keywords: 'alert banner info warning dismissible' },
   { id: 'callout', category: 'actions', keywords: 'callout notice banner soft surface outline info warning error success' },
-  { id: 'input', category: 'forms', keywords: 'input field text email icon surface soft classic error disabled' },
+  { id: 'input', category: 'forms', keywords: 'input field text email icon soft surface error disabled' },
   { id: 'select', category: 'forms', keywords: 'select native custom picker dropdown' },
-  { id: 'checkbox', category: 'forms', keywords: 'checkbox standard group indeterminate classic surface soft' },
-  { id: 'radio', category: 'forms', keywords: 'radio group choice classic surface soft' },
+  { id: 'checkbox', category: 'forms', keywords: 'checkbox standard group indeterminate soft surface' },
+  { id: 'radio', category: 'forms', keywords: 'radio group choice soft surface' },
   { id: 'switch', category: 'forms', keywords: 'toggle switch binary' },
   { id: 'slider', category: 'forms', keywords: 'slider continuous discrete range' },
   { id: 'tabs', category: 'overlays', keywords: 'tabs horizontal navigation' },
@@ -63,7 +63,7 @@ const catalog: GalleryMeta[] = [
   { id: 'scroll-area', category: 'data', keywords: 'scroll area vertical horizontal both scrollbar' },
   { id: 'separator', category: 'data', keywords: 'separator divider horizontal vertical' },
   { id: 'toast', category: 'actions', keywords: 'toast notification snackbar undo' },
-  { id: 'toggle-group', category: 'forms', keywords: 'toggle group segmented single multiple classic solid soft surface outline ghost' },
+  { id: 'toggle-group', category: 'forms', keywords: 'toggle group segmented single multiple soft solid surface outline ghost' },
   { id: 'toolbar', category: 'actions', keywords: 'toolbar formatting editor' },
   { id: 'datalist', category: 'data', keywords: 'datalist metadata key value copy badge link horizontal vertical' },
   { id: 'kbd', category: 'data', keywords: 'kbd keyboard shortcut code inline command hotkey' },
@@ -96,17 +96,17 @@ function isVisible(id: string) {
 
 // Local interactive states for gallery cards
 const galEmail = ref('')
-const galInputVariant = ref<InputVariant>('surface')
+const galInputVariant = ref<InputVariant>('soft')
 const galInputSoft = ref('')
-const galInputClassic = ref('')
+const galInputSurface = ref('')
 const galInputInvalid = ref('not-an-email')
 const galCalloutVariant = ref<CalloutVariant>('soft')
 const galRegion = ref('us-east-1')
 const galCb1 = ref(true)
 const galCb2 = ref(false)
-const galCheckboxVariant = ref<CheckboxVariant>('surface')
+const galCheckboxVariant = ref<CheckboxVariant>('soft')
 const galShip = ref('standard')
-const galRadioVariant = ref<RadioVariant>('surface')
+const galRadioVariant = ref<RadioVariant>('soft')
 const galStrict = ref(true)
 const galSlider = ref(65)
 const galSliderVariant = ref<SliderVariant>('soft')
@@ -122,7 +122,7 @@ const galOtp = ref('482')
 const galSecret = ref('ayu_live_98f2a1')
 const galPopWidth = ref('1280px')
 const galAlign = ref('left')
-const galToggleVariant = ref<ToggleGroupVariant>('solid')
+const galToggleVariant = ref<ToggleGroupVariant>('soft')
 const galFormat = ref<string[]>(['bold'])
 const galToastArchived = ref(true)
 const galSpinnerLoading = ref(true)
@@ -135,21 +135,18 @@ const calloutVariantOptions = [
 ]
 
 const inputVariantOptions = [
-  { value: 'surface', label: 'Surface' },
   { value: 'soft', label: 'Soft' },
-  { value: 'classic', label: 'Classic' },
+  { value: 'surface', label: 'Surface' },
 ]
 
 const checkboxVariantOptions = [
-  { value: 'classic', label: 'Classic' },
-  { value: 'surface', label: 'Surface' },
   { value: 'soft', label: 'Soft' },
+  { value: 'surface', label: 'Surface' },
 ]
 
 const radioVariantOptions = [
-  { value: 'classic', label: 'Classic' },
-  { value: 'surface', label: 'Surface' },
   { value: 'soft', label: 'Soft' },
+  { value: 'surface', label: 'Surface' },
 ]
 
 const sliderVariantOptions = [
@@ -158,8 +155,8 @@ const sliderVariantOptions = [
 ]
 
 const toggleVariantOptions = [
-  { value: 'solid', label: 'Solid' },
   { value: 'soft', label: 'Soft' },
+  { value: 'solid', label: 'Solid' },
   { value: 'surface', label: 'Surface' },
   { value: 'ghost', label: 'Ghost' },
 ]
@@ -499,11 +496,11 @@ const galNavItems = [
               aria-label="Soft variant input"
             />
             <AyuInput
-              v-model="galInputClassic"
-              variant="classic"
+              v-model="galInputSurface"
+              variant="surface"
               size="sm"
-              placeholder="Classic variant"
-              aria-label="Classic variant input"
+              placeholder="Surface variant"
+              aria-label="Surface variant input"
             />
           </div>
           <div class="gal-two-col">

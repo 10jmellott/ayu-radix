@@ -9,6 +9,7 @@ import AyuScrollArea from '~/components/ayu/ScrollArea.vue'
 import AyuSpinner from '~/components/ayu/Spinner.vue'
 import AyuSkeleton from '~/components/ayu/Skeleton.vue'
 import AyuBadge from '~/components/ayu/Badge.vue'
+import AyuButton from '~/components/ayu/Button.vue'
 
 describe('Ayu New & Enhanced Primitives', () => {
   beforeEach(() => {
@@ -289,7 +290,7 @@ describe('Ayu New & Enhanced Primitives', () => {
   })
 
   describe('AyuInput variants and sizes', () => {
-    it('applies soft and classic variants alongside sm and lg sizes', async () => {
+    it('defaults to soft and applies soft and surface variants alongside sm and lg sizes', async () => {
       const wrapper = mount(AyuInput, {
         props: {
           modelValue: '',
@@ -310,8 +311,8 @@ describe('Ayu New & Enhanced Primitives', () => {
       await input.setValue('accent')
       expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['accent'])
 
-      await wrapper.setProps({ variant: 'classic', size: 'lg', mono: true })
-      expect(input.classes()).toContain('ayu-input--classic')
+      await wrapper.setProps({ variant: 'surface', size: 'lg', mono: true })
+      expect(input.classes()).toContain('ayu-input--surface')
       expect(input.classes()).toContain('ayu-input--lg')
       expect(input.classes()).toContain('ayu-input--mono')
       expect(wrapper.find('.ayu-input-icon--lg').exists()).toBe(true)
@@ -446,6 +447,19 @@ describe('Ayu New & Enhanced Primitives', () => {
       await wrapper.setProps({ loading: false })
       expect(wrapper.find('.ayu-skeleton').exists()).toBe(false)
       expect(wrapper.find('.profile-name').text()).toBe('Emmeline Labrie')
+    })
+  })
+
+  describe('Soft default variant', () => {
+    it('renders Button, IconButton, Badge, and Input as soft when no variant is passed', () => {
+      expect(mount(AyuButton, { slots: { default: 'Save' } }).classes()).toContain('ayu-btn--soft')
+      expect(
+        mount(AyuIconButton, { props: { ariaLabel: 'Refresh' }, slots: { default: 'R' } }).classes()
+      ).toContain('ayu-icon-btn--soft')
+      expect(mount(AyuBadge, { slots: { default: 'New' } }).classes()).toContain('ayu-badge--soft')
+      expect(
+        mount(AyuInput, { props: { modelValue: '' } }).find('input').classes()
+      ).toContain('ayu-input--soft')
     })
   })
 })
