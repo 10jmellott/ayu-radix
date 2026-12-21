@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T22:19:18.805Z",
+  "generatedAt": "2026-12-21T22:21:57.808Z",
   "hasProductionBuild": true,
   "optimizations": [
     {
@@ -17,15 +17,15 @@
   ],
   "summary": {
     "totalAssets": 35,
-    "totalRawBytes": 608583,
-    "totalGzipBytes": 209998,
-    "totalBrotliBytes": 188796,
-    "initialRawBytes": 549033,
-    "initialGzipBytes": 165583,
-    "initialJsGzipBytes": 142971,
+    "totalRawBytes": 608565,
+    "totalGzipBytes": 209993,
+    "totalBrotliBytes": 188725,
+    "initialRawBytes": 549015,
+    "initialGzipBytes": 165579,
+    "initialJsGzipBytes": 142967,
     "lazyJsGzipBytes": 2866,
-    "jsRawBytes": 428903,
-    "jsGzipBytes": 145837,
+    "jsRawBytes": 428885,
+    "jsGzipBytes": 145833,
     "cssRawBytes": 131450,
     "cssGzipBytes": 24248,
     "entryCssGzipBytes": 22612,
@@ -70,12 +70,12 @@
   ],
   "assets": [
     {
-      "path": "_nuxt/BiLDaJRD.js",
+      "path": "_nuxt/BXLBC-yI.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 219919,
       "gzipBytes": 80623,
-      "brotliBytes": 71396
+      "brotliBytes": 71348
     },
     {
       "path": "images/ayu-landscape.jpg",
@@ -86,28 +86,28 @@
       "brotliBytes": 36347
     },
     {
-      "path": "_nuxt/DX25C3I4.js",
+      "path": "_nuxt/CO7lFHoa.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 48702,
-      "gzipBytes": 11210,
-      "brotliBytes": 9481
+      "gzipBytes": 11211,
+      "brotliBytes": 9479
     },
     {
-      "path": "_nuxt/Dt1qLLQ1.js",
+      "path": "_nuxt/DHSLPW3K.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 34618,
-      "gzipBytes": 9374,
-      "brotliBytes": 8451
+      "gzipBytes": 9375,
+      "brotliBytes": 8453
     },
     {
-      "path": "_nuxt/BNjZ2skp.js",
+      "path": "_nuxt/DgH23a-f.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 24714,
       "gzipBytes": 8133,
-      "brotliBytes": 7204
+      "brotliBytes": 7206
     },
     {
       "path": "_nuxt/Vv6tZ6xe.js",
@@ -118,12 +118,12 @@
       "brotliBytes": 6856
     },
     {
-      "path": "_nuxt/Co-MZ7Q7.js",
+      "path": "_nuxt/CKPpDct4.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 23141,
-      "gzipBytes": 7026,
-      "brotliBytes": 6161
+      "gzipBytes": 7028,
+      "brotliBytes": 6166
     },
     {
       "path": "_nuxt/entry.TZ9GHL15.css",
@@ -134,12 +134,12 @@
       "brotliBytes": 4919
     },
     {
-      "path": "_nuxt/B8Gn2L2_.js",
+      "path": "_nuxt/DM5SBh2q.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 15859,
-      "gzipBytes": 5525,
-      "brotliBytes": 4940
+      "gzipBytes": 5529,
+      "brotliBytes": 4937
     },
     {
       "path": "_nuxt/Dialog.Cekay8Vh.css",
@@ -150,12 +150,12 @@
       "brotliBytes": 4795
     },
     {
-      "path": "_nuxt/u09pcc5z.js",
+      "path": "_nuxt/St3Z2YvL.js",
       "kind": "entry-js",
       "initial": true,
-      "rawBytes": 11205,
-      "gzipBytes": 3369,
-      "brotliBytes": 2953
+      "rawBytes": 11187,
+      "gzipBytes": 3357,
+      "brotliBytes": 2940
     },
     {
       "path": "_nuxt/pages.BWg8XAou.css",
@@ -214,12 +214,12 @@
       "brotliBytes": 1450
     },
     {
-      "path": "_nuxt/JV0PPap0.js",
+      "path": "_nuxt/BZ9nT-Jx.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 4018,
       "gzipBytes": 1315,
-      "brotliBytes": 1191
+      "brotliBytes": 1190
     },
     {
       "path": "_nuxt/ComponentGalleryPanel.jWt1FF63.css",
@@ -250,8 +250,8 @@
       "kind": "html",
       "initial": true,
       "rawBytes": 3536,
-      "gzipBytes": 1114,
-      "brotliBytes": 901
+      "gzipBytes": 1113,
+      "brotliBytes": 898
     },
     {
       "path": "_nuxt/error-404.rnMnoS2z.css",
@@ -275,7 +275,7 @@
       "initial": false,
       "rawBytes": 1779,
       "gzipBytes": 831,
-      "brotliBytes": 640
+      "brotliBytes": 635
     },
     {
       "path": "404.html",
@@ -283,7 +283,7 @@
       "initial": false,
       "rawBytes": 1779,
       "gzipBytes": 831,
-      "brotliBytes": 640
+      "brotliBytes": 635
     },
     {
       "path": "_nuxt/PlaygroundPanel.DDFaG-4K.css",
