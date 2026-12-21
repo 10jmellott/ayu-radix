@@ -87,7 +87,7 @@ function onPaste(event: ClipboardEvent) {
         placeholder="•"
         :value="digit"
         :aria-label="`Digit ${index + 1}`"
-        class="ayu-otp__slot"
+        class="ayu-otp__slot ayu-field-control"
         @input="updateAt(index, ($event.target as HTMLInputElement).value)"
         @keydown="onKeydown(index, $event)"
         @paste="onPaste"
@@ -108,17 +108,9 @@ function onPaste(event: ClipboardEvent) {
   width: calc(36px * var(--ayu-scaling));
   height: calc(40px * var(--ayu-scaling));
   text-align: center;
-  border-radius: var(--radius-control);
-  border: var(--border-width-thin) solid var(--border-default);
-  background-color: var(--bg-input);
-  color: var(--text-strong);
   font-family: var(--font-code);
   font-size: var(--text-title-md);
   font-weight: var(--font-weight-medium);
-  transition:
-    background-color var(--duration-hover) var(--ease-out-expo),
-    border-color var(--duration-hover) var(--ease-out-expo),
-    box-shadow var(--duration-hover) var(--ease-out-expo);
 }
 
 .ayu-otp__slot::placeholder {
@@ -131,14 +123,4 @@ function onPaste(event: ClipboardEvent) {
   opacity: 0;
 }
 
-.ayu-otp__slot:hover:not(:focus) {
-  background-color: var(--bg-input-hover);
-  border-color: var(--border-hover);
-}
-
-.ayu-otp__slot:focus {
-  outline: none;
-  border-color: var(--accent-secondary);
-  box-shadow: 0 0 0 3px var(--focus-ring);
-}
 </style>

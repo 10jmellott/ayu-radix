@@ -105,7 +105,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
         :id="selectId"
         :value="modelValue"
         :disabled="disabled"
-        class="ayu-select-native"
+        class="ayu-select-native ayu-field-control"
         @change="emit('update:modelValue', ($event.target as HTMLSelectElement).value)"
       >
         <option
@@ -129,7 +129,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
         aria-haspopup="listbox"
         :aria-expanded="open ? 'true' : 'false'"
         :aria-controls="listboxId"
-        class="ayu-select-trigger"
+        class="ayu-select-trigger ayu-field-control"
         @click="toggleOpen"
         @keydown="onTriggerKeydown"
       >
@@ -192,10 +192,6 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
   width: 100%;
   min-height: var(--control-height-md);
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-control);
-  border: var(--border-width-thin) solid var(--border-default);
-  background-color: var(--bg-input);
-  color: var(--text-strong);
   font-family: var(--font-body);
   font-size: var(--text-body-md);
   display: flex;
@@ -204,10 +200,6 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
   gap: var(--space-2);
   cursor: pointer;
   text-align: left;
-  transition:
-    background-color var(--duration-hover) var(--ease-out-expo),
-    border-color var(--duration-hover) var(--ease-out-expo),
-    box-shadow var(--duration-hover) var(--ease-out-expo);
 }
 
 .ayu-select-native {
@@ -224,18 +216,6 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
   pointer-events: none;
 }
 
-.ayu-select-native:hover:not(:focus):not(:disabled),
-.ayu-select-trigger:hover:not(:focus):not(:disabled) {
-  background-color: var(--bg-input-hover);
-  border-color: var(--border-hover);
-}
-
-.ayu-select-native:focus,
-.ayu-select-trigger:focus {
-  outline: none;
-  border-color: var(--accent-secondary);
-  box-shadow: 0 0 0 3px var(--focus-ring);
-}
 
 .ayu-select-chevron {
   color: var(--text-muted);

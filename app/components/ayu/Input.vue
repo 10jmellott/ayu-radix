@@ -77,18 +77,20 @@ function onInput(event: Event) {
         :aria-label="!label ? ariaLabel : undefined"
         :aria-invalid="hasError ? 'true' : 'false'"
         :aria-describedby="(error || helperText) ? descId : undefined"
-        class="ayu-input"
+        class="ayu-input ayu-field-control"
         :class="[
           `ayu-input--${variant}`,
           `ayu-input--${size}`,
           {
             'ayu-input--with-icon': Boolean(icon),
+            'ayu-input--with-trailing': Boolean($slots.trailing),
             'ayu-input--mono': mono,
             'ayu-input--error': hasError,
           },
         ]"
         @input="onInput"
       >
+      <slot name="trailing" />
     </div>
     <p
       v-if="error"
@@ -140,16 +142,7 @@ function onInput(event: Event) {
 
 .ayu-input {
   width: 100%;
-  border-radius: var(--radius-control);
-  border: var(--border-width-thin) solid var(--border-default);
-  background-color: var(--bg-input);
-  color: var(--text-strong);
   font-family: var(--font-body);
-  transition:
-    background-color var(--duration-hover) var(--ease-out-expo),
-    border-color var(--duration-hover) var(--ease-out-expo),
-    box-shadow var(--duration-hover) var(--ease-out-expo),
-    color var(--duration-hover) var(--ease-out-expo);
 }
 
 /* Sizes */
@@ -186,14 +179,12 @@ function onInput(event: Event) {
   padding-left: var(--space-8);
 }
 
-/* Variants */
-.ayu-input--surface {
-  background-color: var(--bg-input);
-  border-color: var(--border-default);
+.ayu-input--with-trailing {
+  padding-right: var(--space-8);
 }
 
+/* Variants (surface is the shared .ayu-field-control default) */
 .ayu-input--classic {
-  background-color: var(--bg-input);
   border-color: var(--border-control);
   box-shadow: inset 0 1px 2px var(--border-subtle);
 }
@@ -226,13 +217,8 @@ function onInput(event: Event) {
   opacity: 0.85;
 }
 
-.ayu-input:hover:not(:focus):not(:disabled):not(.ayu-input--error):not(.ayu-input--soft) {
-  background-color: var(--bg-input-hover);
-  border-color: var(--border-hover);
-}
-
+/* Re-asserted here so focus outranks the classic/error variant borders */
 .ayu-input:focus {
-  outline: none;
   border-color: var(--accent-secondary);
   box-shadow: 0 0 0 3px var(--focus-ring);
 }
