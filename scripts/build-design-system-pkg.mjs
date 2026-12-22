@@ -100,7 +100,7 @@ cpSync(
 )
 
 // 3. Copy ONLY design-system composables (exclude app-specific asset helpers)
-const dsComposables = ['ayuIconRenderer.ts', 'useAyuTheme.ts', 'useToast.ts']
+const dsComposables = ['ayuIconRenderer.ts', 'useAyuTheme.ts', 'useOverlayPlacement.ts', 'useToast.ts']
 for (const file of dsComposables) {
   const src = readFileSync(join(ROOT, 'app', 'composables', file), 'utf8')
   writeFileSync(
