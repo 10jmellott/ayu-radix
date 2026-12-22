@@ -48,9 +48,7 @@ const sizeClasses = computed(() => sizeAliasClasses('ayu-spinner', props.size))
     class="ayu-spinner"
     :class="sizeClasses"
   >
-    <svg class="ayu-spinner__arc" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="9.5" pathLength="100" />
-    </svg>
+    <span class="ayu-spinner__arc" aria-hidden="true" />
     <span class="sr-only">{{ label }}</span>
   </span>
 </template>
@@ -87,33 +85,34 @@ const sizeClasses = computed(() => sizeAliasClasses('ayu-spinner', props.size))
 }
 
 .ayu-spinner--size-1 {
-  width: calc(14px * var(--ayu-scaling));
-  height: calc(14px * var(--ayu-scaling));
+  --ayu-spinner-diameter: calc(14px * var(--ayu-scaling));
+  --ayu-spinner-thickness: var(--border-width-strong);
 }
 
 .ayu-spinner--size-2 {
-  width: calc(18px * var(--ayu-scaling));
-  height: calc(18px * var(--ayu-scaling));
+  --ayu-spinner-diameter: calc(18px * var(--ayu-scaling));
+  --ayu-spinner-thickness: var(--border-width-strong);
 }
 
 .ayu-spinner--size-3 {
-  width: calc(24px * var(--ayu-scaling));
-  height: calc(24px * var(--ayu-scaling));
+  --ayu-spinner-diameter: calc(24px * var(--ayu-scaling));
+  --ayu-spinner-thickness: calc(var(--border-width-strong) * 1.5);
 }
 
+.ayu-spinner {
+  width: var(--ayu-spinner-diameter);
+  height: var(--ayu-spinner-diameter);
+}
+
+/* A top border on a circle tapers to nothing on the left; the clear right border trims its other end */
 .ayu-spinner__arc {
   display: block;
+  box-sizing: border-box;
   width: 100%;
   height: 100%;
-  animation: ayu-spinner-rotate 750ms linear infinite;
-  transform-origin: 50% 50%;
-}
-
-/* A single round-capped stroke covering ~28% of the circumference */
-.ayu-spinner__arc circle {
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-dasharray: 28 72;
+  border-radius: 50%;
+  border-top: var(--ayu-spinner-thickness) solid currentColor;
+  border-right: var(--ayu-spinner-thickness) solid transparent;
+  animation: ayu-spinner-rotate 1s linear infinite;
 }
 </style>
