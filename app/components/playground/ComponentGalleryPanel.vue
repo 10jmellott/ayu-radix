@@ -53,7 +53,6 @@ const catalog: GalleryMeta[] = [
   { id: 'card', category: 'data', keywords: 'card elevated interactive container' },
   { id: 'avatar', category: 'data', keywords: 'avatar image initials editable group stacked team' },
   { id: 'table', category: 'data', keywords: 'table selectable standard striped data grid' },
-  { id: 'typography', category: 'data', keywords: 'typography fonts montserrat fira code' },
   { id: 'accordion', category: 'data', keywords: 'accordion disclosure single multiple' },
   { id: 'aspect-ratio', category: 'data', keywords: 'aspect ratio 16:9 4:3 1:1 21:9 3:4 media landscape' },
   { id: 'collapsible', category: 'data', keywords: 'collapsible expand toggle disclosure' },
@@ -915,22 +914,6 @@ const galNavItems = [
         </AyuText>
       </GalleryCard>
 
-      <!-- Typography -->
-      <GalleryCard
-        v-if="isVisible('typography')"
-        title="Typography &amp; Code"
-        :code="gallerySnippets.typography()"
-        class="gal-span-all"
-      >
-        <div class="gal-type-row">
-          <div class="stack-2xs">
-            <AyuText variant="headline-md" tone="strong">Montserrat Display &amp; UI</AyuText>
-            <AyuText variant="body-md">Clean geometric sans-serif across 9 dynamically scaled Radix type steps.</AyuText>
-          </div>
-          <AyuCode block>const theme = { ui: "Montserrat", mono: "Fira Code", modes: 3 };</AyuCode>
-        </div>
-      </GalleryCard>
-
       <!-- Collapsible -->
       <GalleryCard
         v-if="isVisible('collapsible')"
@@ -1450,13 +1433,6 @@ const galNavItems = [
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-}
-
-.gal-type-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: var(--space-4);
-  align-items: center;
 }
 
 .gal-spinner-stage {

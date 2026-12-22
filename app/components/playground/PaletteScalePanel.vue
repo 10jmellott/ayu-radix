@@ -3,7 +3,6 @@ import {
   MOTION_TOKENS,
   SEMANTIC_COLOR_TOKENS,
   SPACING_TOKENS,
-  TYPOGRAPHY_TOKENS,
 } from '~/design-system/tokens'
 
 function colorTokens(...categories: (typeof SEMANTIC_COLOR_TOKENS)[number]['category'][]) {
@@ -28,8 +27,9 @@ const swatchSections = [
 
 <template>
   <div class="pal-grid">
-    <div class="pal-col">
-      <AyuCard v-for="section in swatchSections" :key="section.title" variant="elevated">
+    <!-- One swatch card per column, each paired with a second card, to keep the heights close -->
+    <div v-for="(section, index) in swatchSections" :key="section.title" class="pal-col">
+      <AyuCard variant="elevated">
         <header class="pal-titles">
           <AyuText as="h2" variant="title-lg" tone="strong" class="no-m">{{ section.title }}</AyuText>
           <AyuText as="p" variant="body-sm" tone="muted" class="no-m">{{ section.description }}</AyuText>
@@ -53,7 +53,7 @@ const swatchSections = [
       </AyuCard>
 
       <!-- Motion Choreography Table -->
-      <AyuCard variant="elevated">
+      <AyuCard v-if="index === 0" variant="elevated">
         <header class="pal-titles">
           <AyuText as="h2" variant="title-lg" tone="strong" class="no-m">Motion Tokens</AyuText>
           <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
@@ -71,30 +71,8 @@ const swatchSections = [
           </div>
         </div>
       </AyuCard>
-    </div>
-
-    <div class="pal-col">
-      <!-- Typography Scale -->
-      <AyuCard variant="elevated">
-        <header class="pal-titles">
-          <AyuText as="h2" variant="title-lg" tone="strong" class="no-m">Typography Scale</AyuText>
-          <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-            Montserrat for interface text and Fira Code for code.
-          </AyuText>
-        </header>
-        <div class="type-list">
-          <div v-for="t in TYPOGRAPHY_TOKENS" :key="t.role" class="type-row">
-            <div class="type-meta">
-              <span class="ayu-text-code-sm ayu-strong">{{ t.role }}</span>
-              <span class="ayu-text-code-sm ayu-muted">{{ t.spec }}</span>
-            </div>
-            <div :class="t.className" class="type-sample">{{ t.sample }}</div>
-          </div>
-        </div>
-      </AyuCard>
-
       <!-- 9-Step Spacing Scale (Scales Live with Radix Scaling!) -->
-      <AyuCard variant="elevated">
+      <AyuCard v-else variant="elevated">
         <header class="pal-titles">
           <AyuText as="h2" variant="title-lg" tone="strong" class="no-m">Spacing Scale</AyuText>
           <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
@@ -221,35 +199,6 @@ const swatchSections = [
   background-color: var(--accent-primary);
   border-radius: var(--radius-badge);
   transition: width var(--duration-surface-enter) var(--ease-out-expo);
-}
-
-.type-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.type-row {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding-bottom: var(--space-2);
-  border-bottom: var(--border-width-thin) solid var(--border-subtle);
-}
-
-.type-row:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.type-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
-.type-sample {
-  overflow-wrap: anywhere;
 }
 
 .motion-grid {
