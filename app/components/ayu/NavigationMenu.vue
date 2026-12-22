@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import AyuIcon from './Icon.vue'
+import { useOverlayPlacement } from '~/composables/useOverlayPlacement'
 
 export interface NavMenuItem {
   id: string
@@ -21,6 +22,13 @@ const emit = defineEmits<{
 
 const activeId = ref<string | null>(null)
 const rootRef = ref<HTMLElement | null>(null)
+const panelRef = ref<HTMLElement | null>(null)
+const { side, shift } = useOverlayPlacement(panelRef)
+
+// Panels render inside v-for, where a string ref would collect an array
+function setPanelRef(el: unknown) {
+  panelRef.value = el as HTMLElement | null
+}
 
 function toggle(id: string) {
   activeId.value = activeId.value === id ? null : id
@@ -73,7 +81,10 @@ onBeforeUnmount(() => {
 
         <div
           v-if="activeId === item.id && (item.panelTitle || item.links?.length)"
+          :ref="setPanelRef"
           class="ayu-navmenu__panel ayu-anim-popover"
+          :class="`ayu-navmenu__panel--${side}`"
+          :style="shift"
         >
           <div v-if="item.panelTitle" class="ayu-text-label-lg ayu-strong">{{ item.panelTitle }}</div>
           <p v-if="item.panelDescription" class="ayu-navmenu__desc ayu-text-body-sm ayu-muted">
@@ -151,10 +162,10 @@ onBeforeUnmount(() => {
 
 .ayu-navmenu__panel {
   position: absolute;
-  left: 0;
   top: calc(100% + var(--space-2));
   z-index: var(--z-popover);
   width: 260px;
+  max-width: calc(100vw - 2 * var(--space-2));
   padding: var(--space-3);
   border-radius: var(--radius-panel);
   background-color: var(--bg-overlay);
@@ -164,6 +175,9 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: var(--space-2);
 }
+
+.ayu-navmenu__panel--left { left: 0; }
+.ayu-navmenu__panel--right { right: 0; }
 
 .ayu-navmenu__desc {
   margin: 0;

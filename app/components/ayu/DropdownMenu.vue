@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref, useId } from 'vue'
 import AyuIcon from './Icon.vue'
 import AyuKbd from './Kbd.vue'
+import { useOverlayPlacement } from '~/composables/useOverlayPlacement'
 
 export interface DropdownMenuItem {
   id: string
@@ -32,7 +33,25 @@ const emit = defineEmits<{
 const open = ref(false)
 const openSubId = ref<string | null>(null)
 const rootRef = ref<HTMLElement | null>(null)
+const menuRef = ref<HTMLElement | null>(null)
+const subRef = ref<HTMLElement | null>(null)
 const uid = useId()
+
+const { side, shift } = useOverlayPlacement(menuRef, { prefer: () => props.align })
+const { side: subSide, shift: subShift } = useOverlayPlacement(subRef, {
+  prefer: () => 'right',
+  mode: 'beside',
+})
+
+// Submenus render inside v-for, where a string ref would collect an array
+function setSubRef(el: unknown) {
+  subRef.value = el as HTMLElement | null
+}
+
+// Touch fires an emulated hover before the click, which would open the submenu and then toggle it shut
+function onEntryEnter(event: PointerEvent, item: DropdownMenuItem) {
+  if (event.pointerType !== 'touch' && item.children?.length) openSubId.value = item.id
+}
 
 function toggle() {
   open.value = !open.value
@@ -97,10 +116,12 @@ onBeforeUnmount(() => {
 
     <ul
       v-if="open"
+      ref="menuRef"
       :id="`ayu-dd-${uid}`"
       role="menu"
       class="ayu-menu ayu-anim-popover"
-      :class="`ayu-menu--${align}`"
+      :class="`ayu-menu--${side}`"
+      :style="shift"
     >
       <template v-for="item in items" :key="item.id">
         <li v-if="item.separator" role="separator" class="ayu-menu__sep" />
@@ -108,7 +129,7 @@ onBeforeUnmount(() => {
           v-else
           role="none"
           class="ayu-menu__entry"
-          @mouseenter="item.children?.length && (openSubId = item.id)"
+          @pointerenter="onEntryEnter($event, item)"
         >
           <button
             type="button"
@@ -129,8 +150,11 @@ onBeforeUnmount(() => {
 
           <ul
             v-if="item.children?.length && openSubId === item.id"
+            :ref="setSubRef"
             role="menu"
             class="ayu-menu ayu-menu--sub ayu-anim-popover"
+            :class="subShift ? 'ayu-menu--sub-below' : `ayu-menu--sub-${subSide}`"
+            :style="subShift"
           >
             <li v-for="sub in item.children" :key="sub.id" role="none">
               <button
@@ -193,6 +217,7 @@ onBeforeUnmount(() => {
   top: calc(100% + var(--space-1));
   z-index: var(--z-dropdown);
   min-width: 196px;
+  max-width: calc(100vw - 2 * var(--space-2));
   list-style: none;
   margin: 0;
   padding: var(--space-1);
@@ -214,8 +239,13 @@ onBeforeUnmount(() => {
 
 .ayu-menu--sub {
   top: 0;
-  left: calc(100% + var(--space-1));
 }
+
+.ayu-menu--sub-right { left: calc(100% + var(--space-1)); }
+.ayu-menu--sub-left { right: calc(100% + var(--space-1)); }
+
+/* No room on either side: open under the parent item so its label stays visible */
+.ayu-menu--sub-below { top: calc(100% + var(--space-1)); }
 
 .ayu-menu__sep {
   height: var(--border-width-thin);

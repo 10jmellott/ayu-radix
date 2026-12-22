@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, useId } from 'vue'
 import AyuIcon from './Icon.vue'
+import { useOverlayPlacement } from '~/composables/useOverlayPlacement'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     label: string
     icon?: string
@@ -19,7 +20,10 @@ withDefaults(
 const open = ref(false)
 const rootRef = ref<HTMLElement | null>(null)
 const triggerRef = ref<HTMLButtonElement | null>(null)
+const panelRef = ref<HTMLElement | null>(null)
 const uid = useId()
+
+const { side, shift } = useOverlayPlacement(panelRef, { prefer: () => props.align })
 
 function close() {
   if (!open.value) return
@@ -67,10 +71,12 @@ onBeforeUnmount(() => {
 
     <div
       v-if="open"
+      ref="panelRef"
       :id="`ayu-pop-${uid}`"
       role="dialog"
       class="ayu-popover__panel ayu-anim-popover"
-      :class="`ayu-popover__panel--${align}`"
+      :class="`ayu-popover__panel--${side}`"
+      :style="shift"
     >
       <div v-if="title" class="ayu-popover__header">
         <span class="ayu-text-label-lg ayu-strong">{{ title }}</span>
@@ -119,6 +125,7 @@ onBeforeUnmount(() => {
   top: calc(100% + var(--space-2));
   z-index: var(--z-popover);
   min-width: 240px;
+  max-width: calc(100vw - 2 * var(--space-2));
   padding: var(--space-3);
   border-radius: var(--radius-panel);
   background-color: var(--bg-overlay);

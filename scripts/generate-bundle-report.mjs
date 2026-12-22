@@ -98,6 +98,7 @@ const KNOWN_DESCRIPTIONS = {
   'app/assets/css/motion.css': 'GPU-friendly transitions, spinner/shimmer keyframes & reduced motion',
   'app/assets/css/base.css': 'Semantic reset, stable scrollbar gutter, typography & surface utilities',
   'app/design-system/tokens.ts': 'Typed token metadata for appearances, accents, spacing, typography & motion',
+  'app/composables/useOverlayPlacement.ts': 'Keeps floating panels inside the viewport by flipping sides or shifting',
   'app/composables/ayuIconRenderer.ts': 'Injection key for plugging an external icon component into AyuIcon',
   'app/composables/useAyuTheme.ts': 'Reactive theme provider state with localStorage & DOM data-* sync',
   'app/composables/useToast.ts': 'Global reactive notification toast queue composable',
