@@ -211,14 +211,16 @@ function onInput(index: number, event: Event) {
  * Range inputs are pointer-events: none (only their thumbs are hit-testable),
  * so input:hover only fires for the thumb actually under the pointer.
  */
-.ayu-slider-input:hover:not(:disabled)::-webkit-slider-thumb {
-  border-color: var(--slider-thumb-border-hover);
-  box-shadow: var(--shadow-1), 0 0 0 3px var(--focus-ring);
-}
+@media (hover: hover) {
+  .ayu-slider-input:hover:not(:disabled)::-webkit-slider-thumb {
+    border-color: var(--slider-thumb-border-hover);
+    box-shadow: var(--shadow-1), 0 0 0 3px var(--focus-ring);
+  }
 
-.ayu-slider-input:hover:not(:disabled)::-moz-range-thumb {
-  border-color: var(--slider-thumb-border-hover);
-  box-shadow: var(--shadow-1), 0 0 0 3px var(--focus-ring);
+  .ayu-slider-input:hover:not(:disabled)::-moz-range-thumb {
+    border-color: var(--slider-thumb-border-hover);
+    box-shadow: var(--shadow-1), 0 0 0 3px var(--focus-ring);
+  }
 }
 
 /* Variant: surface */

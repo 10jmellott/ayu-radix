@@ -277,4 +277,27 @@ describe('Ayu component geometry contracts', () => {
     }
     expect(track).not.toMatch(/border:|border-width|border-color/)
   })
+
+  it('limits hover styles to devices that can hover', () => {
+    // :hover does more than decorate here: it lifts an open popover's card and reveals a scrollbar
+    const exceptions = /^\.ayu-(card:hover|scroll-area--type-hover:hover)/
+    const files = [...walkVueFiles(join(ROOT, 'app')), join(ROOT, 'app/assets/css/base.css')]
+    let limited = 0
+    for (const file of files) {
+      const source = readFileSync(file, 'utf8')
+      const style = file.endsWith('.vue') ? (source.split('<style')[1] ?? '').replace(/^[^>]*>/, '') : source
+      const parents: string[] = []
+      for (const [, text, end] of style.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{};]*)([{};])/g)) {
+        if (end === '}') parents.pop()
+        if (end !== '{') continue
+        const selector = text!.trim()
+        if (selector.includes(':hover') && !exceptions.test(selector)) {
+          expect(parents, `${file}: ${selector}`).toContain('@media (hover: hover)')
+          limited++
+        }
+        parents.push(selector)
+      }
+    }
+    expect(limited).toBeGreaterThan(30)
+  })
 })

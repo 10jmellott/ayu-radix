@@ -197,9 +197,11 @@ function onInput(event: Event) {
   opacity: 1;
 }
 
-.ayu-input--soft:hover:not(:focus, :disabled, .ayu-input--error) {
-  background-color: var(--accent-primary-soft);
-  border-color: var(--border-hover);
+@media (hover: hover) {
+  .ayu-input--soft:hover:not(:focus, :disabled, .ayu-input--error) {
+    background-color: var(--accent-primary-soft);
+    border-color: var(--border-hover);
+  }
 }
 
 .ayu-input--mono {

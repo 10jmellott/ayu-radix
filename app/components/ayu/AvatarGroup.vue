@@ -77,9 +77,11 @@ const hiddenItems = computed(() => props.items.slice(visibleCount.value))
   margin-left: calc(-8px * var(--ayu-scaling));
 }
 
-.ayu-avatar-group__item:hover {
-  transform: translateY(-2px);
-  z-index: 2;
+@media (hover: hover) {
+  .ayu-avatar-group__item:hover {
+    transform: translateY(-2px);
+    z-index: 2;
+  }
 }
 
 .ayu-avatar-group__avatar {

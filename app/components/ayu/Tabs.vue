@@ -294,9 +294,11 @@ watch(() => [props.tabs, props.compact], refresh, { deep: true, flush: 'post' })
   box-shadow: inset 0 0 0 var(--border-width-strong) var(--focus-ring);
 }
 
-.ayu-tab:hover:not([aria-selected='true']) {
-  background-color: var(--bg-hover);
-  color: var(--text-strong);
+@media (hover: hover) {
+  .ayu-tab:hover:not([aria-selected='true']) {
+    background-color: var(--bg-hover);
+    color: var(--text-strong);
+  }
 }
 
 .ayu-tab[aria-selected='true'] {

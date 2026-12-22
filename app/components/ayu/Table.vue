@@ -204,8 +204,10 @@ function handleRowClick(row: TableRow) {
   background-color: var(--surface-panel-bg);
 }
 
-.ayu-table--interactive .ayu-table__row:hover:not([aria-selected='true']) {
-  background-color: var(--bg-hover);
+@media (hover: hover) {
+  .ayu-table--interactive .ayu-table__row:hover:not([aria-selected='true']) {
+    background-color: var(--bg-hover);
+  }
 }
 
 .ayu-table__row[aria-selected='true'] {

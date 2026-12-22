@@ -219,9 +219,11 @@ onBeforeUnmount(() => {
   transition: color var(--duration-hover) var(--ease-out-expo);
 }
 
-.ayu-datalist__link:hover {
-  color: var(--accent-secondary-hover);
-  text-decoration: underline;
+@media (hover: hover) {
+  .ayu-datalist__link:hover {
+    color: var(--accent-secondary-hover);
+    text-decoration: underline;
+  }
 }
 
 .ayu-datalist__copy {
@@ -243,10 +245,12 @@ onBeforeUnmount(() => {
     color var(--duration-hover) var(--ease-out-expo);
 }
 
-.ayu-datalist__copy:hover {
-  background-color: var(--bg-hover);
-  border-color: var(--border-default);
-  color: var(--text-strong);
+@media (hover: hover) {
+  .ayu-datalist__copy:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-default);
+    color: var(--text-strong);
+  }
 }
 
 .ayu-datalist__copy--copied {
