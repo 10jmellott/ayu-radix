@@ -90,7 +90,7 @@ async function copyThemeConfig() {
             <AyuIcon name="layers" size="md" />
           </div>
           <div class="app-brand__text">
-            <AyuText variant="title-md" tone="strong">Ayu Radix</AyuText>
+            <AyuText as="h1" variant="title-md" tone="strong" class="no-m">Ayu Radix</AyuText>
             <AyuText variant="code-sm" tone="muted">
               Design System
             </AyuText>
@@ -170,38 +170,6 @@ async function copyThemeConfig() {
 
     <!-- Main Content -->
     <main class="app-container app-main">
-      <!-- Hero & Live Theme Code Config -->
-      <section class="hero-grid">
-        <div class="hero-copy">
-          <AyuText as="h1" variant="headline-lg" tone="strong" class="no-m">
-            Interactive Ayu × Radix UI Playground
-          </AyuText>
-          <AyuText as="p" variant="body-lg" class="hero-lead no-m">
-            Switch between Ayu Light, Mirage, and Dark palettes, accent roles, corner radii, and Radix scaling in real time. Every primitive uses pure semantic CSS variables for crisp contrast in every mode.
-          </AyuText>
-        </div>
-
-        <AyuCard variant="panel" padding="sm" class="config-card">
-          <div class="config-card__head">
-            <AyuText variant="label-sm" tone="muted" class="config-card__eyebrow">
-              ACTIVE THEME CONFIG
-            </AyuText>
-            <div class="config-card__actions">
-              <AyuBadge tone="primary" mono>{{ appearance }}</AyuBadge>
-              <AyuIconButton
-                variant="ghost"
-                size="sm"
-                aria-label="Copy theme configuration"
-                @click="copyThemeConfig"
-              >
-                <AyuIcon name="copy" size="sm" />
-              </AyuIconButton>
-            </div>
-          </div>
-          <pre class="config-code ayu-text-code-sm"><code>{{ themeCodeSnippet }}</code></pre>
-        </AyuCard>
-      </section>
-
       <!-- Main Interactive Tabs (lazy-loaded on demand for minimal initial bundle) -->
       <AyuTabs
         v-model="activeTab"
@@ -210,7 +178,41 @@ async function copyThemeConfig() {
         aria-label="Playground views"
       >
         <template #playground>
-          <LazyPlaygroundPanel />
+          <div class="playground-view">
+            <!-- Hero & Live Theme Code Config -->
+            <section class="hero-grid">
+              <div class="hero-copy">
+                <AyuText as="h2" variant="headline-lg" tone="strong" class="no-m">
+                  Interactive Ayu × Radix UI Playground
+                </AyuText>
+                <AyuText as="p" variant="body-lg" class="hero-lead no-m">
+                  Switch between Ayu Light, Mirage, and Dark palettes, accent roles, corner radii, and Radix scaling in real time. Every primitive uses pure semantic CSS variables for crisp contrast in every mode.
+                </AyuText>
+              </div>
+
+              <AyuCard variant="panel" padding="sm" class="config-card">
+                <div class="config-card__head">
+                  <AyuText variant="label-sm" tone="muted" class="config-card__eyebrow">
+                    ACTIVE THEME CONFIG
+                  </AyuText>
+                  <div class="config-card__actions">
+                    <AyuBadge tone="primary" mono>{{ appearance }}</AyuBadge>
+                    <AyuIconButton
+                      variant="ghost"
+                      size="sm"
+                      aria-label="Copy theme configuration"
+                      @click="copyThemeConfig"
+                    >
+                      <AyuIcon name="copy" size="sm" />
+                    </AyuIconButton>
+                  </div>
+                </div>
+                <pre class="config-code ayu-text-code-sm"><code>{{ themeCodeSnippet }}</code></pre>
+              </AyuCard>
+            </section>
+
+            <LazyPlaygroundPanel />
+          </div>
         </template>
 
         <template #gallery>
@@ -296,6 +298,9 @@ async function copyThemeConfig() {
 
 .app-main {
   padding-block: var(--space-6) var(--space-9);
+}
+
+.playground-view {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
