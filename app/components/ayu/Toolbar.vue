@@ -51,6 +51,6 @@ function onKeydown(event: KeyboardEvent) {
   padding: var(--space-2);
   border-radius: var(--radius-panel);
   background-color: var(--surface-panel-bg);
-  border: var(--border-width-thin) solid var(--border-default);
+  border: var(--border-width-thin) solid transparent;
 }
 </style>

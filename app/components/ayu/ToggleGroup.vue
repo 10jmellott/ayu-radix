@@ -148,7 +148,7 @@ watch(
 }
 
 .ayu-toggle-group--soft {
-  border-color: var(--border-subtle);
+  border-color: transparent;
 }
 
 .ayu-toggle-group--surface {
