@@ -207,7 +207,5 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-2);
-  padding-top: var(--space-3);
-  border-top: var(--border-width-thin) solid var(--border-subtle);
 }
 </style>
