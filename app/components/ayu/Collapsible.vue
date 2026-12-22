@@ -22,8 +22,8 @@ const uid = useId()
       <span class="ayu-text-label-md ayu-strong">{{ title }}</span>
       <button
         type="button"
-        class="ayu-collapsible__trigger"
-        :aria-expanded="open ? 'true' : 'false'"
+        class="ayu-collapsible__trigger ayu-trigger"
+        :aria-expanded="open"
         :aria-controls="`ayu-coll-${uid}`"
         aria-label="Toggle collapsible content"
         @click="open = !open"
@@ -38,12 +38,12 @@ const uid = useId()
 
     <div
       :id="`ayu-coll-${uid}`"
-      class="ayu-collapsible__panel"
-      :class="{ 'ayu-collapsible__panel--open': open }"
-      :aria-hidden="open ? 'false' : 'true'"
-      :inert="!open ? true : undefined"
+      class="ayu-collapsible__panel ayu-disclosure"
+      :class="{ 'ayu-collapsible__panel--open ayu-disclosure--open': open }"
+      :aria-hidden="!open"
+      :inert="!open"
     >
-      <div class="ayu-collapsible__panel-inner">
+      <div class="ayu-disclosure__inner">
         <div class="ayu-collapsible__extra">
           <slot />
         </div>
@@ -70,45 +70,9 @@ const uid = useId()
 }
 
 .ayu-collapsible__trigger {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
   width: var(--control-height-sm);
   height: var(--control-height-sm);
-  border-radius: var(--radius-control);
-  border: var(--border-width-thin) solid var(--border-default);
-  background-color: var(--surface-panel-bg);
-  color: var(--text-primary);
-  cursor: pointer;
-  transition:
-    background-color var(--duration-hover) var(--ease-out-expo),
-    border-color var(--duration-hover) var(--ease-out-expo),
-    color var(--duration-hover) var(--ease-out-expo);
-}
-
-.ayu-collapsible__trigger:hover {
-  background-color: var(--bg-hover);
-  border-color: var(--border-hover);
-  color: var(--text-strong);
-}
-
-.ayu-collapsible__panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition:
-    grid-template-rows 220ms var(--ease-out-expo),
-    opacity 180ms var(--ease-out-expo);
-}
-
-.ayu-collapsible__panel--open {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-
-.ayu-collapsible__panel-inner {
-  overflow: hidden;
-  min-height: 0;
 }
 
 .ayu-collapsible__extra {

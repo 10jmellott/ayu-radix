@@ -33,40 +33,40 @@ const emit = defineEmits<{
 
 const isRange = computed(() => Array.isArray(props.modelValue))
 
-const lowVal = computed(() =>
-  Array.isArray(props.modelValue) ? props.modelValue[0] : props.min
-)
-const highVal = computed(() =>
-  Array.isArray(props.modelValue) ? props.modelValue[1] : props.modelValue
-)
+/** One value per thumb: `[low, high]` for a range, otherwise a single value */
+const values = computed(() => (Array.isArray(props.modelValue) ? props.modelValue : [props.modelValue]))
 
-const span = computed(() => Math.max(1, props.max - props.min))
-const leftPct = computed(() =>
-  isRange.value ? ((lowVal.value - props.min) / span.value) * 100 : 0
-)
-const widthPct = computed(() =>
-  ((highVal.value - (isRange.value ? lowVal.value : props.min)) / span.value) * 100
-)
+const displayText = computed(() => values.value.map((value) => `${value}${props.unit}`).join(' – '))
 
-const displayText = computed(() => {
-  if (Array.isArray(props.modelValue)) {
-    return `${props.modelValue[0]}${props.unit} – ${props.modelValue[1]}${props.unit}`
+const rangeStyle = computed(() => {
+  const span = props.max - props.min || 1
+  const start = isRange.value ? values.value[0]! : props.min
+  const end = values.value.at(-1)!
+  return {
+    left: `${((start - props.min) / span) * 100}%`,
+    width: `${((end - start) / span) * 100}%`,
   }
-  return `${props.modelValue}${props.unit}`
 })
 
-function onSingleInput(e: Event) {
-  emit('update:modelValue', Number((e.target as HTMLInputElement).value))
+function thumbLabel(index: number) {
+  if (!isRange.value) return props.label || 'Slider'
+  return `${props.label || 'Range'} ${index === 0 ? 'minimum' : 'maximum'}`
 }
 
-function onLowInput(e: Event) {
-  const val = Math.min(Number((e.target as HTMLInputElement).value), highVal.value - props.step)
-  emit('update:modelValue', [val, highVal.value])
-}
+function onInput(index: number, event: Event) {
+  const input = event.target as HTMLInputElement
+  const value = Number(input.value)
+  if (!Array.isArray(props.modelValue)) {
+    emit('update:modelValue', value)
+    return
+  }
 
-function onHighInput(e: Event) {
-  const val = Math.max(Number((e.target as HTMLInputElement).value), lowVal.value + props.step)
-  emit('update:modelValue', [lowVal.value, val])
+  // Keep the thumbs one step apart. The native thumb has already moved, so it's put back
+  // by hand: modelValue may not change here, and then nothing re-renders.
+  const [low, high] = props.modelValue
+  const clamped = index === 0 ? Math.min(value, high - props.step) : Math.max(value, low + props.step)
+  if (clamped !== value) input.value = String(clamped)
+  emit('update:modelValue', index === 0 ? [clamped, high] : [low, clamped])
 }
 </script>
 
@@ -82,48 +82,22 @@ function onHighInput(e: Event) {
 
     <div class="ayu-slider-track-wrap">
       <div class="ayu-slider-track">
-        <div
-          class="ayu-slider-range"
-          :style="{ left: `${leftPct}%`, width: `${widthPct}%` }"
-        />
+        <div class="ayu-slider-range" :style="rangeStyle" />
       </div>
 
-      <template v-if="isRange">
-        <input
-          type="range"
-          :min="min"
-          :max="max"
-          :step="step"
-          :value="lowVal"
-          :disabled="disabled"
-          :aria-label="`${label || 'Range'} minimum`"
-          class="ayu-slider-input ayu-slider-input--range"
-          @input="onLowInput"
-        >
-        <input
-          type="range"
-          :min="min"
-          :max="max"
-          :step="step"
-          :value="highVal"
-          :disabled="disabled"
-          :aria-label="`${label || 'Range'} maximum`"
-          class="ayu-slider-input ayu-slider-input--range"
-          @input="onHighInput"
-        >
-      </template>
-
       <input
-        v-else
+        v-for="(value, index) in values"
+        :key="index"
         type="range"
         :min="min"
         :max="max"
         :step="step"
-        :value="highVal"
+        :value="value"
         :disabled="disabled"
-        :aria-label="label || 'Slider'"
+        :aria-label="thumbLabel(index)"
         class="ayu-slider-input"
-        @input="onSingleInput"
+        :class="{ 'ayu-slider-input--range': isRange }"
+        @input="onInput(index, $event)"
       >
     </div>
 
@@ -255,19 +229,17 @@ function onHighInput(e: Event) {
 
 /* Variant: soft (default; Radix Themes soft: tinted track + tinted range, accent-text thumb ring) */
 .ayu-slider-field--soft {
-  --slider-thumb-border: var(--accent-text, var(--accent-primary));
+  --slider-thumb-border: var(--accent-text);
   /* Keep the contrast-tuned ring on hover (like Soft Checkbox/Radio indicators) */
-  --slider-thumb-border-hover: var(--accent-text, var(--accent-primary));
+  --slider-thumb-border-hover: var(--accent-text);
 }
 
 .ayu-slider-field--soft .ayu-slider-track {
-  background-color: var(--accent-primary-soft);
   background-color: color-mix(in srgb, var(--accent-primary) 12%, transparent);
   border-color: transparent;
 }
 
 .ayu-slider-field--soft .ayu-slider-range {
-  background-color: var(--accent-primary-soft);
   background-color: color-mix(in srgb, var(--accent-primary) 45%, transparent);
 }
 

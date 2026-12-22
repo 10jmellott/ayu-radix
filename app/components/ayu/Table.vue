@@ -39,8 +39,10 @@ const emit = defineEmits<{
   rowClick: [row: TableRow]
 }>()
 
+const selected = computed(() => new Set(props.selectedIds))
+
 const allSelected = computed(
-  () => props.rows.length > 0 && props.rows.every((r) => props.selectedIds.includes(r.id))
+  () => props.rows.length > 0 && props.rows.every((r) => selected.value.has(r.id))
 )
 
 const someSelected = computed(
@@ -52,8 +54,7 @@ function toggleAll(checked: boolean) {
 }
 
 function toggleRow(id: string) {
-  const exists = props.selectedIds.includes(id)
-  const next = exists
+  const next = selected.value.has(id)
     ? props.selectedIds.filter((item) => item !== id)
     : [...props.selectedIds, id]
   emit('update:selectedIds', next)
@@ -100,17 +101,17 @@ function handleRowClick(row: TableRow) {
           </th>
         </tr>
       </thead>
-      <tbody class="ayu-table__body">
+      <tbody>
         <tr
           v-for="row in rows"
           :key="row.id"
           class="ayu-table__row"
-          :aria-selected="selectable ? (selectedIds.includes(row.id) ? 'true' : 'false') : undefined"
+          :aria-selected="selectable ? selected.has(row.id) : undefined"
           @click="handleRowClick(row)"
         >
           <td v-if="selectable" class="ayu-table__check-col" @click.stop>
             <AyuCheckbox
-              :model-value="selectedIds.includes(row.id)"
+              :model-value="selected.has(row.id)"
               :aria-label="`Select row ${row.id}`"
               @update:model-value="toggleRow(row.id)"
             />
@@ -161,7 +162,6 @@ function handleRowClick(row: TableRow) {
 }
 
 .ayu-table__th {
-  box-sizing: border-box;
   padding: var(--space-3) var(--space-4);
   color: var(--text-strong);
   white-space: nowrap;
@@ -169,7 +169,6 @@ function handleRowClick(row: TableRow) {
 }
 
 .ayu-table__td {
-  box-sizing: border-box;
   padding: var(--space-3) var(--space-4);
   color: var(--text-primary);
   vertical-align: middle;
@@ -181,7 +180,6 @@ function handleRowClick(row: TableRow) {
 }
 
 .ayu-table__check-col {
-  box-sizing: border-box;
   width: 44px;
   padding: var(--space-2) var(--space-3);
   vertical-align: middle;
@@ -189,7 +187,6 @@ function handleRowClick(row: TableRow) {
 }
 
 .ayu-table__row {
-  box-sizing: border-box;
   border-top: var(--border-width-thin) solid var(--border-subtle);
   cursor: default;
   transition: background-color var(--duration-hover) var(--ease-out-expo);

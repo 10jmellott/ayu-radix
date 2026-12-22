@@ -35,7 +35,7 @@ function toggle() {
       type="button"
       role="switch"
       :disabled="disabled"
-      :aria-checked="modelValue ? 'true' : 'false'"
+      :aria-checked="modelValue"
       :aria-label="label || ariaLabel"
       class="ayu-switch"
       :class="{ 'ayu-switch--checked': modelValue }"
@@ -74,7 +74,6 @@ function toggle() {
   padding: calc(3px * var(--ayu-scaling));
   border: none;
   border-radius: var(--radius-full);
-  background-color: var(--accent-primary-soft);
   background-color: color-mix(in srgb, var(--accent-primary) 12%, transparent);
   cursor: pointer;
   flex-shrink: 0;

@@ -640,7 +640,7 @@ onBeforeUnmount(() => {
         :key="stat.id"
         variant="interactive"
         padding="sm"
-        :aria-pressed="statusFilter === stat.id ? 'true' : 'false'"
+        :aria-pressed="statusFilter === stat.id"
         class="pg-stat"
         :class="{ 'pg-stat--active': statusFilter === stat.id }"
         @activate="toggleStat(stat.id)"

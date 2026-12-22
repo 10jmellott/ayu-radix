@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, useId } from 'vue'
+import { ref, useId } from 'vue'
 import AyuIcon from './Icon.vue'
+import { useDismiss } from '~/composables/useDismiss'
 import { useOverlayPlacement } from '~/composables/useOverlayPlacement'
 
 const props = withDefaults(
@@ -26,31 +27,17 @@ const uid = useId()
 const { side, shift } = useOverlayPlacement(panelRef, { prefer: () => props.align })
 
 function close() {
-  if (!open.value) return
   // The panel unmounts on close, so hand focus back rather than dropping it on <body>
   const hadFocus = rootRef.value?.contains(document.activeElement)
   open.value = false
   if (hadFocus) triggerRef.value?.focus()
 }
 
-function onDocumentClick(event: MouseEvent) {
-  if (open.value && rootRef.value && !rootRef.value.contains(event.target as Node)) {
-    open.value = false
-  }
-}
-
-function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') close()
-}
-
-onMounted(() => {
-  document.addEventListener('click', onDocumentClick)
-  document.addEventListener('keydown', onKeydown)
-})
-
-onBeforeUnmount(() => {
-  document.removeEventListener('click', onDocumentClick)
-  document.removeEventListener('keydown', onKeydown)
+useDismiss(() => open.value, {
+  root: rootRef,
+  // Focus is already moving to whatever was clicked, so don't pull it back
+  onOutsideClick: () => { open.value = false },
+  onEscape: close,
 })
 </script>
 
@@ -59,9 +46,9 @@ onBeforeUnmount(() => {
     <button
       ref="triggerRef"
       type="button"
-      class="ayu-popover__trigger"
+      class="ayu-popover__trigger ayu-trigger"
       aria-haspopup="dialog"
-      :aria-expanded="open ? 'true' : 'false'"
+      :aria-expanded="open"
       :aria-controls="`ayu-pop-${uid}`"
       @click="open = !open"
     >
@@ -74,7 +61,7 @@ onBeforeUnmount(() => {
       ref="panelRef"
       :id="`ayu-pop-${uid}`"
       role="dialog"
-      class="ayu-popover__panel ayu-anim-popover"
+      class="ayu-popover__panel ayu-overlay ayu-anim-popover"
       :class="`ayu-popover__panel--${side}`"
       :style="shift"
     >
@@ -82,7 +69,7 @@ onBeforeUnmount(() => {
         <span class="ayu-text-label-lg ayu-strong">{{ title }}</span>
         <button
           type="button"
-          class="ayu-popover__close"
+          class="ayu-popover__close ayu-icon-action"
           aria-label="Close popover"
           @click="close"
         >
@@ -101,36 +88,16 @@ onBeforeUnmount(() => {
 }
 
 .ayu-popover__trigger {
-  display: inline-flex;
-  align-items: center;
   gap: var(--space-2);
   min-height: var(--control-height-md);
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-control);
-  border: var(--border-width-thin) solid var(--border-default);
-  background-color: var(--surface-panel-bg);
-  color: var(--text-primary);
-  cursor: pointer;
-  transition: background-color var(--duration-hover) var(--ease-out-expo), border-color var(--duration-hover) var(--ease-out-expo), color var(--duration-hover) var(--ease-out-expo);
-}
-
-.ayu-popover__trigger:hover {
-  background-color: var(--bg-hover);
-  border-color: var(--border-hover);
-  color: var(--text-strong);
 }
 
 .ayu-popover__panel {
-  position: absolute;
   top: calc(100% + var(--space-2));
   z-index: var(--z-popover);
   min-width: 240px;
-  max-width: calc(100vw - 2 * var(--space-2));
   padding: var(--space-3);
-  border-radius: var(--radius-panel);
-  background-color: var(--bg-overlay);
-  border: var(--border-width-thin) solid var(--border-control);
-  box-shadow: var(--shadow-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -144,20 +111,5 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-}
-
-.ayu-popover__close {
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  border-radius: var(--radius-control);
-  padding: var(--space-1);
-  display: inline-flex;
-  cursor: pointer;
-}
-
-.ayu-popover__close:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-strong);
 }
 </style>

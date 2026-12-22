@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
+import { useItemRefs } from '~/composables/useRovingFocus'
 
 const props = withDefaults(
   defineProps<{
@@ -21,7 +22,7 @@ const emit = defineEmits<{
   complete: [value: string]
 }>()
 
-const inputRefs = ref<HTMLInputElement[]>([])
+const { setItem, focusItem } = useItemRefs<HTMLInputElement>()
 
 const digits = computed(() => {
   const chars = props.modelValue.replace(/\D/g, '').slice(0, props.length).split('')
@@ -35,7 +36,7 @@ function updateAt(index: number, raw: string) {
   const joined = next.join('')
   emit('update:modelValue', joined)
   if (digit && index + 1 < props.length) {
-    inputRefs.value[index + 1]?.focus()
+    focusItem(index + 1)
   }
   if (joined.length === props.length && !next.includes('')) {
     emit('complete', joined)
@@ -44,13 +45,13 @@ function updateAt(index: number, raw: string) {
 
 function onKeydown(index: number, event: KeyboardEvent) {
   if (event.key === 'Backspace' && !digits.value[index] && index > 0) {
-    inputRefs.value[index - 1]?.focus()
+    focusItem(index - 1)
   } else if (event.key === 'ArrowLeft' && index > 0) {
     event.preventDefault()
-    inputRefs.value[index - 1]?.focus()
+    focusItem(index - 1)
   } else if (event.key === 'ArrowRight' && index + 1 < props.length) {
     event.preventDefault()
-    inputRefs.value[index + 1]?.focus()
+    focusItem(index + 1)
   }
 }
 
@@ -62,7 +63,7 @@ function onPaste(event: ClipboardEvent) {
   if (!pasted) return
   emit('update:modelValue', pasted)
   const focusIdx = Math.min(pasted.length, props.length - 1)
-  inputRefs.value[focusIdx]?.focus()
+  focusItem(focusIdx)
   if (pasted.length === props.length) {
     emit('complete', pasted)
   }
@@ -80,14 +81,14 @@ function onPaste(event: ClipboardEvent) {
         -
       </span>
       <input
-        :ref="(el) => { if (el) inputRefs[index] = el as HTMLInputElement }"
+        :ref="(el) => setItem(el, index)"
         type="text"
         inputmode="numeric"
         maxlength="1"
         placeholder="•"
         :value="digit"
         :aria-label="`Digit ${index + 1}`"
-        class="ayu-otp__slot"
+        class="ayu-otp__slot ayu-field-control"
         @input="updateAt(index, ($event.target as HTMLInputElement).value)"
         @keydown="onKeydown(index, $event)"
         @paste="onPaste"
@@ -108,17 +109,9 @@ function onPaste(event: ClipboardEvent) {
   width: calc(36px * var(--ayu-scaling));
   height: calc(40px * var(--ayu-scaling));
   text-align: center;
-  border-radius: var(--radius-control);
-  border: var(--border-width-thin) solid var(--border-default);
-  background-color: var(--bg-input);
-  color: var(--text-strong);
   font-family: var(--font-code);
   font-size: max(var(--field-font-size-min), var(--text-title-md));
   font-weight: var(--font-weight-medium);
-  transition:
-    background-color var(--duration-hover) var(--ease-out-expo),
-    border-color var(--duration-hover) var(--ease-out-expo),
-    box-shadow var(--duration-hover) var(--ease-out-expo);
 }
 
 .ayu-otp__slot::placeholder {
@@ -129,16 +122,5 @@ function onPaste(event: ClipboardEvent) {
 .ayu-otp__slot:focus::placeholder {
   color: transparent;
   opacity: 0;
-}
-
-.ayu-otp__slot:hover:not(:focus) {
-  background-color: var(--bg-input-hover);
-  border-color: var(--border-hover);
-}
-
-.ayu-otp__slot:focus {
-  outline: none;
-  border-color: var(--accent-secondary);
-  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 </style>

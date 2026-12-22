@@ -1,14 +1,8 @@
 <script setup lang="ts">
-import {
-  computed,
-  nextTick,
-  onBeforeUnmount,
-  onMounted,
-  ref,
-  watch,
-  type ComponentPublicInstance,
-} from 'vue'
+import { computed, ref, watch } from 'vue'
 import AyuIcon from './Icon.vue'
+import { arrowStep, useItemRefs, wrapIndex } from '~/composables/useRovingFocus'
+import { useSlidingIndicator } from '~/composables/useSlidingIndicator'
 
 export interface ToggleOption {
   value: string
@@ -41,27 +35,7 @@ const emit = defineEmits<{
 }>()
 
 const groupRef = ref<HTMLElement | null>(null)
-const btnRefs = ref<(HTMLButtonElement | null)[]>([])
-
-const indicatorLeft = ref(0)
-const indicatorTop = ref(0)
-const indicatorWidth = ref(0)
-const indicatorHeight = ref(0)
-const indicatorReady = ref(false)
-
-let resizeObserver: ResizeObserver | null = null
-let isMounted = false
-
-const indicatorStyle = computed(() => ({
-  transform: `translate(${indicatorLeft.value}px, ${indicatorTop.value}px)`,
-  width: `${indicatorWidth.value}px`,
-  height: `${indicatorHeight.value}px`,
-  opacity: indicatorReady.value ? '1' : '0',
-}))
-
-function setBtnRef(el: Element | ComponentPublicInstance | null, idx: number) {
-  btnRefs.value[idx] = el ? (el as HTMLButtonElement) : null
-}
+const { items, setItem, focusItem } = useItemRefs<HTMLButtonElement>()
 
 function isPressed(val: string): boolean {
   return Array.isArray(props.modelValue)
@@ -69,26 +43,16 @@ function isPressed(val: string): boolean {
     : props.modelValue === val
 }
 
-function updateIndicator() {
-  if (props.type !== 'single') {
-    indicatorReady.value = false
-    return
-  }
+const { box, refresh } = useSlidingIndicator(groupRef, () =>
+  props.type === 'single' ? items[props.options.findIndex((opt) => isPressed(opt.value))] : null
+)
 
-  const activeIdx = props.options.findIndex((opt) => isPressed(opt.value))
-  const activeEl = activeIdx >= 0 ? btnRefs.value[activeIdx] : null
-
-  if (!activeEl || activeEl.offsetWidth === 0) {
-    indicatorReady.value = false
-    return
-  }
-
-  indicatorLeft.value = activeEl.offsetLeft
-  indicatorTop.value = activeEl.offsetTop
-  indicatorWidth.value = activeEl.offsetWidth
-  indicatorHeight.value = activeEl.offsetHeight
-  indicatorReady.value = true
-}
+const indicatorStyle = computed(() => ({
+  transform: `translate(${box.left}px, ${box.top}px)`,
+  width: `${box.width}px`,
+  height: `${box.height}px`,
+  opacity: box.visible ? '1' : '0',
+}))
 
 function toggle(val: string) {
   if (props.type === 'multiple') {
@@ -103,64 +67,17 @@ function toggle(val: string) {
 }
 
 function onKeydown(index: number, event: KeyboardEvent) {
-  if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-    event.preventDefault()
-    const nextIdx = (index + 1) % props.options.length
-    btnRefs.value[nextIdx]?.focus()
-  } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-    event.preventDefault()
-    const prevIdx = (index - 1 + props.options.length) % props.options.length
-    btnRefs.value[prevIdx]?.focus()
-  }
+  const step = arrowStep(event.key, 'both')
+  if (!step) return
+  event.preventDefault()
+  focusItem(wrapIndex(index, step, props.options.length))
 }
 
 watch(
-  () => props.modelValue,
-  () => {
-    void nextTick(updateIndicator)
-  },
-  { deep: true }
+  () => [props.modelValue, props.options, props.type, props.size, props.variant],
+  refresh,
+  { deep: true, flush: 'post' }
 )
-
-watch(
-  () => props.options,
-  (nextOptions) => {
-    btnRefs.value.length = nextOptions.length
-    void nextTick(updateIndicator)
-  },
-  { deep: true }
-)
-
-watch(
-  () => [props.type, props.size, props.variant],
-  () => {
-    void nextTick(updateIndicator)
-  }
-)
-
-onMounted(() => {
-  isMounted = true
-  void nextTick(updateIndicator)
-
-  if (typeof ResizeObserver !== 'undefined' && groupRef.value) {
-    resizeObserver = new ResizeObserver(() => {
-      updateIndicator()
-    })
-    resizeObserver.observe(groupRef.value)
-  }
-
-  if (typeof document !== 'undefined' && 'fonts' in document && document.fonts?.ready) {
-    void document.fonts.ready.then(() => {
-      if (isMounted) updateIndicator()
-    })
-  }
-})
-
-onBeforeUnmount(() => {
-  isMounted = false
-  resizeObserver?.disconnect()
-  resizeObserver = null
-})
 </script>
 
 <template>
@@ -171,7 +88,7 @@ onBeforeUnmount(() => {
     class="ayu-toggle-group"
     :class="[
       `ayu-toggle-group--${variant}`,
-      { 'ayu-toggle-group--has-indicator': type === 'single' && indicatorReady },
+      { 'ayu-toggle-group--has-indicator': box.visible },
     ]"
   >
     <span
@@ -184,9 +101,9 @@ onBeforeUnmount(() => {
     <button
       v-for="(opt, idx) in options"
       :key="opt.value"
-      :ref="(el) => setBtnRef(el, idx)"
+      :ref="(el) => setItem(el, idx)"
       type="button"
-      :aria-pressed="isPressed(opt.value) ? 'true' : 'false'"
+      :aria-pressed="isPressed(opt.value)"
       :aria-label="opt.iconOnly ? opt.label : undefined"
       class="ayu-toggle-btn"
       :class="`ayu-toggle-btn--${size}`"
@@ -201,6 +118,10 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .ayu-toggle-group {
+  --toggle-active-bg: var(--accent-primary-soft);
+  --toggle-active-border: transparent;
+  --toggle-active-text: var(--accent-text);
+  --toggle-active-shadow: none;
   position: relative;
   display: inline-flex;
   flex-wrap: wrap;
@@ -210,29 +131,30 @@ onBeforeUnmount(() => {
   max-width: 100%;
   gap: var(--space-1);
   padding: calc(3px * var(--ayu-scaling));
-  border-radius: var(--radius-toggle-group, var(--radius-control));
+  border-radius: var(--radius-toggle-group);
   background-color: var(--surface-panel-bg);
   border: var(--border-width-thin) solid var(--border-default);
   transition:
-    background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 260ms var(--ease-out-quint),
+    border-color 260ms var(--ease-out-quint),
+    box-shadow 260ms var(--ease-out-quint);
 }
 
-/* Track variants */
+/* Variants. The --toggle-active-* values style whichever element carries the active look:
+   the sliding indicator, or the pressed buttons themselves. */
 .ayu-toggle-group--solid {
-  background-color: var(--surface-panel-bg);
-  border-color: var(--border-default);
+  --toggle-active-bg: var(--accent-primary);
+  --toggle-active-text: var(--text-on-primary);
 }
 
 .ayu-toggle-group--soft {
-  background-color: var(--surface-panel-bg);
   border-color: var(--border-subtle);
 }
 
 .ayu-toggle-group--surface {
-  background-color: var(--surface-panel-bg);
-  border-color: var(--border-default);
+  --toggle-active-bg: var(--bg-elevated);
+  --toggle-active-border: var(--accent-primary);
+  --toggle-active-shadow: var(--shadow-1);
 }
 
 .ayu-toggle-group--ghost {
@@ -246,51 +168,30 @@ onBeforeUnmount(() => {
   top: 0;
   left: 0;
   z-index: 0;
-  box-sizing: border-box;
-  border: var(--border-width-thin) solid transparent;
-  border-radius: var(--radius-toggle-item, var(--radius-control));
+  border: var(--border-width-thin) solid var(--toggle-active-border);
+  border-radius: var(--radius-toggle-item);
+  background-color: var(--toggle-active-bg);
+  box-shadow: var(--toggle-active-shadow);
   pointer-events: none;
   transition:
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    height 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ayu-toggle-group__indicator--solid {
-  background-color: var(--accent-primary);
-  border-color: transparent;
-}
-
-.ayu-toggle-group__indicator--soft {
-  background-color: var(--accent-primary-soft);
-  border-color: transparent;
-}
-
-.ayu-toggle-group__indicator--surface {
-  background-color: var(--bg-elevated);
-  border-color: var(--accent-primary);
-  box-shadow: var(--shadow-1);
-}
-
-.ayu-toggle-group__indicator--ghost {
-  background-color: var(--accent-primary-soft);
-  border-color: transparent;
+    transform 240ms var(--ease-out-quint),
+    width 240ms var(--ease-out-quint),
+    height 240ms var(--ease-out-quint),
+    background-color 260ms var(--ease-out-quint),
+    border-color 260ms var(--ease-out-quint),
+    box-shadow 260ms var(--ease-out-quint),
+    opacity 180ms var(--ease-out-quint);
 }
 
 .ayu-toggle-btn {
   position: relative;
   z-index: 1;
-  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
   border: var(--border-width-thin) solid transparent;
-  border-radius: var(--radius-toggle-item, var(--radius-control));
+  border-radius: var(--radius-toggle-item);
   background-color: transparent;
   color: var(--text-primary);
   font-family: var(--font-label);
@@ -298,10 +199,10 @@ onBeforeUnmount(() => {
   cursor: pointer;
   white-space: nowrap;
   transition:
-    background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 260ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 260ms var(--ease-out-quint),
+    border-color 260ms var(--ease-out-quint),
+    color 260ms var(--ease-out-quint),
+    box-shadow 260ms var(--ease-out-quint);
 }
 
 .ayu-toggle-btn--sm {
@@ -321,41 +222,22 @@ onBeforeUnmount(() => {
   color: var(--text-strong);
 }
 
-/* Active button variant styles (used in multiple mode and before indicator measurement) */
-.ayu-toggle-group--solid .ayu-toggle-btn[aria-pressed='true'] {
-  background-color: var(--accent-primary);
-  border-color: transparent;
-  color: var(--text-on-primary);
+.ayu-toggle-btn[aria-pressed='true'] {
+  color: var(--toggle-active-text);
 }
 
-.ayu-toggle-group--solid .ayu-toggle-btn[aria-pressed='true']:hover {
+/* Without a visible indicator (multiple mode, or before it's measured) the pressed
+   buttons carry the active look */
+.ayu-toggle-group:not(.ayu-toggle-group--has-indicator) .ayu-toggle-btn[aria-pressed='true'] {
+  background-color: var(--toggle-active-bg);
+  border-color: var(--toggle-active-border);
+}
+
+.ayu-toggle-group:not(.ayu-toggle-group--has-indicator) .ayu-toggle-btn[aria-pressed='true']:not(:focus-visible) {
+  box-shadow: var(--toggle-active-shadow);
+}
+
+.ayu-toggle-group--solid:not(.ayu-toggle-group--has-indicator) .ayu-toggle-btn[aria-pressed='true']:hover {
   background-color: var(--accent-primary-hover);
-}
-
-.ayu-toggle-group--soft .ayu-toggle-btn[aria-pressed='true'] {
-  background-color: var(--accent-primary-soft);
-  border-color: transparent;
-  color: var(--accent-text, var(--accent-primary));
-}
-
-.ayu-toggle-group--surface .ayu-toggle-btn[aria-pressed='true'] {
-  background-color: var(--bg-elevated);
-  border-color: var(--accent-primary);
-  color: var(--accent-text, var(--accent-primary));
-  box-shadow: var(--shadow-1);
-}
-
-.ayu-toggle-group--ghost .ayu-toggle-btn[aria-pressed='true'] {
-  background-color: var(--accent-primary-soft);
-  border-color: transparent;
-  color: var(--accent-text, var(--accent-primary));
-}
-
-/* When the sliding indicator is active in single mode, let the indicator own the active chrome */
-.ayu-toggle-group.ayu-toggle-group--has-indicator .ayu-toggle-btn[aria-pressed='true'],
-.ayu-toggle-group.ayu-toggle-group--has-indicator .ayu-toggle-btn[aria-pressed='true']:hover {
-  background-color: transparent;
-  border-color: transparent;
-  box-shadow: none;
 }
 </style>

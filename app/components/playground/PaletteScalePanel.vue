@@ -6,46 +6,36 @@ import {
   TYPOGRAPHY_TOKENS,
 } from '~/design-system/tokens'
 
-const surfaceAndStatus = SEMANTIC_COLOR_TOKENS.filter(
-  (t) => t.category === 'surface' || t.category === 'accent' || t.category === 'status'
-)
-const syntaxAndVcs = SEMANTIC_COLOR_TOKENS.filter(
-  (t) => t.category === 'syntax' || t.category === 'vcs'
-)
+function colorTokens(...categories: (typeof SEMANTIC_COLOR_TOKENS)[number]['category'][]) {
+  return SEMANTIC_COLOR_TOKENS.filter((t) => categories.includes(t.category))
+}
+
+const swatchSections = [
+  {
+    title: 'Semantic Tokens',
+    description: 'Surface, accent, and status roles, remapped per theme.',
+    tokens: colorTokens('surface', 'accent', 'status'),
+    showCode: false,
+  },
+  {
+    title: 'Syntax Colors',
+    description: 'Ten syntax roles and three version control roles.',
+    tokens: colorTokens('syntax', 'vcs'),
+    showCode: true,
+  },
+]
 </script>
 
 <template>
   <div class="pal-grid">
     <div class="pal-col">
-      <!-- Semantic Surface, Accent & Status Tokens -->
-      <AyuCard variant="elevated">
+      <AyuCard v-for="section in swatchSections" :key="section.title" variant="elevated">
         <header class="pal-titles">
-          <AyuText as="h2" variant="title-lg" tone="strong" class="no-m">Semantic Tokens</AyuText>
-          <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-            Surface, accent, and status roles, remapped per theme.
-          </AyuText>
+          <AyuText as="h2" variant="title-lg" tone="strong" class="no-m">{{ section.title }}</AyuText>
+          <AyuText as="p" variant="body-sm" tone="muted" class="no-m">{{ section.description }}</AyuText>
         </header>
         <div class="swatch-grid">
-          <div v-for="tok in surfaceAndStatus" :key="tok.name" class="swatch-tile">
-            <span class="swatch-dot" :style="{ backgroundColor: `var(${tok.cssVar})` }" />
-            <div class="swatch-copy">
-              <span class="ayu-text-code-sm ayu-strong">{{ tok.name }}</span>
-              <span class="ayu-text-body-sm ayu-muted">{{ tok.cssVar }}</span>
-            </div>
-          </div>
-        </div>
-      </AyuCard>
-
-      <!-- Ayu 10-Role Syntax & 3-Role VCS Palette -->
-      <AyuCard variant="elevated">
-        <header class="pal-titles">
-          <AyuText as="h2" variant="title-lg" tone="strong" class="no-m">Syntax Colors</AyuText>
-          <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-            Ten syntax roles and three version control roles.
-          </AyuText>
-        </header>
-        <div class="swatch-grid">
-          <div v-for="tok in syntaxAndVcs" :key="tok.name" class="swatch-tile">
+          <div v-for="tok in section.tokens" :key="tok.name" class="swatch-tile">
             <span class="swatch-dot" :style="{ backgroundColor: `var(${tok.cssVar})` }" />
             <div class="swatch-copy">
               <span class="ayu-text-code-sm ayu-strong">{{ tok.name }}</span>
@@ -55,7 +45,7 @@ const syntaxAndVcs = SEMANTIC_COLOR_TOKENS.filter(
         </div>
 
         <!-- Live Syntax-Highlighted Code Block -->
-        <pre class="syn-preview ayu-text-code-sm"><code><span class="syn-kw">export const</span> <span class="syn-ent">AyuTheme</span> <span class="syn-op">=</span> {
+        <pre v-if="section.showCode" class="syn-preview ayu-text-code-sm"><code><span class="syn-kw">export const</span> <span class="syn-ent">AyuTheme</span> <span class="syn-op">=</span> {
   <span class="syn-tag">modes</span>: [<span class="syn-str">'light'</span>, <span class="syn-str">'mirage'</span>, <span class="syn-str">'dark'</span>],
   <span class="syn-fn">scaling</span>: <span class="syn-const">1.0</span>,
   <span class="syn-spec">pattern</span>: <span class="syn-re">/^ayu-radix-[a-z]+$/</span>,

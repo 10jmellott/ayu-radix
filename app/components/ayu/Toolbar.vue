@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { arrowStep, wrapIndex } from '~/composables/useRovingFocus'
 
 withDefaults(
   defineProps<{
@@ -13,9 +14,9 @@ withDefaults(
 const toolbarRef = ref<HTMLElement | null>(null)
 
 function onKeydown(event: KeyboardEvent) {
-  if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+  const step = arrowStep(event.key, 'horizontal')
   const root = toolbarRef.value
-  if (!root) return
+  if (!step || !root) return
   const focusables = Array.from(
     root.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]')
   )
@@ -25,9 +26,7 @@ function onKeydown(event: KeyboardEvent) {
   // The toolbar owns Left/Right across all its items; without this (in the capture
   // phase) a nested ToggleGroup would also move focus and skip an item.
   event.stopPropagation()
-  const dir = event.key === 'ArrowRight' ? 1 : -1
-  const next = (idx + dir + focusables.length) % focusables.length
-  focusables[next]?.focus()
+  focusables[wrapIndex(idx, step, focusables.length)]?.focus()
 }
 </script>
 

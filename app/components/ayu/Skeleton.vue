@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { Comment, Fragment, Text, computed, useSlots, type CSSProperties, type VNode } from 'vue'
+import { computed } from 'vue'
+import { hasSlotContent } from '~/composables/slotContent'
 
 defineOptions({
   inheritAttrs: false,
@@ -24,47 +25,14 @@ const props = withDefaults(
   }
 )
 
-const slots = useSlots()
-
-function hasRenderableVNodes(vnodes: VNode[]): boolean {
-  return vnodes.some((vnode) => {
-    if (vnode.type === Comment) return false
-    if (vnode.type === Text) {
-      return typeof vnode.children === 'string' && vnode.children.trim().length > 0
-    }
-    if (vnode.type === Fragment) {
-      return Array.isArray(vnode.children) && hasRenderableVNodes(vnode.children as VNode[])
-    }
-    return true
-  })
-}
-
-const hasSlot = computed(() => {
-  const renderSlot = slots.default
-  if (!renderSlot) return false
-  return hasRenderableVNodes(renderSlot())
-})
-
 const skeletonClasses = computed(() => [
   { 'ayu-skeleton--circle': props.circle },
   props.radius ? `ayu-skeleton--radius-${props.radius}` : undefined,
 ])
-
-const standaloneStyle = computed<CSSProperties>(() => ({
-  width: props.width ?? '100%',
-  height: props.height ?? '16px',
-}))
-
-const wrappedStyle = computed<CSSProperties>(() => {
-  const style: CSSProperties = {}
-  if (props.width !== undefined) style.width = props.width
-  if (props.height !== undefined) style.height = props.height
-  return style
-})
 </script>
 
 <template>
-  <template v-if="hasSlot">
+  <template v-if="hasSlotContent($slots.default)">
     <slot v-if="!loading" />
     <span
       v-else
@@ -72,7 +40,7 @@ const wrappedStyle = computed<CSSProperties>(() => {
       aria-hidden="true"
       class="ayu-skeleton ayu-skeleton--wrapped"
       :class="skeletonClasses"
-      :style="wrappedStyle"
+      :style="{ width, height }"
     >
       <span class="ayu-skeleton__content">
         <slot />
@@ -86,7 +54,7 @@ const wrappedStyle = computed<CSSProperties>(() => {
     aria-hidden="true"
     class="ayu-skeleton"
     :class="skeletonClasses"
-    :style="standaloneStyle"
+    :style="{ width: width ?? '100%', height: height ?? '16px' }"
   />
 </template>
 
@@ -97,7 +65,7 @@ const wrappedStyle = computed<CSSProperties>(() => {
   overflow: hidden;
   isolation: isolate;
   vertical-align: middle;
-  background-color: var(--skeleton-base, var(--bg-hover));
+  background-color: var(--skeleton-base);
   border-radius: var(--radius-control);
   flex-shrink: 0;
   pointer-events: none;
@@ -123,11 +91,6 @@ const wrappedStyle = computed<CSSProperties>(() => {
   display: inline-flex;
   align-items: center;
   max-width: 100%;
-}
-
-.ayu-skeleton--wrapped :deep(*) {
-  pointer-events: none;
-  user-select: none;
 }
 
 .ayu-skeleton__content,

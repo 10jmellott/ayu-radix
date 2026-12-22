@@ -14,26 +14,18 @@ withDefaults(
 const visible = ref(false)
 const uid = useId()
 
-function show() {
-  visible.value = true
-}
-
-function hide() {
-  visible.value = false
-}
-
 function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') hide()
+  if (event.key === 'Escape') visible.value = false
 }
 </script>
 
 <template>
   <span
     class="ayu-tooltip-wrap"
-    @mouseenter="show"
-    @mouseleave="hide"
-    @focusin="show"
-    @focusout="hide"
+    @mouseenter="visible = true"
+    @mouseleave="visible = false"
+    @focusin="visible = true"
+    @focusout="visible = false"
     @keydown="onKeydown"
   >
     <span :aria-describedby="visible ? `ayu-tt-${uid}` : undefined" class="ayu-tooltip-trigger">

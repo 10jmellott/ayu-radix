@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
+import { nextTick, ref, useId, watch } from 'vue'
+import { useDismiss } from '~/composables/useDismiss'
 import AyuIcon from './Icon.vue'
 
 const props = withDefaults(
@@ -27,20 +28,17 @@ function close() {
   emit('update:modelValue', false)
 }
 
-function onBackdropClick() {
-  // Radix AlertDialog requires explicit action; backdrop click does not dismiss it
-  if (props.variant === 'alert') return
-  close()
+// Radix AlertDialog requires an explicit action, so neither the backdrop nor Escape dismisses it
+function dismiss() {
+  if (props.variant !== 'alert') close()
 }
 
-function onKeydown(event: KeyboardEvent) {
-  if (!props.modelValue) return
-  if (event.key === 'Escape') {
-    if (props.variant === 'alert') return
-    event.preventDefault()
-    close()
-  }
-}
+useDismiss(() => props.modelValue, {
+  onEscape(event) {
+    if (props.variant !== 'alert') event.preventDefault()
+    dismiss()
+  },
+})
 
 watch(
   () => props.modelValue,
@@ -48,22 +46,14 @@ watch(
     if (typeof document === 'undefined') return
     if (isOpen) {
       previouslyFocused = document.activeElement as HTMLElement | null
-      document.addEventListener('keydown', onKeydown)
       await nextTick()
       panelRef.value?.focus()
     } else {
-      document.removeEventListener('keydown', onKeydown)
       previouslyFocused?.focus?.()
     }
   },
   { immediate: true }
 )
-
-onBeforeUnmount(() => {
-  if (typeof document !== 'undefined') {
-    document.removeEventListener('keydown', onKeydown)
-  }
-})
 </script>
 
 <template>
@@ -72,7 +62,7 @@ onBeforeUnmount(() => {
       v-if="modelValue"
       class="ayu-dialog-backdrop"
       :class="{ 'ayu-dialog-backdrop--drawer': variant === 'drawer' }"
-      @click.self="onBackdropClick"
+      @click.self="dismiss"
     >
       <div
         ref="panelRef"
@@ -100,7 +90,7 @@ onBeforeUnmount(() => {
           <button
             v-if="variant !== 'alert'"
             type="button"
-            class="ayu-dialog-close"
+            class="ayu-dialog-close ayu-icon-action"
             aria-label="Close dialog"
             @click="close"
           >
@@ -180,22 +170,6 @@ onBeforeUnmount(() => {
 .ayu-dialog-title,
 .ayu-dialog-desc {
   margin: 0;
-}
-
-.ayu-dialog-close {
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  border-radius: var(--radius-control);
-  padding: var(--space-1);
-  display: inline-flex;
-  cursor: pointer;
-  transition: background-color var(--duration-hover) var(--ease-out-expo), color var(--duration-hover) var(--ease-out-expo);
-}
-
-.ayu-dialog-close:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-strong);
 }
 
 .ayu-dialog-body {

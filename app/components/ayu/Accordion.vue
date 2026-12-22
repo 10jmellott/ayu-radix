@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue'
+import { arrowStep, useItemRefs, wrapIndex } from '~/composables/useRovingFocus'
 import AyuIcon from './Icon.vue'
 
 export interface AccordionItem {
@@ -22,7 +23,7 @@ const props = withDefaults(
 
 const uid = useId()
 const openIds = ref<string[]>([...props.defaultOpen])
-const triggerRefs = ref<HTMLButtonElement[]>([])
+const { setItem, focusItem } = useItemRefs<HTMLButtonElement>()
 
 function isOpen(id: string) {
   return openIds.value.includes(id)
@@ -39,14 +40,10 @@ function toggle(id: string) {
 }
 
 function onKeydown(index: number, event: KeyboardEvent) {
-  const total = props.items.length
-  if (event.key === 'ArrowDown') {
-    event.preventDefault()
-    triggerRefs.value[(index + 1) % total]?.focus()
-  } else if (event.key === 'ArrowUp') {
-    event.preventDefault()
-    triggerRefs.value[(index - 1 + total) % total]?.focus()
-  }
+  const step = arrowStep(event.key, 'vertical')
+  if (!step) return
+  event.preventDefault()
+  focusItem(wrapIndex(index, step, props.items.length))
 }
 </script>
 
@@ -56,10 +53,10 @@ function onKeydown(index: number, event: KeyboardEvent) {
       <h3 class="ayu-accordion__heading">
         <button
           :id="`${uid}-trigger-${item.id}`"
-          :ref="(el) => { if (el) triggerRefs[idx] = el as HTMLButtonElement }"
+          :ref="(el) => setItem(el, idx)"
           type="button"
           class="ayu-accordion__trigger"
-          :aria-expanded="isOpen(item.id) ? 'true' : 'false'"
+          :aria-expanded="isOpen(item.id)"
           :aria-controls="`${uid}-panel-${item.id}`"
           @click="toggle(item.id)"
           @keydown="onKeydown(idx, $event)"
@@ -77,12 +74,12 @@ function onKeydown(index: number, event: KeyboardEvent) {
         :id="`${uid}-panel-${item.id}`"
         role="region"
         :aria-labelledby="`${uid}-trigger-${item.id}`"
-        :aria-hidden="isOpen(item.id) ? 'false' : 'true'"
-        :inert="!isOpen(item.id) ? true : undefined"
-        class="ayu-accordion__panel"
-        :class="{ 'ayu-accordion__panel--open': isOpen(item.id) }"
+        :aria-hidden="!isOpen(item.id)"
+        :inert="!isOpen(item.id)"
+        class="ayu-accordion__panel ayu-disclosure"
+        :class="{ 'ayu-accordion__panel--open ayu-disclosure--open': isOpen(item.id) }"
       >
-        <div class="ayu-accordion__panel-inner">
+        <div class="ayu-disclosure__inner">
           <div class="ayu-accordion__content ayu-text-body-sm ayu-muted">
             {{ item.content }}
           </div>
@@ -133,25 +130,6 @@ function onKeydown(index: number, event: KeyboardEvent) {
 
 .ayu-accordion__chevron--open {
   transform: rotate(180deg);
-}
-
-.ayu-accordion__panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition:
-    grid-template-rows 220ms var(--ease-out-expo),
-    opacity 180ms var(--ease-out-expo);
-}
-
-.ayu-accordion__panel--open {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-
-.ayu-accordion__panel-inner {
-  overflow: hidden;
-  min-height: 0;
 }
 
 .ayu-accordion__content {
