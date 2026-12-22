@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { arrowStep, useItemRefs, wrapIndex } from '~/composables/useRovingFocus'
 
 export interface RadioOption {
@@ -28,6 +29,12 @@ const props = withDefaults(
 const emit = defineEmits<{
   'update:modelValue': [value: string]
 }>()
+
+// The one radio Tab stops at: the selected one, or the first enabled one when none can be
+const tabStop = computed(() => {
+  const enabled = props.options.filter((opt) => !opt.disabled)
+  return (enabled.find((opt) => opt.value === props.modelValue) ?? enabled[0])?.value
+})
 
 const { setItem, focusItem } = useItemRefs<HTMLButtonElement>()
 
@@ -63,7 +70,7 @@ function onKeydown(index: number, event: KeyboardEvent) {
           role="radio"
           :disabled="opt.disabled"
           :aria-checked="opt.value === modelValue"
-          :tabindex="opt.value === modelValue ? 0 : -1"
+          :tabindex="opt.value === tabStop ? 0 : -1"
           class="ayu-radio-circle ayu-choice"
           :class="[
             `ayu-radio-circle--${variant} ayu-choice--${variant}`,

@@ -43,6 +43,9 @@ function activeTab() {
   return items[props.tabs.findIndex((tab) => tab.id === props.modelValue)]
 }
 
+// The one tab that Tab stops at: the selected one, or the first when none matches
+const tabStop = computed(() => (props.tabs.find((tab) => tab.id === props.modelValue) ?? props.tabs[0])?.id)
+
 const { box, measure, refresh } = useSlidingIndicator(tablistRef, activeTab, () => {
   updateScrollEdges()
   // Earlier tabs may have shifted the selected one out of view
@@ -144,7 +147,7 @@ watch(() => [props.tabs, props.compact], refresh, { deep: true, flush: 'post' })
         role="tab"
         :aria-selected="tab.id === modelValue ? 'true' : 'false'"
         :aria-controls="`${uid}-panel-${tab.id}`"
-        :tabindex="tab.id === modelValue ? 0 : -1"
+        :tabindex="tab.id === tabStop ? 0 : -1"
         class="ayu-tab"
         :class="{ 'ayu-tab--compact': compact }"
         @click="selectTab(tab.id)"

@@ -54,10 +54,11 @@ function parseInitialRefsFromIndexHtml() {
   if (!existsSync(indexPath)) return new Set()
   const html = readFileSync(indexPath, 'utf8')
   const refs = new Set()
-  const attrRegex = /(?:src|href)=["'][^"'?#]*?(_nuxt\/[^"'?#]+)["']/g
-  let match
-  while ((match = attrRegex.exec(html)) !== null) {
-    refs.add(match[1])
+  for (const [tag] of html.matchAll(/<(?:script|link)\b[^>]*>/g)) {
+    // Prefetched files are for later: the browser fetches them when idle, not to start the app
+    if (/\brel=["']prefetch["']/.test(tag)) continue
+    const ref = /\b(?:src|href)=["'][^"'?#]*?(_nuxt\/[^"'?#]+)["']/.exec(tag)
+    if (ref) refs.add(ref[1])
   }
   return refs
 }
@@ -99,6 +100,8 @@ const KNOWN_DESCRIPTIONS = {
   'app/assets/css/base.css': 'Semantic reset, stable scrollbar gutter, typography & surface utilities',
   'app/design-system/tokens.ts': 'Typed token metadata for appearances, accents, spacing, typography & motion',
   'app/composables/useOverlayPlacement.ts': 'Keeps floating panels inside the viewport by flipping sides or shifting',
+  'app/composables/useModal.ts': 'Focus trap, scroll lock & focus return for modal panels',
+  'app/composables/focusable.ts': 'Finds the elements Tab stops at inside a container',
   'app/composables/useDismiss.ts': 'Closes overlays on an outside click or Escape, listening only while open',
   'app/composables/useRovingFocus.ts': 'Arrow-key direction, wrap-around index & item ref helpers for keyboard navigation',
   'app/composables/useSlidingIndicator.ts': 'Measures the active item for the sliding highlight in Tabs & ToggleGroup',

@@ -104,13 +104,13 @@ const kpis = computed(() => {
   return [
     {
       label: 'INITIAL LOAD (GZIP)',
-      badge: { text: 'First Paint', tone: 'primary' as const, pill: true },
+      badge: { text: 'App Shell', tone: 'primary' as const, pill: true },
       value: formatBytes(s.initialGzipBytes),
       detail: `${formatBytes(s.initialJsGzipBytes)} JS · ${formatBytes(s.entryCssGzipBytes)} CSS`,
     },
     {
       label: 'DEFERRED LAZY CHUNKS',
-      badge: { text: 'On Demand', tone: 'success' as const, pill: true },
+      badge: { text: 'Per Tab', tone: 'success' as const, pill: true },
       value: formatBytes(s.lazyJsGzipBytes + s.lazyCssGzipBytes),
       detail: `${formatBytes(s.lazyJsGzipBytes)} JS · ${formatBytes(s.lazyCssGzipBytes)} CSS`,
     },
@@ -134,9 +134,9 @@ const breakdownBars = computed(() => {
   const s = report.value.summary
   return [
     { label: 'Initial JS (entry chunks)', bytes: s.initialJsGzipBytes, tone: 'primary' as const },
-    { label: 'Lazy JS (on-demand tabs)', bytes: s.lazyJsGzipBytes, tone: 'success' as const },
+    { label: 'Lazy JS (tab panels)', bytes: s.lazyJsGzipBytes, tone: 'success' as const },
     { label: 'Entry CSS (tokens & shell)', bytes: s.entryCssGzipBytes, tone: 'secondary' as const },
-    { label: 'Lazy CSS (deferred tabs)', bytes: s.lazyCssGzipBytes, tone: 'primary' as const },
+    { label: 'Lazy CSS (tab panels)', bytes: s.lazyCssGzipBytes, tone: 'primary' as const },
     { label: 'Static Images & Icons', bytes: s.imageGzipBytes, tone: 'warning' as const },
   ].map((bar) => ({ ...bar, pct: pct(bar.bytes, s.totalGzipBytes) }))
 })

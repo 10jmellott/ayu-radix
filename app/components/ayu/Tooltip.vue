@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, useId } from 'vue'
+import { ref, useId, watch } from 'vue'
+import { tabbableElements } from '~/composables/focusable'
 
 withDefaults(
   defineProps<{
@@ -12,7 +13,26 @@ withDefaults(
 )
 
 const visible = ref(false)
-const uid = useId()
+const triggerRef = ref<HTMLElement | null>(null)
+const tooltipId = `ayu-tt-${useId()}`
+
+// Screen readers read a description only from the element that has focus, so it goes on the
+// control inside the slot rather than on the wrapper around it
+watch(
+  visible,
+  (isVisible, _was, onCleanup) => {
+    const wrapper = triggerRef.value
+    if (!isVisible || !wrapper) return
+    const control = tabbableElements(wrapper)[0] ?? wrapper
+    const existing = control.getAttribute('aria-describedby')
+    control.setAttribute('aria-describedby', existing ? `${existing} ${tooltipId}` : tooltipId)
+    onCleanup(() => {
+      if (existing) control.setAttribute('aria-describedby', existing)
+      else control.removeAttribute('aria-describedby')
+    })
+  },
+  { flush: 'post' }
+)
 
 function onKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') visible.value = false
@@ -28,12 +48,12 @@ function onKeydown(event: KeyboardEvent) {
     @focusout="visible = false"
     @keydown="onKeydown"
   >
-    <span :aria-describedby="visible ? `ayu-tt-${uid}` : undefined" class="ayu-tooltip-trigger">
+    <span ref="triggerRef" class="ayu-tooltip-trigger">
       <slot />
     </span>
     <span
       v-if="visible"
-      :id="`ayu-tt-${uid}`"
+      :id="tooltipId"
       role="tooltip"
       class="ayu-tooltip ayu-anim-tooltip ayu-text-body-sm"
       :class="`ayu-tooltip--${placement}`"

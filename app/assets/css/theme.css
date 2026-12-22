@@ -31,7 +31,6 @@
   --text-primary: #5C6166;
   --text-strong: #2F3337;
   --text-muted: #6C737C;
-  --ui-fg: #8A9199;
 
   /* Borders & Outlines */
   --border-default: #D3D7DC;
@@ -147,7 +146,6 @@
   --text-primary: #CCCAC2;
   --text-strong: #EAE8E1;
   --text-muted: #A9B1C2;
-  --ui-fg: #707A8C;
 
   /* Borders & Outlines */
   --border-default: #2B3242;
@@ -263,7 +261,6 @@
   --text-primary: #BFBDB6;
   --text-strong: #EAE8E1;
   --text-muted: #9AA2B0;
-  --ui-fg: #565B66;
 
   /* Borders & Outlines */
   --border-default: #1E232B;

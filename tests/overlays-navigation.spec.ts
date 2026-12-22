@@ -239,7 +239,7 @@ describe('Ayu Overlays, Navigation & Data Primitives', () => {
     await triggers[0]!.trigger('click')
     expect(triggers[0]!.attributes('aria-expanded')).toBe('true')
 
-    await triggers[1]!.trigger('mouseenter')
+    await triggers[1]!.trigger('pointerenter', { pointerType: 'mouse' })
     expect(triggers[1]!.attributes('aria-expanded')).toBe('true')
     expect(wrapper.find('[role="menu"]').text()).toContain('Undo')
   })

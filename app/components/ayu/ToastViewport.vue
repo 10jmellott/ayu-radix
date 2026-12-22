@@ -2,6 +2,7 @@
 import { useToast } from '~/composables/useToast'
 import AyuButton from './Button.vue'
 import AyuIcon from './Icon.vue'
+import AyuIconButton from './IconButton.vue'
 
 const { toasts, dismiss } = useToast()
 
@@ -21,7 +22,6 @@ function handleAction(id: string, fn?: () => void) {
     <div
       v-for="toast in toasts"
       :key="toast.id"
-      role="status"
       class="ayu-toast ayu-anim-surface"
       :class="`ayu-toast--${toast.variant}`"
     >
@@ -40,15 +40,14 @@ function handleAction(id: string, fn?: () => void) {
         >
           {{ toast.actionLabel }}
         </AyuButton>
-        <AyuButton
+        <AyuIconButton
           size="sm"
           variant="ghost"
-          icon-only
           aria-label="Dismiss notification"
           @click="dismiss(toast.id)"
         >
           <AyuIcon name="close" size="sm" />
-        </AyuButton>
+        </AyuIconButton>
       </div>
     </div>
   </div>

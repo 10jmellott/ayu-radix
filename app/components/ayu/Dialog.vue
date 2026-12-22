@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { nextTick, ref, useId, watch } from 'vue'
-import { useDismiss } from '~/composables/useDismiss'
+import { ref, useId } from 'vue'
 import AyuIcon from './Icon.vue'
+import { useModal } from '~/composables/useModal'
 
 const props = withDefaults(
   defineProps<{
@@ -22,7 +22,6 @@ const emit = defineEmits<{
 
 const uid = useId()
 const panelRef = ref<HTMLElement | null>(null)
-let previouslyFocused: HTMLElement | null = null
 
 function close() {
   emit('update:modelValue', false)
@@ -33,27 +32,10 @@ function dismiss() {
   if (props.variant !== 'alert') close()
 }
 
-useDismiss(() => props.modelValue, {
-  onEscape(event) {
-    if (props.variant !== 'alert') event.preventDefault()
-    dismiss()
-  },
+useModal(() => props.modelValue, panelRef, (event) => {
+  if (props.variant !== 'alert') event.preventDefault()
+  dismiss()
 })
-
-watch(
-  () => props.modelValue,
-  async (isOpen) => {
-    if (typeof document === 'undefined') return
-    if (isOpen) {
-      previouslyFocused = document.activeElement as HTMLElement | null
-      await nextTick()
-      panelRef.value?.focus()
-    } else {
-      previouslyFocused?.focus?.()
-    }
-  },
-  { immediate: true }
-)
 </script>
 
 <template>

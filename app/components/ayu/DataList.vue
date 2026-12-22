@@ -34,31 +34,41 @@ const emit = defineEmits<{
 
 const sizeClasses = computed(() => sizeAliasClasses('ayu-datalist', props.size))
 
-const copiedLabel = ref<string | null>(null)
+// Outcome of the last copy, shown on its button for a moment
+const copyResult = ref<{ label: string; state: 'copied' | 'failed' } | null>(null)
 let resetTimer: ReturnType<typeof setTimeout> | null = null
 
 function isExternalHref(href: string) {
   return href.startsWith('http://') || href.startsWith('https://')
 }
 
-function isCopied(item: DataListItem) {
-  return copiedLabel.value === item.label
+function copyState(item: DataListItem) {
+  return copyResult.value?.label === item.label ? copyResult.value.state : 'idle'
+}
+
+const COPY_ICONS = { idle: 'copy', copied: 'check', failed: 'error' }
+
+function copyLabel(item: DataListItem) {
+  const prefix = { idle: 'Copy', copied: 'Copied', failed: "Couldn't copy" }[copyState(item)]
+  return `${prefix} ${item.label}`
 }
 
 async function copyValue(item: DataListItem) {
+  let state: 'copied' | 'failed' = 'copied'
   try {
-    await navigator.clipboard?.writeText(item.value)
+    // Throws when permission is denied, and when there's no clipboard at all (plain http)
+    await navigator.clipboard.writeText(item.value)
   } catch {
-    // Gracefully ignore clipboard permission errors in restricted/test environments
+    state = 'failed'
   }
 
-  copiedLabel.value = item.label
+  copyResult.value = { label: item.label, state }
   if (resetTimer) clearTimeout(resetTimer)
   resetTimer = setTimeout(() => {
-    copiedLabel.value = null
+    copyResult.value = null
   }, 1500)
 
-  emit('copy', item.value)
+  if (state === 'copied') emit('copy', item.value)
 }
 
 onBeforeUnmount(() => {
@@ -108,12 +118,12 @@ onBeforeUnmount(() => {
           v-if="item.copyable"
           type="button"
           class="ayu-datalist__copy"
-          :class="{ 'ayu-datalist__copy--copied': isCopied(item) }"
-          :aria-label="isCopied(item) ? `Copied ${item.label}` : `Copy ${item.label}`"
-          :title="isCopied(item) ? 'Copied' : `Copy ${item.label}`"
+          :class="`ayu-datalist__copy--${copyState(item)}`"
+          :aria-label="copyLabel(item)"
+          :title="copyLabel(item)"
           @click="copyValue(item)"
         >
-          <AyuIcon :name="isCopied(item) ? 'check' : 'copy'" size="sm" />
+          <AyuIcon :name="COPY_ICONS[copyState(item)]" size="sm" />
         </button>
       </dd>
     </div>
@@ -243,5 +253,11 @@ onBeforeUnmount(() => {
   background-color: var(--status-success-soft);
   border-color: var(--status-success);
   color: var(--status-success-text);
+}
+
+.ayu-datalist__copy--failed {
+  background-color: var(--status-error-soft);
+  border-color: var(--status-error);
+  color: var(--status-error-text);
 }
 </style>

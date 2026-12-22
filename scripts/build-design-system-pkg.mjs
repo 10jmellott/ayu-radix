@@ -102,10 +102,12 @@ cpSync(
 // 3. Copy ONLY design-system composables (exclude app-specific asset helpers)
 const dsComposables = [
   'ayuIconRenderer.ts',
+  'focusable.ts',
   'sizeAliases.ts',
   'slotContent.ts',
   'useAyuTheme.ts',
   'useDismiss.ts',
+  'useModal.ts',
   'useOverlayPlacement.ts',
   'useRovingFocus.ts',
   'useSlidingIndicator.ts',
