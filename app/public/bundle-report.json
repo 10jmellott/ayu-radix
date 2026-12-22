@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T13:18:40.183Z",
+  "generatedAt": "2026-12-22T13:28:29.646Z",
   "hasProductionBuild": true,
   "optimizations": [
     {
@@ -17,24 +17,24 @@
   ],
   "summary": {
     "totalAssets": 27,
-    "totalRawBytes": 508534,
-    "totalGzipBytes": 183732,
-    "totalBrotliBytes": 165458,
-    "initialRawBytes": 272681,
-    "initialGzipBytes": 92433,
-    "initialJsGzipBytes": 82659,
-    "lazyJsGzipBytes": 39872,
-    "jsRawBytes": 355170,
-    "jsGzipBytes": 122531,
-    "cssRawBytes": 106561,
-    "cssGzipBytes": 21537,
+    "totalRawBytes": 529281,
+    "totalGzipBytes": 190189,
+    "totalBrotliBytes": 171203,
+    "initialRawBytes": 273693,
+    "initialGzipBytes": 92840,
+    "initialJsGzipBytes": 83066,
+    "lazyJsGzipBytes": 45388,
+    "jsRawBytes": 373499,
+    "jsGzipBytes": 128454,
+    "cssRawBytes": 108979,
+    "cssGzipBytes": 22053,
     "entryCssGzipBytes": 9774,
-    "lazyCssGzipBytes": 11763,
+    "lazyCssGzipBytes": 12279,
     "imageRawBytes": 41136,
     "imageGzipBytes": 37137,
-    "totalSourceFiles": 87,
-    "totalSourceLines": 15426,
-    "totalSourceBytes": 498238
+    "totalSourceFiles": 91,
+    "totalSourceLines": 16625,
+    "totalSourceBytes": 530254
   },
   "categories": [
     {
@@ -51,31 +51,31 @@
     },
     {
       "category": "playground",
-      "files": 7,
-      "lines": 3825,
-      "bytes": 133267
+      "files": 10,
+      "lines": 4881,
+      "bytes": 159053
     },
     {
       "category": "primitives",
       "files": 43,
-      "lines": 5837,
-      "bytes": 149061
+      "lines": 5838,
+      "bytes": 149123
     },
     {
       "category": "tooling-tests",
-      "files": 19,
-      "lines": 3633,
-      "bytes": 145572
+      "files": 20,
+      "lines": 3775,
+      "bytes": 151740
     }
   ],
   "assets": [
     {
-      "path": "_nuxt/DqiaXSa4.js",
+      "path": "_nuxt/Ctl5eU8k.js",
       "kind": "entry-js",
       "initial": true,
-      "rawBytes": 207657,
-      "gzipBytes": 75897,
-      "brotliBytes": 67440
+      "rawBytes": 208668,
+      "gzipBytes": 76290,
+      "brotliBytes": 67793
     },
     {
       "path": "images/ayu-landscape.jpg",
@@ -86,44 +86,44 @@
       "brotliBytes": 36347
     },
     {
-      "path": "_nuxt/CP1v1gCr.js",
+      "path": "_nuxt/OFz9OMKY.js",
       "kind": "lazy-js",
       "initial": false,
-      "rawBytes": 42420,
-      "gzipBytes": 11077,
-      "brotliBytes": 9482
+      "rawBytes": 59737,
+      "gzipBytes": 16590,
+      "brotliBytes": 14369
     },
     {
-      "path": "_nuxt/DRwl7dSO.js",
+      "path": "_nuxt/CoTn-led.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 34736,
-      "gzipBytes": 10211,
-      "brotliBytes": 9159
+      "gzipBytes": 10212,
+      "brotliBytes": 9155
     },
     {
-      "path": "_nuxt/D6unnhtM.js",
+      "path": "_nuxt/BokXmzhU.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 24708,
-      "gzipBytes": 8131,
-      "brotliBytes": 7188
+      "gzipBytes": 8129,
+      "brotliBytes": 7208
     },
     {
-      "path": "_nuxt/entry.yZnn2ims.css",
+      "path": "_nuxt/entry.dO0ZwTTE.css",
       "kind": "entry-css",
       "initial": true,
       "rawBytes": 32415,
       "gzipBytes": 6508,
-      "brotliBytes": 5492
+      "brotliBytes": 5493
     },
     {
-      "path": "_nuxt/DxlWv-E1.js",
+      "path": "_nuxt/DgbTSDEn.js",
       "kind": "entry-js",
       "initial": true,
-      "rawBytes": 13862,
-      "gzipBytes": 5331,
-      "brotliBytes": 4761
+      "rawBytes": 13863,
+      "gzipBytes": 5343,
+      "brotliBytes": 4786
     },
     {
       "path": "_nuxt/Dialog.DguRr1g0.css",
@@ -134,20 +134,20 @@
       "brotliBytes": 4171
     },
     {
-      "path": "_nuxt/D09HalIS.js",
+      "path": "_nuxt/CtV8JZM7.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 9622,
-      "gzipBytes": 3246,
-      "brotliBytes": 2852
+      "gzipBytes": 3248,
+      "brotliBytes": 2858
     },
     {
-      "path": "_nuxt/e0oEyffl.js",
+      "path": "_nuxt/BZrdsfGk.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 8207,
-      "gzipBytes": 2818,
-      "brotliBytes": 2562
+      "gzipBytes": 2819,
+      "brotliBytes": 2557
     },
     {
       "path": "_nuxt/pages.Bvle4bZ8.css",
@@ -166,7 +166,15 @@
       "brotliBytes": 1747
     },
     {
-      "path": "_nuxt/C1cwzSCA.js",
+      "path": "_nuxt/ComponentGalleryPanel.3pV8gVVm.css",
+      "kind": "lazy-css",
+      "initial": false,
+      "rawBytes": 8107,
+      "gzipBytes": 1755,
+      "brotliBytes": 1531
+    },
+    {
+      "path": "_nuxt/Djtl6Nut.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 3999,
@@ -174,44 +182,36 @@
       "brotliBytes": 1426
     },
     {
-      "path": "_nuxt/BBui_CN3.js",
+      "path": "_nuxt/C6RQliz_.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 4397,
-      "gzipBytes": 1522,
-      "brotliBytes": 1355
+      "gzipBytes": 1523,
+      "brotliBytes": 1358
     },
     {
-      "path": "_nuxt/oMkveGuI.js",
+      "path": "_nuxt/W2gS_aa0.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 2902,
-      "gzipBytes": 1431,
-      "brotliBytes": 1289
+      "gzipBytes": 1433,
+      "brotliBytes": 1293
     },
     {
-      "path": "_nuxt/ComponentGalleryPanel.yXv1CwL6.css",
-      "kind": "lazy-css",
-      "initial": false,
-      "rawBytes": 5689,
-      "gzipBytes": 1239,
-      "brotliBytes": 1083
-    },
-    {
-      "path": "_nuxt/zXHZ2VKp.js",
+      "path": "_nuxt/DIB2KyZg.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 2660,
       "gzipBytes": 1167,
-      "brotliBytes": 984
+      "brotliBytes": 988
     },
     {
       "path": "index.html",
       "kind": "html",
       "initial": true,
       "rawBytes": 2855,
-      "gzipBytes": 1021,
-      "brotliBytes": 809
+      "gzipBytes": 1029,
+      "brotliBytes": 814
     },
     {
       "path": "_nuxt/error-404.Cehzg1hk.css",
@@ -250,16 +250,16 @@
       "kind": "html",
       "initial": false,
       "rawBytes": 1406,
-      "gzipBytes": 753,
-      "brotliBytes": 572
+      "gzipBytes": 758,
+      "brotliBytes": 571
     },
     {
       "path": "404.html",
       "kind": "html",
       "initial": false,
       "rawBytes": 1406,
-      "gzipBytes": 753,
-      "brotliBytes": 572
+      "gzipBytes": 758,
+      "brotliBytes": 571
     },
     {
       "path": "_nuxt/error-500.BXblOSRX.css",
@@ -416,8 +416,8 @@
     {
       "path": "app/components/playground/ComponentGalleryPanel.vue",
       "category": "playground",
-      "bytes": 57564,
-      "lines": 1464,
+      "bytes": 58682,
+      "lines": 1627,
       "description": "Searchable 38-component showcase across all Ayu Radix primitives"
     },
     {
@@ -426,6 +426,13 @@
       "bytes": 39834,
       "lines": 1112,
       "description": "Interactive release console that uses every Ayu Radix primitive"
+    },
+    {
+      "path": "app/data/gallerySnippets.ts",
+      "category": "playground",
+      "bytes": 17703,
+      "lines": 664,
+      "description": "Project source file"
     },
     {
       "path": "app/components/playground/BundleReportPanel.vue",
@@ -449,10 +456,24 @@
       "description": "Live semantic swatches, syntax highlight preview, spacing & type scales"
     },
     {
+      "path": "app/components/playground/GalleryCode.vue",
+      "category": "playground",
+      "bytes": 3550,
+      "lines": 110,
+      "description": "Project source file"
+    },
+    {
+      "path": "app/components/playground/GalleryCard.vue",
+      "category": "playground",
+      "bytes": 3208,
+      "lines": 113,
+      "description": "Project source file"
+    },
+    {
       "path": "app/components/playground/GalleryCardHead.vue",
       "category": "playground",
-      "bytes": 2733,
-      "lines": 96,
+      "bytes": 2940,
+      "lines": 102,
       "description": "Project source file"
     },
     {
@@ -472,8 +493,8 @@
     {
       "path": "app/components/ayu/Icon.vue",
       "category": "primitives",
-      "bytes": 7249,
-      "lines": 129,
+      "bytes": 7311,
+      "lines": 130,
       "description": "Custom accessible AyuIcon UI primitive using pure semantic tokens"
     },
     {
@@ -808,8 +829,8 @@
     {
       "path": "AGENTS.md",
       "category": "tooling-tests",
-      "bytes": 10166,
-      "lines": 77,
+      "bytes": 10581,
+      "lines": 78,
       "description": "AI coding agent invariants, semantic token conventions & verification checklist"
     },
     {
@@ -825,6 +846,13 @@
       "bytes": 7223,
       "lines": 182,
       "description": "Vitest unit & interaction test suite for shared behavior"
+    },
+    {
+      "path": "tests/gallery-snippets.spec.ts",
+      "category": "tooling-tests",
+      "bytes": 5753,
+      "lines": 141,
+      "description": "Vitest unit & interaction test suite for gallery snippets"
     },
     {
       "path": "README.md",
