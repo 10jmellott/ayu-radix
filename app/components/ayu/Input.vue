@@ -175,22 +175,22 @@ function onInput(event: Event) {
 .ayu-input--sm {
   min-height: var(--control-height-sm);
   padding: var(--space-1) var(--space-2);
-  font-size: var(--text-body-sm);
-  line-height: var(--text-body-sm-lh);
+  font-size: max(var(--field-font-size-min), var(--text-body-sm));
+  line-height: max(var(--field-line-height-min), var(--text-body-sm-lh));
 }
 
 .ayu-input--md {
   min-height: var(--control-height-md);
   padding: var(--space-2) var(--space-3);
-  font-size: var(--text-body-md);
-  line-height: var(--text-body-md-lh);
+  font-size: max(var(--field-font-size-min), var(--text-body-md));
+  line-height: max(var(--field-line-height-min), var(--text-body-md-lh));
 }
 
 .ayu-input--lg {
   min-height: var(--control-height-lg);
   padding: var(--space-2) var(--space-4);
-  font-size: var(--text-body-lg);
-  line-height: var(--text-body-lg-lh);
+  font-size: max(var(--field-font-size-min), var(--text-body-lg));
+  line-height: max(var(--field-line-height-min), var(--text-body-lg-lh));
 }
 
 .ayu-input--with-icon.ayu-input--sm {
@@ -234,11 +234,11 @@ function onInput(event: Event) {
 
 .ayu-input--mono {
   font-family: var(--font-code);
-  font-size: var(--text-code-md);
+  font-size: max(var(--field-font-size-min), var(--text-code-md));
 }
 
 .ayu-input--mono.ayu-input--sm {
-  font-size: var(--text-code-sm);
+  font-size: max(var(--field-font-size-min), var(--text-code-sm));
 }
 
 .ayu-input::placeholder {
