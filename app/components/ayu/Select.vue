@@ -197,7 +197,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
   background-color: var(--bg-input);
   color: var(--text-strong);
   font-family: var(--font-body);
-  font-size: var(--text-body-md);
+  font-size: max(var(--field-font-size-min), var(--text-body-md));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -272,7 +272,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-menu-item, var(--radius-2));
   color: var(--text-primary);
-  font-size: var(--text-body-md);
+  font-size: max(var(--field-font-size-min), var(--text-body-md));
   cursor: pointer;
   transition:
     background-color var(--duration-state-change) var(--ease-out-expo),

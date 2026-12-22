@@ -127,6 +127,30 @@ describe('Ayu Radix Design System Contract', () => {
     expect(AYU_ACCENTS.find((a) => a.id === 'amber')?.cssVar).toBe('--swatch-amber')
   })
 
+  it('keeps every text field at 16px or larger on touch devices so iOS does not zoom on focus', () => {
+    const tokens = readFileSync(join(ROOT, 'app/assets/css/tokens.css'), 'utf8')
+    expect(tokens).toMatch(/@media \(pointer: coarse\) \{\s*:root \{\s*--field-font-size-min: 16px;/)
+
+    // Every font-size on a field's own class must go through the floor
+    const fieldSelectors: Record<string, RegExp> = {
+      Input: /\.ayu-input(?:--[a-z]+)?$/,
+      PasswordField: /\.ayu-pw-input$/,
+      OtpField: /\.ayu-otp__slot$/,
+      Select: /\.ayu-select-(?:native|trigger)$/,
+    }
+    for (const [name, selector] of Object.entries(fieldSelectors)) {
+      const source = readFileSync(join(ROOT, `app/components/ayu/${name}.vue`), 'utf8')
+      const style = source.slice(source.indexOf('<style')).replace(/\/\*[\s\S]*?\*\//g, '')
+      const sizes = [...style.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+        .filter(([, sel]) => selector.test(sel!.trim()))
+        .flatMap(([, , body]) => [...body!.matchAll(/font-size:\s*([^;]+);/g)].map((m) => m[1]!))
+      expect(sizes.length, name).toBeGreaterThan(0)
+      for (const size of sizes) {
+        expect(size, name).toMatch(/^max\(var\(--field-font-size-min\), /)
+      }
+    }
+  })
+
   it('enforces zero hardcoded hex color literals across all Vue files in app/components and app/pages', () => {
     const vueFiles = [
       ...walkVueFiles(join(ROOT, 'app', 'components')),
