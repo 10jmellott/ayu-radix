@@ -57,19 +57,16 @@ const assetFilterOptions = [
   { value: 'image', label: 'Images' },
 ]
 
-const filteredAssets = computed(() => {
-  return report.value.assets.filter((a) => {
-    if (assetFilter.value === 'all') return true
-    if (assetFilter.value === 'entry') return a.initial
-    if (assetFilter.value === 'lazy') return a.kind === 'lazy-js' || a.kind === 'lazy-css'
-    if (assetFilter.value === 'css') return a.kind === 'entry-css' || a.kind === 'lazy-css'
-    if (assetFilter.value === 'image') return a.kind === 'image'
-    return true
-  })
-})
+const ASSET_FILTERS: Record<AssetFilter, (asset: BundleReport['assets'][number]) => boolean> = {
+  all: () => true,
+  entry: (a) => a.initial,
+  lazy: (a) => a.kind.startsWith('lazy-'),
+  css: (a) => a.kind.endsWith('-css'),
+  image: (a) => a.kind === 'image',
+}
 
 const assetRows = computed(() =>
-  filteredAssets.value.map((a) => ({
+  report.value.assets.filter(ASSET_FILTERS[assetFilter.value]).map((a) => ({
     id: a.path,
     path: a.path,
     kind: a.kind,
@@ -89,40 +86,59 @@ const assetColumns = [
   { key: 'share', label: 'Share' },
 ]
 
-function kindBadgeTone(kind: BundleAssetKind): AyuBadgeTone {
-  switch (kind) {
-    case 'entry-js': return 'primary'
-    case 'lazy-js': return 'success'
-    case 'entry-css': return 'secondary'
-    case 'lazy-css': return 'tertiary'
-    case 'image': return 'warning'
-    default: return 'neutral'
-  }
+const KIND_BADGES: Partial<Record<BundleAssetKind, { label: string; tone: AyuBadgeTone }>> = {
+  'entry-js': { label: 'Entry JS', tone: 'primary' },
+  'lazy-js': { label: 'Lazy JS', tone: 'success' },
+  'entry-css': { label: 'Entry CSS', tone: 'secondary' },
+  'lazy-css': { label: 'Lazy CSS', tone: 'tertiary' },
+  image: { label: 'Image', tone: 'warning' },
+  html: { label: 'HTML', tone: 'neutral' },
 }
 
-function kindLabel(kind: BundleAssetKind): string {
-  switch (kind) {
-    case 'entry-js': return 'Entry JS'
-    case 'lazy-js': return 'Lazy JS'
-    case 'entry-css': return 'Entry CSS'
-    case 'lazy-css': return 'Lazy CSS'
-    case 'image': return 'Image'
-    case 'html': return 'HTML'
-    default: return 'Asset'
-  }
+function kindBadge(kind: unknown) {
+  return KIND_BADGES[kind as BundleAssetKind] ?? { label: 'Asset', tone: 'neutral' as const }
 }
+
+const kpis = computed(() => {
+  const s = report.value.summary
+  return [
+    {
+      label: 'INITIAL LOAD (GZIP)',
+      badge: { text: 'First Paint', tone: 'primary' as const, pill: true },
+      value: formatBytes(s.initialGzipBytes),
+      detail: `${formatBytes(s.initialJsGzipBytes)} JS · ${formatBytes(s.entryCssGzipBytes)} CSS`,
+    },
+    {
+      label: 'DEFERRED LAZY CHUNKS',
+      badge: { text: 'On Demand', tone: 'success' as const, pill: true },
+      value: formatBytes(s.lazyJsGzipBytes + s.lazyCssGzipBytes),
+      detail: `${formatBytes(s.lazyJsGzipBytes)} JS · ${formatBytes(s.lazyCssGzipBytes)} CSS`,
+    },
+    {
+      label: 'TOTAL WEB BUNDLE',
+      badge: { text: `${s.totalAssets} files`, tone: 'info' as const, mono: true },
+      value: formatBytes(s.totalGzipBytes),
+      detail: `${formatBytes(s.totalBrotliBytes)} Brotli · ${formatBytes(s.totalRawBytes)} Raw`,
+    },
+    {
+      label: 'SOURCE FOOTPRINT',
+      badge: { text: reportSource.value, tone: 'neutral' as const, mono: true },
+      value: `${s.totalSourceFiles} files`,
+      detail: `${s.totalSourceLines.toLocaleString()} lines · ${formatBytes(s.totalSourceBytes)}`,
+    },
+  ]
+})
 
 // Breakdown bars
 const breakdownBars = computed(() => {
   const s = report.value.summary
-  const total = Math.max(1, s.totalGzipBytes)
   return [
-    { label: 'Initial JS (entry chunks)', bytes: s.initialJsGzipBytes, pct: pct(s.initialJsGzipBytes, total), tone: 'primary' as const },
-    { label: 'Lazy JS (on-demand tabs)', bytes: s.lazyJsGzipBytes, pct: pct(s.lazyJsGzipBytes, total), tone: 'success' as const },
-    { label: 'Entry CSS (tokens & shell)', bytes: s.entryCssGzipBytes, pct: pct(s.entryCssGzipBytes, total), tone: 'secondary' as const },
-    { label: 'Lazy CSS (deferred tabs)', bytes: s.lazyCssGzipBytes, pct: pct(s.lazyCssGzipBytes, total), tone: 'primary' as const },
-    { label: 'Static Images & Icons', bytes: s.imageGzipBytes, pct: pct(s.imageGzipBytes, total), tone: 'warning' as const },
-  ]
+    { label: 'Initial JS (entry chunks)', bytes: s.initialJsGzipBytes, tone: 'primary' as const },
+    { label: 'Lazy JS (on-demand tabs)', bytes: s.lazyJsGzipBytes, tone: 'success' as const },
+    { label: 'Entry CSS (tokens & shell)', bytes: s.entryCssGzipBytes, tone: 'secondary' as const },
+    { label: 'Lazy CSS (deferred tabs)', bytes: s.lazyCssGzipBytes, tone: 'primary' as const },
+    { label: 'Static Images & Icons', bytes: s.imageGzipBytes, tone: 'warning' as const },
+  ].map((bar) => ({ ...bar, pct: pct(bar.bytes, s.totalGzipBytes) }))
 })
 
 // Project files filter
@@ -130,12 +146,12 @@ type FileFilter = 'all' | ProjectFileCategory
 const fileCategory = ref<FileFilter>('all')
 const fileSearch = ref('')
 
-const CATEGORY_LABELS: Record<ProjectFileCategory, string> = {
-  'design-system': 'Design System',
-  primitives: 'UI Primitives',
-  playground: 'Playground',
-  composables: 'Composables',
-  'tooling-tests': 'Tooling & Tests',
+const CATEGORY_BADGES: Record<ProjectFileCategory, { label: string; tone: AyuBadgeTone }> = {
+  'design-system': { label: 'Design System', tone: 'primary' },
+  primitives: { label: 'UI Primitives', tone: 'secondary' },
+  playground: { label: 'Playground', tone: 'tertiary' },
+  composables: { label: 'Composables', tone: 'info' },
+  'tooling-tests': { label: 'Tooling & Tests', tone: 'neutral' },
 }
 
 const fileCategoryOptions = computed(() => [
@@ -177,16 +193,6 @@ const fileColumns = [
   { key: 'lines', label: 'Lines', mono: true },
   { key: 'size', label: 'Size', mono: true },
 ]
-
-function categoryBadgeTone(cat: ProjectFileCategory): AyuBadgeTone {
-  switch (cat) {
-    case 'design-system': return 'primary'
-    case 'primitives': return 'secondary'
-    case 'playground': return 'tertiary'
-    case 'composables': return 'info'
-    default: return 'neutral'
-  }
-}
 </script>
 
 <template>
@@ -198,63 +204,16 @@ function categoryBadgeTone(cat: ProjectFileCategory): AyuBadgeTone {
 
     <!-- KPI Strip -->
     <div class="br-kpi-grid">
-      <AyuCard variant="elevated" padding="sm">
+      <AyuCard v-for="kpi in kpis" :key="kpi.label" variant="elevated" padding="sm">
         <div class="br-kpi">
           <div class="br-kpi__top">
-            <AyuText variant="label-sm" tone="muted">INITIAL LOAD (GZIP)</AyuText>
-            <AyuBadge tone="primary" pill>First Paint</AyuBadge>
+            <AyuText variant="label-sm" tone="muted">{{ kpi.label }}</AyuText>
+            <AyuBadge :tone="kpi.badge.tone" :pill="kpi.badge.pill" :mono="kpi.badge.mono">
+              {{ kpi.badge.text }}
+            </AyuBadge>
           </div>
-          <AyuText variant="headline-md" tone="strong" tabular>
-            {{ formatBytes(report.summary.initialGzipBytes) }}
-          </AyuText>
-          <AyuText variant="code-sm" tone="muted" tabular>
-            {{ formatBytes(report.summary.initialJsGzipBytes) }} JS · {{ formatBytes(report.summary.entryCssGzipBytes) }} CSS
-          </AyuText>
-        </div>
-      </AyuCard>
-
-      <AyuCard variant="elevated" padding="sm">
-        <div class="br-kpi">
-          <div class="br-kpi__top">
-            <AyuText variant="label-sm" tone="muted">DEFERRED LAZY CHUNKS</AyuText>
-            <AyuBadge tone="success" pill>On Demand</AyuBadge>
-          </div>
-          <AyuText variant="headline-md" tone="strong" tabular>
-            {{ formatBytes(report.summary.lazyJsGzipBytes + report.summary.lazyCssGzipBytes) }}
-          </AyuText>
-          <AyuText variant="code-sm" tone="muted" tabular>
-            {{ formatBytes(report.summary.lazyJsGzipBytes) }} JS · {{ formatBytes(report.summary.lazyCssGzipBytes) }} CSS
-          </AyuText>
-        </div>
-      </AyuCard>
-
-      <AyuCard variant="elevated" padding="sm">
-        <div class="br-kpi">
-          <div class="br-kpi__top">
-            <AyuText variant="label-sm" tone="muted">TOTAL WEB BUNDLE</AyuText>
-            <AyuBadge tone="info" mono>{{ report.summary.totalAssets }} files</AyuBadge>
-          </div>
-          <AyuText variant="headline-md" tone="strong" tabular>
-            {{ formatBytes(report.summary.totalGzipBytes) }}
-          </AyuText>
-          <AyuText variant="code-sm" tone="muted" tabular>
-            {{ formatBytes(report.summary.totalBrotliBytes) }} Brotli · {{ formatBytes(report.summary.totalRawBytes) }} Raw
-          </AyuText>
-        </div>
-      </AyuCard>
-
-      <AyuCard variant="elevated" padding="sm">
-        <div class="br-kpi">
-          <div class="br-kpi__top">
-            <AyuText variant="label-sm" tone="muted">SOURCE FOOTPRINT</AyuText>
-            <AyuBadge tone="neutral" mono>{{ reportSource }}</AyuBadge>
-          </div>
-          <AyuText variant="headline-md" tone="strong" tabular>
-            {{ report.summary.totalSourceFiles }} files
-          </AyuText>
-          <AyuText variant="code-sm" tone="muted" tabular>
-            {{ report.summary.totalSourceLines.toLocaleString() }} lines · {{ formatBytes(report.summary.totalSourceBytes) }}
-          </AyuText>
+          <AyuText variant="headline-md" tone="strong" tabular>{{ kpi.value }}</AyuText>
+          <AyuText variant="code-sm" tone="muted" tabular>{{ kpi.detail }}</AyuText>
         </div>
       </AyuCard>
     </div>
@@ -287,19 +246,17 @@ function categoryBadgeTone(cat: ProjectFileCategory): AyuBadgeTone {
         </div>
       </AyuCard>
 
-      <div class="br-side-stack">
-        <AyuCard variant="elevated">
-          <AyuText as="h2" variant="title-lg" tone="strong" class="no-m">
-            Performance &amp; Size Optimizations
-          </AyuText>
-          <div class="br-opt-list">
-            <div v-for="opt in report.optimizations" :key="opt.title" class="br-opt-item">
-              <AyuText variant="label-md" tone="strong">{{ opt.title }}</AyuText>
-              <AyuText variant="body-sm" tone="muted">{{ opt.detail }}</AyuText>
-            </div>
+      <AyuCard variant="elevated">
+        <AyuText as="h2" variant="title-lg" tone="strong" class="no-m">
+          Performance &amp; Size Optimizations
+        </AyuText>
+        <div class="br-opt-list">
+          <div v-for="opt in report.optimizations" :key="opt.title" class="br-opt-item">
+            <AyuText variant="label-md" tone="strong">{{ opt.title }}</AyuText>
+            <AyuText variant="body-sm" tone="muted">{{ opt.detail }}</AyuText>
           </div>
-        </AyuCard>
-      </div>
+        </div>
+      </AyuCard>
     </div>
 
     <!-- Production Assets Table -->
@@ -328,8 +285,8 @@ function categoryBadgeTone(cat: ProjectFileCategory): AyuBadgeTone {
         :rows="assetRows"
       >
         <template #cell-kind="{ value }">
-          <AyuBadge :tone="kindBadgeTone(value as BundleAssetKind)" variant="soft">
-            {{ kindLabel(value as BundleAssetKind) }}
+          <AyuBadge :tone="kindBadge(value).tone">
+            {{ kindBadge(value).label }}
           </AyuBadge>
         </template>
         <template #cell-share="{ value }">
@@ -375,8 +332,8 @@ function categoryBadgeTone(cat: ProjectFileCategory): AyuBadgeTone {
         :rows="fileRows"
       >
         <template #cell-category="{ value }">
-          <AyuBadge :tone="categoryBadgeTone(value as ProjectFileCategory)" variant="soft">
-            {{ CATEGORY_LABELS[value as ProjectFileCategory] }}
+          <AyuBadge :tone="CATEGORY_BADGES[value as ProjectFileCategory].tone">
+            {{ CATEGORY_BADGES[value as ProjectFileCategory].label }}
           </AyuBadge>
         </template>
       </AyuTable>
@@ -425,12 +382,6 @@ function categoryBadgeTone(cat: ProjectFileCategory): AyuBadgeTone {
   .br-two-col {
     grid-template-columns: 7fr 5fr;
   }
-}
-
-.br-side-stack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
 }
 
 .br-head {

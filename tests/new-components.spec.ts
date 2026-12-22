@@ -64,7 +64,7 @@ describe('Ayu New & Enhanced Primitives', () => {
 
       expect(wrapper.classes()).toContain('ayu-callout--primary')
       expect(wrapper.classes()).toContain('ayu-callout--high-contrast')
-      expect(wrapper.find('.ayu-callout__icon svg').exists()).toBe(true)
+      expect(wrapper.find('svg.ayu-callout__icon').exists()).toBe(true)
       expect(wrapper.text()).toContain('Accent callout body')
 
       await wrapper.setProps({ tone: 'neutral', highContrast: false })

@@ -58,21 +58,6 @@
   }
 }
 
-@keyframes ayu-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes ayu-skeleton-pulse {
-  0%, 100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 0.85;
-  }
-}
-
 @keyframes ayu-skeleton-shimmer {
   0% {
     transform: translateX(-100%);
@@ -88,18 +73,6 @@
   }
   to {
     transform: rotate(360deg);
-  }
-}
-
-@keyframes ayu-check-fill {
-  0% {
-    transform: scale(0.92);
-  }
-  60% {
-    transform: scale(1.03);
-  }
-  100% {
-    transform: scale(1);
   }
 }
 

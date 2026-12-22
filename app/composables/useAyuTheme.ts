@@ -1,13 +1,5 @@
-import { ref, computed, watch } from 'vue'
-import {
-  DEFAULT_THEME_CONFIG,
-  type AyuAccentColor,
-  type AyuAppearance,
-  type AyuPanelBackground,
-  type AyuRadius,
-  type AyuScaling,
-  type AyuThemeConfig,
-} from '~/design-system/tokens'
+import { computed, effectScope, ref, watch } from 'vue'
+import { DEFAULT_THEME_CONFIG, type AyuThemeConfig } from '~/design-system/tokens'
 
 const STORAGE_KEY = 'ayu-radix-theme-config'
 
@@ -50,62 +42,39 @@ function hydrateFromStorage() {
     // Fallback to defaults
   }
   applyToDom(state.value)
+
+  // One watcher for the shared state, in a detached scope so it outlives the component
+  // that happened to call useAyuTheme() first
+  effectScope(true).run(() => {
+    watch(
+      state,
+      (next) => {
+        applyToDom(next)
+        persistConfig(next)
+      },
+      { deep: true }
+    )
+  })
+}
+
+function themeField<K extends keyof AyuThemeConfig>(
+  key: K,
+  normalize: (value: AyuThemeConfig[K]) => AyuThemeConfig[K] = (value) => value
+) {
+  return computed({
+    get: () => state.value[key],
+    set: (value: AyuThemeConfig[K]) => {
+      state.value = { ...state.value, [key]: normalize(value) }
+    },
+  })
+}
+
+function resetTheme() {
+  state.value = { ...DEFAULT_THEME_CONFIG }
 }
 
 export function useAyuTheme() {
   hydrateFromStorage()
-
-  watch(
-    state,
-    (next) => {
-      applyToDom(next)
-      persistConfig(next)
-    },
-    { deep: true }
-  )
-
-  const appearance = computed({
-    get: () => state.value.appearance,
-    set: (val: AyuAppearance) => {
-      state.value = { ...state.value, appearance: val }
-    },
-  })
-
-  const accentColor = computed({
-    get: () => state.value.accentColor,
-    set: (val: AyuAccentColor) => {
-      state.value = { ...state.value, accentColor: val }
-    },
-  })
-
-  const radius = computed({
-    get: () => state.value.radius,
-    set: (val: AyuRadius) => {
-      state.value = { ...state.value, radius: val }
-    },
-  })
-
-  const scaling = computed({
-    get: () => state.value.scaling,
-    set: (val: AyuScaling) => {
-      state.value = { ...state.value, scaling: val }
-    },
-  })
-
-  const panelBackground = computed({
-    get: () => state.value.panelBackground,
-    set: (val: AyuPanelBackground) => {
-      state.value = { ...state.value, panelBackground: val }
-    },
-  })
-
-  const motionSpeed = computed({
-    get: () => state.value.motionSpeed,
-    set: (val: number) => {
-      const clamped = Math.min(200, Math.max(25, Math.round(val)))
-      state.value = { ...state.value, motionSpeed: clamped }
-    },
-  })
 
   const themeCodeSnippet = computed(() => {
     const c = state.value
@@ -118,18 +87,14 @@ export function useAyuTheme() {
 />`
   })
 
-  function resetTheme() {
-    state.value = { ...DEFAULT_THEME_CONFIG }
-  }
-
   return {
     config: state,
-    appearance,
-    accentColor,
-    radius,
-    scaling,
-    panelBackground,
-    motionSpeed,
+    appearance: themeField('appearance'),
+    accentColor: themeField('accentColor'),
+    radius: themeField('radius'),
+    scaling: themeField('scaling'),
+    panelBackground: themeField('panelBackground'),
+    motionSpeed: themeField('motionSpeed', (value) => Math.min(200, Math.max(25, Math.round(value)))),
     themeCodeSnippet,
     resetTheme,
     applyToDom,

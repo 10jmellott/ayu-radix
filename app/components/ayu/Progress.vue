@@ -69,7 +69,6 @@ const percent = computed(() => {
   width: 100%;
   height: var(--space-2);
   border-radius: var(--radius-pill);
-  background-color: var(--progress-tone-soft);
   background-color: color-mix(in srgb, var(--progress-tone) 12%, transparent);
   overflow: hidden;
 }
@@ -77,27 +76,22 @@ const percent = computed(() => {
 /* Each tone colors both the bar and its soft track */
 .ayu-progress--primary {
   --progress-tone: var(--accent-primary);
-  --progress-tone-soft: var(--accent-primary-soft);
 }
 
 .ayu-progress--secondary {
   --progress-tone: var(--accent-secondary);
-  --progress-tone-soft: var(--accent-secondary-soft);
 }
 
 .ayu-progress--success {
   --progress-tone: var(--status-success);
-  --progress-tone-soft: var(--status-success-soft);
 }
 
 .ayu-progress--warning {
   --progress-tone: var(--status-warning);
-  --progress-tone-soft: var(--status-warning-soft);
 }
 
 .ayu-progress--error {
   --progress-tone: var(--status-error);
-  --progress-tone-soft: var(--status-error-soft);
 }
 
 .ayu-progress__bar {

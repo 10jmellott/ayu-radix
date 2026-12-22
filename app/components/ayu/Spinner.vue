@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { Comment, Fragment, Text, computed, useSlots, type VNode } from 'vue'
+import { computed } from 'vue'
+import { sizeAliasClasses, type AyuSizeAlias } from '~/composables/sizeAliases'
+import { hasSlotContent } from '~/composables/slotContent'
 
 defineOptions({
+  // Lets the template render itself; an explicit name wins over any component the app registers
+  name: 'AyuSpinner',
   inheritAttrs: false,
 })
 
-export type AyuSpinnerSize = '1' | '2' | '3' | 'sm' | 'md' | 'lg'
-type NormalizedSpinnerSize = '1' | '2' | '3'
-type LegacySpinnerSize = 'sm' | 'md' | 'lg'
+export type AyuSpinnerSize = AyuSizeAlias
 
 const props = withDefaults(
   defineProps<{
@@ -22,64 +24,18 @@ const props = withDefaults(
   }
 )
 
-const slots = useSlots()
-
-function hasRenderableVNodes(vnodes: VNode[]): boolean {
-  return vnodes.some((vnode) => {
-    if (vnode.type === Comment) return false
-    if (vnode.type === Text) {
-      return typeof vnode.children === 'string' && vnode.children.trim().length > 0
-    }
-    if (vnode.type === Fragment) {
-      return Array.isArray(vnode.children) && hasRenderableVNodes(vnode.children as VNode[])
-    }
-    return true
-  })
-}
-
-const hasSlot = computed(() => {
-  const renderSlot = slots.default
-  if (!renderSlot) return false
-  return hasRenderableVNodes(renderSlot())
-})
-
-const normalizedSize = computed<NormalizedSpinnerSize>(() => {
-  if (props.size === '1' || props.size === 'sm') return '1'
-  if (props.size === '3' || props.size === 'lg') return '3'
-  return '2'
-})
-
-const legacySize = computed<LegacySpinnerSize>(() => {
-  if (normalizedSize.value === '1') return 'sm'
-  if (normalizedSize.value === '3') return 'lg'
-  return 'md'
-})
-
-const spinnerClasses = computed(() => [
-  `ayu-spinner--size-${normalizedSize.value}`,
-  `ayu-spinner--${legacySize.value}`,
-])
+const sizeClasses = computed(() => sizeAliasClasses('ayu-spinner', props.size))
 </script>
 
 <template>
-  <template v-if="hasSlot">
+  <template v-if="hasSlotContent($slots.default)">
     <slot v-if="!loading" />
     <span v-else v-bind="$attrs" class="ayu-spinner-wrapper">
       <span class="ayu-spinner-hidden" aria-hidden="true">
         <slot />
       </span>
       <span class="ayu-spinner-overlay">
-        <span
-          role="status"
-          :aria-label="label"
-          class="ayu-spinner"
-          :class="spinnerClasses"
-        >
-          <svg class="ayu-spinner__arc" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-            <circle cx="12" cy="12" r="9.5" pathLength="100" />
-          </svg>
-          <span class="sr-only">{{ label }}</span>
-        </span>
+        <AyuSpinner :size="size" :label="label" />
       </span>
     </span>
   </template>
@@ -90,7 +46,7 @@ const spinnerClasses = computed(() => [
     role="status"
     :aria-label="label"
     class="ayu-spinner"
-    :class="spinnerClasses"
+    :class="sizeClasses"
   >
     <svg class="ayu-spinner__arc" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
       <circle cx="12" cy="12" r="9.5" pathLength="100" />
@@ -113,8 +69,6 @@ const spinnerClasses = computed(() => [
   justify-content: center;
   gap: inherit;
   visibility: hidden;
-  pointer-events: none;
-  user-select: none;
 }
 
 .ayu-spinner-overlay {
@@ -133,18 +87,18 @@ const spinnerClasses = computed(() => [
 }
 
 .ayu-spinner--size-1 {
-  width: calc(14px * var(--ayu-scaling, 1));
-  height: calc(14px * var(--ayu-scaling, 1));
+  width: calc(14px * var(--ayu-scaling));
+  height: calc(14px * var(--ayu-scaling));
 }
 
 .ayu-spinner--size-2 {
-  width: calc(18px * var(--ayu-scaling, 1));
-  height: calc(18px * var(--ayu-scaling, 1));
+  width: calc(18px * var(--ayu-scaling));
+  height: calc(18px * var(--ayu-scaling));
 }
 
 .ayu-spinner--size-3 {
-  width: calc(24px * var(--ayu-scaling, 1));
-  height: calc(24px * var(--ayu-scaling, 1));
+  width: calc(24px * var(--ayu-scaling));
+  height: calc(24px * var(--ayu-scaling));
 }
 
 .ayu-spinner__arc {

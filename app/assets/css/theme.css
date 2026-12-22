@@ -4,6 +4,12 @@
    Every component references semantic variables exclusively.
    ========================================================================== */
 
+:root {
+  /* The same in every theme */
+  --radio-dot-white: #FFFFFF;
+  --radio-dot-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
 :root,
 [data-theme='light'] {
   color-scheme: light;
@@ -20,7 +26,6 @@
   --bg-input: #FCFCFC;
   --bg-input-hover: #FFFFFF;
   --bg-backdrop: rgba(11, 14, 20, 0.45);
-  --callout-surface-bg: #F5F7FA;
 
   /* Text & Foreground */
   --text-primary: #5C6166;
@@ -87,9 +92,6 @@
   --tooltip-text: #EAE8E1;
   --focus-ring: rgba(57, 158, 230, 0.35);
   --row-selected: rgba(255, 170, 51, 0.14);
-  --radio-dot-white: #FFFFFF;
-  --control-check-white: #FFFFFF;
-  --radio-dot-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   --skeleton-base: #E5E8EB;
   --skeleton-shimmer: rgba(255, 255, 255, 0.65);
 
@@ -140,7 +142,6 @@
   --bg-input: #1C212B;
   --bg-input-hover: #242936;
   --bg-backdrop: rgba(11, 14, 20, 0.62);
-  --callout-surface-bg: #1E2431;
 
   /* Text & Foreground */
   --text-primary: #CCCAC2;
@@ -207,9 +208,6 @@
   --tooltip-text: #1F2430;
   --focus-ring: rgba(115, 208, 255, 0.35);
   --row-selected: rgba(255, 204, 102, 0.14);
-  --radio-dot-white: #FFFFFF;
-  --control-check-white: #FFFFFF;
-  --radio-dot-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   --skeleton-base: #2B3242;
   --skeleton-shimmer: rgba(255, 255, 255, 0.09);
 
@@ -260,7 +258,6 @@
   --bg-input: #0F131A;
   --bg-input-hover: #151B24;
   --bg-backdrop: rgba(0, 0, 0, 0.72);
-  --callout-surface-bg: #111620;
 
   /* Text & Foreground */
   --text-primary: #BFBDB6;
@@ -327,9 +324,6 @@
   --tooltip-text: #0B0E14;
   --focus-ring: rgba(89, 194, 255, 0.35);
   --row-selected: rgba(230, 180, 80, 0.14);
-  --radio-dot-white: #FFFFFF;
-  --control-check-white: #FFFFFF;
-  --radio-dot-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   --skeleton-base: #1A202B;
   --skeleton-shimmer: rgba(255, 255, 255, 0.08);
 

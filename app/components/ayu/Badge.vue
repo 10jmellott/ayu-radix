@@ -55,7 +55,6 @@ withDefaults(
   --badge-text: var(--text-primary);
   --badge-on: var(--text-strong);
 
-  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -168,9 +167,7 @@ withDefaults(
 
 /* Surface: lighter tint + tone hairline border, tone-colored text */
 .ayu-badge--surface {
-  background-color: var(--badge-soft);
   background-color: color-mix(in srgb, var(--badge-soft) 60%, var(--surface-card-bg));
-  border-color: var(--badge-tone);
   border-color: color-mix(in srgb, var(--badge-tone) 55%, transparent);
   color: var(--badge-text);
 }

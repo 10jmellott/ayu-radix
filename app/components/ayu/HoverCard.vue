@@ -19,25 +19,19 @@ const { side, shift } = useOverlayPlacement(panelRef)
 let timer: ReturnType<typeof setTimeout> | null = null
 
 function clearTimer() {
-  if (timer) {
-    clearTimeout(timer)
-    timer = null
-  }
+  if (timer) clearTimeout(timer)
+  timer = null
 }
 
-function scheduleOpen() {
+function schedule(value: boolean, delay: number) {
   clearTimer()
   timer = setTimeout(() => {
-    open.value = true
-  }, props.openDelay)
+    open.value = value
+  }, delay)
 }
 
-function scheduleClose() {
-  clearTimer()
-  timer = setTimeout(() => {
-    open.value = false
-  }, props.closeDelay)
-}
+const scheduleOpen = () => schedule(true, props.openDelay)
+const scheduleClose = () => schedule(false, props.closeDelay)
 
 function onKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') {
@@ -63,11 +57,9 @@ onBeforeUnmount(clearTimer)
       v-if="open"
       ref="panelRef"
       role="dialog"
-      class="ayu-hovercard__panel ayu-anim-popover"
+      class="ayu-hovercard__panel ayu-overlay ayu-anim-popover"
       :class="`ayu-hovercard__panel--${side}`"
       :style="shift"
-      @mouseenter="scheduleOpen"
-      @mouseleave="scheduleClose"
     >
       <slot />
     </div>
@@ -82,16 +74,10 @@ onBeforeUnmount(clearTimer)
 }
 
 .ayu-hovercard__panel {
-  position: absolute;
   top: calc(100% + var(--space-2));
   z-index: var(--z-modal);
   width: 272px;
-  max-width: calc(100vw - 2 * var(--space-2));
   padding: var(--space-3);
-  border-radius: var(--radius-panel);
-  background-color: var(--bg-overlay);
-  border: var(--border-width-thin) solid var(--border-control);
-  box-shadow: var(--shadow-4);
 }
 
 .ayu-hovercard__panel--left { left: 0; }

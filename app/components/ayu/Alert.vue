@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import AyuIcon from './Icon.vue'
 
 export type AyuAlertTone = 'info' | 'success' | 'warning' | 'error'
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     tone?: AyuAlertTone
     title?: string
@@ -20,30 +19,20 @@ const props = withDefaults(
 const emit = defineEmits<{
   dismiss: []
 }>()
-
-const iconName = computed(() => {
-  switch (props.tone) {
-    case 'success': return 'success'
-    case 'warning': return 'warning'
-    case 'error': return 'error'
-    default: return 'info'
-  }
-})
 </script>
 
 <template>
   <div role="alert" class="ayu-alert" :class="`ayu-alert--${tone}`">
-    <div class="ayu-alert__content">
-      <AyuIcon :name="iconName" size="md" class="ayu-alert__icon" />
-      <div class="ayu-alert__body">
-        <div v-if="title" class="ayu-text-label-lg ayu-strong">{{ title }}</div>
-        <div class="ayu-text-body-md"><slot /></div>
-      </div>
+    <!-- Each tone has a built-in icon of the same name -->
+    <AyuIcon :name="tone" size="md" />
+    <div class="ayu-alert__body">
+      <div v-if="title" class="ayu-text-label-lg">{{ title }}</div>
+      <div class="ayu-text-body-md"><slot /></div>
     </div>
     <button
       v-if="dismissible"
       type="button"
-      class="ayu-alert__dismiss"
+      class="ayu-alert__dismiss ayu-icon-action"
       aria-label="Dismiss alert"
       @click="emit('dismiss')"
     >
@@ -56,12 +45,10 @@ const iconName = computed(() => {
 .ayu-alert {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-panel);
-  border: var(--border-width-thin) solid var(--border-default);
-  color: var(--text-strong);
+  border: var(--border-width-thin) solid;
   transition:
     background-color var(--duration-theme-switch) var(--ease-out-expo),
     border-color var(--duration-theme-switch) var(--ease-out-expo);
@@ -91,42 +78,15 @@ const iconName = computed(() => {
   color: var(--status-error-text);
 }
 
-/* Text on the soft tint follows the tone, not the fixed strong foreground */
-.ayu-alert__body .ayu-strong {
-  color: inherit;
-}
-
-.ayu-alert__content {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-width: 0;
-}
-
-.ayu-alert__icon {
-  color: currentColor;
-}
-
 .ayu-alert__body {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-0-5);
 }
 
 .ayu-alert__dismiss {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-1);
-  border: none;
-  border-radius: var(--radius-control);
-  background: transparent;
   color: inherit;
-  cursor: pointer;
-  transition: background-color var(--duration-hover) var(--ease-out-expo);
-}
-
-.ayu-alert__dismiss:hover {
-  background-color: var(--bg-hover);
 }
 </style>

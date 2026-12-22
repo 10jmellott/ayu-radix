@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import type {
   AyuAccentColor,
   AyuAppearance,
@@ -8,7 +7,7 @@ import type {
   AyuScaling,
 } from '~/design-system/tokens'
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     appearance?: AyuAppearance
     accentColor?: AyuAccentColor
@@ -26,21 +25,17 @@ const props = withDefaults(
     hasBackground: true,
   }
 )
-
-const attrs = computed(() => ({
-  'data-theme': props.appearance,
-  'data-accent': props.accentColor,
-  'data-radius': props.radius,
-  'data-scaling': props.scaling,
-  'data-panel-bg': props.panelBackground,
-}))
 </script>
 
 <template>
   <div
     class="ayu-theme-root"
     :class="{ 'ayu-theme-has-bg': hasBackground }"
-    v-bind="attrs"
+    :data-theme="appearance"
+    :data-accent="accentColor"
+    :data-radius="radius"
+    :data-scaling="scaling"
+    :data-panel-bg="panelBackground"
   >
     <slot />
   </div>
