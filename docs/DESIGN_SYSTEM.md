@@ -25,6 +25,7 @@ Raw Ayu hex values exist **exclusively** inside `app/assets/css/theme.css` under
 ### Typography & Spacing
 - **Fonts:** `Montserrat` for UI display/headlines/body/labels, `Fira Code` for code, shortcuts (`AyuKbd`), and technical identifiers.
 - **9-Step Type Scale:** `--text-step-1` (`12px`) through `--text-step-9` (`60px`), scaled via `var(--ayu-scaling)` with responsive mobile adjustments below `768px`.
+- **Text Field Floor:** `--field-font-size-min` is `16px` on touch devices (`pointer: coarse`) and `0px` elsewhere. Editable fields and selects set `font-size: max(var(--field-font-size-min), var(--text-*))` so iOS Safari doesn't zoom the page on focus, at any size or scaling factor. `--field-line-height-min` does the same for line height.
 - **9-Step Spacing Scale:** `--space-1` (`4px`) through `--space-9` (`64px`), scaled via `var(--ayu-scaling)`.
 
 ### Motion Choreography

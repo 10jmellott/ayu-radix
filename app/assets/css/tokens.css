@@ -25,6 +25,11 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
+  /* Text field floors. Raised on touch devices below; never scaled, because
+     iOS Safari compares the final computed size against 16px. */
+  --field-font-size-min: 0px;
+  --field-line-height-min: 0px;
+
   --container-max: 1280px;
 
   /* Radix 6-Step Base Radius Scale */
@@ -188,6 +193,15 @@
     --text-headline-lg-lh: calc(34px * var(--ayu-scaling));
     --text-headline-lg-ls: -0.0075em;
     --page-margin: var(--space-4);
+  }
+}
+
+/* iOS Safari zooms the page when a focused field's text is under 16px. Hold
+   fields at 16px on touch devices, at every size and scaling factor. */
+@media (pointer: coarse) {
+  :root {
+    --field-font-size-min: 16px;
+    --field-line-height-min: 20px;
   }
 }
 

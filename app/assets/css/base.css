@@ -38,6 +38,13 @@ textarea {
   color: inherit;
 }
 
+/* Bare fields inherit body text, so they need the touch-device floor too */
+input,
+select,
+textarea {
+  font-size: max(var(--field-font-size-min), 1em);
+}
+
 a {
   color: var(--accent-secondary);
   text-decoration: none;
