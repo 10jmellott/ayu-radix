@@ -40,7 +40,7 @@ const skeletonClasses = computed(() => [
       aria-hidden="true"
       class="ayu-skeleton ayu-skeleton--wrapped"
       :class="skeletonClasses"
-      :style="{ width, height }"
+      :style="[width && { width }, height && { height }]"
     >
       <span class="ayu-skeleton__content">
         <slot />

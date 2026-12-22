@@ -101,6 +101,26 @@ describe('Slot detection', () => {
   })
 })
 
+describe('Loading placeholders in a consuming app', () => {
+  it('AyuSpinner shows its own indicator even when the app registers another Spinner', () => {
+    const wrapper = mount(AyuSpinner, {
+      slots: { default: 'Save' },
+      global: { components: { Spinner: { template: '<i class="other" />' } } },
+    })
+    expect(wrapper.find('.other').exists()).toBe(false)
+    expect(wrapper.findAll('.ayu-spinner__arc')).toHaveLength(1)
+  })
+
+  it('AyuSkeleton keeps a consumer style unless the size props are set', () => {
+    const options = { attrs: { style: 'width: 120px; height: 24px' }, slots: { default: 'Name' } }
+    const { style } = mount(AyuSkeleton, options).get<HTMLElement>('.ayu-skeleton').element
+    expect([style.width, style.height]).toEqual(['120px', '24px'])
+
+    const sized = mount(AyuSkeleton, { ...options, props: { width: '80px' } }).get<HTMLElement>('.ayu-skeleton').element
+    expect([sized.style.width, sized.style.height]).toEqual(['80px', '24px'])
+  })
+})
+
 describe('Form control fixes', () => {
   it('AyuRadioGroup labels each radio, and clicking the label selects it', async () => {
     const wrapper = mount(AyuRadioGroup, {

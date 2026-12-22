@@ -4,6 +4,8 @@ import { sizeAliasClasses, type AyuSizeAlias } from '~/composables/sizeAliases'
 import { hasSlotContent } from '~/composables/slotContent'
 
 defineOptions({
+  // Lets the template render itself; an explicit name wins over any component the app registers
+  name: 'AyuSpinner',
   inheritAttrs: false,
 })
 
@@ -33,7 +35,7 @@ const sizeClasses = computed(() => sizeAliasClasses('ayu-spinner', props.size))
         <slot />
       </span>
       <span class="ayu-spinner-overlay">
-        <Spinner :size="size" :label="label" />
+        <AyuSpinner :size="size" :label="label" />
       </span>
     </span>
   </template>
