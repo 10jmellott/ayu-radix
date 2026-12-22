@@ -350,7 +350,7 @@ describe('Ayu New & Enhanced Primitives', () => {
   })
 
   describe('AyuSpinner', () => {
-    it('renders 8 radial leaves across sizes 1, 2, 3 and legacy sm/md/lg aliases', async () => {
+    it('renders one arc across sizes 1, 2, 3 and legacy sm/md/lg aliases', async () => {
       const wrapper = mount(AyuSpinner, {
         props: { label: 'Syncing tokens' },
       })
