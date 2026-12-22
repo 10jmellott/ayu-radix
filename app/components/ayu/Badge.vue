@@ -31,7 +31,6 @@ withDefaults(
 
 <template>
   <span
-    role="status"
     class="ayu-badge tabular-nums"
     :class="[
       `ayu-badge--${tone}`,

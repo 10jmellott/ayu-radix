@@ -59,9 +59,10 @@ const panelBgOptions = AYU_PANEL_BACKGROUNDS.map((p) => ({
 
 async function copyThemeConfig() {
   try {
-    await navigator.clipboard?.writeText(themeCodeSnippet.value)
+    await navigator.clipboard.writeText(themeCodeSnippet.value)
   } catch {
-    // Fallback if clipboard unavailable
+    push({ title: 'Copy failed', description: 'Clipboard access is unavailable here.', variant: 'error' })
+    return
   }
   push({
     title: 'Theme config copied',
@@ -179,15 +180,14 @@ async function copyThemeConfig() {
             </AyuText>
             <div class="config-card__actions">
               <AyuBadge tone="primary" mono>{{ appearance }}</AyuBadge>
-              <AyuButton
+              <AyuIconButton
                 variant="ghost"
                 size="sm"
-                icon-only
                 aria-label="Copy theme configuration"
                 @click="copyThemeConfig"
               >
                 <AyuIcon name="copy" size="sm" />
-              </AyuButton>
+              </AyuIconButton>
             </div>
           </div>
           <pre class="config-code ayu-text-code-sm"><code>{{ themeCodeSnippet }}</code></pre>

@@ -12,6 +12,7 @@ const props = withDefaults(
     type?: 'button' | 'submit' | 'reset'
     disabled?: boolean
     loading?: boolean
+    /** @deprecated Use `AyuIconButton`, which has the same looks plus `outline` and `radius`. */
     iconOnly?: boolean
     block?: boolean
     ariaLabel?: string

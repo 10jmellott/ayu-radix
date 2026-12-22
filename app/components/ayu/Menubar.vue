@@ -27,7 +27,8 @@ const { side, shift } = useOverlayPlacement(panelRef)
 
 // Panels render inside v-for, where a string ref would collect an array
 function setPanelRef(el: unknown) {
-  panelRef.value = el as HTMLElement | null
+  // When switching menus, the old panel can clear its ref after the new one has set it
+  if (el || activeMenuId.value === null) panelRef.value = el as HTMLElement | null
 }
 
 function toggleMenu(id: string) {
@@ -39,16 +40,17 @@ function switchMenu(id: string) {
   if (activeMenuId.value !== null) activeMenuId.value = id
 }
 
+// A tap fires this right before its click, which would then toggle the menu closed again
+function onTriggerHover(id: string, event: PointerEvent) {
+  if (event.pointerType !== 'touch') switchMenu(id)
+}
+
 function choose(menuId: string, itemId: string) {
   emit('select', menuId, itemId)
   close()
 }
 
 function onTriggerKeydown(idx: number, event: KeyboardEvent) {
-  if (event.key === 'Escape') {
-    close()
-    return
-  }
   const step = arrowStep(event.key, 'horizontal')
   if (!step) return
   event.preventDefault()
@@ -61,7 +63,15 @@ function close() {
   activeMenuId.value = null
 }
 
-useDismiss(() => activeMenuId.value !== null, { root: rootRef, onOutsideClick: close })
+function onEscape() {
+  // The panel unmounts on close, so hand focus back to its trigger
+  const hadFocus = panelRef.value?.contains(document.activeElement)
+  const index = props.menus.findIndex((menu) => menu.id === activeMenuId.value)
+  close()
+  if (hadFocus) focusItem(index)
+}
+
+useDismiss(() => activeMenuId.value !== null, { root: rootRef, onOutsideClick: close, onEscape })
 </script>
 
 <template>
@@ -75,7 +85,7 @@ useDismiss(() => activeMenuId.value !== null, { root: rootRef, onOutsideClick: c
         :aria-expanded="activeMenuId === menu.id"
         class="ayu-menubar__trigger ayu-bar-trigger"
         @click="toggleMenu(menu.id)"
-        @mouseenter="switchMenu(menu.id)"
+        @pointerenter="onTriggerHover(menu.id, $event)"
         @keydown="onTriggerKeydown(idx, $event)"
       >
         {{ menu.label }}

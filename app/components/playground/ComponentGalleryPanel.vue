@@ -444,9 +444,6 @@ const galNavItems = [
           <AyuButton v-bind="galButton">Deploy</AyuButton>
           <AyuButton v-bind="galButton" disabled>Disabled</AyuButton>
           <AyuButton v-bind="galButton" loading>Saving</AyuButton>
-          <AyuButton v-bind="galButton" icon-only aria-label="Configure">
-            <AyuIcon name="tune" size="sm" />
-          </AyuButton>
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Action triggers with 160ms hover &amp; active scale.

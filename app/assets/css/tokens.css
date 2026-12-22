@@ -19,7 +19,6 @@
   --font-code: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Font Weights */
-  --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
@@ -60,12 +59,10 @@
   --ease-in-exit: cubic-bezier(0.3, 0, 1, 1);
 
   /* Z-Index Layers */
-  --z-base: 1;
   --z-sticky: 20;
   --z-dropdown: 40;
   --z-popover: 50;
   --z-tooltip: 60;
-  --z-drawer: 70;
   --z-modal: 80;
   --z-toast: 90;
 }
@@ -159,7 +156,6 @@
   --space-9: calc(64px * var(--ayu-scaling));
 
   --page-margin: var(--space-5);
-  --section-gap: var(--space-8);
 
   /* Semantic Component Sizes */
   --control-height-sm: calc(28px * var(--ayu-scaling));
