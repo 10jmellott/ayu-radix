@@ -5,7 +5,7 @@ import {
   AYU_APPEARANCES,
   AYU_PANEL_BACKGROUNDS,
   AYU_RADII,
-  AYU_SCALINGS,
+  DEFAULT_THEME_CONFIG,
   type AyuAccentColor,
   type AyuAppearance,
   type AyuPanelBackground,
@@ -47,10 +47,18 @@ const radiusOptions = AYU_RADII.map((r) => ({
   label: r.label,
 }))
 
-const scalingOptions = AYU_SCALINGS.map((s) => ({
+// The site offers fewer steps than the package's AyuScaling accepts
+const SITE_SCALINGS: readonly AyuScaling[] = ['90%', '100%', '110%']
+
+const scalingOptions = SITE_SCALINGS.map((s) => ({
   value: s,
   label: s,
 }))
+
+// A saved 95% or 105% has no button here, so fall back to the default
+if (!SITE_SCALINGS.includes(scaling.value)) {
+  scaling.value = DEFAULT_THEME_CONFIG.scaling
+}
 
 const panelBgOptions = AYU_PANEL_BACKGROUNDS.map((p) => ({
   value: p.id,
