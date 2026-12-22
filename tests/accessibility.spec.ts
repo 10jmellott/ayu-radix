@@ -5,11 +5,13 @@ import AyuBadge from '~/components/ayu/Badge.vue'
 import AyuButton from '~/components/ayu/Button.vue'
 import AyuDataList from '~/components/ayu/DataList.vue'
 import AyuDialog from '~/components/ayu/Dialog.vue'
+import AyuInput from '~/components/ayu/Input.vue'
 import AyuMenubar from '~/components/ayu/Menubar.vue'
 import AyuRadioGroup from '~/components/ayu/RadioGroup.vue'
 import AyuTabs from '~/components/ayu/Tabs.vue'
 import AyuToastViewport from '~/components/ayu/ToastViewport.vue'
 import AyuTooltip from '~/components/ayu/Tooltip.vue'
+import { tabbableElements } from '~/composables/focusable'
 import { useToast } from '~/composables/useToast'
 
 enableAutoUnmount(afterEach)
@@ -78,6 +80,44 @@ describe('AyuDialog', () => {
     press('Escape')
     expect(second.emitted('update:modelValue')).toEqual([[false]])
     expect(first.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('leaves focus in the top dialog when one below it closes, then returns it to the page', async () => {
+    const trigger = document.createElement('button')
+    document.body.append(trigger)
+    trigger.focus()
+    const first = open()
+    await nextTick()
+    document.querySelector<HTMLElement>('#save')!.focus()
+    const second = open({ title: 'On top' }, { default: '' })
+    await nextTick()
+
+    first.unmount()
+    expect(document.activeElement?.textContent).toContain('On top')
+    // The button that opened it left with the first dialog, so fall back to that one's opener
+    await second.setProps({ modelValue: false })
+    expect(document.activeElement).toBe(trigger)
+  })
+})
+
+describe('tabbableElements', () => {
+  const stops = (html: string) => {
+    document.body.innerHTML = `<div>${html}</div>`
+    return () => tabbableElements(document.body.firstElementChild as HTMLElement).map((el) => el.id)
+  }
+
+  it('skips disabled controls, even with a tabindex', () => {
+    expect(stops('<button id="a"></button><button id="b" disabled tabindex="0"></button>')()).toEqual(['a'])
+  })
+
+  it('counts a named radio group once: the checked radio, else the focused or first one', () => {
+    const radios = (checked = '') =>
+      ['x', 'y', 'z'].map((id) => `<input type="radio" name="g" id="${id}" ${id === checked ? 'checked' : ''}>`).join('')
+    expect(stops(radios('y'))()).toEqual(['y'])
+    const unchecked = stops(`${radios()}<input type="radio" name="other" id="o">`)
+    expect(unchecked()).toEqual(['x', 'o'])
+    document.getElementById('z')!.focus()
+    expect(unchecked()).toEqual(['z', 'o'])
   })
 })
 
@@ -166,6 +206,21 @@ describe('Screen reader output', () => {
     expect(button.attributes('aria-describedby')).toBe(`hint ${wrapper.get('[role="tooltip"]').attributes('id')}`)
     await wrapper.trigger('focusout')
     expect(button.attributes('aria-describedby')).toBe('hint')
+  })
+
+  it('AyuTooltip keeps a description the control gains while the tooltip is showing', async () => {
+    const wrapper = mount(
+      {
+        components: { AyuTooltip, AyuInput },
+        props: { error: String },
+        template: '<AyuTooltip content="Work email"><AyuInput id="mail" :error="error" /></AyuTooltip>',
+      },
+      { attachTo: document.body }
+    )
+    await wrapper.trigger('focusin')
+    await wrapper.setProps({ error: 'Required' })
+    await wrapper.trigger('focusout')
+    expect(wrapper.get('input').attributes('aria-describedby')).toBe('mail-desc')
   })
 })
 

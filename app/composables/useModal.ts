@@ -2,7 +2,7 @@ import { nextTick, onBeforeUnmount, watch, type Ref } from 'vue'
 import { tabbableElements } from './focusable'
 
 // Open modals, oldest first. Only the last one reacts to the keyboard.
-const openModals: symbol[] = []
+const openModals: { returnFocusTo: HTMLElement | null }[] = []
 let pageOverflow = ''
 
 function lockScroll() {
@@ -20,11 +20,10 @@ export function useModal(
   panel: Ref<HTMLElement | null>,
   onEscape: (event: KeyboardEvent) => void
 ) {
-  const id = Symbol('modal')
-  let returnFocusTo: HTMLElement | null = null
+  const self: (typeof openModals)[number] = { returnFocusTo: null }
 
   function onKeydown(event: KeyboardEvent) {
-    if (openModals.at(-1) !== id) return
+    if (openModals.at(-1) !== self) return
     if (event.key === 'Escape') onEscape(event)
     else if (event.key === 'Tab') keepFocusInside(event)
   }
@@ -43,22 +42,25 @@ export function useModal(
   }
 
   async function open() {
-    returnFocusTo = document.activeElement as HTMLElement | null
+    self.returnFocusTo = document.activeElement as HTMLElement | null
     if (!openModals.length) lockScroll()
-    openModals.push(id)
+    openModals.push(self)
     document.addEventListener('keydown', onKeydown)
     await nextTick()
     panel.value?.focus()
   }
 
   function close() {
-    const index = openModals.indexOf(id)
+    const index = openModals.indexOf(self)
     if (index === -1) return
     openModals.splice(index, 1)
+    const above = openModals[index]
     if (!openModals.length) document.documentElement.style.overflow = pageOverflow
     document.removeEventListener('keydown', onKeydown)
-    returnFocusTo?.focus()
-    returnFocusTo = null
+    if (!above) self.returnFocusTo?.focus()
+    // The modal above keeps focus. If it was opened from this one, its opener is going away.
+    else if (panel.value?.contains(above.returnFocusTo)) above.returnFocusTo = self.returnFocusTo
+    self.returnFocusTo = null
   }
 
   watch(

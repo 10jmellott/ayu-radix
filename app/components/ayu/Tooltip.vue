@@ -16,6 +16,16 @@ const visible = ref(false)
 const triggerRef = ref<HTMLElement | null>(null)
 const tooltipId = `ayu-tt-${useId()}`
 
+/** Ids describing `el`, other than this tooltip's */
+function descriptionIds(el: HTMLElement) {
+  return (el.getAttribute('aria-describedby') ?? '').split(/\s+/).filter((id) => id && id !== tooltipId)
+}
+
+function setDescription(el: HTMLElement, ids: string[]) {
+  if (ids.length) el.setAttribute('aria-describedby', ids.join(' '))
+  else el.removeAttribute('aria-describedby')
+}
+
 // Screen readers read a description only from the element that has focus, so it goes on the
 // control inside the slot rather than on the wrapper around it
 watch(
@@ -24,12 +34,9 @@ watch(
     const wrapper = triggerRef.value
     if (!isVisible || !wrapper) return
     const control = tabbableElements(wrapper)[0] ?? wrapper
-    const existing = control.getAttribute('aria-describedby')
-    control.setAttribute('aria-describedby', existing ? `${existing} ${tooltipId}` : tooltipId)
-    onCleanup(() => {
-      if (existing) control.setAttribute('aria-describedby', existing)
-      else control.removeAttribute('aria-describedby')
-    })
+    setDescription(control, [...descriptionIds(control), tooltipId])
+    // Read again when hiding, since the control may have changed its description meanwhile
+    onCleanup(() => setDescription(control, descriptionIds(control)))
   },
   { flush: 'post' }
 )

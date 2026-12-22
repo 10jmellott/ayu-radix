@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T11:23:45.270Z",
+  "generatedAt": "2026-12-22T11:30:43.029Z",
   "hasProductionBuild": true,
   "optimizations": [
     {
@@ -17,31 +17,31 @@
   ],
   "summary": {
     "totalAssets": 27,
-    "totalRawBytes": 507425,
-    "totalGzipBytes": 183303,
-    "totalBrotliBytes": 165188,
+    "totalRawBytes": 507861,
+    "totalGzipBytes": 183470,
+    "totalBrotliBytes": 165233,
     "initialRawBytes": 272382,
     "initialGzipBytes": 92388,
     "initialJsGzipBytes": 82642,
-    "lazyJsGzipBytes": 39455,
-    "jsRawBytes": 354148,
-    "jsGzipBytes": 122097,
+    "lazyJsGzipBytes": 39626,
+    "jsRawBytes": 354584,
+    "jsGzipBytes": 122268,
     "cssRawBytes": 106474,
-    "cssGzipBytes": 21519,
+    "cssGzipBytes": 21521,
     "entryCssGzipBytes": 9746,
-    "lazyCssGzipBytes": 11773,
+    "lazyCssGzipBytes": 11775,
     "imageRawBytes": 41136,
     "imageGzipBytes": 37137,
     "totalSourceFiles": 87,
-    "totalSourceLines": 15260,
-    "totalSourceBytes": 489806
+    "totalSourceLines": 15332,
+    "totalSourceBytes": 493308
   },
   "categories": [
     {
       "category": "composables",
       "files": 12,
-      "lines": 530,
-      "bytes": 16049
+      "lines": 540,
+      "bytes": 16938
     },
     {
       "category": "design-system",
@@ -58,24 +58,24 @@
     {
       "category": "primitives",
       "files": 43,
-      "lines": 5810,
-      "bytes": 148012
+      "lines": 5817,
+      "bytes": 148311
     },
     {
       "category": "tooling-tests",
       "files": 19,
-      "lines": 3525,
-      "bytes": 140473
+      "lines": 3580,
+      "bytes": 142787
     }
   ],
   "assets": [
     {
-      "path": "_nuxt/O6U1FN9j.js",
+      "path": "_nuxt/DaIlAIHK.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 207657,
       "gzipBytes": 75895,
-      "brotliBytes": 67495
+      "brotliBytes": 67434
     },
     {
       "path": "images/ayu-landscape.jpg",
@@ -86,28 +86,28 @@
       "brotliBytes": 36347
     },
     {
-      "path": "_nuxt/BxuoIYA7.js",
+      "path": "_nuxt/tzzd33Ov.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 42420,
-      "gzipBytes": 11078,
-      "brotliBytes": 9541
+      "gzipBytes": 11077,
+      "brotliBytes": 9486
     },
     {
-      "path": "_nuxt/DSOcjNbd.js",
+      "path": "_nuxt/i_DTrAbe.js",
       "kind": "lazy-js",
       "initial": false,
-      "rawBytes": 33823,
-      "gzipBytes": 9796,
-      "brotliBytes": 8793
+      "rawBytes": 34259,
+      "gzipBytes": 9967,
+      "brotliBytes": 8952
     },
     {
-      "path": "_nuxt/CJZymDv5.js",
+      "path": "_nuxt/DpdZBEH5.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 24708,
       "gzipBytes": 8131,
-      "brotliBytes": 7185
+      "brotliBytes": 7188
     },
     {
       "path": "_nuxt/entry.DSBKARXX.css",
@@ -118,23 +118,23 @@
       "brotliBytes": 5470
     },
     {
-      "path": "_nuxt/0vzaOfee.js",
+      "path": "_nuxt/CjkMadHa.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 13753,
       "gzipBytes": 5313,
-      "brotliBytes": 4750
+      "brotliBytes": 4746
     },
     {
-      "path": "_nuxt/Dialog.BPk_32KB.css",
+      "path": "_nuxt/Dialog.D-dDXQXy.css",
       "kind": "lazy-css",
       "initial": false,
       "rawBytes": 30146,
-      "gzipBytes": 4757,
-      "brotliBytes": 4182
+      "gzipBytes": 4759,
+      "brotliBytes": 4180
     },
     {
-      "path": "_nuxt/DcjO048A.js",
+      "path": "_nuxt/DR6RXMxQ.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 9622,
@@ -174,12 +174,12 @@
       "brotliBytes": 1426
     },
     {
-      "path": "_nuxt/DQON-bsK.js",
+      "path": "_nuxt/BpMlcjG-.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 4397,
-      "gzipBytes": 1520,
-      "brotliBytes": 1355
+      "gzipBytes": 1521,
+      "brotliBytes": 1354
     },
     {
       "path": "_nuxt/C27HjD6s.js",
@@ -210,7 +210,7 @@
       "kind": "html",
       "initial": true,
       "rawBytes": 2855,
-      "gzipBytes": 1032,
+      "gzipBytes": 1028,
       "brotliBytes": 815
     },
     {
@@ -250,16 +250,16 @@
       "kind": "html",
       "initial": false,
       "rawBytes": 1406,
-      "gzipBytes": 759,
-      "brotliBytes": 569
+      "gzipBytes": 758,
+      "brotliBytes": 572
     },
     {
       "path": "404.html",
       "kind": "html",
       "initial": false,
       "rawBytes": 1406,
-      "gzipBytes": 759,
-      "brotliBytes": 569
+      "gzipBytes": 758,
+      "brotliBytes": 572
     },
     {
       "path": "_nuxt/error-500.BXblOSRX.css",
@@ -304,8 +304,8 @@
     {
       "path": "app/composables/useModal.ts",
       "category": "composables",
-      "bytes": 2345,
-      "lines": 77,
+      "bytes": 2629,
+      "lines": 79,
       "description": "Focus trap, scroll lock & focus return for modal panels"
     },
     {
@@ -330,6 +330,13 @@
       "description": "Arrow-key direction, wrap-around index & item ref helpers for keyboard navigation"
     },
     {
+      "path": "app/composables/focusable.ts",
+      "category": "composables",
+      "bytes": 1189,
+      "lines": 27,
+      "description": "Finds the elements Tab stops at inside a container"
+    },
+    {
       "path": "app/composables/useToast.ts",
       "category": "composables",
       "bytes": 1167,
@@ -342,13 +349,6 @@
       "bytes": 691,
       "lines": 17,
       "description": "Checks whether a slot renders anything besides comments & whitespace"
-    },
-    {
-      "path": "app/composables/focusable.ts",
-      "category": "composables",
-      "bytes": 584,
-      "lines": 19,
-      "description": "Finds the elements Tab stops at inside a container"
     },
     {
       "path": "app/composables/useAssetUrl.ts",
@@ -610,6 +610,13 @@
       "description": "Custom accessible AyuScrollArea UI primitive using pure semantic tokens"
     },
     {
+      "path": "app/components/ayu/Tooltip.vue",
+      "category": "primitives",
+      "bytes": 2763,
+      "lines": 108,
+      "description": "Custom accessible AyuTooltip UI primitive using pure semantic tokens"
+    },
+    {
       "path": "app/components/ayu/Spinner.vue",
       "category": "primitives",
       "bytes": 2638,
@@ -664,13 +671,6 @@
       "bytes": 2572,
       "lines": 130,
       "description": "Custom accessible AyuSkeleton UI primitive using pure semantic tokens"
-    },
-    {
-      "path": "app/components/ayu/Tooltip.vue",
-      "category": "primitives",
-      "bytes": 2464,
-      "lines": 101,
-      "description": "Custom accessible AyuTooltip UI primitive using pure semantic tokens"
     },
     {
       "path": "app/components/ayu/Card.vue",
@@ -813,18 +813,18 @@
       "description": "AI coding agent invariants, semantic token conventions & verification checklist"
     },
     {
+      "path": "tests/accessibility.spec.ts",
+      "category": "tooling-tests",
+      "bytes": 9333,
+      "lines": 239,
+      "description": "Vitest unit & interaction test suite for accessibility"
+    },
+    {
       "path": "tests/shared-behavior.spec.ts",
       "category": "tooling-tests",
       "bytes": 7223,
       "lines": 182,
       "description": "Vitest unit & interaction test suite for shared behavior"
-    },
-    {
-      "path": "tests/accessibility.spec.ts",
-      "category": "tooling-tests",
-      "bytes": 7019,
-      "lines": 184,
-      "description": "Vitest unit & interaction test suite for accessibility"
     },
     {
       "path": "README.md",
