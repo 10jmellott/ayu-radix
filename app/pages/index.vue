@@ -31,9 +31,10 @@ const activeTab = ref('playground')
 
 const mainTabs = [
   { id: 'playground', label: 'Playground', icon: 'dashboard' },
-  { id: 'gallery', label: 'Component Gallery', icon: 'grid', badge: 38 },
-  { id: 'tokens', label: 'Palette & Scale', icon: 'palette' },
-  { id: 'bundle', label: 'Bundle & Files', icon: 'layers' },
+  { id: 'gallery', label: 'Components', icon: 'grid', badge: 37 },
+  { id: 'typography', label: 'Typography', icon: 'type' },
+  { id: 'tokens', label: 'Variables', icon: 'palette' },
+  { id: 'bundle', label: 'Bundle', icon: 'layers' },
 ]
 
 const modeOptions = AYU_APPEARANCES.map((m) => ({
@@ -217,6 +218,10 @@ async function copyThemeConfig() {
 
         <template #gallery>
           <LazyComponentGalleryPanel />
+        </template>
+
+        <template #typography>
+          <LazyTypographyPanel />
         </template>
 
         <template #tokens>

@@ -115,6 +115,9 @@ export const TYPOGRAPHY_TOKENS = [
   { role: 'body-lg', className: 'ayu-text-body-lg', font: 'Montserrat', spec: '16px / 24px · 400', sample: 'Body Large — readable technical prose.' },
   { role: 'body-md', className: 'ayu-text-body-md', font: 'Montserrat', spec: '14px / 20px · 400', sample: 'Body Medium — default interface copy.' },
   { role: 'body-sm', className: 'ayu-text-body-sm', font: 'Montserrat', spec: '12px / 16px · 400', sample: 'Body Small — helper and caption text.' },
+  { role: 'label-lg', className: 'ayu-text-label-lg', font: 'Montserrat', spec: '14px / 20px · 500', sample: 'Label Large' },
+  { role: 'label-md', className: 'ayu-text-label-md', font: 'Montserrat', spec: '12px / 16px · 500', sample: 'Label Medium' },
+  { role: 'label-sm', className: 'ayu-text-label-sm', font: 'Montserrat', spec: '12px / 14px · 500', sample: 'Label Small' },
   { role: 'code-md', className: 'ayu-text-code-md', font: 'Fira Code', spec: '13px / 20px · 400', sample: 'const ayuRadix = { modes: 3, primitives: 35 };' },
   { role: 'code-sm', className: 'ayu-text-code-sm', font: 'Fira Code', spec: '12px / 16px · 400', sample: 'pnpm dev' },
 ] as const

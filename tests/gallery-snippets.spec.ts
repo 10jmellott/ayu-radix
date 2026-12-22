@@ -5,6 +5,7 @@ import { compileScript, compileTemplate, parse } from 'vue/compiler-sfc'
 import ComponentGalleryPanel from '~/components/playground/ComponentGalleryPanel.vue'
 import GalleryCard from '~/components/playground/GalleryCard.vue'
 import GalleryCardHead from '~/components/playground/GalleryCardHead.vue'
+import TypographyPanel from '~/components/playground/TypographyPanel.vue'
 import GalleryCode from '~/components/playground/GalleryCode.vue'
 import AyuPopover from '~/components/ayu/Popover.vue'
 
@@ -68,7 +69,7 @@ describe('gallery code snippets', () => {
   it('gives every card valid code that follows each of its variations', async () => {
     const wrapper = mount(ComponentGalleryPanel, { global })
     const cards = wrapper.findAllComponents(GalleryCard as Component)
-    expect(cards).toHaveLength(38)
+    expect(cards).toHaveLength(37)
 
     for (const card of cards) {
       const props = () => card.props() as CardProps
@@ -86,6 +87,19 @@ describe('gallery code snippets', () => {
         }
         expect(seen.size, `${title} code changes with ${key}`).toBe(options.length)
       }
+    }
+    wrapper.unmount()
+  })
+})
+
+describe('typography code snippets', () => {
+  it('gives every sample block valid code', () => {
+    const wrapper = mount(TypographyPanel, { global })
+    const cards = wrapper.findAllComponents(GalleryCard as Component)
+    expect(cards).toHaveLength(5)
+    for (const card of cards) {
+      const { title, code } = card.props() as CardProps
+      expect(problems(code), title).toEqual([])
     }
     wrapper.unmount()
   })

@@ -363,14 +363,6 @@ const rows = [
     )
   },
 
-  typography: () =>
-    sfc(`
-<AyuText as="h2" variant="headline-md" tone="strong">Montserrat Display</AyuText>
-<AyuText as="p" variant="body-md">Clean geometric sans-serif.</AyuText>
-<AyuText variant="body-sm" tone="muted">Muted supporting text</AyuText>
-
-<AyuCode block>const theme = "mirage";</AyuCode>`),
-
   collapsible: () =>
     sfc(`
 <AyuCollapsible title="@ayu-theme starred 3 repos">
@@ -660,4 +652,58 @@ const items: DataListItem[] = [
 <AyuText as="p" variant="body-sm">
   Run <AyuCode size="${size}">pnpm dev</AyuCode> to start.
 </AyuText>`),
+}
+
+/** Copyable code for the sample blocks in TypographyPanel. */
+export const typographySnippets = {
+  article: () =>
+    sfc(`
+<AyuText variant="label-sm" tone="accent">FIELD NOTES</AyuText>
+<AyuText as="h1" variant="headline-lg" tone="strong">Lorem ipsum dolor sit amet</AyuText>
+<AyuText as="p" variant="body-lg">Consectetur adipiscing elit.</AyuText>
+<AyuSeparator />
+<AyuText as="h2" variant="title-lg" tone="strong">Quis nostrud exercitation</AyuText>
+<AyuText as="p" variant="body-md">
+  Run <AyuCode>pnpm dev</AyuCode> and press <AyuKbd>R</AyuKbd> to reload.
+</AyuText>
+<AyuText as="p" variant="body-sm" tone="muted">Figure 1. A lazy brown dog.</AyuText>`),
+
+  shortcuts: () =>
+    sfc(`
+<AyuText as="p" variant="body-md">
+  Press <AyuKbd>⌘</AyuKbd> <AyuKbd>K</AyuKbd> to open the command palette.
+</AyuText>
+<AyuText as="p" variant="body-md">
+  Close dialog <AyuKbd size="md">Esc</AyuKbd>
+</AyuText>`),
+
+  code: () =>
+    sfc(
+      `
+<AyuText as="p" variant="body-md">
+  Inline code such as <AyuCode>useAyuTheme()</AyuCode> sits in a sentence.
+</AyuText>
+<AyuCode block>{{ example }}</AyuCode>`,
+      "const example = `const fox = 'quick'\nconst dog = 'lazy'`"
+    ),
+
+  callouts: () =>
+    sfc(`
+<AyuCallout tone="info" title="Lorem ipsum">
+  Dolor sit amet. Press <AyuKbd>?</AyuKbd> for help.
+</AyuCallout>
+<AyuCallout tone="warning" title="Sed do eiusmod">
+  Run <AyuCode>pnpm generate</AyuCode> before tempor incididunt.
+</AyuCallout>`),
+
+  details: () =>
+    sfc(
+      `<AyuDataList :items="details" />`,
+      `
+const details = [
+  { label: 'Author', value: 'Lorem Ipsum' },
+  { label: 'Revision', value: 'a1b2c3d', mono: true, copyable: true },
+  { label: 'Status', value: 'Reviewed', badgeTone: 'success' as const },
+]`
+    ),
 }
