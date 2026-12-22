@@ -157,8 +157,10 @@ useDismiss(() => activeId.value !== null, { root: rootRef, onOutsideClick: close
   transition: background-color var(--duration-state-change) var(--ease-out-expo);
 }
 
-.ayu-navmenu__sublink:hover {
-  background-color: var(--bg-hover);
-  text-decoration: none;
+@media (hover: hover) {
+  .ayu-navmenu__sublink:hover {
+    background-color: var(--bg-hover);
+    text-decoration: none;
+  }
 }
 </style>

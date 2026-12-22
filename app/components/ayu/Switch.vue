@@ -82,8 +82,10 @@ function toggle() {
     box-shadow var(--duration-hover) var(--ease-out-expo);
 }
 
-.ayu-switch:hover:not(:disabled) {
-  box-shadow: 0 0 0 3px var(--focus-ring);
+@media (hover: hover) {
+  .ayu-switch:hover:not(:disabled) {
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
 }
 
 .ayu-switch:disabled {

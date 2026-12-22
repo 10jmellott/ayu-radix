@@ -43,10 +43,16 @@ withDefaults(
   transition: border-color var(--duration-hover) var(--ease-out-expo);
 }
 
-.ayu-scroll-area:hover,
 .ayu-scroll-area:focus-visible {
   border-color: var(--border-hover);
   scrollbar-color: var(--border-hover) var(--surface-panel-bg);
+}
+
+@media (hover: hover) {
+  .ayu-scroll-area:hover {
+    border-color: var(--border-hover);
+    scrollbar-color: var(--border-hover) var(--surface-panel-bg);
+  }
 }
 
 .ayu-scroll-area--vertical {
@@ -81,6 +87,7 @@ withDefaults(
   scrollbar-color: transparent transparent;
 }
 
+/* Not limited to hover devices: touch has no other way to reveal this scrollbar */
 .ayu-scroll-area--type-hover:hover,
 .ayu-scroll-area--type-hover:focus-within {
   scrollbar-color: var(--border-hover) transparent;
@@ -104,8 +111,10 @@ withDefaults(
   background-clip: content-box;
 }
 
-.ayu-scroll-area::-webkit-scrollbar-thumb:hover {
-  background-color: var(--border-hover);
+@media (hover: hover) {
+  .ayu-scroll-area::-webkit-scrollbar-thumb:hover {
+    background-color: var(--border-hover);
+  }
 }
 
 .ayu-scroll-area::-webkit-scrollbar-corner {

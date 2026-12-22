@@ -119,9 +119,11 @@ const initials = computed(() => {
   cursor: pointer;
 }
 
-.ayu-avatar--editable:hover {
-  transform: scale(1.05);
-  border-color: var(--border-hover);
+@media (hover: hover) {
+  .ayu-avatar--editable:hover {
+    transform: scale(1.05);
+    border-color: var(--border-hover);
+  }
 }
 
 .ayu-avatar__img {

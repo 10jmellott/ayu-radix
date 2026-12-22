@@ -58,6 +58,8 @@ function onKeydown(event: KeyboardEvent) {
     box-shadow var(--duration-hover) var(--ease-out-expo);
 }
 
+/* Not limited to hover devices: iOS never focuses a tapped button, so :hover is what lifts
+   the card whose popover is open */
 .ayu-card:hover,
 .ayu-card:focus-within {
   z-index: 15;
@@ -80,10 +82,12 @@ function onKeydown(event: KeyboardEvent) {
   cursor: pointer;
 }
 
-.ayu-card--interactive:hover {
-  background-color: var(--bg-hover);
-  border-color: var(--border-hover);
-  box-shadow: var(--shadow-2);
+@media (hover: hover) {
+  .ayu-card--interactive:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-2);
+  }
 }
 
 .ayu-card--pad-none { padding: 0; }

@@ -221,9 +221,11 @@ useDismiss(() => open.value, { root: rootRef, onOutsideClick: close, onEscape: c
   font-weight: var(--font-weight-medium);
 }
 
-.ayu-menu__item--danger:hover:not(:disabled) {
-  background-color: var(--status-error-soft-hover);
-  color: var(--status-error-text);
+@media (hover: hover) {
+  .ayu-menu__item--danger:hover:not(:disabled) {
+    background-color: var(--status-error-soft-hover);
+    color: var(--status-error-text);
+  }
 }
 
 .ayu-menu__item:disabled {

@@ -120,8 +120,10 @@ function onKeydown(index: number, event: KeyboardEvent) {
   transition: background-color var(--duration-hover) var(--ease-out-expo);
 }
 
-.ayu-accordion__trigger:hover {
-  background-color: var(--bg-hover);
+@media (hover: hover) {
+  .ayu-accordion__trigger:hover {
+    background-color: var(--bg-hover);
+  }
 }
 
 .ayu-accordion__chevron {

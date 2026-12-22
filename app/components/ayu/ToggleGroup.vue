@@ -217,9 +217,11 @@ watch(
   line-height: var(--text-label-md-lh);
 }
 
-.ayu-toggle-btn:hover:not([aria-pressed='true']) {
-  background-color: var(--bg-hover);
-  color: var(--text-strong);
+@media (hover: hover) {
+  .ayu-toggle-btn:hover:not([aria-pressed='true']) {
+    background-color: var(--bg-hover);
+    color: var(--text-strong);
+  }
 }
 
 .ayu-toggle-btn[aria-pressed='true'] {
@@ -237,7 +239,9 @@ watch(
   box-shadow: var(--toggle-active-shadow);
 }
 
-.ayu-toggle-group--solid:not(.ayu-toggle-group--has-indicator) .ayu-toggle-btn[aria-pressed='true']:hover {
-  background-color: var(--accent-primary-hover);
+@media (hover: hover) {
+  .ayu-toggle-group--solid:not(.ayu-toggle-group--has-indicator) .ayu-toggle-btn[aria-pressed='true']:hover {
+    background-color: var(--accent-primary-hover);
+  }
 }
 </style>

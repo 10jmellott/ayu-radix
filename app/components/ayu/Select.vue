@@ -225,8 +225,8 @@ useDismiss(() => open.value, { root: rootRef, onOutsideClick: close })
     color var(--duration-state-change) var(--ease-out-expo);
 }
 
-.ayu-select-option--active:not(.ayu-select-option--disabled),
-.ayu-select-option:hover:not(.ayu-select-option--disabled) {
+/* Pointing at an option makes it the active one, so there is no separate hover style */
+.ayu-select-option--active:not(.ayu-select-option--disabled) {
   background-color: var(--bg-hover);
   color: var(--text-strong);
 }
@@ -237,8 +237,7 @@ useDismiss(() => open.value, { root: rootRef, onOutsideClick: close })
   font-weight: var(--font-weight-medium);
 }
 
-.ayu-select-option--selected.ayu-select-option--active:not(.ayu-select-option--disabled),
-.ayu-select-option--selected:hover:not(.ayu-select-option--disabled) {
+.ayu-select-option--selected.ayu-select-option--active:not(.ayu-select-option--disabled) {
   /* Keep the soft fill: deeper tints drop accent text below 4.5:1. The active row
      needs no extra mark here, since no other row is highlighted at the same time */
   background-color: var(--accent-primary-soft);

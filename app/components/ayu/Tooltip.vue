@@ -49,6 +49,16 @@ watch(
   { flush: 'post' }
 )
 
+// A tap also fires enter events and can focus the control, which would leave the tooltip open
+// until the next tap elsewhere
+function onPointerEnter(event: PointerEvent) {
+  if (event.pointerType !== 'touch') visible.value = true
+}
+
+function onFocusIn(event: FocusEvent) {
+  if ((event.target as HTMLElement).matches(':focus-visible')) visible.value = true
+}
+
 function onKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') visible.value = false
 }
@@ -57,9 +67,9 @@ function onKeydown(event: KeyboardEvent) {
 <template>
   <span
     class="ayu-tooltip-wrap"
-    @mouseenter="visible = true"
-    @mouseleave="visible = false"
-    @focusin="visible = true"
+    @pointerenter="onPointerEnter"
+    @pointerleave="visible = false"
+    @focusin="onFocusIn"
     @focusout="visible = false"
     @keydown="onKeydown"
   >
