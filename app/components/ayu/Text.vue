@@ -48,7 +48,7 @@ withDefaults(
 .ayu-tone-default { color: inherit; }
 .ayu-tone-strong { color: var(--text-strong); }
 .ayu-tone-muted { color: var(--text-muted); }
-.ayu-tone-accent { color: var(--accent-primary); }
+.ayu-tone-accent { color: var(--accent-text); }
 .ayu-tone-error { color: var(--text-error-emphasis); }
-.ayu-tone-success { color: var(--status-success); }
+.ayu-tone-success { color: var(--status-success-text); }
 </style>

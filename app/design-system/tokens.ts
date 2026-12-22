@@ -66,7 +66,7 @@ export const SEMANTIC_COLOR_TOKENS: readonly TokenSwatch[] = [
   { name: 'bg.panel', cssVar: '--bg-panel', category: 'surface', description: 'Recessed sidebars & insets' },
   { name: 'bg.hover', cssVar: '--bg-hover', category: 'surface', description: 'Interactive hover surface' },
   { name: 'border.default', cssVar: '--border-default', category: 'surface', description: 'Standard hairline border' },
-  { name: 'border.subtle', cssVar: '--border-subtle', category: 'surface', description: 'Low-contrast divider' },
+  { name: 'border.subtle', cssVar: '--border-subtle', category: 'surface', description: 'Divider color; alias of border.default' },
   // Accents
   { name: 'accent.primary', cssVar: '--accent-primary', category: 'accent', description: 'Primary interactive accent' },
   { name: 'accent.secondary', cssVar: '--accent-secondary', category: 'accent', description: 'Links & focus accents' },
