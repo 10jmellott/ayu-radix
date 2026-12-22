@@ -29,36 +29,39 @@ function select(key: string, value: string | string[]) {
   <header class="gal-card-head">
     <AyuText as="h2" variant="title-md" tone="strong" class="gal-card-head__title">{{ title }}</AyuText>
 
-    <template v-if="modelValue && variations?.length">
-      <!-- A lone variation toggles inline; several share a popover so the header stays one row -->
-      <AyuToggleGroup
-        v-if="variations.length === 1"
-        :model-value="modelValue[variations[0]!.key]!"
-        :options="variations[0]!.options"
-        size="sm"
-        :aria-label="`${title} ${variations[0]!.label.toLowerCase()}`"
-        @update:model-value="select(variations[0]!.key, $event)"
-      />
-      <AyuPopover
-        v-else
-        label="Variations"
-        icon="tune"
-        :title="`${title} variations`"
-        align="right"
-        class="gal-card-head__popover"
-      >
-        <div v-for="variation in variations" :key="variation.key" class="gal-card-head__field">
-          <AyuText variant="label-sm" tone="muted">{{ variation.label }}</AyuText>
-          <AyuToggleGroup
-            :model-value="modelValue[variation.key]!"
-            :options="variation.options"
-            size="sm"
-            :aria-label="`${title} ${variation.label.toLowerCase()}`"
-            @update:model-value="select(variation.key, $event)"
-          />
-        </div>
-      </AyuPopover>
-    </template>
+    <div class="gal-card-head__controls">
+      <template v-if="modelValue && variations?.length">
+        <!-- A lone variation toggles inline; several share a popover so the header stays one row -->
+        <AyuToggleGroup
+          v-if="variations.length === 1"
+          :model-value="modelValue[variations[0]!.key]!"
+          :options="variations[0]!.options"
+          size="sm"
+          :aria-label="`${title} ${variations[0]!.label.toLowerCase()}`"
+          @update:model-value="select(variations[0]!.key, $event)"
+        />
+        <AyuPopover
+          v-else
+          label="Variations"
+          icon="tune"
+          :title="`${title} variations`"
+          align="right"
+          class="gal-card-head__popover"
+        >
+          <div v-for="variation in variations" :key="variation.key" class="gal-card-head__field">
+            <AyuText variant="label-sm" tone="muted">{{ variation.label }}</AyuText>
+            <AyuToggleGroup
+              :model-value="modelValue[variation.key]!"
+              :options="variation.options"
+              size="sm"
+              :aria-label="`${title} ${variation.label.toLowerCase()}`"
+              @update:model-value="select(variation.key, $event)"
+            />
+          </div>
+        </AyuPopover>
+      </template>
+      <slot name="actions" />
+    </div>
   </header>
 </template>
 
@@ -84,7 +87,10 @@ function select(key: string, value: string | string[]) {
 }
 
 /* Stay on the right edge when wrapped, so the right-aligned panel can't open off-screen */
-.gal-card-head__popover {
+.gal-card-head__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   margin-inline-start: auto;
 }
 

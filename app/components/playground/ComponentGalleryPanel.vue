@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { useAyuTheme } from '~/composables/useAyuTheme'
 import { useToast } from '~/composables/useToast'
+import { gallerySnippets } from '~/data/gallerySnippets'
 import type { AyuAvatarTone } from '~/components/ayu/Avatar.vue'
 import type { AyuBadgeVariant } from '~/components/ayu/Badge.vue'
 import type { AyuButtonSize, AyuButtonVariant } from '~/components/ayu/Button.vue'
@@ -135,7 +136,7 @@ const galFormat = ref<string[]>(['bold'])
 const galToastArchived = ref(true)
 const galSpinnerLoading = ref(true)
 
-// Card variations. Each demo's settings drive the control in its GalleryCardHead:
+// Card variations. Each demo's settings drive its code snippet and the control in its GalleryCardHead:
 // one variation renders as an inline toggle, several collapse into a popover.
 // Tones aren't variations here; cards show them side by side.
 function choices<const V extends string>(...values: V[]) {
@@ -438,8 +439,13 @@ const galNavItems = [
     <!-- 3-Column Gallery Grid -->
     <div v-else class="gal-grid">
       <!-- Button -->
-      <AyuCard v-if="isVisible('button')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galButton" title="Button" :variations="buttonVariations" />
+      <GalleryCard
+        v-if="isVisible('button')"
+        v-model="galButton"
+        title="Button"
+        :variations="buttonVariations"
+        :code="gallerySnippets.button(galButton)"
+      >
         <div class="wrap-sm">
           <AyuButton v-bind="galButton">Deploy</AyuButton>
           <AyuButton v-bind="galButton" disabled>Disabled</AyuButton>
@@ -448,11 +454,16 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Action triggers with 160ms hover &amp; active scale.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Icon Button -->
-      <AyuCard v-if="isVisible('icon-button')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galIconButton" title="Icon Button" :variations="iconButtonVariations" />
+      <GalleryCard
+        v-if="isVisible('icon-button')"
+        v-model="galIconButton"
+        title="Icon Button"
+        :variations="iconButtonVariations"
+        :code="gallerySnippets.iconButton(galIconButton)"
+      >
         <div class="wrap-sm">
           <AyuIconButton
             v-for="action in galIconActions"
@@ -478,11 +489,16 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Dedicated square &amp; circular icon triggers across sm, md, and lg scales.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Badge -->
-      <AyuCard v-if="isVisible('badge')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galBadge" title="Badge" :variations="badgeVariations" />
+      <GalleryCard
+        v-if="isVisible('badge')"
+        v-model="galBadge"
+        title="Badge"
+        :variations="badgeVariations"
+        :code="gallerySnippets.badge(galBadge)"
+      >
         <div class="wrap-sm">
           <AyuBadge
             v-for="badgeTone in (['primary', 'success', 'warning', 'error', 'info', 'neutral'] as const)"
@@ -501,11 +517,14 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Six semantic tones per variant. Corners follow the theme radius; <code>pill</code> forces a capsule.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Alert -->
-      <AyuCard v-if="isVisible('alert')" variant="elevated" class="gal-card">
-        <GalleryCardHead title="Alert" />
+      <GalleryCard
+        v-if="isVisible('alert')"
+        title="Alert"
+        :code="gallerySnippets.alert()"
+      >
         <div class="stack-xs">
           <AyuAlert tone="info">Settings saved to workspace.</AyuAlert>
           <AyuAlert tone="warning">API token expires in 3 days.</AyuAlert>
@@ -513,11 +532,16 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Inline semantic feedback banners.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Callout -->
-      <AyuCard v-if="isVisible('callout')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galCallout" title="Callout" :variations="calloutVariations" />
+      <GalleryCard
+        v-if="isVisible('callout')"
+        v-model="galCallout"
+        title="Callout"
+        :variations="calloutVariations"
+        :code="gallerySnippets.callout(galCallout)"
+      >
         <div class="stack-xs">
           <AyuCallout tone="info" :variant="galCallout.variant" size="sm">
             Synced across Light, Mirage &amp; Dark palettes.
@@ -532,11 +556,16 @@ const galNavItems = [
             Registry webhook failed to verify.
           </AyuCallout>
         </div>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Input Field -->
-      <AyuCard v-if="isVisible('input')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galInput" title="Input Field" :variations="inputVariations" />
+      <GalleryCard
+        v-if="isVisible('input')"
+        v-model="galInput"
+        title="Input Field"
+        :variations="inputVariations"
+        :code="gallerySnippets.input(galInput)"
+      >
         <div class="stack-xs">
           <AyuInput
             v-model="galEmail"
@@ -564,11 +593,16 @@ const galNavItems = [
             aria-label="Disabled state input"
           />
         </div>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Select -->
-      <AyuCard v-if="isVisible('select')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galSelect" title="Select" :variations="selectVariations" />
+      <GalleryCard
+        v-if="isVisible('select')"
+        v-model="galSelect"
+        title="Select"
+        :variations="selectVariations"
+        :code="gallerySnippets.select(galSelect)"
+      >
         <AyuSelect
           v-model="galRegion"
           :mode="galSelect.mode"
@@ -582,11 +616,16 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Single-value picker with Radix focus ring &amp; arrow navigation.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Checkbox -->
-      <AyuCard v-if="isVisible('checkbox')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galCheckbox" title="Checkbox" :variations="checkboxVariations" />
+      <GalleryCard
+        v-if="isVisible('checkbox')"
+        v-model="galCheckbox"
+        title="Checkbox"
+        :variations="checkboxVariations"
+        :code="gallerySnippets.checkbox(galCheckbox)"
+      >
         <div class="stack-xs">
           <AyuCheckbox
             :model-value="galAllNotifs"
@@ -608,11 +647,16 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Multi-select boolean controls preserving distinct radius.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Radio -->
-      <AyuCard v-if="isVisible('radio')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galRadio" title="Radio" :variations="radioVariations" />
+      <GalleryCard
+        v-if="isVisible('radio')"
+        v-model="galRadio"
+        title="Radio"
+        :variations="radioVariations"
+        :code="gallerySnippets.radio(galRadio)"
+      >
         <AyuRadioGroup
           v-model="galDeployTarget"
           legend="Deploy target"
@@ -626,20 +670,28 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Mutually exclusive choice group with roving focus.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Switch / Toggle -->
-      <AyuCard v-if="isVisible('switch')" variant="elevated" class="gal-card">
-        <GalleryCardHead title="Switch" />
+      <GalleryCard
+        v-if="isVisible('switch')"
+        title="Switch"
+        :code="gallerySnippets.switch()"
+      >
         <AyuSwitch v-model="galStrict" label="Enable strict mode" />
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Immediate binary switch with 180ms thumb slide.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Slider -->
-      <AyuCard v-if="isVisible('slider')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galSlider" title="Slider" :variations="sliderVariations" />
+      <GalleryCard
+        v-if="isVisible('slider')"
+        v-model="galSlider"
+        title="Slider"
+        :variations="sliderVariations"
+        :code="gallerySnippets.slider(galSlider)"
+      >
         <div class="stack-sm">
           <AyuSlider v-model="galSliderValue" label="Continuous" :variant="galSlider.variant" unit="%" />
           <AyuSlider v-model="galRange" label="Dual-thumb range" :variant="galSlider.variant" :step="5" unit="%" />
@@ -657,11 +709,14 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Continuous, discrete, and dual-thumb range tracks.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Tabs -->
-      <AyuCard v-if="isVisible('tabs')" variant="elevated" class="gal-card">
-        <GalleryCardHead title="Tabs" />
+      <GalleryCard
+        v-if="isVisible('tabs')"
+        title="Tabs"
+        :code="gallerySnippets.tabs()"
+      >
         <AyuTabs
           v-model="galMiniTab"
           compact
@@ -681,11 +736,14 @@ const galNavItems = [
             <AyuText variant="code-sm" tone="muted">v-model + named slots</AyuText>
           </template>
         </AyuTabs>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Dropdown Menu -->
-      <AyuCard v-if="isVisible('dropdown')" variant="elevated" class="gal-card">
-        <GalleryCardHead title="Dropdown Menu" />
+      <GalleryCard
+        v-if="isVisible('dropdown')"
+        title="Dropdown Menu"
+        :code="gallerySnippets.dropdown()"
+      >
         <div>
           <AyuDropdownMenu
             label="Actions"
@@ -696,11 +754,16 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Contextual action popover with shortcuts &amp; submenus.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Modal & Tooltip -->
-      <AyuCard v-if="isVisible('modal')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galOverlay" title="Modal &amp; Tooltip" :variations="overlayVariations" />
+      <GalleryCard
+        v-if="isVisible('modal')"
+        v-model="galOverlay"
+        title="Modal &amp; Tooltip"
+        :variations="overlayVariations"
+        :code="gallerySnippets.overlay(galOverlay)"
+      >
         <div class="wrap-sm">
           <AyuButton size="sm" variant="primary" @click="galModalOpen = true">Open Dialog</AyuButton>
           <AyuTooltip content="Quick semantic hint" :placement="galOverlay.tooltip">
@@ -710,11 +773,16 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Accessible modal dialog with focus restoration and high-contrast tips.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Card -->
-      <AyuCard v-if="isVisible('card')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galCard" title="Card" :variations="cardVariations" />
+      <GalleryCard
+        v-if="isVisible('card')"
+        v-model="galCard"
+        title="Card"
+        :variations="cardVariations"
+        :code="gallerySnippets.card(galCard)"
+      >
         <AyuCard
           :variant="galCard.variant"
           padding="sm"
@@ -731,11 +799,16 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Surface containers; interactive cards act as a single button.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Avatar -->
-      <AyuCard v-if="isVisible('avatar')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galAvatar" title="Avatar" :variations="avatarVariations" />
+      <GalleryCard
+        v-if="isVisible('avatar')"
+        v-model="galAvatar"
+        title="Avatar"
+        :variations="avatarVariations"
+        :code="gallerySnippets.avatar(galAvatar)"
+      >
         <div class="stack-sm">
           <div class="wrap-sm">
             <AyuAvatar name="Emmeline Labrie" tone="primary" :size="galAvatar.size" />
@@ -756,11 +829,16 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Deterministic initials, editable badges, and stacked team groups.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Accordion -->
-      <AyuCard v-if="isVisible('accordion')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galAccordion" title="Accordion" :variations="accordionVariations" />
+      <GalleryCard
+        v-if="isVisible('accordion')"
+        v-model="galAccordion"
+        title="Accordion"
+        :variations="accordionVariations"
+        :code="gallerySnippets.accordion(galAccordion)"
+      >
         <!-- Keyed so switching type resets which panels are open -->
         <AyuAccordion
           :key="galAccordion.type"
@@ -771,11 +849,16 @@ const galNavItems = [
             { id: 'tokens', title: 'Multi-mode tokens?', content: 'Adapts cleanly across Light, Mirage, and Dark.' },
           ]"
         />
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Aspect Ratio -->
-      <AyuCard v-if="isVisible('aspect-ratio')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galAspect" title="Aspect Ratio" :variations="aspectVariations" />
+      <GalleryCard
+        v-if="isVisible('aspect-ratio')"
+        v-model="galAspect"
+        title="Aspect Ratio"
+        :variations="aspectVariations"
+        :code="gallerySnippets.aspectRatio(galAspect)"
+      >
         <div
           class="gal-ratio-frame"
           :class="{
@@ -796,11 +879,17 @@ const galNavItems = [
             </div>
           </AyuAspectRatio>
         </div>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Table -->
-      <AyuCard v-if="isVisible('table')" variant="elevated" class="gal-card gal-span-all">
-        <GalleryCardHead v-model="galTable" title="Table" :variations="tableVariations" />
+      <GalleryCard
+        v-if="isVisible('table')"
+        v-model="galTable"
+        title="Table"
+        :variations="tableVariations"
+        :code="gallerySnippets.table(galTable)"
+        class="gal-span-all"
+      >
         <AyuTable
           v-model:selected-ids="galSelectedRows"
           :variant="galTable.variant"
@@ -824,11 +913,15 @@ const galNavItems = [
               : 'Clean non-selectable standard & zebra-striped tabular grids.'
           }}
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Typography -->
-      <AyuCard v-if="isVisible('typography')" variant="elevated" class="gal-card gal-span-all">
-        <GalleryCardHead title="Typography &amp; Code" />
+      <GalleryCard
+        v-if="isVisible('typography')"
+        title="Typography &amp; Code"
+        :code="gallerySnippets.typography()"
+        class="gal-span-all"
+      >
         <div class="gal-type-row">
           <div class="stack-2xs">
             <AyuText variant="headline-md" tone="strong">Montserrat Display &amp; UI</AyuText>
@@ -836,21 +929,27 @@ const galNavItems = [
           </div>
           <AyuCode block>const theme = { ui: "Montserrat", mono: "Fira Code", modes: 3 };</AyuCode>
         </div>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Collapsible -->
-      <AyuCard v-if="isVisible('collapsible')" variant="elevated" class="gal-card">
-        <GalleryCardHead title="Collapsible" />
+      <GalleryCard
+        v-if="isVisible('collapsible')"
+        title="Collapsible"
+        :code="gallerySnippets.collapsible()"
+      >
         <AyuCollapsible title="@ayu-theme starred 3 repos">
           <div class="gal-repo-pill ayu-text-code-sm">ayu-radix/primitives</div>
           <div class="gal-repo-pill ayu-text-code-sm">ayu-radix/nuxt</div>
           <div class="gal-repo-pill ayu-text-code-sm">ayu-theme/colors</div>
         </AyuCollapsible>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Context Menu -->
-      <AyuCard v-if="isVisible('context-menu')" variant="elevated" class="gal-card">
-        <GalleryCardHead title="Context Menu" />
+      <GalleryCard
+        v-if="isVisible('context-menu')"
+        title="Context Menu"
+        :code="gallerySnippets.contextMenu()"
+      >
         <AyuContextMenu
           :items="[
             { id: 'back', label: 'Back', shortcut: '⌘[' },
@@ -862,11 +961,14 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Opens at pointer on right-click (or Shift+F10).
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Hover Card -->
-      <AyuCard v-if="isVisible('hover-card')" variant="elevated" class="gal-card">
-        <GalleryCardHead title="Hover Card" />
+      <GalleryCard
+        v-if="isVisible('hover-card')"
+        title="Hover Card"
+        :code="gallerySnippets.hoverCard()"
+      >
         <div>
           <AyuHoverCard>
             <template #trigger>
@@ -886,11 +988,14 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Hover or focus @ayu_radix to preview.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Menubar -->
-      <AyuCard v-if="isVisible('menubar')" variant="elevated" class="gal-card">
-        <GalleryCardHead title="Menubar" />
+      <GalleryCard
+        v-if="isVisible('menubar')"
+        title="Menubar"
+        :code="gallerySnippets.menubar()"
+      >
         <AyuMenubar
           :menus="galMenubar"
           @select="(m, i) => push({ title: `${m} → ${i}`, variant: 'info' })"
@@ -898,11 +1003,14 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Desktop-style application menu strip for web apps.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Navigation Menu -->
-      <AyuCard v-if="isVisible('nav-menu')" variant="elevated" class="gal-card">
-        <GalleryCardHead title="Navigation Menu" />
+      <GalleryCard
+        v-if="isVisible('nav-menu')"
+        title="Navigation Menu"
+        :code="gallerySnippets.navMenu()"
+      >
         <AyuNavigationMenu
           :items="galNavItems"
           @navigate="(id) => push({ title: `Navigated to ${id}`, variant: 'info' })"
@@ -910,11 +1018,14 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Site navigation with expandable content panels.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- OTP Field -->
-      <AyuCard v-if="isVisible('otp')" variant="elevated" class="gal-card">
-        <GalleryCardHead title="OTP Field" />
+      <GalleryCard
+        v-if="isVisible('otp')"
+        title="OTP Field"
+        :code="gallerySnippets.otp()"
+      >
         <AyuOtpField
           v-model="galOtp"
           @complete="(code) => push({ title: `OTP verified: ${code}`, variant: 'success' })"
@@ -922,20 +1033,26 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Auto-advances on entry and supports pasting 6 digits.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Password Field -->
-      <AyuCard v-if="isVisible('password')" variant="elevated" class="gal-card">
-        <GalleryCardHead title="Password Field" />
+      <GalleryCard
+        v-if="isVisible('password')"
+        title="Password Field"
+        :code="gallerySnippets.password()"
+      >
         <AyuPasswordField v-model="galSecret" aria-label="API Secret" />
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Accessible visibility toggle with Fira Code masking.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Popover -->
-      <AyuCard v-if="isVisible('popover')" variant="elevated" class="gal-card">
-        <GalleryCardHead title="Popover" />
+      <GalleryCard
+        v-if="isVisible('popover')"
+        title="Popover"
+        :code="gallerySnippets.popover()"
+      >
         <div>
           <AyuPopover label="Dimensions" icon="tune" title="Container Width">
             <AyuInput v-model="galPopWidth" label="Max Width" mono />
@@ -944,22 +1061,32 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Floating panel supporting interactive form controls.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Progress -->
-      <AyuCard v-if="isVisible('progress')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galProgress" title="Progress" :variations="progressVariations" />
+      <GalleryCard
+        v-if="isVisible('progress')"
+        v-model="galProgress"
+        title="Progress"
+        :variations="progressVariations"
+        :code="gallerySnippets.progress(galProgress)"
+      >
         <AyuProgress
           :indeterminate="galProgress.mode === 'indeterminate'"
           :value="68"
           label="Syncing tokens"
           show-value
         />
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Spinner -->
-      <AyuCard v-if="isVisible('spinner')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galSpinner" title="Spinner" :variations="spinnerVariations" />
+      <GalleryCard
+        v-if="isVisible('spinner')"
+        v-model="galSpinner"
+        title="Spinner"
+        :variations="spinnerVariations"
+        :code="gallerySnippets.spinner(galSpinner)"
+      >
         <div class="stack-sm">
           <div class="gal-spinner-stage">
             <AyuSpinner :size="galSpinner.size" />
@@ -974,11 +1101,16 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Single rotating arc with layout-preserving button loading overlay.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Skeleton -->
-      <AyuCard v-if="isVisible('skeleton')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galSkeleton" title="Skeleton" :variations="skeletonVariations" />
+      <GalleryCard
+        v-if="isVisible('skeleton')"
+        v-model="galSkeleton"
+        title="Skeleton"
+        :variations="skeletonVariations"
+        :code="gallerySnippets.skeleton(galSkeleton)"
+      >
         <div class="gal-skeleton-profile">
           <AyuSkeleton :loading="galSkeleton.state === 'loading'" circle>
             <AyuAvatar name="Emmeline Labrie" tone="primary" size="md" />
@@ -1002,11 +1134,16 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Semantic shimmer placeholders that preserve child geometry while loading.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Scroll Area -->
-      <AyuCard v-if="isVisible('scroll-area')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galScroll" title="Scroll Area" :variations="scrollVariations" />
+      <GalleryCard
+        v-if="isVisible('scroll-area')"
+        v-model="galScroll"
+        title="Scroll Area"
+        :variations="scrollVariations"
+        :code="gallerySnippets.scrollArea(galScroll)"
+      >
         <AyuScrollArea :orientation="galScroll.orientation" max-height="128px" type="always">
           <div v-if="galScroll.orientation === 'vertical'" class="gal-scroll-list">
             <div class="gal-scroll-row ayu-text-label-md ayu-strong">Release Tags</div>
@@ -1047,11 +1184,16 @@ const galNavItems = [
             </div>
           </div>
         </AyuScrollArea>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Separator -->
-      <AyuCard v-if="isVisible('separator')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galSeparator" title="Separator" :variations="separatorVariations" />
+      <GalleryCard
+        v-if="isVisible('separator')"
+        v-model="galSeparator"
+        title="Separator"
+        :variations="separatorVariations"
+        :code="gallerySnippets.separator(galSeparator)"
+      >
         <div v-if="galSeparator.orientation === 'horizontal'" class="stack-xs">
           <AyuText variant="label-md" tone="strong">Ayu Radix</AyuText>
           <AyuSeparator orientation="horizontal" />
@@ -1064,11 +1206,16 @@ const galNavItems = [
           <AyuSeparator orientation="vertical" />
           <AyuText variant="body-sm">Changelog</AyuText>
         </div>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Toast -->
-      <AyuCard v-if="isVisible('toast')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galToast" title="Toast" :variations="toastVariations" />
+      <GalleryCard
+        v-if="isVisible('toast')"
+        v-model="galToast"
+        title="Toast"
+        :variations="toastVariations"
+        :code="gallerySnippets.toast(galToast)"
+      >
         <div v-if="galToastArchived" class="gal-toast-inline">
           <div class="stack-2xs">
             <AyuText variant="label-md" tone="strong">Token archived</AyuText>
@@ -1100,11 +1247,16 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Transient notification with live viewport queue.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Toggle Group -->
-      <AyuCard v-if="isVisible('toggle-group')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galToggle" title="Toggle Group" :variations="toggleVariations" />
+      <GalleryCard
+        v-if="isVisible('toggle-group')"
+        v-model="galToggle"
+        title="Toggle Group"
+        :variations="toggleVariations"
+        :code="gallerySnippets.toggleGroup(galToggle)"
+      >
         <AyuToggleGroup
           v-model="galAlign"
           :variant="galToggle.variant"
@@ -1119,11 +1271,14 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Segmented single or multi-select toggle group with a sliding highlight.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Toolbar -->
-      <AyuCard v-if="isVisible('toolbar')" variant="elevated" class="gal-card">
-        <GalleryCardHead title="Toolbar" />
+      <GalleryCard
+        v-if="isVisible('toolbar')"
+        title="Toolbar"
+        :code="gallerySnippets.toolbar()"
+      >
         <AyuToolbar>
           <AyuToggleGroup
             v-model="galFormat"
@@ -1141,21 +1296,31 @@ const galNavItems = [
             Share
           </AyuButton>
         </AyuToolbar>
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Data List -->
-      <AyuCard v-if="isVisible('datalist')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galDataList" title="Data List" :variations="dataListVariations" />
+      <GalleryCard
+        v-if="isVisible('datalist')"
+        v-model="galDataList"
+        title="Data List"
+        :variations="dataListVariations"
+        :code="gallerySnippets.dataList(galDataList)"
+      >
         <AyuDataList
           :items="galDataListItems"
           :orientation="galDataList.orientation"
           :size="galDataList.size"
         />
-      </AyuCard>
+      </GalleryCard>
 
       <!-- Kbd & Code -->
-      <AyuCard v-if="isVisible('kbd')" variant="elevated" class="gal-card">
-        <GalleryCardHead v-model="galKbd" title="Kbd &amp; Code" :variations="kbdVariations" />
+      <GalleryCard
+        v-if="isVisible('kbd')"
+        v-model="galKbd"
+        title="Kbd &amp; Code"
+        :variations="kbdVariations"
+        :code="gallerySnippets.kbd(galKbd)"
+      >
         <div class="stack-sm">
           <div class="wrap-sm">
             <AyuKbd :size="galKbd.size">⌘</AyuKbd>
@@ -1172,7 +1337,7 @@ const galNavItems = [
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Keyboard shortcut keycaps &amp; inline Fira Code snippets.
         </AyuText>
-      </AyuCard>
+      </GalleryCard>
     </div>
 
     <!-- Gallery Dialog -->
@@ -1236,6 +1401,8 @@ const galNavItems = [
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .gal-span-all {
+    /* Keeps a wide card's flip from swinging out past the page */
+    --gal-perspective: 5000px;
     grid-column: 1 / -1;
   }
 }
@@ -1244,10 +1411,6 @@ const galNavItems = [
   .gal-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
-
-.gal-card {
-  justify-content: space-between;
 }
 
 /* Keep an open popover or menu above a neighboring card that is hovered (z-index 15 in AyuCard) */
