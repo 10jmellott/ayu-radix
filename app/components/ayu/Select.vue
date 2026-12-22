@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, useId } from 'vue'
+import { computed, ref, useId } from 'vue'
 import AyuIcon from './Icon.vue'
+import { useDismiss } from '~/composables/useDismiss'
+import { arrowStep, wrapIndex } from '~/composables/useRovingFocus'
 
 export interface SelectOption {
   value: string
@@ -40,62 +42,46 @@ const selectedOption = computed(() =>
   props.options.find((opt) => opt.value === props.modelValue)
 )
 
-function toggleOpen() {
-  if (props.disabled) return
-  open.value = !open.value
-  if (open.value) {
-    const idx = props.options.findIndex((o) => o.value === props.modelValue)
-    activeIndex.value = idx >= 0 ? idx : 0
-  }
+function openListbox() {
+  open.value = true
+  activeIndex.value = Math.max(0, props.options.findIndex((o) => o.value === props.modelValue))
+}
+
+function close() {
+  open.value = false
 }
 
 function choose(opt: SelectOption) {
   if (opt.disabled) return
   emit('update:modelValue', opt.value)
-  open.value = false
+  close()
 }
 
 function onTriggerKeydown(event: KeyboardEvent) {
-  if (props.disabled) return
-  if (event.key === 'ArrowDown') {
+  const step = arrowStep(event.key, 'vertical')
+  if (step) {
     event.preventDefault()
-    if (!open.value) {
-      toggleOpen()
-    } else {
-      activeIndex.value = (activeIndex.value + 1) % props.options.length
-    }
-  } else if (event.key === 'ArrowUp') {
-    event.preventDefault()
-    if (!open.value) {
-      toggleOpen()
-    } else {
-      activeIndex.value = (activeIndex.value - 1 + props.options.length) % props.options.length
-    }
-  } else if (event.key === 'Enter' || event.key === ' ') {
-    if (open.value) {
-      event.preventDefault()
-      const opt = props.options[activeIndex.value]
-      if (opt) choose(opt)
-    }
-  } else if (event.key === 'Escape' && open.value) {
-    event.preventDefault()
-    open.value = false
+    if (open.value) activeIndex.value = wrapIndex(activeIndex.value, step, props.options.length)
+    else openListbox()
+    return
   }
-}
-
-function onDocumentClick(event: MouseEvent) {
   if (!open.value) return
-  if (rootRef.value && !rootRef.value.contains(event.target as Node)) {
-    open.value = false
+
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault()
+    const opt = props.options[activeIndex.value]
+    if (opt) choose(opt)
+  } else if (event.key === 'Escape') {
+    event.preventDefault()
+    close()
   }
 }
 
-onMounted(() => document.addEventListener('click', onDocumentClick))
-onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
+useDismiss(() => open.value, { root: rootRef, onOutsideClick: close })
 </script>
 
 <template>
-  <div ref="rootRef" class="ayu-select-field">
+  <div ref="rootRef" class="ayu-select-field ayu-field">
     <label v-if="label" :for="selectId" class="ayu-text-label-md ayu-strong">
       {{ label }}
     </label>
@@ -105,7 +91,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
         :id="selectId"
         :value="modelValue"
         :disabled="disabled"
-        class="ayu-select-native"
+        class="ayu-select-native ayu-field-control"
         @change="emit('update:modelValue', ($event.target as HTMLSelectElement).value)"
       >
         <option
@@ -127,10 +113,10 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
         role="combobox"
         :disabled="disabled"
         aria-haspopup="listbox"
-        :aria-expanded="open ? 'true' : 'false'"
+        :aria-expanded="open"
         :aria-controls="listboxId"
-        class="ayu-select-trigger"
-        @click="toggleOpen"
+        class="ayu-select-trigger ayu-field-control"
+        @click="open ? close() : openListbox()"
         @keydown="onTriggerKeydown"
       >
         <span :class="selectedOption ? 'ayu-strong' : 'ayu-muted'">
@@ -148,13 +134,13 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
         v-if="open"
         :id="listboxId"
         role="listbox"
-        class="ayu-select-listbox ayu-anim-popover"
+        class="ayu-select-listbox ayu-overlay ayu-overlay--menu ayu-anim-popover"
       >
         <li
           v-for="(opt, idx) in options"
           :key="opt.value"
           role="option"
-          :aria-selected="opt.value === modelValue ? 'true' : 'false'"
+          :aria-selected="opt.value === modelValue"
           :aria-disabled="opt.disabled ? 'true' : undefined"
           class="ayu-select-option"
           :class="{
@@ -174,13 +160,6 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
 </template>
 
 <style scoped>
-.ayu-select-field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  width: 100%;
-}
-
 .ayu-select-native-wrap,
 .ayu-select-custom {
   position: relative;
@@ -192,22 +171,14 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
   width: 100%;
   min-height: var(--control-height-md);
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-control);
-  border: var(--border-width-thin) solid var(--border-default);
-  background-color: var(--bg-input);
-  color: var(--text-strong);
   font-family: var(--font-body);
-  font-size: var(--text-body-md);
+  font-size: max(var(--field-font-size-min), var(--text-body-md));
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
   cursor: pointer;
   text-align: left;
-  transition:
-    background-color var(--duration-hover) var(--ease-out-expo),
-    border-color var(--duration-hover) var(--ease-out-expo),
-    box-shadow var(--duration-hover) var(--ease-out-expo);
 }
 
 .ayu-select-native {
@@ -224,19 +195,6 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
   pointer-events: none;
 }
 
-.ayu-select-native:hover:not(:focus):not(:disabled),
-.ayu-select-trigger:hover:not(:focus):not(:disabled) {
-  background-color: var(--bg-input-hover);
-  border-color: var(--border-hover);
-}
-
-.ayu-select-native:focus,
-.ayu-select-trigger:focus {
-  outline: none;
-  border-color: var(--accent-secondary);
-  box-shadow: 0 0 0 3px var(--focus-ring);
-}
-
 .ayu-select-chevron {
   color: var(--text-muted);
   transition: transform var(--duration-state-change) var(--ease-out-expo);
@@ -247,21 +205,9 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
 }
 
 .ayu-select-listbox {
-  position: absolute;
   left: 0;
   right: 0;
   top: calc(100% + var(--space-1));
-  z-index: var(--z-dropdown);
-  list-style: none;
-  margin: 0;
-  padding: var(--space-1);
-  border-radius: var(--radius-panel);
-  background-color: var(--bg-overlay);
-  border: var(--border-width-thin) solid var(--border-control);
-  box-shadow: var(--shadow-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-0-5);
 }
 
 .ayu-select-option {
@@ -270,9 +216,9 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
   justify-content: space-between;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-menu-item, var(--radius-2));
+  border-radius: var(--radius-menu-item);
   color: var(--text-primary);
-  font-size: var(--text-body-md);
+  font-size: max(var(--field-font-size-min), var(--text-body-md));
   cursor: pointer;
   transition:
     background-color var(--duration-state-change) var(--ease-out-expo),

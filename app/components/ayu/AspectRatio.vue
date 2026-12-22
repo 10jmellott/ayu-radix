@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-
-const props = withDefaults(
+withDefaults(
   defineProps<{
     ratio?: number
   }>(),
@@ -9,14 +7,10 @@ const props = withDefaults(
     ratio: 16 / 9,
   }
 )
-
-const styleObj = computed(() => ({
-  aspectRatio: String(props.ratio),
-}))
 </script>
 
 <template>
-  <div class="ayu-aspect-ratio" :style="styleObj">
+  <div class="ayu-aspect-ratio" :style="{ aspectRatio: String(ratio) }">
     <slot />
   </div>
 </template>

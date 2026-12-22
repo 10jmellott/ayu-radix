@@ -1,15 +1,8 @@
 <script setup lang="ts">
-import {
-  computed,
-  nextTick,
-  onBeforeUnmount,
-  onMounted,
-  ref,
-  useId,
-  watch,
-  type ComponentPublicInstance,
-} from 'vue'
+import { computed, ref, useId, watch } from 'vue'
 import AyuIcon from './Icon.vue'
+import { arrowStep, useItemRefs, wrapIndex } from '~/composables/useRovingFocus'
+import { useSlidingIndicator } from '~/composables/useSlidingIndicator'
 
 export interface TabItem {
   id: string
@@ -33,48 +26,34 @@ const props = withDefaults(
   }
 )
 
-const visitedTabs = ref<Set<string>>(new Set([props.modelValue]))
-
 const emit = defineEmits<{
   'update:modelValue': [value: string]
 }>()
 
 const uid = useId()
 const tablistRef = ref<HTMLElement | null>(null)
-const tabRefs = ref<(HTMLButtonElement | null)[]>([])
+const { items, setItem: setTabRef, focusItem } = useItemRefs<HTMLButtonElement>()
 
-const indicatorLeft = ref(0)
-const indicatorWidth = ref(0)
-const indicatorVisible = ref(false)
+// Panels a lazy Tabs has shown so far; they stay mounted
+const visitedTabs = ref(new Set([props.modelValue]))
 const canScrollStart = ref(false)
 const canScrollEnd = ref(false)
 
-let resizeObserver: ResizeObserver | null = null
-let isMounted = false
+function activeTab() {
+  return items[props.tabs.findIndex((tab) => tab.id === props.modelValue)]
+}
+
+const { box, measure, refresh } = useSlidingIndicator(tablistRef, activeTab, () => {
+  updateScrollEdges()
+  // Earlier tabs may have shifted the selected one out of view
+  revealActiveTab('auto')
+})
 
 const indicatorStyle = computed(() => ({
-  transform: `translateX(${indicatorLeft.value}px)`,
-  width: `${indicatorWidth.value}px`,
-  opacity: indicatorVisible.value ? '1' : '0',
+  transform: `translateX(${box.left}px)`,
+  width: `${box.width}px`,
+  opacity: box.visible ? '1' : '0',
 }))
-
-function setTabRef(el: Element | ComponentPublicInstance | null, idx: number) {
-  tabRefs.value[idx] = el ? (el as HTMLButtonElement) : null
-}
-
-function updateIndicator() {
-  const activeIdx = props.tabs.findIndex((tab) => tab.id === props.modelValue)
-  const activeEl = activeIdx >= 0 ? tabRefs.value[activeIdx] : null
-
-  if (!activeEl || activeEl.offsetWidth === 0) {
-    indicatorVisible.value = false
-    return
-  }
-
-  indicatorLeft.value = activeEl.offsetLeft
-  indicatorWidth.value = activeEl.offsetWidth
-  indicatorVisible.value = true
-}
 
 function updateScrollEdges() {
   const list = tablistRef.value
@@ -84,18 +63,15 @@ function updateScrollEdges() {
   canScrollEnd.value = list.scrollLeft < maxScroll - 1
 }
 
-// Keep the active tab fully visible inside the horizontally scrolling tablist.
-// Adjusts scrollLeft directly (not scrollIntoView) so the page never jumps vertically.
 function prefersReducedMotion() {
-  return typeof window !== 'undefined'
-    && typeof window.matchMedia === 'function'
-    && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 }
 
+// Keep the active tab fully visible inside the horizontally scrolling tablist.
+// Adjusts scrollLeft directly (not scrollIntoView) so the page never jumps vertically.
 function revealActiveTab(behavior: ScrollBehavior = 'smooth') {
   const list = tablistRef.value
-  const activeIdx = props.tabs.findIndex((tab) => tab.id === props.modelValue)
-  const activeEl = activeIdx >= 0 ? tabRefs.value[activeIdx] : null
+  const activeEl = activeTab()
   if (!list || !activeEl || list.scrollWidth <= list.clientWidth) return
 
   const start = activeEl.offsetLeft
@@ -113,90 +89,36 @@ function revealActiveTab(behavior: ScrollBehavior = 'smooth') {
   }
 }
 
-// Re-measure after any layout change (resize, tabs/labels changing, fonts loading)
-// and keep the selection in view, since earlier tabs may have shifted it.
-function refreshLayout() {
-  updateIndicator()
-  updateScrollEdges()
-  revealActiveTab('auto')
-}
-
 function selectTab(id: string) {
   emit('update:modelValue', id)
 }
 
 function onKeydown(index: number, event: KeyboardEvent) {
   const total = props.tabs.length
-  let nextIdx = -1
-  if (event.key === 'ArrowRight') nextIdx = (index + 1) % total
-  else if (event.key === 'ArrowLeft') nextIdx = (index - 1 + total) % total
-  else if (event.key === 'Home') nextIdx = 0
-  else if (event.key === 'End') nextIdx = total - 1
+  const step = arrowStep(event.key, 'horizontal')
+  let next: number
+  if (step) next = wrapIndex(index, step, total)
+  else if (event.key === 'Home') next = 0
+  else if (event.key === 'End') next = total - 1
+  else return
 
-  if (nextIdx >= 0) {
-    event.preventDefault()
-    const target = props.tabs[nextIdx]
-    if (target) {
-      selectTab(target.id)
-      tabRefs.value[nextIdx]?.focus()
-    }
-  }
+  event.preventDefault()
+  selectTab(props.tabs[next]!.id)
+  focusItem(next)
 }
+
+watch(() => props.modelValue, (id) => visitedTabs.value.add(id))
 
 watch(
   () => props.modelValue,
-  (nextId) => {
-    if (nextId && !visitedTabs.value.has(nextId)) {
-      const next = new Set(visitedTabs.value)
-      next.add(nextId)
-      visitedTabs.value = next
-    }
-    void nextTick(() => {
-      updateIndicator()
-      revealActiveTab()
-    })
-  }
-)
-
-watch(
-  () => props.tabs,
-  (nextTabs) => {
-    tabRefs.value.length = nextTabs.length
-    void nextTick(refreshLayout)
-  },
-  { deep: true }
-)
-
-watch(
-  () => props.compact,
   () => {
-    void nextTick(refreshLayout)
-  }
+    measure()
+    revealActiveTab()
+  },
+  { flush: 'post' }
 )
 
-onMounted(() => {
-  isMounted = true
-  void nextTick(refreshLayout)
-
-  if (typeof ResizeObserver !== 'undefined' && tablistRef.value) {
-    resizeObserver = new ResizeObserver(() => {
-      refreshLayout()
-    })
-    resizeObserver.observe(tablistRef.value)
-  }
-
-  if (typeof document !== 'undefined' && 'fonts' in document && document.fonts?.ready) {
-    void document.fonts.ready.then(() => {
-      if (isMounted) refreshLayout()
-    })
-  }
-})
-
-onBeforeUnmount(() => {
-  isMounted = false
-  resizeObserver?.disconnect()
-  resizeObserver = null
-})
+watch(() => [props.tabs, props.compact], refresh, { deep: true, flush: 'post' })
 </script>
 
 <template>
@@ -294,7 +216,6 @@ onBeforeUnmount(() => {
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
   padding-bottom: var(--border-width-strong);
   margin-bottom: calc(-1 * var(--border-width-strong));
 }
@@ -348,7 +269,7 @@ onBeforeUnmount(() => {
   white-space: nowrap;
   padding: var(--space-2) var(--space-4);
   border: none;
-  border-radius: var(--radius-tab, var(--radius-3)) var(--radius-tab, var(--radius-3)) 0 0;
+  border-radius: var(--radius-tab) var(--radius-tab) 0 0;
   background-color: transparent;
   color: var(--text-tab-inactive);
   font-family: var(--font-label);
@@ -376,7 +297,7 @@ onBeforeUnmount(() => {
 }
 
 .ayu-tab[aria-selected='true'] {
-  color: var(--accent-text, var(--accent-primary));
+  color: var(--accent-text);
 }
 
 .ayu-tab__badge {

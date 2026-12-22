@@ -25,6 +25,11 @@
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
 
+  /* Text field floors. Raised on touch devices below; never scaled, because
+     iOS Safari compares the final computed size against 16px. */
+  --field-font-size-min: 0px;
+  --field-line-height-min: 0px;
+
   --container-max: 1280px;
 
   /* Radix 6-Step Base Radius Scale */
@@ -37,17 +42,6 @@
   --radius-6: 16px;
   --radius-full: 9999px;
 
-  /* Semantic Contextual Radius (default = medium) */
-  --radius-control: var(--radius-3);
-  --radius-panel: var(--radius-3);
-  --radius-card: var(--radius-4);
-  --radius-dialog: var(--radius-5);
-  --radius-checkbox: var(--radius-2);
-  --radius-badge: var(--radius-2);
-  --radius-tab: var(--radius-3);
-  --radius-menu-item: var(--radius-2);
-  --radius-toggle-item: 5px;
-  --radius-toggle-group: 8px;
   --radius-pill: var(--radius-full);
 
   /* Border Widths */
@@ -62,6 +56,7 @@
   --duration-surface-exit: calc(150ms / var(--ayu-motion-scale));
   --duration-theme-switch: calc(220ms / var(--ayu-motion-scale));
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-exit: cubic-bezier(0.3, 0, 1, 1);
 
   /* Z-Index Layers */
@@ -191,6 +186,15 @@
   }
 }
 
+/* iOS Safari zooms the page when a focused field's text is under 16px. Hold
+   fields at 16px on touch devices, at every size and scaling factor. */
+@media (pointer: coarse) {
+  :root {
+    --field-font-size-min: 16px;
+    --field-line-height-min: 20px;
+  }
+}
+
 /* ==========================================================================
    Radix UI Scaling Modes
    ========================================================================== */
@@ -204,6 +208,22 @@
    Radix UI Contextual Radius Modes
    Note: Checkbox stays distinct from circular Radio even in radius="full".
    ========================================================================== */
+
+/* Medium is the default. It comes first so the other radii override :root. */
+:root,
+[data-radius='medium'] {
+  --radius-control: var(--radius-3);
+  --radius-panel: var(--radius-3);
+  --radius-card: var(--radius-4);
+  --radius-dialog: var(--radius-5);
+  --radius-checkbox: var(--radius-2);
+  --radius-badge: var(--radius-2);
+  --radius-tab: var(--radius-3);
+  --radius-menu-item: var(--radius-2);
+  --radius-toggle-item: 5px;
+  --radius-toggle-group: 8px;
+}
+
 [data-radius='none'] {
   --radius-control: var(--radius-0);
   --radius-panel: var(--radius-0);
@@ -228,19 +248,6 @@
   --radius-menu-item: var(--radius-1);
   --radius-toggle-item: 3px;
   --radius-toggle-group: 6px;
-}
-
-[data-radius='medium'] {
-  --radius-control: var(--radius-3);
-  --radius-panel: var(--radius-3);
-  --radius-card: var(--radius-4);
-  --radius-dialog: var(--radius-5);
-  --radius-checkbox: var(--radius-2);
-  --radius-badge: var(--radius-2);
-  --radius-tab: var(--radius-3);
-  --radius-menu-item: var(--radius-2);
-  --radius-toggle-item: 5px;
-  --radius-toggle-group: 8px;
 }
 
 [data-radius='large'] {

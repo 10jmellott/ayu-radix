@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { h } from 'vue'
+import { h, nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import AyuTabs from '~/components/ayu/Tabs.vue'
 import AyuAccordion from '~/components/ayu/Accordion.vue'
@@ -266,6 +266,65 @@ describe('Ayu Overlays, Navigation & Data Primitives', () => {
 
     await wrapper.find('.ayu-popover__close').trigger('click')
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+  })
+
+  it.each([
+    { name: 'keeps the requested edge when it fits', align: 'right', left: 600, viewport: 1000, side: 'right', style: '' },
+    { name: 'flips right to left near the left edge', align: 'right', left: 16, viewport: 1000, side: 'left', style: '' },
+    { name: 'flips left to right near the right edge', align: 'left', left: 880, viewport: 1000, side: 'right', style: '' },
+    { name: 'clamps when neither edge fits', align: 'right', left: 100, viewport: 320, side: 'right', style: 'left: -92px' },
+  ] as const)('AyuPopover $name', async ({ align, left, viewport, side, style }) => {
+    const spies = [
+      vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(viewport),
+      vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(280),
+      vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(left, 0, 112, 40)),
+    ]
+    const wrapper = mount(AyuPopover, { props: { label: 'Customize', align } })
+    try {
+      await wrapper.find('.ayu-popover__trigger').trigger('click')
+      await nextTick()
+      const panel = wrapper.get('[role="dialog"]')
+      expect(panel.classes()).toContain(`ayu-popover__panel--${side}`)
+      const inline = panel.attributes('style') ?? ''
+      if (style) expect(inline).toContain(style)
+      else expect(inline).not.toContain('left')
+    } finally {
+      wrapper.unmount()
+      spies.forEach((spy) => spy.mockRestore())
+    }
+  })
+
+  it.each([
+    { name: 'opens to the right when it fits', viewport: 1000, left: 40, cls: 'ayu-menu--sub-right', style: '' },
+    { name: 'flips to the left near the right edge', viewport: 1000, left: 700, cls: 'ayu-menu--sub-left', style: '' },
+    { name: 'drops below and shifts when neither side fits', viewport: 393, left: 40, cls: 'ayu-menu--sub-below', style: 'left: 149px' },
+  ])('AyuDropdownMenu submenu $name', async ({ viewport, left, cls, style }) => {
+    const spies = [
+      vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(viewport),
+      vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(196),
+      vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(left, 0, 196, 40)),
+    ]
+    const wrapper = mount(AyuDropdownMenu, {
+      props: {
+        label: 'Actions',
+        items: [{ id: 'export', label: 'Export', children: [{ id: 'css', label: 'CSS' }] }],
+      },
+    })
+    try {
+      await wrapper.find('.ayu-dropdown__trigger').trigger('click')
+      // A tap fires a touch pointerenter and then a click; the submenu must end up open
+      await wrapper.find('.ayu-menu__entry').trigger('pointerenter', { pointerType: 'touch' })
+      await wrapper.find('.ayu-menu__item').trigger('click')
+      await nextTick()
+      const sub = wrapper.get('.ayu-menu--sub')
+      expect(sub.classes()).toContain(cls)
+      const inline = sub.attributes('style') ?? ''
+      if (style) expect(inline).toContain(style)
+      else expect(inline).not.toContain('left')
+    } finally {
+      wrapper.unmount()
+      spies.forEach((spy) => spy.mockRestore())
+    }
   })
 
   it('AyuTooltip shows on mouseenter and hides on mouseleave', async () => {

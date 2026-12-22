@@ -8,7 +8,7 @@
  */
 
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)))
@@ -100,7 +100,17 @@ cpSync(
 )
 
 // 3. Copy ONLY design-system composables (exclude app-specific asset helpers)
-const dsComposables = ['ayuIconRenderer.ts', 'useAyuTheme.ts', 'useToast.ts']
+const dsComposables = [
+  'ayuIconRenderer.ts',
+  'sizeAliases.ts',
+  'slotContent.ts',
+  'useAyuTheme.ts',
+  'useDismiss.ts',
+  'useOverlayPlacement.ts',
+  'useRovingFocus.ts',
+  'useSlidingIndicator.ts',
+  'useToast.ts',
+]
 for (const file of dsComposables) {
   const src = readFileSync(join(ROOT, 'app', 'composables', file), 'utf8')
   writeFileSync(
@@ -290,6 +300,20 @@ const forbiddenDirs = ['playground', 'tests', 'pages']
 for (const dir of forbiddenDirs) {
   if (existsSync(join(OUT_DIR, dir))) {
     throw new Error(`Design system package must not contain ${dir}`)
+  }
+}
+
+// Safety verification: every internal import must resolve inside the package, which catches
+// a composable that a component uses but `dsComposables` doesn't list
+for (const dir of ['components', 'composables', 'design-system']) {
+  for (const file of readdirSync(join(OUT_DIR, dir))) {
+    const src = readFileSync(join(OUT_DIR, dir, file), 'utf8')
+    for (const [, target] of src.matchAll(/from ['"]([.~][^'"]*)['"]/g)) {
+      const path = join(dirname(join(OUT_DIR, dir, file)), target)
+      if (target.startsWith('~') || ![path, `${path}.ts`].some((p) => existsSync(p))) {
+        throw new Error(`${dir}/${file} imports "${target}", which is not part of the package`)
+      }
+    }
   }
 }
 

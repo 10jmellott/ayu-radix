@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 const props = withDefaults(
   defineProps<{
     variant?: 'elevated' | 'panel' | 'interactive'
@@ -14,18 +16,16 @@ const emit = defineEmits<{
   activate: []
 }>()
 
-function onKeydown(e: KeyboardEvent) {
-  if (props.variant !== 'interactive') return
-  if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault()
-    emit('activate')
-  }
+const interactive = computed(() => props.variant === 'interactive')
+
+function activate() {
+  if (interactive.value) emit('activate')
 }
 
-function onClick() {
-  if (props.variant === 'interactive') {
-    emit('activate')
-  }
+function onKeydown(event: KeyboardEvent) {
+  if (!interactive.value || (event.key !== 'Enter' && event.key !== ' ')) return
+  event.preventDefault()
+  activate()
 }
 </script>
 
@@ -33,9 +33,9 @@ function onClick() {
   <article
     class="ayu-card"
     :class="[`ayu-card--${variant}`, `ayu-card--pad-${padding}`]"
-    :role="variant === 'interactive' ? 'button' : undefined"
-    :tabindex="variant === 'interactive' ? 0 : undefined"
-    @click="onClick"
+    :role="interactive ? 'button' : undefined"
+    :tabindex="interactive ? 0 : undefined"
+    @click="activate"
     @keydown="onKeydown"
   >
     <slot />
@@ -63,7 +63,8 @@ function onClick() {
   z-index: 15;
 }
 
-.ayu-card--elevated {
+.ayu-card--elevated,
+.ayu-card--interactive {
   background-color: var(--surface-card-bg);
   backdrop-filter: var(--surface-backdrop-filter);
   box-shadow: var(--shadow-1);
@@ -76,9 +77,6 @@ function onClick() {
 }
 
 .ayu-card--interactive {
-  background-color: var(--surface-card-bg);
-  backdrop-filter: var(--surface-backdrop-filter);
-  box-shadow: var(--shadow-1);
   cursor: pointer;
 }
 

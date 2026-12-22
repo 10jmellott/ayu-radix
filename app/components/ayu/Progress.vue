@@ -35,6 +35,7 @@ const percent = computed(() => {
     <div
       role="progressbar"
       class="ayu-progress"
+      :class="`ayu-progress--${tone}`"
       :aria-label="label || 'Progress'"
       :aria-valuemin="0"
       :aria-valuemax="max"
@@ -42,10 +43,7 @@ const percent = computed(() => {
     >
       <div
         class="ayu-progress__bar"
-        :class="[
-          `ayu-progress__bar--${tone}`,
-          { 'ayu-progress__bar--indeterminate': indeterminate },
-        ]"
+        :class="{ 'ayu-progress__bar--indeterminate': indeterminate }"
         :style="indeterminate ? undefined : { width: `${percent}%` }"
       />
     </div>
@@ -71,22 +69,37 @@ const percent = computed(() => {
   width: 100%;
   height: var(--space-2);
   border-radius: var(--radius-pill);
-  background-color: var(--surface-panel-bg);
-  border: var(--border-width-thin) solid var(--border-default);
+  background-color: color-mix(in srgb, var(--progress-tone) 12%, transparent);
   overflow: hidden;
+}
+
+/* Each tone colors both the bar and its soft track */
+.ayu-progress--primary {
+  --progress-tone: var(--accent-primary);
+}
+
+.ayu-progress--secondary {
+  --progress-tone: var(--accent-secondary);
+}
+
+.ayu-progress--success {
+  --progress-tone: var(--status-success);
+}
+
+.ayu-progress--warning {
+  --progress-tone: var(--status-warning);
+}
+
+.ayu-progress--error {
+  --progress-tone: var(--status-error);
 }
 
 .ayu-progress__bar {
   height: 100%;
   border-radius: var(--radius-pill);
+  background-color: var(--progress-tone);
   transition: width var(--duration-surface-enter) var(--ease-out-expo);
 }
-
-.ayu-progress__bar--primary { background-color: var(--accent-primary); }
-.ayu-progress__bar--secondary { background-color: var(--accent-secondary); }
-.ayu-progress__bar--success { background-color: var(--status-success); }
-.ayu-progress__bar--warning { background-color: var(--status-warning); }
-.ayu-progress__bar--error { background-color: var(--status-error); }
 
 .ayu-progress__bar--indeterminate {
   width: 38%;

@@ -437,7 +437,7 @@ const galNavItems = [
 
     <!-- 3-Column Gallery Grid -->
     <div v-else class="gal-grid">
-      <!-- 1. Button -->
+      <!-- Button -->
       <AyuCard v-if="isVisible('button')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galButton" title="Button" :variations="buttonVariations" />
         <div class="wrap-sm">
@@ -453,7 +453,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 2. Icon Button -->
+      <!-- Icon Button -->
       <AyuCard v-if="isVisible('icon-button')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galIconButton" title="Icon Button" :variations="iconButtonVariations" />
         <div class="wrap-sm">
@@ -483,7 +483,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 3. Badge -->
+      <!-- Badge -->
       <AyuCard v-if="isVisible('badge')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galBadge" title="Badge" :variations="badgeVariations" />
         <div class="wrap-sm">
@@ -506,7 +506,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 4. Alert -->
+      <!-- Alert -->
       <AyuCard v-if="isVisible('alert')" variant="elevated" class="gal-card">
         <GalleryCardHead title="Alert" />
         <div class="stack-xs">
@@ -518,7 +518,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 5. Callout -->
+      <!-- Callout -->
       <AyuCard v-if="isVisible('callout')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galCallout" title="Callout" :variations="calloutVariations" />
         <div class="stack-xs">
@@ -537,7 +537,7 @@ const galNavItems = [
         </div>
       </AyuCard>
 
-      <!-- 6. Input Field -->
+      <!-- Input Field -->
       <AyuCard v-if="isVisible('input')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galInput" title="Input Field" :variations="inputVariations" />
         <div class="stack-xs">
@@ -569,7 +569,7 @@ const galNavItems = [
         </div>
       </AyuCard>
 
-      <!-- 5. Select -->
+      <!-- Select -->
       <AyuCard v-if="isVisible('select')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galSelect" title="Select" :variations="selectVariations" />
         <AyuSelect
@@ -587,7 +587,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 6. Checkbox -->
+      <!-- Checkbox -->
       <AyuCard v-if="isVisible('checkbox')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galCheckbox" title="Checkbox" :variations="checkboxVariations" />
         <div class="stack-xs">
@@ -613,7 +613,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 7. Radio -->
+      <!-- Radio -->
       <AyuCard v-if="isVisible('radio')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galRadio" title="Radio" :variations="radioVariations" />
         <AyuRadioGroup
@@ -631,7 +631,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 8. Switch / Toggle -->
+      <!-- Switch / Toggle -->
       <AyuCard v-if="isVisible('switch')" variant="elevated" class="gal-card">
         <GalleryCardHead title="Switch" />
         <AyuSwitch v-model="galStrict" label="Enable strict mode" />
@@ -640,7 +640,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 9. Slider -->
+      <!-- Slider -->
       <AyuCard v-if="isVisible('slider')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galSlider" title="Slider" :variations="sliderVariations" />
         <div class="stack-sm">
@@ -662,7 +662,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 10. Tabs -->
+      <!-- Tabs -->
       <AyuCard v-if="isVisible('tabs')" variant="elevated" class="gal-card">
         <GalleryCardHead title="Tabs" />
         <AyuTabs
@@ -686,7 +686,7 @@ const galNavItems = [
         </AyuTabs>
       </AyuCard>
 
-      <!-- 11. Dropdown Menu -->
+      <!-- Dropdown Menu -->
       <AyuCard v-if="isVisible('dropdown')" variant="elevated" class="gal-card">
         <GalleryCardHead title="Dropdown Menu" />
         <div>
@@ -701,7 +701,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 12. Modal & Tooltip -->
+      <!-- Modal & Tooltip -->
       <AyuCard v-if="isVisible('modal')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galOverlay" title="Modal &amp; Tooltip" :variations="overlayVariations" />
         <div class="wrap-sm">
@@ -715,7 +715,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 13. Card -->
+      <!-- Card -->
       <AyuCard v-if="isVisible('card')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galCard" title="Card" :variations="cardVariations" />
         <AyuCard
@@ -736,7 +736,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 16. Avatar -->
+      <!-- Avatar -->
       <AyuCard v-if="isVisible('avatar')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galAvatar" title="Avatar" :variations="avatarVariations" />
         <div class="stack-sm">
@@ -761,7 +761,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 17. Accordion -->
+      <!-- Accordion -->
       <AyuCard v-if="isVisible('accordion')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galAccordion" title="Accordion" :variations="accordionVariations" />
         <!-- Keyed so switching type resets which panels are open -->
@@ -776,7 +776,7 @@ const galNavItems = [
         />
       </AyuCard>
 
-      <!-- 20. Aspect Ratio -->
+      <!-- Aspect Ratio -->
       <AyuCard v-if="isVisible('aspect-ratio')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galAspect" title="Aspect Ratio" :variations="aspectVariations" />
         <div
@@ -801,7 +801,7 @@ const galNavItems = [
         </div>
       </AyuCard>
 
-      <!-- 17. Table -->
+      <!-- Table -->
       <AyuCard v-if="isVisible('table')" variant="elevated" class="gal-card gal-span-all">
         <GalleryCardHead v-model="galTable" title="Table" :variations="tableVariations" />
         <AyuTable
@@ -829,7 +829,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 16. Typography -->
+      <!-- Typography -->
       <AyuCard v-if="isVisible('typography')" variant="elevated" class="gal-card gal-span-all">
         <GalleryCardHead title="Typography &amp; Code" />
         <div class="gal-type-row">
@@ -841,7 +841,7 @@ const galNavItems = [
         </div>
       </AyuCard>
 
-      <!-- 21. Collapsible -->
+      <!-- Collapsible -->
       <AyuCard v-if="isVisible('collapsible')" variant="elevated" class="gal-card">
         <GalleryCardHead title="Collapsible" />
         <AyuCollapsible title="@ayu-theme starred 3 repos">
@@ -851,7 +851,7 @@ const galNavItems = [
         </AyuCollapsible>
       </AyuCard>
 
-      <!-- 20. Context Menu -->
+      <!-- Context Menu -->
       <AyuCard v-if="isVisible('context-menu')" variant="elevated" class="gal-card">
         <GalleryCardHead title="Context Menu" />
         <AyuContextMenu
@@ -867,7 +867,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 21. Hover Card -->
+      <!-- Hover Card -->
       <AyuCard v-if="isVisible('hover-card')" variant="elevated" class="gal-card">
         <GalleryCardHead title="Hover Card" />
         <div>
@@ -891,7 +891,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 22. Menubar -->
+      <!-- Menubar -->
       <AyuCard v-if="isVisible('menubar')" variant="elevated" class="gal-card">
         <GalleryCardHead title="Menubar" />
         <AyuMenubar
@@ -903,7 +903,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 23. Navigation Menu -->
+      <!-- Navigation Menu -->
       <AyuCard v-if="isVisible('nav-menu')" variant="elevated" class="gal-card">
         <GalleryCardHead title="Navigation Menu" />
         <AyuNavigationMenu
@@ -915,7 +915,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 24. OTP Field -->
+      <!-- OTP Field -->
       <AyuCard v-if="isVisible('otp')" variant="elevated" class="gal-card">
         <GalleryCardHead title="OTP Field" />
         <AyuOtpField
@@ -927,7 +927,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 25. Password Field -->
+      <!-- Password Field -->
       <AyuCard v-if="isVisible('password')" variant="elevated" class="gal-card">
         <GalleryCardHead title="Password Field" />
         <AyuPasswordField v-model="galSecret" aria-label="API Secret" />
@@ -936,7 +936,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 26. Popover -->
+      <!-- Popover -->
       <AyuCard v-if="isVisible('popover')" variant="elevated" class="gal-card">
         <GalleryCardHead title="Popover" />
         <div>
@@ -949,7 +949,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 27. Progress -->
+      <!-- Progress -->
       <AyuCard v-if="isVisible('progress')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galProgress" title="Progress" :variations="progressVariations" />
         <AyuProgress
@@ -960,7 +960,7 @@ const galNavItems = [
         />
       </AyuCard>
 
-      <!-- 28. Spinner -->
+      <!-- Spinner -->
       <AyuCard v-if="isVisible('spinner')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galSpinner" title="Spinner" :variations="spinnerVariations" />
         <div class="stack-sm">
@@ -979,7 +979,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 29. Skeleton -->
+      <!-- Skeleton -->
       <AyuCard v-if="isVisible('skeleton')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galSkeleton" title="Skeleton" :variations="skeletonVariations" />
         <div class="gal-skeleton-profile">
@@ -1007,7 +1007,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 30. Scroll Area -->
+      <!-- Scroll Area -->
       <AyuCard v-if="isVisible('scroll-area')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galScroll" title="Scroll Area" :variations="scrollVariations" />
         <AyuScrollArea :orientation="galScroll.orientation" max-height="128px" type="always">
@@ -1052,7 +1052,7 @@ const galNavItems = [
         </AyuScrollArea>
       </AyuCard>
 
-      <!-- 29. Separator -->
+      <!-- Separator -->
       <AyuCard v-if="isVisible('separator')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galSeparator" title="Separator" :variations="separatorVariations" />
         <div v-if="galSeparator.orientation === 'horizontal'" class="stack-xs">
@@ -1069,7 +1069,7 @@ const galNavItems = [
         </div>
       </AyuCard>
 
-      <!-- 30. Toast -->
+      <!-- Toast -->
       <AyuCard v-if="isVisible('toast')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galToast" title="Toast" :variations="toastVariations" />
         <div v-if="galToastArchived" class="gal-toast-inline">
@@ -1105,7 +1105,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 31. Toggle Group -->
+      <!-- Toggle Group -->
       <AyuCard v-if="isVisible('toggle-group')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galToggle" title="Toggle Group" :variations="toggleVariations" />
         <AyuToggleGroup
@@ -1124,7 +1124,7 @@ const galNavItems = [
         </AyuText>
       </AyuCard>
 
-      <!-- 32. Toolbar -->
+      <!-- Toolbar -->
       <AyuCard v-if="isVisible('toolbar')" variant="elevated" class="gal-card">
         <GalleryCardHead title="Toolbar" />
         <AyuToolbar>
@@ -1146,7 +1146,7 @@ const galNavItems = [
         </AyuToolbar>
       </AyuCard>
 
-      <!-- 35. Data List -->
+      <!-- Data List -->
       <AyuCard v-if="isVisible('datalist')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galDataList" title="Data List" :variations="dataListVariations" />
         <AyuDataList
@@ -1156,7 +1156,7 @@ const galNavItems = [
         />
       </AyuCard>
 
-      <!-- 36. Kbd & Code -->
+      <!-- Kbd & Code -->
       <AyuCard v-if="isVisible('kbd')" variant="elevated" class="gal-card">
         <GalleryCardHead v-model="galKbd" title="Kbd &amp; Code" :variations="kbdVariations" />
         <div class="stack-sm">

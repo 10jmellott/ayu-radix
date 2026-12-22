@@ -20,10 +20,9 @@ const props = withDefaults(
   }
 )
 
-const visibleItems = computed(() => props.items.slice(0, Math.max(0, props.max)))
-const hiddenItems = computed(() => props.items.slice(Math.max(0, props.max)))
-const overflowCount = computed(() => hiddenItems.value.length)
-const overflowTitle = computed(() => hiddenItems.value.map((item) => item.name).join(', '))
+const visibleCount = computed(() => Math.max(0, props.max))
+const visibleItems = computed(() => props.items.slice(0, visibleCount.value))
+const hiddenItems = computed(() => props.items.slice(visibleCount.value))
 </script>
 
 <template>
@@ -41,20 +40,20 @@ const overflowTitle = computed(() => hiddenItems.value.map((item) => item.name).
       <AyuAvatar
         :name="item.name"
         :src="item.src"
-        :tone="item.tone ?? 'primary'"
+        :tone="item.tone"
         :size="size"
         class="ayu-avatar-group__avatar"
       />
     </div>
 
     <div
-      v-if="overflowCount > 0"
+      v-if="hiddenItems.length"
       class="ayu-avatar-group__item ayu-avatar-group__overflow tabular-nums"
       :class="`ayu-avatar-group__overflow--${size}`"
-      :title="overflowTitle"
-      :aria-label="`${overflowCount} more members`"
+      :title="hiddenItems.map((item) => item.name).join(', ')"
+      :aria-label="`${hiddenItems.length} more members`"
     >
-      +{{ overflowCount }}
+      +{{ hiddenItems.length }}
     </div>
   </div>
 </template>
@@ -90,10 +89,8 @@ const overflowTitle = computed(() => hiddenItems.value.map((item) => item.name).
 .ayu-avatar-group__overflow {
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-full);
   background-color: var(--bg-panel-translucent);
-  backdrop-filter: var(--backdrop-blur-glass, blur(16px) saturate(1.25));
-  -webkit-backdrop-filter: var(--backdrop-blur-glass, blur(16px) saturate(1.25));
+  backdrop-filter: var(--backdrop-blur-glass);
   color: var(--text-strong);
   border: var(--border-width-thin) solid var(--border-control);
   box-shadow: 0 0 0 2px var(--bg-elevated);

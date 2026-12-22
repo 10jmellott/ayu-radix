@@ -83,7 +83,7 @@ async function copyThemeConfig() {
           <div class="app-brand__text">
             <AyuText variant="title-md" tone="strong">Ayu Radix</AyuText>
             <AyuText variant="code-sm" tone="muted">
-              Design System Template
+              Design System
             </AyuText>
           </div>
         </div>
@@ -116,7 +116,7 @@ async function copyThemeConfig() {
                     :key="acc.id"
                     type="button"
                     class="accent-chip"
-                    :aria-pressed="accentColor === acc.id ? 'true' : 'false'"
+                    :aria-pressed="accentColor === acc.id"
                     @click="accentColor = acc.id as AyuAccentColor"
                   >
                     <span class="accent-dot" :style="{ backgroundColor: `var(${acc.cssVar})` }" />

@@ -89,9 +89,9 @@ function onInput(event: Event) {
         :disabled="disabled"
         :inputmode="inputmode"
         :aria-label="!label ? ariaLabel : undefined"
-        :aria-invalid="hasError ? 'true' : 'false'"
+        :aria-invalid="hasError"
         :aria-describedby="(error || helperText) ? descId : undefined"
-        class="ayu-input"
+        class="ayu-input ayu-field-control"
         :class="[
           `ayu-input--${variant}`,
           `ayu-input--${size}`,
@@ -123,13 +123,6 @@ function onInput(event: Event) {
 </template>
 
 <style scoped>
-.ayu-field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  width: 100%;
-}
-
 .ayu-input-wrap {
   position: relative;
   display: flex;
@@ -153,44 +146,31 @@ function onInput(event: Event) {
   left: var(--space-2);
 }
 
-.ayu-input-icon--lg {
-  left: var(--space-3);
-}
-
 .ayu-input {
   width: 100%;
-  border-radius: var(--radius-control);
-  border: var(--border-width-thin) solid var(--border-default);
-  background-color: var(--bg-input);
-  color: var(--text-strong);
   font-family: var(--font-body);
-  transition:
-    background-color var(--duration-hover) var(--ease-out-expo),
-    border-color var(--duration-hover) var(--ease-out-expo),
-    box-shadow var(--duration-hover) var(--ease-out-expo),
-    color var(--duration-hover) var(--ease-out-expo);
 }
 
 /* Sizes */
 .ayu-input--sm {
   min-height: var(--control-height-sm);
   padding: var(--space-1) var(--space-2);
-  font-size: var(--text-body-sm);
-  line-height: var(--text-body-sm-lh);
+  font-size: max(var(--field-font-size-min), var(--text-body-sm));
+  line-height: max(var(--field-line-height-min), var(--text-body-sm-lh));
 }
 
 .ayu-input--md {
   min-height: var(--control-height-md);
   padding: var(--space-2) var(--space-3);
-  font-size: var(--text-body-md);
-  line-height: var(--text-body-md-lh);
+  font-size: max(var(--field-font-size-min), var(--text-body-md));
+  line-height: max(var(--field-line-height-min), var(--text-body-md-lh));
 }
 
 .ayu-input--lg {
   min-height: var(--control-height-lg);
   padding: var(--space-2) var(--space-4);
-  font-size: var(--text-body-lg);
-  line-height: var(--text-body-lg-lh);
+  font-size: max(var(--field-font-size-min), var(--text-body-lg));
+  line-height: max(var(--field-line-height-min), var(--text-body-lg-lh));
 }
 
 .ayu-input--with-icon.ayu-input--sm {
@@ -205,13 +185,8 @@ function onInput(event: Event) {
   padding-left: var(--space-8);
 }
 
-/* Variants */
-.ayu-input--surface {
-  background-color: var(--bg-input);
-  border-color: var(--border-default);
-}
-
-.ayu-input--soft {
+/* Soft variant: accent tint until focused, then the regular field look */
+.ayu-input--soft:not(:focus) {
   background-color: var(--accent-primary-soft);
   border-color: transparent;
   color: var(--accent-text);
@@ -222,23 +197,18 @@ function onInput(event: Event) {
   opacity: 1;
 }
 
-.ayu-input--soft:hover:not(:focus):not(:disabled):not(.ayu-input--error) {
+.ayu-input--soft:hover:not(:focus, :disabled, .ayu-input--error) {
   background-color: var(--accent-primary-soft);
   border-color: var(--border-hover);
 }
 
-.ayu-input--soft:focus {
-  background-color: var(--bg-input);
-  color: var(--text-strong);
-}
-
 .ayu-input--mono {
   font-family: var(--font-code);
-  font-size: var(--text-code-md);
+  font-size: max(var(--field-font-size-min), var(--text-code-md));
 }
 
 .ayu-input--mono.ayu-input--sm {
-  font-size: var(--text-code-sm);
+  font-size: max(var(--field-font-size-min), var(--text-code-sm));
 }
 
 .ayu-input::placeholder {
@@ -246,18 +216,7 @@ function onInput(event: Event) {
   opacity: 0.85;
 }
 
-.ayu-input:hover:not(:focus):not(:disabled):not(.ayu-input--error):not(.ayu-input--soft) {
-  background-color: var(--bg-input-hover);
-  border-color: var(--border-hover);
-}
-
-.ayu-input:focus {
-  outline: none;
-  border-color: var(--accent-secondary);
-  box-shadow: 0 0 0 3px var(--focus-ring);
-}
-
-.ayu-input--error {
+.ayu-input--error:not(:focus) {
   border-color: var(--status-error);
   box-shadow: 0 0 0 3px var(--status-error-soft);
 }

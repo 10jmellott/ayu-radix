@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, useId } from 'vue'
+import { ref, useId } from 'vue'
 import AyuIcon from './Icon.vue'
 import AyuKbd from './Kbd.vue'
+import { useDismiss } from '~/composables/useDismiss'
+import { useOverlayPlacement } from '~/composables/useOverlayPlacement'
 
 export interface DropdownMenuItem {
   id: string
@@ -32,11 +34,34 @@ const emit = defineEmits<{
 const open = ref(false)
 const openSubId = ref<string | null>(null)
 const rootRef = ref<HTMLElement | null>(null)
+const menuRef = ref<HTMLElement | null>(null)
+const subRef = ref<HTMLElement | null>(null)
 const uid = useId()
 
+const { side, shift } = useOverlayPlacement(menuRef, { prefer: () => props.align })
+const { side: subSide, shift: subShift } = useOverlayPlacement(subRef, {
+  prefer: () => 'right',
+  mode: 'beside',
+})
+
+// Submenus render inside v-for, where a string ref would collect an array
+function setSubRef(el: unknown) {
+  subRef.value = el as HTMLElement | null
+}
+
+// Touch fires an emulated hover before the click, which would open the submenu and then toggle it shut
+function onEntryEnter(event: PointerEvent, item: DropdownMenuItem) {
+  if (event.pointerType !== 'touch' && item.children?.length) openSubId.value = item.id
+}
+
+function close() {
+  open.value = false
+  openSubId.value = null
+}
+
 function toggle() {
-  open.value = !open.value
-  if (!open.value) openSubId.value = null
+  if (open.value) close()
+  else open.value = true
 }
 
 function handleSelect(item: DropdownMenuItem) {
@@ -46,43 +71,19 @@ function handleSelect(item: DropdownMenuItem) {
     return
   }
   emit('select', item.id)
-  open.value = false
-  openSubId.value = null
+  close()
 }
 
-function onDocumentClick(event: MouseEvent) {
-  if (!open.value) return
-  if (rootRef.value && !rootRef.value.contains(event.target as Node)) {
-    open.value = false
-    openSubId.value = null
-  }
-}
-
-function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape' && open.value) {
-    open.value = false
-    openSubId.value = null
-  }
-}
-
-onMounted(() => {
-  document.addEventListener('click', onDocumentClick)
-  document.addEventListener('keydown', onKeydown)
-})
-
-onBeforeUnmount(() => {
-  document.removeEventListener('click', onDocumentClick)
-  document.removeEventListener('keydown', onKeydown)
-})
+useDismiss(() => open.value, { root: rootRef, onOutsideClick: close, onEscape: close })
 </script>
 
 <template>
   <div ref="rootRef" class="ayu-dropdown">
     <button
       type="button"
-      class="ayu-dropdown__trigger"
+      class="ayu-dropdown__trigger ayu-trigger"
       aria-haspopup="menu"
-      :aria-expanded="open ? 'true' : 'false'"
+      :aria-expanded="open"
       :aria-controls="`ayu-dd-${uid}`"
       @click="toggle"
     >
@@ -97,10 +98,12 @@ onBeforeUnmount(() => {
 
     <ul
       v-if="open"
+      ref="menuRef"
       :id="`ayu-dd-${uid}`"
       role="menu"
-      class="ayu-menu ayu-anim-popover"
-      :class="`ayu-menu--${align}`"
+      class="ayu-menu ayu-overlay ayu-overlay--menu ayu-anim-popover"
+      :class="`ayu-menu--${side}`"
+      :style="shift"
     >
       <template v-for="item in items" :key="item.id">
         <li v-if="item.separator" role="separator" class="ayu-menu__sep" />
@@ -108,14 +111,13 @@ onBeforeUnmount(() => {
           v-else
           role="none"
           class="ayu-menu__entry"
-          @mouseenter="item.children?.length && (openSubId = item.id)"
+          @pointerenter="onEntryEnter($event, item)"
         >
           <button
             type="button"
             role="menuitem"
             :disabled="item.disabled"
-            :aria-disabled="item.disabled ? 'true' : undefined"
-            class="ayu-menu__item"
+            class="ayu-menu__item ayu-menu-item"
             :class="{ 'ayu-menu__item--danger': item.danger }"
             @click="handleSelect(item)"
           >
@@ -129,14 +131,18 @@ onBeforeUnmount(() => {
 
           <ul
             v-if="item.children?.length && openSubId === item.id"
+            :ref="setSubRef"
             role="menu"
-            class="ayu-menu ayu-menu--sub ayu-anim-popover"
+            class="ayu-menu ayu-menu--sub ayu-overlay ayu-overlay--menu ayu-anim-popover"
+            :class="subShift ? 'ayu-menu--sub-below' : `ayu-menu--sub-${subSide}`"
+            :style="subShift"
           >
             <li v-for="sub in item.children" :key="sub.id" role="none">
               <button
                 type="button"
                 role="menuitem"
-                class="ayu-menu__item"
+                :disabled="sub.disabled"
+                class="ayu-menu__item ayu-menu-item"
                 :class="{ 'ayu-menu__item--danger': sub.danger }"
                 @click="handleSelect(sub)"
               >
@@ -158,26 +164,9 @@ onBeforeUnmount(() => {
 }
 
 .ayu-dropdown__trigger {
-  display: inline-flex;
-  align-items: center;
   gap: var(--space-2);
   min-height: var(--control-height-md);
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-control);
-  border: var(--border-width-thin) solid var(--border-default);
-  background-color: var(--surface-panel-bg);
-  color: var(--text-primary);
-  cursor: pointer;
-  transition:
-    background-color var(--duration-hover) var(--ease-out-expo),
-    border-color var(--duration-hover) var(--ease-out-expo),
-    color var(--duration-hover) var(--ease-out-expo);
-}
-
-.ayu-dropdown__trigger:hover {
-  background-color: var(--bg-hover);
-  border-color: var(--border-hover);
-  color: var(--text-strong);
 }
 
 .ayu-dropdown__chevron {
@@ -189,20 +178,8 @@ onBeforeUnmount(() => {
 }
 
 .ayu-menu {
-  position: absolute;
   top: calc(100% + var(--space-1));
-  z-index: var(--z-dropdown);
   min-width: 196px;
-  list-style: none;
-  margin: 0;
-  padding: var(--space-1);
-  border-radius: var(--radius-panel);
-  background-color: var(--bg-overlay);
-  border: var(--border-width-thin) solid var(--border-control);
-  box-shadow: var(--shadow-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-0-5);
 }
 
 .ayu-menu--left { left: 0; }
@@ -214,8 +191,13 @@ onBeforeUnmount(() => {
 
 .ayu-menu--sub {
   top: 0;
-  left: calc(100% + var(--space-1));
 }
+
+.ayu-menu--sub-right { left: calc(100% + var(--space-1)); }
+.ayu-menu--sub-left { right: calc(100% + var(--space-1)); }
+
+/* No room on either side: open under the parent item so its label stays visible */
+.ayu-menu--sub-below { top: calc(100% + var(--space-1)); }
 
 .ayu-menu__sep {
   height: var(--border-width-thin);
@@ -224,33 +206,13 @@ onBeforeUnmount(() => {
 }
 
 .ayu-menu__item {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border: none;
-  border-radius: var(--radius-menu-item, var(--radius-2));
-  background: transparent;
-  color: var(--text-primary);
-  font-size: var(--text-body-sm);
-  text-align: left;
-  cursor: pointer;
-  transition:
-    background-color var(--duration-state-change) var(--ease-out-expo),
-    color var(--duration-state-change) var(--ease-out-expo);
+  padding-inline: var(--space-3);
 }
 
 .ayu-menu__item-left {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-}
-
-.ayu-menu__item:hover:not(:disabled) {
-  background-color: var(--bg-hover);
-  color: var(--text-strong);
 }
 
 .ayu-menu__item--danger {

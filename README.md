@@ -148,7 +148,7 @@ ayu-radix/
 │   ├── components/
 │   │   ├── ayu/             # 30+ reusable Ayu* primitives (auto-imported by Nuxt)
 │   │   └── playground/      # Lazy-loaded playground tabs (Playground, Gallery, Bundle, etc.)
-│   ├── composables/         # useAyuTheme, useToast, useAssetUrl
+│   ├── composables/         # useAyuTheme, useToast, useOverlayPlacement, useAssetUrl
 │   ├── data/                # Auto-generated bundle report schema
 │   ├── design-system/       # Typed design token definitions
 │   ├── pages/index.vue      # Main playground shell & Theme Customizer
