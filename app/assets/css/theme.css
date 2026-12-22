@@ -37,7 +37,7 @@
   --border-default: #D3D7DC;
   --border-control: #AEB6C0;
   --border-hover: #8C96A3;
-  --border-subtle: #E5E8EB;
+  --border-subtle: var(--border-default);
 
   /* Primary / Secondary / Tertiary Accents (default: amber) */
   --accent-primary: #FFAA33;
@@ -153,7 +153,7 @@
   --border-default: #2B3242;
   --border-control: #525E78;
   --border-hover: #677594;
-  --border-subtle: #171B24;
+  --border-subtle: var(--border-default);
 
   /* Accents (default: amber) */
   --accent-primary: #FFCC66;
@@ -269,7 +269,7 @@
   --border-default: #1E232B;
   --border-control: #3E485A;
   --border-hover: #556278;
-  --border-subtle: #11151C;
+  --border-subtle: var(--border-default);
 
   /* Accents (default: amber) */
   --accent-primary: #E6B450;
