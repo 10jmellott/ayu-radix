@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import AyuKbd from './Kbd.vue'
+import { useOverlayPlacement } from '~/composables/useOverlayPlacement'
 
 export interface MenubarSection {
   id: string
@@ -19,6 +20,13 @@ const emit = defineEmits<{
 const activeMenuId = ref<string | null>(null)
 const rootRef = ref<HTMLElement | null>(null)
 const triggerRefs = ref<HTMLButtonElement[]>([])
+const panelRef = ref<HTMLElement | null>(null)
+const { side, shift } = useOverlayPlacement(panelRef)
+
+// Panels render inside v-for, where a string ref would collect an array
+function setPanelRef(el: unknown) {
+  panelRef.value = el as HTMLElement | null
+}
 
 function toggleMenu(id: string) {
   activeMenuId.value = activeMenuId.value === id ? null : id
@@ -83,8 +91,11 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
 
         <div
           v-if="activeMenuId === menu.id"
+          :ref="setPanelRef"
           role="menu"
           class="ayu-menubar__dropdown ayu-anim-popover"
+          :class="`ayu-menubar__dropdown--${side}`"
+          :style="shift"
         >
           <button
             v-for="item in menu.items"
@@ -147,10 +158,10 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
 
 .ayu-menubar__dropdown {
   position: absolute;
-  left: 0;
   top: calc(100% + var(--space-1));
   z-index: var(--z-dropdown);
   min-width: 184px;
+  max-width: calc(100vw - 2 * var(--space-2));
   padding: var(--space-1);
   border-radius: var(--radius-panel);
   background-color: var(--bg-overlay);
@@ -160,6 +171,9 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
   flex-direction: column;
   gap: var(--space-0-5);
 }
+
+.ayu-menubar__dropdown--left { left: 0; }
+.ayu-menubar__dropdown--right { right: 0; }
 
 .ayu-menubar__item {
   display: flex;

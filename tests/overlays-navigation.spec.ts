@@ -293,6 +293,39 @@ describe('Ayu Overlays, Navigation & Data Primitives', () => {
     }
   })
 
+  it.each([
+    { name: 'opens to the right when it fits', viewport: 1000, left: 40, cls: 'ayu-menu--sub-right', style: '' },
+    { name: 'flips to the left near the right edge', viewport: 1000, left: 700, cls: 'ayu-menu--sub-left', style: '' },
+    { name: 'drops below and shifts when neither side fits', viewport: 393, left: 40, cls: 'ayu-menu--sub-below', style: 'left: 149px' },
+  ])('AyuDropdownMenu submenu $name', async ({ viewport, left, cls, style }) => {
+    const spies = [
+      vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(viewport),
+      vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(196),
+      vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(left, 0, 196, 40)),
+    ]
+    const wrapper = mount(AyuDropdownMenu, {
+      props: {
+        label: 'Actions',
+        items: [{ id: 'export', label: 'Export', children: [{ id: 'css', label: 'CSS' }] }],
+      },
+    })
+    try {
+      await wrapper.find('.ayu-dropdown__trigger').trigger('click')
+      // A tap fires a touch pointerenter and then a click; the submenu must end up open
+      await wrapper.find('.ayu-menu__entry').trigger('pointerenter', { pointerType: 'touch' })
+      await wrapper.find('.ayu-menu__item').trigger('click')
+      await nextTick()
+      const sub = wrapper.get('.ayu-menu--sub')
+      expect(sub.classes()).toContain(cls)
+      const inline = sub.attributes('style') ?? ''
+      if (style) expect(inline).toContain(style)
+      else expect(inline).not.toContain('left')
+    } finally {
+      wrapper.unmount()
+      spies.forEach((spy) => spy.mockRestore())
+    }
+  })
+
   it('AyuTooltip shows on mouseenter and hides on mouseleave', async () => {
     const wrapper = mount(AyuTooltip, {
       props: { content: 'Semantic hint' },

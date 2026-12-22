@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue'
+import { useOverlayPlacement } from '~/composables/useOverlayPlacement'
 
 const props = withDefaults(
   defineProps<{
@@ -13,6 +14,8 @@ const props = withDefaults(
 )
 
 const open = ref(false)
+const panelRef = ref<HTMLElement | null>(null)
+const { side, shift } = useOverlayPlacement(panelRef)
 let timer: ReturnType<typeof setTimeout> | null = null
 
 function clearTimer() {
@@ -58,8 +61,11 @@ onBeforeUnmount(clearTimer)
     <slot name="trigger" />
     <div
       v-if="open"
+      ref="panelRef"
       role="dialog"
       class="ayu-hovercard__panel ayu-anim-popover"
+      :class="`ayu-hovercard__panel--${side}`"
+      :style="shift"
       @mouseenter="scheduleOpen"
       @mouseleave="scheduleClose"
     >
@@ -77,14 +83,17 @@ onBeforeUnmount(clearTimer)
 
 .ayu-hovercard__panel {
   position: absolute;
-  left: 0;
   top: calc(100% + var(--space-2));
   z-index: var(--z-modal);
   width: 272px;
+  max-width: calc(100vw - 2 * var(--space-2));
   padding: var(--space-3);
   border-radius: var(--radius-panel);
   background-color: var(--bg-overlay);
   border: var(--border-width-thin) solid var(--border-control);
   box-shadow: var(--shadow-4);
 }
+
+.ayu-hovercard__panel--left { left: 0; }
+.ayu-hovercard__panel--right { right: 0; }
 </style>
