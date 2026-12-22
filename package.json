@@ -1,6 +1,6 @@
 {
   "name": "ayu-radix",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "type": "module",
   "description": "Ayu Radix tri-mode (Light, Mirage, Dark) Radix UI-inspired design system packaged as a Nuxt web app and npm package",
