@@ -123,8 +123,10 @@ function onKeydown(index: number, event: KeyboardEvent) {
   transition: color var(--duration-hover) var(--ease-out-expo);
 }
 
-.ayu-radio-item:hover:not(.ayu-radio-item--disabled) {
-  color: var(--text-strong);
+@media (hover: hover) {
+  .ayu-radio-item:hover:not(.ayu-radio-item--disabled) {
+    color: var(--text-strong);
+  }
 }
 
 .ayu-radio-item--disabled {

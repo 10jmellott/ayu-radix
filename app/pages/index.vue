@@ -388,9 +388,11 @@ async function copyThemeConfig() {
   transition: background-color var(--duration-hover) var(--ease-out-expo), border-color var(--duration-hover) var(--ease-out-expo);
 }
 
-.accent-chip:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-strong);
+@media (hover: hover) {
+  .accent-chip:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-strong);
+  }
 }
 
 .accent-chip[aria-pressed='true'] {

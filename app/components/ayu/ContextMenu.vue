@@ -97,9 +97,11 @@ useDismiss(() => open.value, { root: rootRef, onOutsideClick: close, onEscape: c
   transition: border-color var(--duration-hover) var(--ease-out-expo), background-color var(--duration-hover) var(--ease-out-expo);
 }
 
-.ayu-context-zone:hover {
-  border-color: var(--border-hover);
-  background-color: var(--bg-hover);
+@media (hover: hover) {
+  .ayu-context-zone:hover {
+    border-color: var(--border-hover);
+    background-color: var(--bg-hover);
+  }
 }
 
 .ayu-context-menu {

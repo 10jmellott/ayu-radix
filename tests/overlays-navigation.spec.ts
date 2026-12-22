@@ -327,17 +327,20 @@ describe('Ayu Overlays, Navigation & Data Primitives', () => {
     }
   })
 
-  it('AyuTooltip shows on mouseenter and hides on mouseleave', async () => {
+  it('AyuTooltip shows when a mouse enters, not on a tap, and hides on leave', async () => {
     const wrapper = mount(AyuTooltip, {
       props: { content: 'Semantic hint' },
       slots: { default: '<button>Hover me</button>' },
     })
     expect(wrapper.find('[role="tooltip"]').exists()).toBe(false)
 
-    await wrapper.trigger('mouseenter')
+    await wrapper.trigger('pointerenter', { pointerType: 'touch' })
+    expect(wrapper.find('[role="tooltip"]').exists()).toBe(false)
+
+    await wrapper.trigger('pointerenter', { pointerType: 'mouse' })
     expect(wrapper.find('[role="tooltip"]').text()).toBe('Semantic hint')
 
-    await wrapper.trigger('mouseleave')
+    await wrapper.trigger('pointerleave')
     expect(wrapper.find('[role="tooltip"]').exists()).toBe(false)
   })
 

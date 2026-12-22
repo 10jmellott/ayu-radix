@@ -51,9 +51,11 @@ a {
   transition: color var(--duration-hover) var(--ease-out-expo);
 }
 
-a:hover {
-  color: var(--accent-secondary-hover);
-  text-decoration: underline;
+@media (hover: hover) {
+  a:hover {
+    color: var(--accent-secondary-hover);
+    text-decoration: underline;
+  }
 }
 
 :focus-visible {
@@ -269,25 +271,31 @@ a:hover {
   background-color: var(--accent-primary);
   color: var(--text-on-primary);
 }
-.ayu-action--solid:hover:not(:disabled) {
-  background-color: var(--accent-primary-hover);
+@media (hover: hover) {
+  .ayu-action--solid:hover:not(:disabled) {
+    background-color: var(--accent-primary-hover);
+  }
 }
 
 .ayu-action--soft {
   background-color: var(--accent-primary-soft);
   color: var(--accent-text);
 }
-.ayu-action--soft:hover:not(:disabled) {
-  background-color: var(--accent-primary);
-  color: var(--text-on-primary);
+@media (hover: hover) {
+  .ayu-action--soft:hover:not(:disabled) {
+    background-color: var(--accent-primary);
+    color: var(--text-on-primary);
+  }
 }
 
 .ayu-action--destructive {
   background-color: var(--status-error);
   color: var(--text-on-error);
 }
-.ayu-action--destructive:hover:not(:disabled) {
-  background-color: var(--status-error-hover);
+@media (hover: hover) {
+  .ayu-action--destructive:hover:not(:disabled) {
+    background-color: var(--status-error-hover);
+  }
 }
 
 .ayu-action--surface {
@@ -307,15 +315,17 @@ a:hover {
   color: var(--text-primary);
 }
 
-.ayu-action--surface:hover:not(:disabled),
-.ayu-action--outline:hover:not(:disabled) {
-  background-color: var(--bg-hover);
-  border-color: var(--border-hover);
-  color: var(--text-strong);
-}
-.ayu-action--ghost:hover:not(:disabled) {
-  background-color: var(--bg-hover);
-  color: var(--text-strong);
+@media (hover: hover) {
+  .ayu-action--surface:hover:not(:disabled),
+  .ayu-action--outline:hover:not(:disabled) {
+    background-color: var(--bg-hover);
+    border-color: var(--border-hover);
+    color: var(--text-strong);
+  }
+  .ayu-action--ghost:hover:not(:disabled) {
+    background-color: var(--bg-hover);
+    color: var(--text-strong);
+  }
 }
 
 /* Small icon-only buttons inside other components (close, dismiss, show password) */
@@ -335,9 +345,11 @@ a:hover {
 }
 
 /* :where() keeps the hover color overridable by a component's base color */
-.ayu-icon-action:where(:hover:not(:disabled)) {
-  background-color: var(--bg-hover);
-  color: var(--text-strong);
+@media (hover: hover) {
+  .ayu-icon-action:where(:hover:not(:disabled)) {
+    background-color: var(--bg-hover);
+    color: var(--text-strong);
+  }
 }
 
 /* Buttons that open or toggle a panel (DropdownMenu, Popover, Collapsible) */
@@ -355,10 +367,12 @@ a:hover {
     color var(--duration-hover) var(--ease-out-expo);
 }
 
-.ayu-trigger:hover {
-  background-color: var(--bg-hover);
-  border-color: var(--border-hover);
-  color: var(--text-strong);
+@media (hover: hover) {
+  .ayu-trigger:hover {
+    background-color: var(--bg-hover);
+    border-color: var(--border-hover);
+    color: var(--text-strong);
+  }
 }
 
 /* Items of a horizontal menu strip (Menubar, NavigationMenu) */
@@ -381,10 +395,12 @@ a:hover {
     color var(--duration-hover) var(--ease-out-expo);
 }
 
-.ayu-bar-trigger:hover:not([aria-expanded='true']) {
-  background-color: var(--bg-hover);
-  color: var(--text-strong);
-  text-decoration: none;
+@media (hover: hover) {
+  .ayu-bar-trigger:hover:not([aria-expanded='true']) {
+    background-color: var(--bg-hover);
+    color: var(--text-strong);
+    text-decoration: none;
+  }
 }
 
 .ayu-bar-trigger[aria-expanded='true'] {
@@ -431,9 +447,11 @@ a:hover {
     color var(--duration-state-change) var(--ease-out-expo);
 }
 
-.ayu-menu-item:hover:not(:disabled) {
-  background-color: var(--bg-hover);
-  color: var(--text-strong);
+@media (hover: hover) {
+  .ayu-menu-item:hover:not(:disabled) {
+    background-color: var(--bg-hover);
+    color: var(--text-strong);
+  }
 }
 
 /* Label above a control (Input, PasswordField, Select) */
@@ -457,15 +475,25 @@ a:hover {
     color var(--duration-hover) var(--ease-out-expo);
 }
 
-.ayu-field-control:hover:not(:focus, :disabled, [aria-invalid='true']) {
-  background-color: var(--bg-input-hover);
-  border-color: var(--border-hover);
+@media (hover: hover) {
+  .ayu-field-control:hover:not(:focus, :disabled, [aria-invalid='true']) {
+    background-color: var(--bg-input-hover);
+    border-color: var(--border-hover);
+  }
 }
 
 .ayu-field-control:focus {
   outline: none;
   border-color: var(--accent-secondary);
   box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* A tapped Select keeps focus after its list closes. Text fields always match :focus-visible. */
+@media (hover: none) {
+  .ayu-field-control:focus:not(:focus-visible) {
+    border-color: var(--border-default);
+    box-shadow: none;
+  }
 }
 
 /* The box of a Checkbox or the circle of a Radio. Checked state follows aria-checked. */
@@ -482,24 +510,30 @@ a:hover {
   cursor: inherit;
 }
 
-.ayu-choice:hover:not(:disabled) {
-  box-shadow: 0 0 0 3px var(--focus-ring);
+@media (hover: hover) {
+  .ayu-choice:hover:not(:disabled) {
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
 }
 
 .ayu-choice--surface {
   background-color: var(--bg-input);
   border-color: var(--border-control);
 }
-.ayu-choice--surface:hover:not(:disabled) {
-  border-color: var(--border-hover);
+@media (hover: hover) {
+  .ayu-choice--surface:hover:not(:disabled) {
+    border-color: var(--border-hover);
+  }
 }
 .ayu-choice--surface:not([aria-checked='false']) {
   background-color: var(--accent-primary);
   border-color: transparent;
 }
-.ayu-choice--surface:not([aria-checked='false']):hover:not(:disabled) {
-  background-color: var(--accent-primary-hover);
-  border-color: transparent;
+@media (hover: hover) {
+  .ayu-choice--surface:not([aria-checked='false']):hover:not(:disabled) {
+    background-color: var(--accent-primary-hover);
+    border-color: transparent;
+  }
 }
 
 /* The accent tint deepens on hover, and again when checked */
@@ -507,14 +541,18 @@ a:hover {
   --choice-tint: 12%;
   background-color: color-mix(in srgb, var(--accent-primary) var(--choice-tint), transparent);
 }
-.ayu-choice--soft:hover:not(:disabled) {
-  --choice-tint: 18%;
+@media (hover: hover) {
+  .ayu-choice--soft:hover:not(:disabled) {
+    --choice-tint: 18%;
+  }
 }
 .ayu-choice--soft:not([aria-checked='false']) {
   --choice-tint: 26%;
 }
-.ayu-choice--soft:not([aria-checked='false']):hover:not(:disabled) {
-  --choice-tint: 32%;
+@media (hover: hover) {
+  .ayu-choice--soft:not([aria-checked='false']):hover:not(:disabled) {
+    --choice-tint: 32%;
+  }
 }
 
 /* Height-animated panel (Accordion, Collapsible) */
@@ -552,6 +590,8 @@ a:hover {
   border-radius: var(--radius-full);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--border-hover);
+@media (hover: hover) {
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--border-hover);
+  }
 }

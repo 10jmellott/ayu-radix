@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T13:18:40.183Z",
+  "generatedAt": "2026-12-22T13:26:57.923Z",
   "hasProductionBuild": true,
   "optimizations": [
     {
@@ -17,24 +17,24 @@
   ],
   "summary": {
     "totalAssets": 27,
-    "totalRawBytes": 508534,
-    "totalGzipBytes": 183732,
-    "totalBrotliBytes": 165458,
-    "initialRawBytes": 272681,
-    "initialGzipBytes": 92433,
-    "initialJsGzipBytes": 82659,
-    "lazyJsGzipBytes": 39872,
-    "jsRawBytes": 355170,
-    "jsGzipBytes": 122531,
-    "cssRawBytes": 106561,
-    "cssGzipBytes": 21537,
-    "entryCssGzipBytes": 9774,
-    "lazyCssGzipBytes": 11763,
+    "totalRawBytes": 509433,
+    "totalGzipBytes": 183958,
+    "totalBrotliBytes": 165669,
+    "initialRawBytes": 273216,
+    "initialGzipBytes": 92539,
+    "initialJsGzipBytes": 82660,
+    "lazyJsGzipBytes": 39901,
+    "jsRawBytes": 355251,
+    "jsGzipBytes": 122561,
+    "cssRawBytes": 107379,
+    "cssGzipBytes": 21713,
+    "entryCssGzipBytes": 9879,
+    "lazyCssGzipBytes": 11834,
     "imageRawBytes": 41136,
     "imageGzipBytes": 37137,
     "totalSourceFiles": 87,
-    "totalSourceLines": 15426,
-    "totalSourceBytes": 498238
+    "totalSourceLines": 15569,
+    "totalSourceBytes": 502520
   },
   "categories": [
     {
@@ -46,36 +46,36 @@
     {
       "category": "design-system",
       "files": 6,
-      "lines": 1578,
-      "bytes": 52530
+      "lines": 1618,
+      "bytes": 53316
     },
     {
       "category": "playground",
       "files": 7,
-      "lines": 3825,
-      "bytes": 133267
+      "lines": 3827,
+      "bytes": 133301
     },
     {
       "category": "primitives",
       "files": 43,
-      "lines": 5837,
-      "bytes": 149061
+      "lines": 5893,
+      "bytes": 150377
     },
     {
       "category": "tooling-tests",
       "files": 19,
-      "lines": 3633,
-      "bytes": 145572
+      "lines": 3678,
+      "bytes": 147718
     }
   ],
   "assets": [
     {
-      "path": "_nuxt/DqiaXSa4.js",
+      "path": "_nuxt/BbE6bhXq.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 207657,
       "gzipBytes": 75897,
-      "brotliBytes": 67440
+      "brotliBytes": 67460
     },
     {
       "path": "images/ayu-landscape.jpg",
@@ -86,84 +86,84 @@
       "brotliBytes": 36347
     },
     {
-      "path": "_nuxt/CP1v1gCr.js",
+      "path": "_nuxt/f3AV4R8u.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 42420,
-      "gzipBytes": 11077,
-      "brotliBytes": 9482
+      "gzipBytes": 11078,
+      "brotliBytes": 9492
     },
     {
-      "path": "_nuxt/DRwl7dSO.js",
+      "path": "_nuxt/CKSf9MhB.js",
       "kind": "lazy-js",
       "initial": false,
-      "rawBytes": 34736,
-      "gzipBytes": 10211,
-      "brotliBytes": 9159
+      "rawBytes": 34817,
+      "gzipBytes": 10238,
+      "brotliBytes": 9165
     },
     {
-      "path": "_nuxt/D6unnhtM.js",
+      "path": "_nuxt/DYEp-Xwa.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 24708,
       "gzipBytes": 8131,
-      "brotliBytes": 7188
+      "brotliBytes": 7183
     },
     {
-      "path": "_nuxt/entry.yZnn2ims.css",
+      "path": "_nuxt/entry.DKjCRPGW.css",
       "kind": "entry-css",
       "initial": true,
-      "rawBytes": 32415,
-      "gzipBytes": 6508,
-      "brotliBytes": 5492
+      "rawBytes": 32840,
+      "gzipBytes": 6583,
+      "brotliBytes": 5559
     },
     {
-      "path": "_nuxt/DxlWv-E1.js",
+      "path": "_nuxt/C1RiFaa_.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 13862,
-      "gzipBytes": 5331,
-      "brotliBytes": 4761
+      "gzipBytes": 5332,
+      "brotliBytes": 4770
     },
     {
-      "path": "_nuxt/Dialog.DguRr1g0.css",
+      "path": "_nuxt/Dialog.pajHohP-.css",
       "kind": "lazy-css",
       "initial": false,
-      "rawBytes": 30043,
-      "gzipBytes": 4747,
-      "brotliBytes": 4171
+      "rawBytes": 30260,
+      "gzipBytes": 4796,
+      "brotliBytes": 4215
     },
     {
-      "path": "_nuxt/D09HalIS.js",
+      "path": "_nuxt/DlBa43TB.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 9622,
       "gzipBytes": 3246,
-      "brotliBytes": 2852
+      "brotliBytes": 2853
     },
     {
-      "path": "_nuxt/e0oEyffl.js",
+      "path": "_nuxt/CrzzsO3W.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 8207,
-      "gzipBytes": 2818,
-      "brotliBytes": 2562
+      "gzipBytes": 2820,
+      "brotliBytes": 2571
     },
     {
-      "path": "_nuxt/pages.Bvle4bZ8.css",
+      "path": "_nuxt/pages.CSc3skVT.css",
       "kind": "entry-css",
       "initial": true,
-      "rawBytes": 12613,
-      "gzipBytes": 2479,
-      "brotliBytes": 2147
+      "rawBytes": 12679,
+      "gzipBytes": 2491,
+      "brotliBytes": 2166
     },
     {
-      "path": "_nuxt/Input.D4sC-ckJ.css",
+      "path": "_nuxt/Input.LCPtqqHC.css",
       "kind": "lazy-css",
       "initial": false,
-      "rawBytes": 10166,
-      "gzipBytes": 2033,
-      "brotliBytes": 1747
+      "rawBytes": 10232,
+      "gzipBytes": 2055,
+      "brotliBytes": 1756
     },
     {
       "path": "_nuxt/C1cwzSCA.js",
@@ -174,15 +174,15 @@
       "brotliBytes": 1426
     },
     {
-      "path": "_nuxt/BBui_CN3.js",
+      "path": "_nuxt/C7r8FqWk.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 4397,
-      "gzipBytes": 1522,
+      "gzipBytes": 1521,
       "brotliBytes": 1355
     },
     {
-      "path": "_nuxt/oMkveGuI.js",
+      "path": "_nuxt/R9pD4jBY.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 2902,
@@ -210,8 +210,8 @@
       "kind": "html",
       "initial": true,
       "rawBytes": 2855,
-      "gzipBytes": 1021,
-      "brotliBytes": 809
+      "gzipBytes": 1031,
+      "brotliBytes": 819
     },
     {
       "path": "_nuxt/error-404.Cehzg1hk.css",
@@ -238,28 +238,28 @@
       "brotliBytes": 686
     },
     {
-      "path": "_nuxt/ToggleGroup.Zv1aTSlJ.css",
+      "path": "_nuxt/ToggleGroup.CvoQaj9E.css",
       "kind": "entry-css",
       "initial": true,
-      "rawBytes": 3232,
-      "gzipBytes": 787,
-      "brotliBytes": 644
+      "rawBytes": 3276,
+      "gzipBytes": 805,
+      "brotliBytes": 660
     },
     {
       "path": "200.html",
       "kind": "html",
       "initial": false,
       "rawBytes": 1406,
-      "gzipBytes": 753,
-      "brotliBytes": 572
+      "gzipBytes": 758,
+      "brotliBytes": 570
     },
     {
       "path": "404.html",
       "kind": "html",
       "initial": false,
       "rawBytes": 1406,
-      "gzipBytes": 753,
-      "brotliBytes": 572
+      "gzipBytes": 758,
+      "brotliBytes": 570
     },
     {
       "path": "_nuxt/error-500.BXblOSRX.css",
@@ -374,8 +374,8 @@
     {
       "path": "app/assets/css/base.css",
       "category": "design-system",
-      "bytes": 14618,
-      "lines": 558,
+      "bytes": 15404,
+      "lines": 598,
       "description": "Semantic reset, stable scrollbar gutter, typography & surface utilities"
     },
     {
@@ -437,8 +437,8 @@
     {
       "path": "app/pages/index.vue",
       "category": "playground",
-      "bytes": 10708,
-      "lines": 409,
+      "bytes": 10742,
+      "lines": 411,
       "description": "Interactive playground shell with lazy-loaded tabs and theme customizer"
     },
     {
@@ -465,8 +465,8 @@
     {
       "path": "app/components/ayu/Tabs.vue",
       "category": "primitives",
-      "bytes": 8833,
-      "lines": 319,
+      "bytes": 8867,
+      "lines": 321,
       "description": "Custom accessible AyuTabs UI primitive using pure semantic tokens"
     },
     {
@@ -477,52 +477,52 @@
       "description": "Custom accessible AyuIcon UI primitive using pure semantic tokens"
     },
     {
-      "path": "app/components/ayu/Slider.vue",
-      "category": "primitives",
-      "bytes": 6891,
-      "lines": 251,
-      "description": "Custom accessible AyuSlider UI primitive using pure semantic tokens"
-    },
-    {
       "path": "app/components/ayu/ToggleGroup.vue",
       "category": "primitives",
-      "bytes": 6869,
-      "lines": 244,
+      "bytes": 6935,
+      "lines": 248,
       "description": "Custom accessible AyuToggleGroup UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Slider.vue",
+      "category": "primitives",
+      "bytes": 6933,
+      "lines": 253,
+      "description": "Custom accessible AyuSlider UI primitive using pure semantic tokens"
     },
     {
       "path": "app/components/ayu/DataList.vue",
       "category": "primitives",
-      "bytes": 6760,
-      "lines": 264,
+      "bytes": 6830,
+      "lines": 268,
       "description": "Custom accessible AyuDataList UI primitive using pure semantic tokens"
     },
     {
       "path": "app/components/ayu/Select.vue",
       "category": "primitives",
-      "bytes": 6663,
-      "lines": 253,
+      "bytes": 6622,
+      "lines": 252,
       "description": "Custom accessible AyuSelect UI primitive using pure semantic tokens"
     },
     {
       "path": "app/components/ayu/DropdownMenu.vue",
       "category": "primitives",
-      "bytes": 6102,
-      "lines": 234,
+      "bytes": 6136,
+      "lines": 236,
       "description": "Custom accessible AyuDropdownMenu UI primitive using pure semantic tokens"
     },
     {
       "path": "app/components/ayu/Input.vue",
       "category": "primitives",
-      "bytes": 5857,
-      "lines": 242,
+      "bytes": 5891,
+      "lines": 244,
       "description": "Custom accessible AyuInput UI primitive using pure semantic tokens"
     },
     {
       "path": "app/components/ayu/Table.vue",
       "category": "primitives",
-      "bytes": 5056,
-      "lines": 215,
+      "bytes": 5088,
+      "lines": 217,
       "description": "Custom accessible AyuTable UI primitive using pure semantic tokens"
     },
     {
@@ -542,15 +542,15 @@
     {
       "path": "app/components/ayu/RadioGroup.vue",
       "category": "primitives",
-      "bytes": 4626,
-      "lines": 180,
+      "bytes": 4658,
+      "lines": 182,
       "description": "Custom accessible AyuRadioGroup UI primitive using pure semantic tokens"
     },
     {
       "path": "app/components/ayu/NavigationMenu.vue",
       "category": "primitives",
-      "bytes": 4261,
-      "lines": 165,
+      "bytes": 4295,
+      "lines": 167,
       "description": "Custom accessible AyuNavigationMenu UI primitive using pure semantic tokens"
     },
     {
@@ -563,8 +563,8 @@
     {
       "path": "app/components/ayu/Avatar.vue",
       "category": "primitives",
-      "bytes": 3910,
-      "lines": 154,
+      "bytes": 3944,
+      "lines": 156,
       "description": "Custom accessible AyuAvatar UI primitive using pure semantic tokens"
     },
     {
@@ -577,9 +577,16 @@
     {
       "path": "app/components/ayu/Accordion.vue",
       "category": "primitives",
-      "bytes": 3634,
-      "lines": 140,
+      "bytes": 3666,
+      "lines": 142,
       "description": "Custom accessible AyuAccordion UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/Tooltip.vue",
+      "category": "primitives",
+      "bytes": 3435,
+      "lines": 126,
+      "description": "Custom accessible AyuTooltip UI primitive using pure semantic tokens"
     },
     {
       "path": "app/components/ayu/OtpField.vue",
@@ -591,16 +598,16 @@
     {
       "path": "app/components/ayu/AvatarGroup.vue",
       "category": "primitives",
-      "bytes": 3107,
-      "lines": 126,
+      "bytes": 3141,
+      "lines": 128,
       "description": "Custom accessible AyuAvatarGroup UI primitive using pure semantic tokens"
     },
     {
-      "path": "app/components/ayu/Tooltip.vue",
+      "path": "app/components/ayu/ScrollArea.vue",
       "category": "primitives",
-      "bytes": 3074,
-      "lines": 116,
-      "description": "Custom accessible AyuTooltip UI primitive using pure semantic tokens"
+      "bytes": 3022,
+      "lines": 133,
+      "description": "Custom accessible AyuScrollArea UI primitive using pure semantic tokens"
     },
     {
       "path": "app/components/ayu/Popover.vue",
@@ -610,11 +617,18 @@
       "description": "Custom accessible AyuPopover UI primitive using pure semantic tokens"
     },
     {
-      "path": "app/components/ayu/ScrollArea.vue",
+      "path": "app/components/ayu/Switch.vue",
       "category": "primitives",
-      "bytes": 2767,
-      "lines": 124,
-      "description": "Custom accessible AyuScrollArea UI primitive using pure semantic tokens"
+      "bytes": 2666,
+      "lines": 113,
+      "description": "Custom accessible AyuSwitch UI primitive using pure semantic tokens"
+    },
+    {
+      "path": "app/components/ayu/ContextMenu.vue",
+      "category": "primitives",
+      "bytes": 2643,
+      "lines": 115,
+      "description": "Custom accessible AyuContextMenu UI primitive using pure semantic tokens"
     },
     {
       "path": "app/components/ayu/Spinner.vue",
@@ -624,11 +638,11 @@
       "description": "Custom accessible AyuSpinner UI primitive using pure semantic tokens"
     },
     {
-      "path": "app/components/ayu/Switch.vue",
+      "path": "app/components/ayu/Checkbox.vue",
       "category": "primitives",
-      "bytes": 2634,
+      "bytes": 2625,
       "lines": 111,
-      "description": "Custom accessible AyuSwitch UI primitive using pure semantic tokens"
+      "description": "Custom accessible AyuCheckbox UI primitive using pure semantic tokens"
     },
     {
       "path": "app/components/ayu/Button.vue",
@@ -638,25 +652,11 @@
       "description": "Custom accessible AyuButton UI primitive using pure semantic tokens"
     },
     {
-      "path": "app/components/ayu/ContextMenu.vue",
-      "category": "primitives",
-      "bytes": 2609,
-      "lines": 113,
-      "description": "Custom accessible AyuContextMenu UI primitive using pure semantic tokens"
-    },
-    {
       "path": "app/components/ayu/ToastViewport.vue",
       "category": "primitives",
       "bytes": 2603,
       "lines": 103,
       "description": "Custom accessible AyuToastViewport UI primitive using pure semantic tokens"
-    },
-    {
-      "path": "app/components/ayu/Checkbox.vue",
-      "category": "primitives",
-      "bytes": 2593,
-      "lines": 109,
-      "description": "Custom accessible AyuCheckbox UI primitive using pure semantic tokens"
     },
     {
       "path": "app/components/ayu/Progress.vue",
@@ -675,8 +675,8 @@
     {
       "path": "app/components/ayu/Card.vue",
       "category": "primitives",
-      "bytes": 2162,
-      "lines": 94,
+      "bytes": 2327,
+      "lines": 98,
       "description": "Custom accessible AyuCard UI primitive using pure semantic tokens"
     },
     {
@@ -766,8 +766,8 @@
     {
       "path": "tests/overlays-navigation.spec.ts",
       "category": "tooling-tests",
-      "bytes": 20894,
-      "lines": 502,
+      "bytes": 21075,
+      "lines": 505,
       "description": "Vitest unit & interaction test suite for overlays navigation"
     },
     {
@@ -787,15 +787,15 @@
     {
       "path": "tests/design-system.spec.ts",
       "category": "tooling-tests",
-      "bytes": 12387,
-      "lines": 281,
+      "bytes": 13459,
+      "lines": 304,
       "description": "Vitest unit & interaction test suite for design system"
     },
     {
       "path": "tests/accessibility.spec.ts",
       "category": "tooling-tests",
-      "bytes": 11618,
-      "lines": 289,
+      "bytes": 12233,
+      "lines": 307,
       "description": "Vitest unit & interaction test suite for accessibility"
     },
     {
@@ -808,8 +808,8 @@
     {
       "path": "AGENTS.md",
       "category": "tooling-tests",
-      "bytes": 10166,
-      "lines": 77,
+      "bytes": 10444,
+      "lines": 78,
       "description": "AI coding agent invariants, semantic token conventions & verification checklist"
     },
     {

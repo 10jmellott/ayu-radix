@@ -61,8 +61,10 @@ const emit = defineEmits<{
   transition: color var(--duration-hover) var(--ease-out-expo);
 }
 
-.ayu-checkbox-wrap:hover:not(.ayu-checkbox-wrap--disabled) {
-  color: var(--text-strong);
+@media (hover: hover) {
+  .ayu-checkbox-wrap:hover:not(.ayu-checkbox-wrap--disabled) {
+    color: var(--text-strong);
+  }
 }
 
 .ayu-checkbox-wrap--disabled {

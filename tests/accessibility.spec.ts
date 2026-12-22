@@ -248,10 +248,26 @@ describe('Screen reader output', () => {
       { attachTo: document.body }
     )
     const button = wrapper.get('button')
-    await wrapper.trigger('focusin')
+    button.element.focus()
+    await nextTick()
     expect(button.attributes('aria-describedby')).toBe(`hint ${wrapper.get('[role="tooltip"]').attributes('id')}`)
-    await wrapper.trigger('focusout')
+    button.element.blur()
+    await nextTick()
     expect(button.attributes('aria-describedby')).toBe('hint')
+  })
+
+  it('AyuTooltip stays closed when focus comes from a tap or click', async () => {
+    const wrapper = mount(AyuTooltip, {
+      props: { content: 'Saves now' },
+      slots: { default: '<button>Save</button>' },
+      attachTo: document.body,
+    })
+    const button = wrapper.get('button').element
+    // happy-dom treats all focus as :focus-visible; browsers don't after a tap
+    vi.spyOn(button, 'matches').mockReturnValue(false)
+    button.focus()
+    await nextTick()
+    expect(wrapper.find('[role="tooltip"]').exists()).toBe(false)
   })
 
   it('AyuTooltip keeps a description the control gains while the tooltip is showing', async () => {
@@ -263,13 +279,15 @@ describe('Screen reader output', () => {
       },
       { attachTo: document.body }
     )
-    await wrapper.trigger('focusin')
+    wrapper.get('input').element.focus()
+    await nextTick()
     await wrapper.setProps({ error: 'Required' })
     await vi.waitFor(() => {
       const ids = wrapper.get('input').attributes('aria-describedby')!.split(' ')
       expect(ids).toEqual(['mail-desc', wrapper.get('[role="tooltip"]').attributes('id')])
     })
-    await wrapper.trigger('focusout')
+    wrapper.get('input').element.blur()
+    await nextTick()
     expect(wrapper.get('input').attributes('aria-describedby')).toBe('mail-desc')
   })
 })
