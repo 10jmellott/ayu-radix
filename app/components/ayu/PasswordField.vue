@@ -85,7 +85,7 @@ function toggleVisible() {
   background-color: var(--bg-input);
   color: var(--text-strong);
   font-family: var(--font-code);
-  font-size: var(--text-code-md);
+  font-size: max(var(--field-font-size-min), var(--text-code-md));
   transition:
     background-color var(--duration-hover) var(--ease-out-expo),
     border-color var(--duration-hover) var(--ease-out-expo),

@@ -113,7 +113,7 @@ function onPaste(event: ClipboardEvent) {
   background-color: var(--bg-input);
   color: var(--text-strong);
   font-family: var(--font-code);
-  font-size: var(--text-title-md);
+  font-size: max(var(--field-font-size-min), var(--text-title-md));
   font-weight: var(--font-weight-medium);
   transition:
     background-color var(--duration-hover) var(--ease-out-expo),
