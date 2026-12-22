@@ -53,6 +53,24 @@ describe('AyuDialog', () => {
     expect(document.activeElement).toBe(close)
   })
 
+  it('keeps Tab inside from content that only a script can focus', async () => {
+    open({ variant: 'alert' }, { default: '<h3 id="heading" tabindex="-1">Please wait</h3>' })
+    await nextTick()
+    document.querySelector<HTMLElement>('#heading')!.focus()
+    expect(press('Tab').defaultPrevented).toBe(true)
+    expect(document.activeElement?.getAttribute('role')).toBe('alertdialog')
+  })
+
+  it('keeps Tab inside from script-focused content after the last stop', async () => {
+    open({}, { default: '<p id="note" tabindex="-1">Saved</p>' })
+    await nextTick()
+    const note = document.querySelector<HTMLElement>('#note')!
+    note.focus()
+    expect(press('Tab', { shiftKey: true }).defaultPrevented).toBe(false)
+    press('Tab')
+    expect(document.activeElement?.className).toContain('ayu-dialog-close')
+  })
+
   it('holds focus on the panel when nothing inside can take it', async () => {
     open({ variant: 'alert' }, { default: 'Please wait' })
     await nextTick()
@@ -110,6 +128,11 @@ describe('tabbableElements', () => {
     expect(stops('<button id="a"></button><button id="b" disabled tabindex="0"></button>')()).toEqual(['a'])
   })
 
+  it('follows Tab order, where a positive tabindex comes first', () => {
+    const order = stops('<a id="a" href="#"></a><i id="b" tabindex="2"></i><i id="c" tabindex="1"></i><button id="d"></button>')
+    expect(order()).toEqual(['c', 'b', 'a', 'd'])
+  })
+
   it('counts a named radio group once: the checked radio, else the focused or first one', () => {
     const radios = (checked = '') =>
       ['x', 'y', 'z'].map((id) => `<input type="radio" name="g" id="${id}" ${id === checked ? 'checked' : ''}>`).join('')
@@ -142,6 +165,17 @@ describe('AyuMenubar', () => {
     await nextTick()
     expect(wrapper.find('[role="menu"]').exists()).toBe(false)
     expect(document.activeElement).toBe(edit.element)
+  })
+
+  it('still returns focus on Escape after switching back to an earlier menu', async () => {
+    const wrapper = create()
+    const [file, edit] = wrapper.findAll<HTMLElement>('.ayu-menubar__trigger')
+    await edit!.trigger('click')
+    await file!.trigger('click')
+    wrapper.get<HTMLElement>('.ayu-menubar__item').element.focus()
+    press('Escape')
+    await nextTick()
+    expect(document.activeElement).toBe(file!.element)
   })
 
   it('switches menus when a second one is tapped', async () => {
@@ -219,6 +253,10 @@ describe('Screen reader output', () => {
     )
     await wrapper.trigger('focusin')
     await wrapper.setProps({ error: 'Required' })
+    await vi.waitFor(() => {
+      const ids = wrapper.get('input').attributes('aria-describedby')!.split(' ')
+      expect(ids).toEqual(['mail-desc', wrapper.get('[role="tooltip"]').attributes('id')])
+    })
     await wrapper.trigger('focusout')
     expect(wrapper.get('input').attributes('aria-describedby')).toBe('mail-desc')
   })

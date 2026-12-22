@@ -11,6 +11,15 @@ function lockScroll() {
   style.overflow = 'hidden'
 }
 
+/** Whether Tab (or Shift+Tab, with `backwards`) from `el` reaches another of `stops`. */
+function hasStopAfter(el: HTMLElement, stops: HTMLElement[], backwards: boolean) {
+  const index = stops.indexOf(el)
+  if (index !== -1) return index !== (backwards ? 0 : stops.length - 1)
+  // `el` was focused by a script and isn't a stop itself, so go by its place in the document
+  const side = backwards ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING
+  return stops.some((stop) => el.compareDocumentPosition(stop) & side)
+}
+
 /**
  * Behavior of a modal panel while `isOpen()` is true: focus moves into `panel`, Tab stays
  * inside it, the page behind can't scroll, and focus returns to where it was on close.
@@ -31,11 +40,10 @@ export function useModal(
   function keepFocusInside(event: KeyboardEvent) {
     if (!panel.value) return
     const stops = tabbableElements(panel.value)
-    const active = document.activeElement
+    const active = document.activeElement as HTMLElement | null
     const isInside = active !== panel.value && panel.value.contains(active)
-    const edge = event.shiftKey ? stops[0] : stops.at(-1)
-    // Between the first and last stop the browser's own order is right
-    if (isInside && active !== edge) return
+    // While another stop follows inside the panel, the browser's own order is right
+    if (active && isInside && hasStopAfter(active, stops, event.shiftKey)) return
     event.preventDefault()
     const target = event.shiftKey ? stops.at(-1) : stops[0]
     ;(target ?? panel.value).focus()

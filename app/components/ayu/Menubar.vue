@@ -27,7 +27,8 @@ const { side, shift } = useOverlayPlacement(panelRef)
 
 // Panels render inside v-for, where a string ref would collect an array
 function setPanelRef(el: unknown) {
-  panelRef.value = el as HTMLElement | null
+  // When switching menus, the old panel can clear its ref after the new one has set it
+  if (el || activeMenuId.value === null) panelRef.value = el as HTMLElement | null
 }
 
 function toggleMenu(id: string) {

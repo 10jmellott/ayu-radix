@@ -12,7 +12,9 @@ function isGroupStop(radio: HTMLInputElement, stops: HTMLElement[]) {
   return radio === stop
 }
 
-/** Elements inside `root` that Tab stops at, in document order. */
+const tabRank = (el: HTMLElement) => el.tabIndex || Number.MAX_SAFE_INTEGER
+
+/** Elements inside `root` that Tab stops at, in Tab order: positive `tabindex` values first, then document order. */
 export function tabbableElements(root: HTMLElement): HTMLElement[] {
   return Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE))
     .filter(
@@ -23,4 +25,5 @@ export function tabbableElements(root: HTMLElement): HTMLElement[] {
         && (el.checkVisibility?.({ visibilityProperty: true }) ?? true)
     )
     .filter((el, _index, stops) => !isNamedRadio(el) || isGroupStop(el, stops))
+    .sort((a, b) => tabRank(a) - tabRank(b))
 }

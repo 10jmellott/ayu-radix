@@ -34,9 +34,17 @@ watch(
     const wrapper = triggerRef.value
     if (!isVisible || !wrapper) return
     const control = tabbableElements(wrapper)[0] ?? wrapper
-    setDescription(control, [...descriptionIds(control), tooltipId])
-    // Read again when hiding, since the control may have changed its description meanwhile
-    onCleanup(() => setDescription(control, descriptionIds(control)))
+    const describe = () => setDescription(control, [...descriptionIds(control), tooltipId])
+    describe()
+    // The control may set its own description meanwhile, such as an input that gains an error
+    const observer = new MutationObserver(() => {
+      if (!control.getAttribute('aria-describedby')?.split(/\s+/).includes(tooltipId)) describe()
+    })
+    observer.observe(control, { attributeFilter: ['aria-describedby'] })
+    onCleanup(() => {
+      observer.disconnect()
+      setDescription(control, descriptionIds(control))
+    })
   },
   { flush: 'post' }
 )
