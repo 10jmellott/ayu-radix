@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, useId } from 'vue'
+import { onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import AyuIcon from './Icon.vue'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     label: string
     icon?: string
@@ -19,7 +19,54 @@ withDefaults(
 const open = ref(false)
 const rootRef = ref<HTMLElement | null>(null)
 const triggerRef = ref<HTMLButtonElement | null>(null)
+const panelRef = ref<HTMLElement | null>(null)
 const uid = useId()
+
+// Smallest gap to keep between the panel and the viewport edge
+const VIEWPORT_MARGIN = 8
+
+const side = ref<'left' | 'right'>(props.align)
+const panelLeft = ref<string | undefined>(undefined)
+let resizeObserver: ResizeObserver | null = null
+
+/** Keep the panel on screen: prefer `align`, then the opposite edge, then clamp to the viewport. */
+function updatePlacement() {
+  if (!rootRef.value || !panelRef.value) return
+  const root = rootRef.value.getBoundingClientRect()
+  // offsetWidth ignores the scale in the enter animation
+  const width = panelRef.value.offsetWidth
+  const maxLeft = document.documentElement.clientWidth - VIEWPORT_MARGIN - width
+  const lefts = { left: root.left, right: root.right - width }
+  const fits = (edge: 'left' | 'right') => lefts[edge] >= VIEWPORT_MARGIN && lefts[edge] <= maxLeft
+
+  const opposite = props.align === 'left' ? 'right' : 'left'
+  side.value = !fits(props.align) && fits(opposite) ? opposite : props.align
+  panelLeft.value = fits(side.value)
+    ? undefined
+    : `${Math.max(VIEWPORT_MARGIN, Math.min(lefts[side.value], maxLeft)) - root.left}px`
+}
+
+function stopTracking() {
+  resizeObserver?.disconnect()
+  resizeObserver = null
+  window.removeEventListener('resize', updatePlacement)
+}
+
+// Runs after the panel renders but before paint, so it never flashes in the wrong spot
+watch(
+  [open, () => props.align],
+  () => {
+    stopTracking()
+    if (!open.value || !panelRef.value) return
+    updatePlacement()
+    window.addEventListener('resize', updatePlacement)
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(updatePlacement)
+      resizeObserver.observe(panelRef.value)
+    }
+  },
+  { flush: 'post' }
+)
 
 function close() {
   if (!open.value) return
@@ -45,6 +92,7 @@ onMounted(() => {
 })
 
 onBeforeUnmount(() => {
+  stopTracking()
   document.removeEventListener('click', onDocumentClick)
   document.removeEventListener('keydown', onKeydown)
 })
@@ -67,10 +115,12 @@ onBeforeUnmount(() => {
 
     <div
       v-if="open"
+      ref="panelRef"
       :id="`ayu-pop-${uid}`"
       role="dialog"
       class="ayu-popover__panel ayu-anim-popover"
-      :class="`ayu-popover__panel--${align}`"
+      :class="`ayu-popover__panel--${side}`"
+      :style="panelLeft === undefined ? undefined : { left: panelLeft, right: 'auto' }"
     >
       <div v-if="title" class="ayu-popover__header">
         <span class="ayu-text-label-lg ayu-strong">{{ title }}</span>
@@ -119,6 +169,7 @@ onBeforeUnmount(() => {
   top: calc(100% + var(--space-2));
   z-index: var(--z-popover);
   min-width: 240px;
+  max-width: calc(100vw - 2 * var(--space-2));
   padding: var(--space-3);
   border-radius: var(--radius-panel);
   background-color: var(--bg-overlay);

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { h } from 'vue'
+import { h, nextTick } from 'vue'
 import { mount } from '@vue/test-utils'
 import AyuTabs from '~/components/ayu/Tabs.vue'
 import AyuAccordion from '~/components/ayu/Accordion.vue'
@@ -265,6 +265,32 @@ describe('Ayu Overlays, Navigation & Data Primitives', () => {
 
     await wrapper.find('.ayu-popover__close').trigger('click')
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+  })
+
+  it.each([
+    { name: 'keeps the requested edge when it fits', align: 'right', left: 600, viewport: 1000, side: 'right', style: '' },
+    { name: 'flips right to left near the left edge', align: 'right', left: 16, viewport: 1000, side: 'left', style: '' },
+    { name: 'flips left to right near the right edge', align: 'left', left: 880, viewport: 1000, side: 'right', style: '' },
+    { name: 'clamps when neither edge fits', align: 'right', left: 100, viewport: 320, side: 'right', style: 'left: -92px' },
+  ] as const)('AyuPopover $name', async ({ align, left, viewport, side, style }) => {
+    const spies = [
+      vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(viewport),
+      vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(280),
+      vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(left, 0, 112, 40)),
+    ]
+    const wrapper = mount(AyuPopover, { props: { label: 'Customize', align } })
+    try {
+      await wrapper.find('.ayu-popover__trigger').trigger('click')
+      await nextTick()
+      const panel = wrapper.get('[role="dialog"]')
+      expect(panel.classes()).toContain(`ayu-popover__panel--${side}`)
+      const inline = panel.attributes('style') ?? ''
+      if (style) expect(inline).toContain(style)
+      else expect(inline).not.toContain('left')
+    } finally {
+      wrapper.unmount()
+      spies.forEach((spy) => spy.mockRestore())
+    }
   })
 
   it('AyuTooltip shows on mouseenter and hides on mouseleave', async () => {
