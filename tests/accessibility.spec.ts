@@ -53,6 +53,18 @@ describe('AyuDialog', () => {
     expect(document.activeElement).toBe(close)
   })
 
+  it('moves between stops itself when a positive tabindex could lead to the page behind', async () => {
+    open({}, { default: '<button id="save" tabindex="1">Save</button>' })
+    await nextTick()
+    const save = document.querySelector<HTMLElement>('#save')!
+    save.focus()
+    // The browser would go to any tabindex="2" on the page next
+    expect(press('Tab').defaultPrevented).toBe(true)
+    expect(document.activeElement?.className).toContain('ayu-dialog-close')
+    press('Tab', { shiftKey: true })
+    expect(document.activeElement).toBe(save)
+  })
+
   it('keeps Tab inside from content that only a script can focus', async () => {
     open({ variant: 'alert' }, { default: '<h3 id="heading" tabindex="-1">Please wait</h3>' })
     await nextTick()

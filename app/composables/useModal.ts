@@ -11,13 +11,13 @@ function lockScroll() {
   style.overflow = 'hidden'
 }
 
-/** Whether Tab (or Shift+Tab, with `backwards`) from `el` reaches another of `stops`. */
-function hasStopAfter(el: HTMLElement, stops: HTMLElement[], backwards: boolean) {
+/** The entry of `stops`, listed in the direction of travel, that comes after `el`. */
+function stopAfter(el: HTMLElement, stops: HTMLElement[], backwards: boolean) {
   const index = stops.indexOf(el)
-  if (index !== -1) return index !== (backwards ? 0 : stops.length - 1)
+  if (index !== -1) return stops[index + 1]
   // `el` was focused by a script and isn't a stop itself, so go by its place in the document
   const side = backwards ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING
-  return stops.some((stop) => el.compareDocumentPosition(stop) & side)
+  return stops.find((stop) => el.compareDocumentPosition(stop) & side)
 }
 
 /**
@@ -40,13 +40,15 @@ export function useModal(
   function keepFocusInside(event: KeyboardEvent) {
     if (!panel.value) return
     const stops = tabbableElements(panel.value)
+    if (event.shiftKey) stops.reverse()
     const active = document.activeElement as HTMLElement | null
     const isInside = active !== panel.value && panel.value.contains(active)
-    // While another stop follows inside the panel, the browser's own order is right
-    if (active && isInside && hasStopAfter(active, stops, event.shiftKey)) return
+    const next = active && isInside ? stopAfter(active, stops, event.shiftKey) : undefined
+    // Leave steps inside the panel to the browser, which also handles stops within a date input
+    // or iframe. Positive tabindex values are ordered across the whole page, so it could leave.
+    if (next && stops.every((stop) => stop.tabIndex === 0)) return
     event.preventDefault()
-    const target = event.shiftKey ? stops.at(-1) : stops[0]
-    ;(target ?? panel.value).focus()
+    ;(next ?? stops[0] ?? panel.value).focus()
   }
 
   async function open() {
