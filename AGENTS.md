@@ -21,7 +21,8 @@ Violating any of these will fail automated tests (`tests/design-system.spec.ts`)
   - **Accent Text (`--accent-text`):** Use for colored text and Soft control dots (e.g. active tab labels, Soft Radio/Checkbox indicators). Unlike `--accent-primary`, `--accent-text` is contrast-tuned for readability on light surfaces.
   - **Soft-Tone Text (`--accent-secondary-text`, `--accent-tertiary-text`, `--status-{success,warning,error,info}-text`):** Any text, icon, or label sitting on a `*-soft` background must use the matching tone text token (or `--accent-text` for the primary accent) — never `--text-strong`/`--text-primary`. These resolve to the readable `--text-accent-*` hue per theme (darker in Light, the raw solid hue in Mirage/Dark).
   - **Fixed Swatches (`--swatch-*`):** Use ONLY for palette/accent picker dots so they never change color when `[data-accent]` overrides `--accent-primary`.
-  - **Controls & Overlays:** Use `--border-control` (not `--border-default`) for interactive form control outlines (`Checkbox`, `Radio`; `Switch` has no outline), `--bg-overlay` for floating menus/popovers/hover cards, `--radio-dot-white` for `Surface` radio dots across all 3 themes, and `--backdrop-blur-glass` for frosted elements.
+  - **Unselected Tabs (`--text-tab-inactive`):** `--text-primary` with per-theme transparency. Light stays at 90% because anything lower drops below 4.5:1.
+  - **Controls & Overlays:** Use `--border-control` (not `--border-default`) for interactive form control outlines (`Checkbox`, `Radio`; `Switch` has no outline) and the `Tabs` underline, `--bg-overlay` for floating menus/popovers/hover cards, `--radio-dot-white` for `Surface` radio dots across all 3 themes, and `--backdrop-blur-glass` for frosted elements.
 - **`app/assets/css/tokens.css`** — Defines dynamically scaled spacing (`--space-1`..`--space-9`) and 9-step typography multiplied by `--ayu-scaling`, plus contextual & concentric radii:
   - `--radius-tab`: capped at `8px` in `radius="full"` (tabs must never become 9999px arches).
   - `--radius-menu-item`: concentric with `--radius-panel`, capped at `8px` in `radius="full"`.
@@ -38,6 +39,7 @@ Violating any of these will fail automated tests (`tests/design-system.spec.ts`)
 - **Zero Layout Shift Controls:**
   - `Checkbox.vue` must preserve constant `2px` `border-box` dimensions (`border-color: transparent` when checked) and keep its checkmark indicator mounted (`opacity`/`scale` transition) so selectable `Table` rows never shift height (`deltaHeight === 0`).
   - `Tabs.vue` keeps constant `font-weight: var(--font-weight-semibold)` across active & inactive tabs (`deltaWidth === 0`) and animates `.ayu-tablist__indicator` via `offsetLeft`/`offsetWidth` + `ResizeObserver`.
+  - The full-width Tabs underline is the `border-bottom` of `.ayu-tablist-track`, outside the scrolling tablist. The tablist overlaps it with matching bottom padding and negative margin, so keep all three at `--border-width-strong`.
 - **Smooth CSS Transitions:**
   - Use CSS Grid `grid-template-rows: 0fr → 1fr` for height-animated disclosures (`Accordion`, `Collapsible`).
   - Elevate `.ayu-card:hover, .ayu-card:focus-within { z-index: 15; }` so popovers, hover cards, and dropdowns inside cards never paint underneath sibling cards.
