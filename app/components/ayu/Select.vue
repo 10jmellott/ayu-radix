@@ -239,11 +239,10 @@ useDismiss(() => open.value, { root: rootRef, onOutsideClick: close })
 
 .ayu-select-option--selected.ayu-select-option--active:not(.ayu-select-option--disabled),
 .ayu-select-option--selected:hover:not(.ayu-select-option--disabled) {
-  /* Keep the soft fill (deeper tints drop accent text below 4.5:1) and mark
-     the active row with an inset accent hairline instead */
+  /* Keep the soft fill: deeper tints drop accent text below 4.5:1. The active row
+     needs no extra mark here, since no other row is highlighted at the same time */
   background-color: var(--accent-primary-soft);
   color: var(--accent-text);
-  box-shadow: inset 0 0 0 var(--border-width-thin) var(--accent-primary);
 }
 
 .ayu-select-option--disabled {
