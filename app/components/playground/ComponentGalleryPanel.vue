@@ -1433,9 +1433,6 @@ const galNavItems = [
   justify-content: center;
   height: var(--space-9);
   padding: var(--space-2);
-  border-radius: var(--radius-panel);
-  background-color: var(--surface-panel-bg);
-  border: var(--border-width-thin) solid var(--border-subtle);
   color: var(--text-strong);
 }
 
