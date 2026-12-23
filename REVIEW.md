@@ -1,55 +1,23 @@
 # REVIEW.md
 
-Code review protocol for reviewing agents evaluating pull requests and diffs in **Ayu Radix (Nuxt 4)** for **risk, regressions, and architectural impact**.
+Risk rubric for reviewing **Ayu Radix** PRs. Architectural rules and traps live in `AGENTS.md`.
 
----
+## Risk Classification
 
-## 1. Risk & Blast-Radius Classification
-
-Classify every change by its highest-risk touched surface before reviewing details:
-
-| Risk Tier | Touched Paths | Primary Failure Modes |
+| Risk | Paths | Primary Failure Modes |
 | :--- | :--- | :--- |
-| **Critical** | `package.json`, `pnpm-lock.yaml`, `nuxt.config.ts`, `scripts/build-design-system-pkg.mjs` | Forbidden Radix dependency introduced; `nuxt generate` / Nitro prerender broken on Windows/Node 24; app-only code leaking into the npm package; bundle bloat. |
-| **High** | `app/assets/css/theme.css`, `app/assets/css/tokens.css`, `app/assets/css/base.css`, `app/components/ayu/*` | Contrast failure in Light, Mirage, or Dark mode; broken `--accent-text` or `--border-control` legibility; layout shift (tab switch, table row selection, checkbox toggle); broken keyboard/ARIA accessibility; stacking/z-index clipping on overlays. |
-| **Medium** | `app/pages/index.vue`, `app/composables/*`, `scripts/generate-bundle-report.mjs`, `app/components/playground/*` | Eager import defeating lazy tab code-splitting; stale/broken `bundle-report.json` schema; runtime fetch errors; missing offline fallback in Icons Explorer. |
-| **Low** | `docs/*`, `README.md`, `tests/*` | Outdated instructions, weakened test assertions, or unverified test skips. |
+| **Critical** | `package.json`, `pnpm-lock.yaml`, `nuxt.config.ts`, `scripts/build-design-system-pkg.mjs` | Forbidden dep; broken static build; app code leaking into package; bundle bloat. |
+| **High** | `app/assets/css/*`, `app/components/ayu/*` | Contrast failure; layout shift; broken ARIA/keyboard nav; overlay clipping or sticky touch hover. |
+| **Medium** | `app/pages/index.vue`, `app/composables/*`, `app/components/playground/*`, `scripts/generate-bundle-report.mjs` | Eager imports defeating lazy tabs; stale/inlined bundle report; broken public asset URLs. |
+| **Low** | `docs/*`, `README.md`, `tests/*` | Stale docs, weakened assertions, or skipped tests. |
 
----
+## Merge-Blocking Checks
+- [ ] All `AGENTS.md` invariants and traps hold across **Light**, **Mirage**, and **Dark** (and all 6 accents).
+- [ ] No raster assets >150 KB in `app/public/`; report data not inlined into JS chunks.
+- [ ] No `v-html` with untrusted strings (only static icon paths in `Icon.vue`).
+- [ ] `pnpm test` (no skipped/weakened tests), `pnpm typecheck`, and `pnpm generate` pass.
 
-## 2. Merge-Blocking Checklist (Must Pass)
-
-Reject / request changes if **any** item below fails:
-
-### A. Dependency & Bundle Hygiene
-- [ ] **No Radix packages:** Diff does not add `@radix-ui/*`, `radix-vue`, or `reka-ui`.
-- [ ] **Bundle impact:** No large unoptimized raster images (>150 KB) added to `app/public/`; lazy playground tabs in `app/pages/index.vue` remain `<Lazy*>` inside `<AyuTabs lazy>`; generated report data is not inlined into JS chunks.
-- [ ] **Package manager:** Uses `pnpm` only; lockfile is consistent.
-
-### B. Semantic Tokens & Tri-Mode Contrast
-- [ ] **Zero hardcoded colors in `.vue` files:** No `#hex` literals in `<style>` or inline styles; all colors resolve through semantic CSS variables.
-- [ ] **Tri-mode legibility:** Text, borders, badges, focus rings, and form controls remain legible across **Light**, **Mirage**, and **Dark** themes AND across all 6 `[data-accent]` overrides.
-- [ ] **Concentric & contextual radii:** `data-radius="full"` does not break tabs (`--radius-tab`), dropdown/menu items (`--radius-menu-item`), checkboxes (`--radius-checkbox`), or toggle groups (`--radius-toggle-group` / `--radius-toggle-item`).
-
-### C. Interaction, Layout Stability & Accessibility
-- [ ] **Zero layout jitter:** Switching tabs, toggling selectable table rows, toggling checkboxes/radios, or showing loading overlays inside buttons does not shift element width or height.
-- [ ] **WAI-ARIA & keyboard navigation:** Interactive primitives preserve required `role`, `aria-selected`, `aria-checked` (including `mixed`), `aria-expanded`, `aria-pressed`, `aria-invalid`, Escape dismissal, focus restoration (`Dialog`), and roving arrow-key navigation (`Tabs`, `RadioGroup`, `ToggleGroup`, `Toolbar`, `Accordion`, `Menubar`, `Select`).
-- [ ] **Reduced motion:** New animations honor `prefers-reduced-motion: reduce` and animate GPU-friendly properties (`transform`, `opacity`, semantic colors).
-
-### D. Scope & Security
-- [ ] **Web & package only:** No native or desktop-shell code or dependencies are added.
-- [ ] **No unsafe HTML injection:** Avoid `v-html` with untrusted/user-supplied strings (only static compile-time icon paths in `AyuIcon.vue` are permitted).
-
-### E. CI & Verification Gates
-- [ ] `pnpm test` passes with zero skipped or weakened contract assertions.
-- [ ] `pnpm typecheck` exits `0`.
-- [ ] `pnpm generate` succeeds (including `scripts/generate-bundle-report.mjs`).
-
----
-
-## 3. Required Review Output Format
-
-Reviewing agents must report findings concisely in this structure:
+## Output Format
 
 ```markdown
 ## Review Verdict: APPROVE | REQUEST_CHANGES
@@ -57,13 +25,12 @@ Reviewing agents must report findings concisely in this structure:
 **Blast Radius:** <affected areas / themes / build targets>
 
 ### Blocking Issues
-- `[file:line]` <concrete issue, impact, and minimal fix> (or "None")
+- `[file:line]` <issue, impact, minimal fix> (or "None")
 
 ### Non-Blocking Suggestions
-- `[file:line]` <optional maintainability/perf improvement> (or "None")
+- `[file:line]` <optional improvement> (or "None")
 
 ### Bundle & Test Impact
-- Tests: <pass/fail count>
-- Typecheck & Build: <pass/fail + initial/total gzip delta if applicable>
-- Visual/Theme Risk: <themes/modes verified or requiring visual check>
+- Tests / Typecheck / Build: <status + gzip delta if applicable>
+- Visual/Theme Risk: <verified or needing check>
 ```
