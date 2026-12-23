@@ -493,13 +493,13 @@ const width = ref('1280px')`
         : `<AyuProgress :value="68" label="Syncing tokens" show-value />`
     ),
 
-  spinner: ({ size }: Settings<'size'>) =>
+  spinner: () =>
     sfc(
       `
-<AyuSpinner size="${size}" />
+<AyuSpinner />
 
 <AyuButton variant="secondary" size="sm" @click="loading = !loading">
-  <AyuSpinner :loading="loading" size="${size}">Save changes</AyuSpinner>
+  <AyuSpinner :loading="loading">Save changes</AyuSpinner>
 </AyuButton>`,
       `
 ${REF}

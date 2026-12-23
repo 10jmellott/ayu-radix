@@ -82,37 +82,25 @@ const sizeClasses = computed(() => sizeAliasClasses('ayu-spinner', props.size))
   display: inline-block;
   color: inherit;
   flex-shrink: 0;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1;
+  min-width: calc(14px * var(--ayu-scaling));
+  min-height: calc(14px * var(--ayu-scaling));
+  container-type: size;
 }
 
-.ayu-spinner--size-1 {
-  --ayu-spinner-diameter: calc(14px * var(--ayu-scaling));
-  --ayu-spinner-thickness: var(--border-width-strong);
-}
-
-.ayu-spinner--size-2 {
-  --ayu-spinner-diameter: calc(18px * var(--ayu-scaling));
-  --ayu-spinner-thickness: var(--border-width-strong);
-}
-
-.ayu-spinner--size-3 {
-  --ayu-spinner-diameter: calc(24px * var(--ayu-scaling));
-  --ayu-spinner-thickness: calc(var(--border-width-strong) * 1.5);
-}
-
-.ayu-spinner {
-  width: var(--ayu-spinner-diameter);
-  height: var(--ayu-spinner-diameter);
-}
-
-/* A top border on a circle tapers to nothing on the left; the clear right border trims its other end */
 .ayu-spinner__arc {
   display: block;
   box-sizing: border-box;
   width: 100%;
   height: 100%;
+  aspect-ratio: 1;
   border-radius: 50%;
-  border-top: var(--ayu-spinner-thickness) solid currentColor;
-  border-right: var(--ayu-spinner-thickness) solid transparent;
-  animation: ayu-spinner-rotate 1s linear infinite;
+  border: clamp(2px, 16cqmin, 8px) solid var(--accent-primary-soft);
+  border-right-color: var(--accent-primary);
+  animation: ayu-spinner-rotate 1s infinite linear;
 }
 </style>

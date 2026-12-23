@@ -243,12 +243,6 @@ const progressVariations: GalleryVariation<ProgressSettings>[] = [
   { key: 'mode', label: 'Mode', options: choices('determinate', 'indeterminate') },
 ]
 
-type SpinnerSettings = { size: '1' | '2' | '3' }
-const galSpinner = ref<SpinnerSettings>({ size: '2' })
-const spinnerVariations: GalleryVariation<SpinnerSettings>[] = [
-  { key: 'size', label: 'Size', options: choices('1', '2', '3') },
-]
-
 type SkeletonSettings = { state: 'loading' | 'loaded' }
 const galSkeleton = ref<SkeletonSettings>({ state: 'loading' })
 const skeletonVariations: GalleryVariation<SkeletonSettings>[] = [
@@ -1138,19 +1132,17 @@ const galNavItems = [
       <!-- Spinner -->
       <GalleryCard
         v-if="isVisible('spinner')"
-        v-model="galSpinner"
         title="Spinner"
-        :variations="spinnerVariations"
-        :code="gallerySnippets.spinner(galSpinner)"
+        :code="gallerySnippets.spinner()"
       >
         <div class="stack-sm">
           <div class="gal-spinner-stage">
-            <AyuSpinner :size="galSpinner.size" />
+            <AyuSpinner />
           </div>
           <div class="gal-loader-demo">
             <AyuSwitch v-model="galSpinnerLoading" label="Loading" />
             <AyuButton variant="secondary" size="sm">
-              <AyuSpinner :loading="galSpinnerLoading" :size="galSpinner.size">Save changes</AyuSpinner>
+              <AyuSpinner :loading="galSpinnerLoading">Save changes</AyuSpinner>
             </AyuButton>
           </div>
         </div>
@@ -1439,8 +1431,8 @@ const galNavItems = [
   display: flex;
   align-items: center;
   justify-content: center;
-  /* Fixed to the largest spinner so changing size never moves the card */
-  min-height: var(--space-8);
+  height: var(--space-9);
+  padding: var(--space-2);
   border-radius: var(--radius-panel);
   background-color: var(--surface-panel-bg);
   border: var(--border-width-thin) solid var(--border-subtle);
