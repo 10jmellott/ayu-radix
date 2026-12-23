@@ -31,7 +31,7 @@ const activeTab = ref('playground')
 
 const mainTabs = [
   { id: 'playground', label: 'Playground', icon: 'dashboard' },
-  { id: 'gallery', label: 'Components', icon: 'grid', badge: 37 },
+  { id: 'gallery', label: 'Components', icon: 'grid', badge: 38 },
   { id: 'typography', label: 'Typography', icon: 'type' },
   { id: 'tokens', label: 'Variables', icon: 'palette' },
   { id: 'bundle', label: 'Bundle', icon: 'layers' },

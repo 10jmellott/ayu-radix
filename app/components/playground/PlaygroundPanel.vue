@@ -752,6 +752,9 @@ onBeforeUnmount(() => {
             </AyuHoverCard>
             <AyuText variant="body-sm" tone="muted">owns {{ releaseVersion }}</AyuText>
           </div>
+          <AyuBlockquote variant="soft" size="sm" tone="primary" :citation="`${releaseVersion} highlight`">
+            {{ release.summary }}
+          </AyuBlockquote>
           <AyuAccordion :key="releaseVersion" :items="release.notes" :default-open="[release.notes[0]!.id]" />
         </AyuCard>
       </div>

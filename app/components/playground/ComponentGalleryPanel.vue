@@ -5,6 +5,7 @@ import { useToast } from '~/composables/useToast'
 import { gallerySnippets } from '~/data/gallerySnippets'
 import type { AyuAvatarTone } from '~/components/ayu/Avatar.vue'
 import type { AyuBadgeVariant } from '~/components/ayu/Badge.vue'
+import type { AyuBlockquoteSize, AyuBlockquoteVariant } from '~/components/ayu/Blockquote.vue'
 import type { AyuButtonSize, AyuButtonVariant } from '~/components/ayu/Button.vue'
 import type { AyuCalloutVariant } from '~/components/ayu/Callout.vue'
 import type { AyuCheckboxVariant } from '~/components/ayu/Checkbox.vue'
@@ -41,6 +42,7 @@ const catalog: GalleryMeta[] = [
   { id: 'aspect-ratio', category: 'data', keywords: 'aspect ratio 16:9 4:3 1:1 21:9 3:4 media landscape' },
   { id: 'avatar', category: 'data', keywords: 'avatar image initials editable group stacked team' },
   { id: 'badge', category: 'actions', keywords: 'badge numeric dot pill status' },
+  { id: 'blockquote', category: 'data', keywords: 'blockquote quote citation excerpt prose attribution' },
   { id: 'button', category: 'actions', keywords: 'button primary secondary ghost destructive icon' },
   { id: 'callout', category: 'actions', keywords: 'callout notice banner soft surface outline info warning error success' },
   { id: 'card', category: 'data', keywords: 'card elevated interactive container' },
@@ -161,6 +163,13 @@ type BadgeSettings = { variant: AyuBadgeVariant }
 const galBadge = ref<BadgeSettings>({ variant: 'soft' })
 const badgeVariations: GalleryVariation<BadgeSettings>[] = [
   { key: 'variant', label: 'Variant', options: choices('solid', 'soft', 'surface', 'outline') },
+]
+
+type BlockquoteSettings = { variant: AyuBlockquoteVariant; size: AyuBlockquoteSize }
+const galBlockquote = ref<BlockquoteSettings>({ variant: 'soft', size: 'md' })
+const blockquoteVariations: GalleryVariation<BlockquoteSettings>[] = [
+  { key: 'variant', label: 'Variant', options: choices('soft', 'surface', 'line') },
+  { key: 'size', label: 'Size', options: choices('sm', 'md', 'lg') },
 ]
 
 type CalloutSettings = { variant: AyuCalloutVariant }
@@ -551,6 +560,33 @@ const galNavItems = [
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Six semantic tones per variant. Corners follow the theme radius; <code>pill</code> forces a capsule.
+        </AyuText>
+      </GalleryCard>
+
+      <!-- Blockquote -->
+      <GalleryCard
+        v-if="isVisible('blockquote')"
+        v-model="galBlockquote"
+        title="Blockquote"
+        :variations="blockquoteVariations"
+        :code="gallerySnippets.blockquote(galBlockquote)"
+      >
+        <div class="stack-sm">
+          <AyuBlockquote :variant="galBlockquote.variant" :size="galBlockquote.size" tone="primary">
+            Perfect design is achieved when there is nothing left to take away.
+          </AyuBlockquote>
+          <AyuBlockquote
+            :variant="galBlockquote.variant"
+            :size="galBlockquote.size"
+            tone="neutral"
+            cite="https://ayuradix.dev"
+            citation="Ayu Radix Notes"
+          >
+            Semantic tokens keep Light, Mirage, and Dark aligned from a single source.
+          </AyuBlockquote>
+        </div>
+        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
+          Semantic quotation with optional attribution, source URL, and seven tones.
         </AyuText>
       </GalleryCard>
 

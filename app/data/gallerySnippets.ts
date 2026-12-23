@@ -45,6 +45,21 @@ export const gallerySnippets = {
 <AyuBadge tone="info" variant="${variant}" mono>v2.4.0</AyuBadge>
 <AyuBadge tone="success" variant="${variant}" dot>Online</AyuBadge>`),
 
+  blockquote: ({ variant, size }: Settings<'variant' | 'size'>) =>
+    sfc(`
+<AyuBlockquote variant="${variant}" size="${size}" tone="primary">
+  Perfect design is achieved when there is nothing left to take away.
+</AyuBlockquote>
+<AyuBlockquote
+  variant="${variant}"
+  size="${size}"
+  tone="neutral"
+  cite="https://ayuradix.dev"
+  citation="Ayu Radix Notes"
+>
+  Semantic tokens keep Light, Mirage, and Dark aligned from a single source.
+</AyuBlockquote>`),
+
   alert: () =>
     sfc(`
 <AyuAlert tone="info">Settings saved to workspace.</AyuAlert>
