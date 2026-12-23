@@ -90,6 +90,14 @@ describe('gallery code snippets', () => {
     }
     wrapper.unmount()
   })
+
+  it('renders all gallery cards in alphabetical order by title', () => {
+    const wrapper = mount(ComponentGalleryPanel, { global })
+    const titles = wrapper.findAllComponents(GalleryCard as Component).map((c) => (c.props() as CardProps).title)
+    const sorted = [...titles].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
+    expect(titles).toEqual(sorted)
+    wrapper.unmount()
+  })
 })
 
 describe('typography code snippets', () => {
