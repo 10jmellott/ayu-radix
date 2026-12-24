@@ -667,6 +667,160 @@ const items: DataListItem[] = [
 <AyuText as="p" variant="body-sm">
   Run <AyuCode size="${size}">pnpm dev</AyuCode> to start.
 </AyuText>`),
+
+  bottomNav: () =>
+    sfc(
+      `<AyuBottomNav v-model="active" :items="items" :sticky="false" />`,
+      `
+${REF}
+const active = ref('home')
+const items = [
+  { id: 'home', label: 'Home', icon: 'home' },
+  { id: 'explore', label: 'Explore', icon: 'compass' },
+  { id: 'inbox', label: 'Inbox', icon: 'inbox', badge: 3 },
+  { id: 'profile', label: 'Profile', icon: 'user' },
+]`
+    ),
+
+  desktopLayout: () =>
+    sfc(
+      `
+<AyuDesktopLayout framed min-height="220px">
+  <template #menubar>
+    <AyuText variant="label-md" tone="strong">Studio</AyuText>
+  </template>
+  <template #sidebar>
+    <AyuSidebarNav v-model="file" :sections="explorer" density="compact" />
+  </template>
+  <AyuText variant="body-sm">Workspace editor area</AyuText>
+  <template #status-bar>
+    <AyuStatusBar variant="accent">
+      <template #left>main · UTF-8</template>
+      <template #right>Ln 1, Col 1</template>
+    </AyuStatusBar>
+  </template>
+</AyuDesktopLayout>`,
+      `
+${REF}
+const file = ref('index')
+const explorer = [
+  { id: 'src', label: 'Files', items: [{ id: 'index', label: 'index.vue', icon: 'code' }] },
+]`
+    ),
+
+  hamburgerMenu: ({ side }: Settings<'side'>) =>
+    sfc(
+      `
+<AyuHamburgerMenu v-model="open" side="${side}" title="Navigation">
+  <AyuSidebarNav v-model="active" :sections="sections" @select="open = false" />
+</AyuHamburgerMenu>`,
+      `
+${REF}
+const open = ref(false)
+const active = ref('home')
+const sections = [
+  {
+    id: 'main',
+    label: 'Menu',
+    items: [
+      { id: 'home', label: 'Home', icon: 'home' },
+      { id: 'docs', label: 'Docs', icon: 'fileText' },
+    ],
+  },
+]`
+    ),
+
+  header: ({ variant, density }: Settings<'variant' | 'density'>) =>
+    sfc(`
+<AyuHeader variant="${variant}" density="${density}" bordered>
+  <template #brand>
+    <AyuText variant="label-lg" tone="strong">Acme</AyuText>
+  </template>
+  <AyuText variant="body-sm" tone="muted">Docs</AyuText>
+  <template #actions>
+    <AyuButton variant="primary" size="sm">Sign in</AyuButton>
+  </template>
+</AyuHeader>`),
+
+  sidebarLayout: () =>
+    sfc(
+      `
+<AyuSidebarLayout sidebar-width="sm" min-height="200px">
+  <template #header>
+    <AyuHeader density="compact" bordered>
+      <template #brand>
+        <AyuText variant="label-lg" tone="strong">App</AyuText>
+      </template>
+    </AyuHeader>
+  </template>
+  <template #sidebar>
+    <AyuSidebarNav v-model="active" :sections="sections" density="compact" />
+  </template>
+  <AyuText variant="body-sm">Main dashboard content</AyuText>
+</AyuSidebarLayout>`,
+      `
+${REF}
+const active = ref('home')
+const sections = [
+  { id: 'ws', items: [{ id: 'home', label: 'Home', icon: 'home' }, { id: 'settings', label: 'Settings', icon: 'settings' }] },
+]`
+    ),
+
+  sidebarNav: ({ collapsed }: Settings<'collapsed'>) =>
+    sfc(
+      `<AyuSidebarNav v-model="active" :sections="sections"${collapsed === 'true' ? ' collapsed' : ''} />`,
+      `
+${REF}
+const active = ref('overview')
+const sections = [
+  {
+    id: 'workspace',
+    label: 'Workspace',
+    items: [
+      { id: 'overview', label: 'Overview', icon: 'home' },
+      { id: 'projects', label: 'Projects', icon: 'folder', badge: 4 },
+      { id: 'settings', label: 'Settings', icon: 'settings' },
+    ],
+  },
+]`
+    ),
+
+  siteLayout: ({ maxWidth }: Settings<'maxWidth'>) =>
+    sfc(`
+<AyuSiteLayout max-width="${maxWidth}" min-height="200px">
+  <template #header>
+    <AyuHeader density="compact" bordered>
+      <template #brand>
+        <AyuText variant="label-lg" tone="strong">Brand</AyuText>
+      </template>
+    </AyuHeader>
+  </template>
+  <template #hero>
+    <AyuText variant="title-md" tone="strong">Hero Band</AyuText>
+  </template>
+  <AyuText variant="body-sm">Responsive site content</AyuText>
+  <template #footer>
+    <AyuText variant="body-sm" tone="muted">Footer</AyuText>
+  </template>
+</AyuSiteLayout>`),
+
+  splitLayout: ({ ratio }: Settings<'ratio'>) =>
+    sfc(`
+<AyuSplitLayout ratio="${ratio}" divided min-height="140px">
+  <template #primary>
+    <AyuText variant="label-md" tone="strong">Primary Pane</AyuText>
+  </template>
+  <template #secondary>
+    <AyuText variant="body-sm">Secondary Detail Pane</AyuText>
+  </template>
+</AyuSplitLayout>`),
+
+  statusBar: ({ variant }: Settings<'variant'>) =>
+    sfc(`
+<AyuStatusBar variant="${variant}" density="compact">
+  <template #left>main · Ready</template>
+  <template #right>Ln 14, Col 8 · UTF-8</template>
+</AyuStatusBar>`),
 }
 
 /** Copyable code for the sample blocks in TypographyPanel. */

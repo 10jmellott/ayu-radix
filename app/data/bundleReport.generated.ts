@@ -72,7 +72,7 @@ export interface BundleReport {
 }
 
 export const BUNDLE_REPORT_FALLBACK: BundleReport = {
-  generatedAt: '2026-12-23T19:40:55.590Z',
+  generatedAt: '2026-12-24T01:13:14.957Z',
   hasProductionBuild: true,
   optimizations: [],
   summary: {

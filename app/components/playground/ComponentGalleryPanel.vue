@@ -20,7 +20,7 @@ import type { AyuToggleVariant } from '~/components/ayu/ToggleGroup.vue'
 import type { ToastVariant } from '~/composables/useToast'
 import type { GalleryVariation } from './GalleryCardHead.vue'
 
-type Category = 'all' | 'actions' | 'forms' | 'overlays' | 'data'
+type Category = 'all' | 'actions' | 'forms' | 'overlays' | 'layouts' | 'data'
 type AspectRatioKey = '16:9' | '4:3' | '1:1' | '21:9' | '3:4'
 
 const { push } = useToast()
@@ -43,6 +43,7 @@ const catalog: GalleryMeta[] = [
   { id: 'avatar', category: 'data', keywords: 'avatar image initials editable group stacked team' },
   { id: 'badge', category: 'actions', keywords: 'badge numeric dot pill status' },
   { id: 'blockquote', category: 'data', keywords: 'blockquote quote citation excerpt prose attribution' },
+  { id: 'bottom-nav', category: 'layouts', keywords: 'bottom nav mobile navigation bar tabbar' },
   { id: 'button', category: 'actions', keywords: 'button primary secondary ghost destructive icon' },
   { id: 'callout', category: 'actions', keywords: 'callout notice banner soft surface outline info warning error success' },
   { id: 'card', category: 'data', keywords: 'card elevated interactive container' },
@@ -50,7 +51,10 @@ const catalog: GalleryMeta[] = [
   { id: 'collapsible', category: 'data', keywords: 'collapsible expand toggle disclosure' },
   { id: 'context-menu', category: 'overlays', keywords: 'context menu right click' },
   { id: 'datalist', category: 'data', keywords: 'datalist metadata key value copy badge link horizontal vertical' },
+  { id: 'desktop-layout', category: 'layouts', keywords: 'desktop layout ide app shell menubar inspector panel status bar' },
   { id: 'dropdown', category: 'overlays', keywords: 'dropdown menu actions submenu' },
+  { id: 'hamburger-menu', category: 'layouts', keywords: 'hamburger menu mobile drawer navigation slide' },
+  { id: 'header', category: 'layouts', keywords: 'header top bar sticky chrome brand actions' },
   { id: 'hover-card', category: 'overlays', keywords: 'hover card preview profile' },
   { id: 'icon-button', category: 'actions', keywords: 'icon button solid soft surface outline ghost destructive sizes' },
   { id: 'input', category: 'forms', keywords: 'input field text email icon soft surface error disabled' },
@@ -66,9 +70,14 @@ const catalog: GalleryMeta[] = [
   { id: 'scroll-area', category: 'data', keywords: 'scroll area vertical horizontal both scrollbar' },
   { id: 'select', category: 'forms', keywords: 'select native custom picker dropdown' },
   { id: 'separator', category: 'data', keywords: 'separator divider horizontal vertical' },
+  { id: 'sidebar-layout', category: 'layouts', keywords: 'sidebar layout dashboard docs responsive aside drawer' },
+  { id: 'sidebar-nav', category: 'layouts', keywords: 'sidebar nav vertical navigation rail sections badges' },
+  { id: 'site-layout', category: 'layouts', keywords: 'site layout marketing web hero footer bottom nav' },
   { id: 'skeleton', category: 'actions', keywords: 'skeleton loader placeholder shimmer loading' },
   { id: 'slider', category: 'forms', keywords: 'slider continuous discrete range' },
   { id: 'spinner', category: 'actions', keywords: 'spinner loading indicator radix leaves busy' },
+  { id: 'split-layout', category: 'layouts', keywords: 'split layout two pane master detail responsive' },
+  { id: 'status-bar', category: 'layouts', keywords: 'status bar footer desktop app chrome' },
   { id: 'switch', category: 'forms', keywords: 'toggle switch binary' },
   { id: 'table', category: 'data', keywords: 'table selectable standard striped data grid' },
   { id: 'tabs', category: 'overlays', keywords: 'tabs horizontal navigation' },
@@ -82,6 +91,7 @@ const categoryOptions = [
   { value: 'actions', label: 'Actions & Feedback' },
   { value: 'forms', label: 'Form Controls' },
   { value: 'overlays', label: 'Navigation & Overlays' },
+  { value: 'layouts', label: 'Layouts & Chrome' },
   { value: 'data', label: 'Data & Identity' },
 ]
 
@@ -400,6 +410,127 @@ const galNavItems = [
   },
   { id: 'docs', label: 'Docs', href: '#docs' },
 ]
+
+// Navigation, chrome & responsive layout demos
+const galBottomActive = ref('home')
+const galBottomItems = [
+  { id: 'home', label: 'Home', icon: 'home' },
+  { id: 'explore', label: 'Explore', icon: 'compass' },
+  { id: 'inbox', label: 'Inbox', icon: 'inbox', badge: 3 },
+  { id: 'profile', label: 'Profile', icon: 'user' },
+]
+
+const galDesktopFile = ref('index')
+const galDesktopExplorer = [
+  { id: 'src', label: 'Files', items: [{ id: 'index', label: 'index.vue', icon: 'code' }] },
+]
+
+const galHamburgerOpen = ref(false)
+const galHamburger = ref({ side: 'left' })
+const hamburgerVariations: GalleryVariation<typeof galHamburger.value>[] = [
+  {
+    key: 'side',
+    label: 'Side',
+    options: [
+      { value: 'left', label: 'Left' },
+      { value: 'right', label: 'Right' },
+    ],
+  },
+]
+
+const galHeader = ref({ variant: 'surface', density: 'compact' })
+const headerVariations: GalleryVariation<typeof galHeader.value>[] = [
+  {
+    key: 'variant',
+    label: 'Variant',
+    options: [
+      { value: 'surface', label: 'Surface' },
+      { value: 'elevated', label: 'Elevated' },
+      { value: 'transparent', label: 'Transparent' },
+    ],
+  },
+  {
+    key: 'density',
+    label: 'Density',
+    options: [
+      { value: 'compact', label: 'Compact' },
+      { value: 'default', label: 'Default' },
+      { value: 'comfortable', label: 'Comfortable' },
+    ],
+  },
+]
+
+const galSidebarActive = ref('overview')
+const galSidebarMini = [
+  {
+    id: 'ws',
+    items: [
+      { id: 'overview', label: 'Home', icon: 'home' },
+      { id: 'settings', label: 'Settings', icon: 'settings' },
+    ],
+  },
+]
+const galSidebarSections = [
+  {
+    id: 'workspace',
+    label: 'Workspace',
+    items: [
+      { id: 'overview', label: 'Overview', icon: 'home' },
+      { id: 'projects', label: 'Projects', icon: 'folder', badge: 4 },
+      { id: 'settings', label: 'Settings', icon: 'settings' },
+    ],
+  },
+]
+const galSidebarNav = ref({ collapsed: 'false' })
+const sidebarNavVariations: GalleryVariation<typeof galSidebarNav.value>[] = [
+  {
+    key: 'collapsed',
+    label: 'Mode',
+    options: [
+      { value: 'false', label: 'Expanded' },
+      { value: 'true', label: 'Icon Rail' },
+    ],
+  },
+]
+
+const galSiteLayout = ref({ maxWidth: 'default' })
+const siteLayoutVariations: GalleryVariation<typeof galSiteLayout.value>[] = [
+  {
+    key: 'maxWidth',
+    label: 'Max Width',
+    options: [
+      { value: 'narrow', label: 'Narrow' },
+      { value: 'default', label: 'Default' },
+      { value: 'full', label: 'Full' },
+    ],
+  },
+]
+
+const galSplitLayout = ref({ ratio: '1:2' })
+const splitLayoutVariations: GalleryVariation<typeof galSplitLayout.value>[] = [
+  {
+    key: 'ratio',
+    label: 'Ratio',
+    options: [
+      { value: '1:2', label: '1:2' },
+      { value: '1:1', label: '1:1' },
+      { value: '2:1', label: '2:1' },
+    ],
+  },
+]
+
+const galStatusBar = ref({ variant: 'surface' })
+const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
+  {
+    key: 'variant',
+    label: 'Variant',
+    options: [
+      { value: 'surface', label: 'Surface' },
+      { value: 'subtle', label: 'Subtle' },
+      { value: 'accent', label: 'Accent' },
+    ],
+  },
+]
 </script>
 
 <template>
@@ -590,6 +721,20 @@ const galNavItems = [
         </AyuText>
       </GalleryCard>
 
+      <!-- Bottom Nav -->
+      <GalleryCard
+        v-if="isVisible('bottom-nav')"
+        title="Bottom Nav"
+        :code="gallerySnippets.bottomNav()"
+      >
+        <div class="gal-layout-frame">
+          <AyuBottomNav v-model="galBottomActive" :items="galBottomItems" :sticky="false" />
+        </div>
+        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
+          Touch-friendly mobile bottom navigation bar with active indicator and badges.
+        </AyuText>
+      </GalleryCard>
+
       <!-- Button -->
       <GalleryCard
         v-if="isVisible('button')"
@@ -736,6 +881,34 @@ const galNavItems = [
         />
       </GalleryCard>
 
+      <!-- Desktop Layout -->
+      <GalleryCard
+        v-if="isVisible('desktop-layout')"
+        title="Desktop Layout"
+        :code="gallerySnippets.desktopLayout()"
+      >
+        <div class="gal-layout-frame">
+          <AyuDesktopLayout framed contained min-height="176px">
+            <template #menubar>
+              <AyuText variant="label-sm" tone="strong">Studio</AyuText>
+            </template>
+            <template #sidebar>
+              <AyuSidebarNav v-model="galDesktopFile" :sections="galDesktopExplorer" density="compact" />
+            </template>
+            <AyuText variant="body-sm" tone="muted">Workspace editor area</AyuText>
+            <template #status-bar>
+              <AyuStatusBar variant="accent">
+                <template #left>main · UTF-8</template>
+                <template #right>Ln 1, Col 1</template>
+              </AyuStatusBar>
+            </template>
+          </AyuDesktopLayout>
+        </div>
+        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
+          IDE-style desktop app shell with menubar, toolbar, sidebar, inspector, panel, and status bar slots.
+        </AyuText>
+      </GalleryCard>
+
       <!-- Dropdown Menu -->
       <GalleryCard
         v-if="isVisible('dropdown')"
@@ -751,6 +924,61 @@ const galNavItems = [
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Contextual action popover with shortcuts &amp; submenus.
+        </AyuText>
+      </GalleryCard>
+
+      <!-- Hamburger Menu -->
+      <GalleryCard
+        v-if="isVisible('hamburger-menu')"
+        v-model="galHamburger"
+        title="Hamburger Menu"
+        :variations="hamburgerVariations"
+        :code="gallerySnippets.hamburgerMenu(galHamburger)"
+      >
+        <div class="wrap-sm">
+          <AyuHamburgerMenu
+            v-model="galHamburgerOpen"
+            :side="(galHamburger.side as 'left' | 'right')"
+            title="Navigation"
+          >
+            <AyuSidebarNav
+              v-model="galSidebarActive"
+              :sections="galSidebarMini"
+              @select="galHamburgerOpen = false"
+            />
+          </AyuHamburgerMenu>
+          <AyuText variant="body-sm" tone="muted">Click to open the slide-over drawer.</AyuText>
+        </div>
+        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
+          Accessible mobile navigation drawer with Escape &amp; backdrop dismiss.
+        </AyuText>
+      </GalleryCard>
+
+      <!-- Header -->
+      <GalleryCard
+        v-if="isVisible('header')"
+        v-model="galHeader"
+        title="Header"
+        :variations="headerVariations"
+        :code="gallerySnippets.header(galHeader)"
+      >
+        <div class="gal-layout-frame">
+          <AyuHeader
+            :variant="(galHeader.variant as 'surface' | 'elevated' | 'transparent')"
+            :density="(galHeader.density as 'compact' | 'default' | 'comfortable')"
+            bordered
+          >
+            <template #brand>
+              <AyuText variant="label-lg" tone="strong">Acme</AyuText>
+            </template>
+            <AyuText variant="body-sm" tone="muted">Docs</AyuText>
+            <template #actions>
+              <AyuButton variant="primary" size="sm">Sign in</AyuButton>
+            </template>
+          </AyuHeader>
+        </div>
+        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
+          Sticky-capable top bar chrome with leading, brand, default, and actions slots.
         </AyuText>
       </GalleryCard>
 
@@ -1105,6 +1333,84 @@ const galNavItems = [
         </div>
       </GalleryCard>
 
+      <!-- Sidebar Layout -->
+      <GalleryCard
+        v-if="isVisible('sidebar-layout')"
+        title="Sidebar Layout"
+        :code="gallerySnippets.sidebarLayout()"
+      >
+        <div class="gal-layout-frame">
+          <AyuSidebarLayout sidebar-width="sm" contained min-height="168px">
+            <template #header>
+              <AyuHeader density="compact" bordered>
+                <template #brand>
+                  <AyuText variant="label-md" tone="strong">App</AyuText>
+                </template>
+              </AyuHeader>
+            </template>
+            <template #sidebar>
+              <AyuSidebarNav v-model="galSidebarActive" :sections="galSidebarMini" density="compact" />
+            </template>
+            <AyuText variant="body-sm" tone="muted">Main dashboard content</AyuText>
+          </AyuSidebarLayout>
+        </div>
+        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
+          Persistent sidebar on desktop that folds into a drawer on narrow screens.
+        </AyuText>
+      </GalleryCard>
+
+      <!-- Sidebar Nav -->
+      <GalleryCard
+        v-if="isVisible('sidebar-nav')"
+        v-model="galSidebarNav"
+        title="Sidebar Nav"
+        :variations="sidebarNavVariations"
+        :code="gallerySnippets.sidebarNav(galSidebarNav)"
+      >
+        <div class="gal-layout-frame gal-layout-pad">
+          <AyuSidebarNav
+            v-model="galSidebarActive"
+            :sections="galSidebarSections"
+            :collapsed="galSidebarNav.collapsed === 'true'"
+            density="compact"
+          />
+        </div>
+        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
+          Grouped vertical navigation with non-color active indicator and icon rail mode.
+        </AyuText>
+      </GalleryCard>
+
+      <!-- Site Layout -->
+      <GalleryCard
+        v-if="isVisible('site-layout')"
+        v-model="galSiteLayout"
+        title="Site Layout"
+        :variations="siteLayoutVariations"
+        :code="gallerySnippets.siteLayout(galSiteLayout)"
+      >
+        <div class="gal-layout-frame">
+          <AyuSiteLayout :max-width="(galSiteLayout.maxWidth as 'narrow' | 'default' | 'full')" min-height="168px">
+            <template #header>
+              <AyuHeader density="compact" bordered>
+                <template #brand>
+                  <AyuText variant="label-md" tone="strong">Brand</AyuText>
+                </template>
+              </AyuHeader>
+            </template>
+            <template #hero>
+              <AyuText variant="label-md" tone="strong">Hero Band</AyuText>
+            </template>
+            <AyuText variant="body-sm" tone="muted">Responsive site content</AyuText>
+            <template #footer>
+              <AyuText variant="body-sm" tone="muted">Footer</AyuText>
+            </template>
+          </AyuSiteLayout>
+        </div>
+        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
+          Website shell with header, hero, main, footer, and mobile bottom-nav slots.
+        </AyuText>
+      </GalleryCard>
+
       <!-- Skeleton -->
       <GalleryCard
         v-if="isVisible('skeleton')"
@@ -1184,6 +1490,48 @@ const galNavItems = [
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Single rotating arc with layout-preserving button loading overlay.
+        </AyuText>
+      </GalleryCard>
+
+      <!-- Split Layout -->
+      <GalleryCard
+        v-if="isVisible('split-layout')"
+        v-model="galSplitLayout"
+        title="Split Layout"
+        :variations="splitLayoutVariations"
+        :code="gallerySnippets.splitLayout(galSplitLayout)"
+      >
+        <div class="gal-layout-frame">
+          <AyuSplitLayout :ratio="(galSplitLayout.ratio as '1:2' | '1:1' | '2:1')" divided min-height="112px">
+            <template #primary>
+              <AyuText variant="label-md" tone="strong">Primary</AyuText>
+            </template>
+            <template #secondary>
+              <AyuText variant="body-sm" tone="muted">Secondary pane</AyuText>
+            </template>
+          </AyuSplitLayout>
+        </div>
+        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
+          Responsive two-pane split that stacks vertically on narrow containers.
+        </AyuText>
+      </GalleryCard>
+
+      <!-- Status Bar -->
+      <GalleryCard
+        v-if="isVisible('status-bar')"
+        v-model="galStatusBar"
+        title="Status Bar"
+        :variations="statusBarVariations"
+        :code="gallerySnippets.statusBar(galStatusBar)"
+      >
+        <div class="gal-layout-frame">
+          <AyuStatusBar :variant="(galStatusBar.variant as 'surface' | 'subtle' | 'accent')" density="compact">
+            <template #left>main · Ready</template>
+            <template #right>Ln 14, Col 8 · UTF-8</template>
+          </AyuStatusBar>
+        </div>
+        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
+          Desktop application status strip with left, center, and right slots.
         </AyuText>
       </GalleryCard>
 
@@ -1623,5 +1971,16 @@ const galNavItems = [
   border-radius: var(--radius-panel);
   background-color: var(--surface-panel-bg);
   border: var(--border-width-thin) solid var(--border-default);
+}
+
+.gal-layout-frame {
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+}
+
+.gal-layout-pad {
+  padding: var(--space-2);
 }
 </style>

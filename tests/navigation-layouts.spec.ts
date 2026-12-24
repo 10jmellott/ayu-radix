@@ -1,0 +1,334 @@
+import { afterEach, describe, expect, it } from 'vitest'
+import { h, nextTick } from 'vue'
+import { enableAutoUnmount, mount } from '@vue/test-utils'
+import AyuBottomNav from '~/components/ayu/BottomNav.vue'
+import AyuDesktopLayout from '~/components/ayu/DesktopLayout.vue'
+import AyuHamburgerMenu from '~/components/ayu/HamburgerMenu.vue'
+import AyuHeader from '~/components/ayu/Header.vue'
+import AyuSidebarLayout from '~/components/ayu/SidebarLayout.vue'
+import AyuSidebarNav from '~/components/ayu/SidebarNav.vue'
+import AyuSiteLayout from '~/components/ayu/SiteLayout.vue'
+import AyuSplitLayout from '~/components/ayu/SplitLayout.vue'
+import AyuStatusBar from '~/components/ayu/StatusBar.vue'
+
+enableAutoUnmount(afterEach)
+
+afterEach(() => {
+  document.body.innerHTML = ''
+})
+
+describe('AyuHeader', () => {
+  it('renders named slots and variant/density/sticky classes', () => {
+    const wrapper = mount(AyuHeader, {
+      props: { sticky: true, variant: 'elevated', density: 'compact', contained: true },
+      slots: {
+        leading: '<span class="slot-leading">Menu</span>',
+        brand: '<span class="slot-brand">Acme</span>',
+        default: '<span class="slot-center">Nav</span>',
+        actions: '<span class="slot-actions">Sign in</span>',
+      },
+    })
+    expect(wrapper.find('header.ayu-header').classes()).toEqual(
+      expect.arrayContaining([
+        'ayu-header--sticky',
+        'ayu-header--elevated',
+        'ayu-header--compact',
+        'ayu-header--contained',
+        'ayu-header--bordered',
+      ])
+    )
+    expect(wrapper.find('.slot-leading').text()).toBe('Menu')
+    expect(wrapper.find('.slot-brand').text()).toBe('Acme')
+    expect(wrapper.find('.slot-center').text()).toBe('Nav')
+    expect(wrapper.find('.slot-actions').text()).toBe('Sign in')
+  })
+})
+
+describe('AyuHamburgerMenu', () => {
+  it('toggles drawer via trigger, close button, backdrop, and Escape key', async () => {
+    const wrapper = mount(AyuHamburgerMenu, {
+      props: { side: 'right', title: 'Site Menu', contained: true },
+      slots: {
+        default: '<p class="drawer-body">Links</p>',
+        footer: '<div class="drawer-footer">Footer</div>',
+      },
+      attachTo: document.body,
+    })
+
+    const trigger = wrapper.get('button.ayu-hmenu__trigger')
+    expect(trigger.attributes('aria-expanded')).toBe('false')
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+
+    await trigger.trigger('click')
+    await nextTick()
+    expect(trigger.attributes('aria-expanded')).toBe('true')
+    const dialog = wrapper.get('[role="dialog"]')
+    expect(dialog.attributes('id')).toBe(trigger.attributes('aria-controls'))
+    expect(dialog.classes()).toContain('ayu-hmenu__panel--right')
+    expect(dialog.text()).toContain('Site Menu')
+    expect(dialog.text()).toContain('Links')
+    expect(dialog.text()).toContain('Footer')
+
+    // Close with Escape
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+    await nextTick()
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+    expect(trigger.attributes('aria-expanded')).toBe('false')
+
+    // Reopen and close via close button
+    await trigger.trigger('click')
+    await nextTick()
+    await wrapper.get('.ayu-hmenu__close').trigger('click')
+    await nextTick()
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+
+    // Reopen and close via backdrop click
+    await trigger.trigger('click')
+    await nextTick()
+    await wrapper.get('.ayu-hmenu__backdrop').trigger('click')
+    await nextTick()
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+  })
+
+  it('syncs v-model and uses modal Teleport when not contained', async () => {
+    const wrapper = mount(AyuHamburgerMenu, {
+      props: { modelValue: true, title: 'Global Nav', side: 'left' },
+      slots: { default: '<span>Menu Content</span>' },
+      attachTo: document.body,
+    })
+    await nextTick()
+    const panel = document.body.querySelector('[role="dialog"]')
+    expect(panel).toBeTruthy()
+    expect(panel?.classList.contains('ayu-hmenu__panel--left')).toBe(true)
+
+    const closeBtn = document.body.querySelector<HTMLButtonElement>('.ayu-hmenu__close')
+    closeBtn?.click()
+    await nextTick()
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([false])
+  })
+})
+
+describe('AyuSidebarNav', () => {
+  const sections = [
+    {
+      id: 'main',
+      label: 'Main',
+      items: [
+        { id: 'home', label: 'Home', icon: 'home' },
+        { id: 'projects', label: 'Projects', icon: 'folder', badge: 5, href: '#projects' },
+        { id: 'locked', label: 'Locked', icon: 'settings', disabled: true },
+      ],
+    },
+  ]
+
+  it('marks the active item with aria-current="page" and emits select on click', async () => {
+    const wrapper = mount(AyuSidebarNav, {
+      props: { sections, modelValue: 'home' },
+      slots: {
+        header: '<div class="nav-head">Brand</div>',
+        footer: '<div class="nav-foot">v2</div>',
+      },
+    })
+
+    expect(wrapper.find('.nav-head').text()).toBe('Brand')
+    expect(wrapper.find('.nav-foot').text()).toBe('v2')
+
+    const items = wrapper.findAll('.ayu-sidenav__item')
+    expect(items[0]!.attributes('aria-current')).toBe('page')
+    expect(items[1]!.attributes('aria-current')).toBeUndefined()
+    expect(items[1]!.text()).toContain('5')
+
+    await items[1]!.trigger('click')
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['projects'])
+    expect(wrapper.emitted('select')?.[0]).toEqual([sections[0]!.items[1]])
+
+    await items[2]!.trigger('click')
+    expect(wrapper.emitted('update:modelValue')).toHaveLength(1)
+  })
+
+  it('hides labels and badges when collapsed to icon rail mode', () => {
+    const wrapper = mount(AyuSidebarNav, {
+      props: { sections, modelValue: 'home', collapsed: true },
+    })
+    expect(wrapper.classes()).toContain('ayu-sidenav--collapsed')
+    expect(wrapper.find('.ayu-sidenav__label').exists()).toBe(false)
+    expect(wrapper.find('.ayu-sidenav__badge').exists()).toBe(false)
+    expect(wrapper.find('.ayu-sidenav__item').attributes('title')).toBe('Home')
+  })
+})
+
+describe('AyuStatusBar', () => {
+  it('renders left, default, and right slots with semantic variant and live role', () => {
+    const wrapper = mount(AyuStatusBar, {
+      props: { variant: 'accent', live: true, density: 'default' },
+      slots: {
+        left: '<span class="sb-left">main</span>',
+        default: '<span class="sb-center">Building...</span>',
+        right: '<span class="sb-right">UTF-8</span>',
+      },
+    })
+    expect(wrapper.attributes('role')).toBe('status')
+    expect(wrapper.attributes('aria-live')).toBe('polite')
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining(['ayu-status-bar--accent', 'ayu-status-bar--default', 'ayu-status-bar--bordered'])
+    )
+    expect(wrapper.find('.sb-left').text()).toBe('main')
+    expect(wrapper.find('.sb-center').text()).toBe('Building...')
+    expect(wrapper.find('.sb-right').text()).toBe('UTF-8')
+  })
+})
+
+describe('AyuBottomNav', () => {
+  const items = [
+    { id: 'home', label: 'Home', icon: 'home' },
+    { id: 'inbox', label: 'Inbox', icon: 'inbox', badge: 2 },
+    { id: 'disabled', label: 'Soon', icon: 'settings', disabled: true },
+  ]
+
+  it('handles selection, badges, disabled items, and aria-current', async () => {
+    const wrapper = mount(AyuBottomNav, {
+      props: { items, modelValue: 'home', sticky: false },
+    })
+    expect(wrapper.classes()).not.toContain('ayu-bottom-nav--sticky')
+    const btns = wrapper.findAll('.ayu-bottom-nav__item')
+    expect(btns[0]!.attributes('aria-current')).toBe('page')
+    expect(btns[1]!.text()).toContain('2')
+
+    await btns[1]!.trigger('click')
+    expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['inbox'])
+    expect(wrapper.emitted('select')?.[0]).toEqual([items[1]])
+
+    await btns[2]!.trigger('click')
+    expect(wrapper.emitted('update:modelValue')).toHaveLength(1)
+  })
+})
+
+describe('Responsive Layout Components', () => {
+  it('AyuSiteLayout renders all named slots and width classes', () => {
+    const wrapper = mount(AyuSiteLayout, {
+      props: { maxWidth: 'narrow', showBottomNav: 'always' },
+      slots: {
+        header: '<div class="s-head">Header</div>',
+        hero: '<div class="s-hero">Hero</div>',
+        default: '<div class="s-main">Main</div>',
+        footer: '<div class="s-foot">Footer</div>',
+        'bottom-nav': '<div class="s-bnav">Bottom</div>',
+      },
+    })
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining(['ayu-site-layout--width-narrow', 'ayu-site-layout--bottom-always'])
+    )
+    expect(wrapper.find('.s-head').exists()).toBe(true)
+    expect(wrapper.find('.s-hero').exists()).toBe(true)
+    expect(wrapper.find('.s-main').exists()).toBe(true)
+    expect(wrapper.find('.s-foot').exists()).toBe(true)
+    expect(wrapper.find('.s-bnav').exists()).toBe(true)
+  })
+
+  it('AyuSidebarLayout exposes toggleSidebar and closeSidebar scoped props', async () => {
+    const wrapper = mount(AyuSidebarLayout, {
+      props: { sidebarWidth: 'lg', sidebarCollapsed: true, sidebarSide: 'right', contained: true },
+      slots: {
+        header: `<template #header="{ toggleSidebar }"><button class="toggle" @click="toggleSidebar">Toggle</button></template>`,
+        sidebar: `<template #sidebar="{ closeSidebar }"><button class="close" @click="closeSidebar">Close</button></template>`,
+        default: '<div class="sb-main">Content</div>',
+        aside: '<div class="sb-aside">Aside</div>',
+        footer: '<div class="sb-footer">Footer</div>',
+      },
+    })
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining([
+        'ayu-sidebar-layout--w-lg',
+        'ayu-sidebar-layout--collapsed',
+        'ayu-sidebar-layout--side-right',
+      ])
+    )
+    expect(wrapper.find('.sb-main').exists()).toBe(true)
+    expect(wrapper.find('.sb-aside').exists()).toBe(true)
+    expect(wrapper.find('.sb-footer').exists()).toBe(true)
+
+    await wrapper.get('.toggle').trigger('click')
+    expect(wrapper.emitted('update:sidebarOpen')?.[0]).toEqual([true])
+    await wrapper.get('.close').trigger('click')
+    expect(wrapper.emitted('update:sidebarOpen')?.[1]).toEqual([false])
+  })
+
+  it('AyuDesktopLayout renders all desktop shell slots and framed modifier', async () => {
+    const wrapper = mount(AyuDesktopLayout, {
+      props: { framed: true, showPanel: true, contained: true },
+      slots: {
+        menubar: `<template #menubar="{ toggleSidebar }"><button class="mb-toggle" @click="toggleSidebar">Menu</button></template>`,
+        toolbar: '<div class="d-tool">Tools</div>',
+        'activity-bar': '<div class="d-act">Act</div>',
+        sidebar: `<template #sidebar="{ closeSidebar }"><button class="d-close" @click="closeSidebar">Explorer</button></template>`,
+        default: '<div class="d-work">Workspace</div>',
+        panel: '<div class="d-panel">Terminal</div>',
+        inspector: '<div class="d-insp">Inspector</div>',
+        'status-bar': '<div class="d-stat">Ready</div>',
+      },
+    })
+    expect(wrapper.classes()).toContain('ayu-desktop-layout--framed')
+    expect(wrapper.find('.d-tool').exists()).toBe(true)
+    expect(wrapper.find('.d-act').exists()).toBe(true)
+    expect(wrapper.find('.d-work').exists()).toBe(true)
+    expect(wrapper.find('.d-panel').exists()).toBe(true)
+    expect(wrapper.find('.d-insp').exists()).toBe(true)
+    expect(wrapper.find('.d-stat').exists()).toBe(true)
+
+    await wrapper.get('.mb-toggle').trigger('click')
+    expect(wrapper.emitted('update:sidebarOpen')?.[0]).toEqual([true])
+    await wrapper.get('.d-close').trigger('click')
+    expect(wrapper.emitted('update:sidebarOpen')?.[1]).toEqual([false])
+  })
+
+  it('supports destructured scoped slots without throwing in hasSlotContent', () => {
+    const wrapper = mount(AyuSidebarLayout, {
+      props: { contained: true },
+      slots: {
+        header: ({ toggleSidebar, isMobile }: { toggleSidebar: () => void; isMobile: boolean }) =>
+          h('button', { class: 'sc-toggle', 'data-mobile': String(isMobile) }, typeof toggleSidebar),
+        sidebar: ({ closeSidebar, collapsed }: { closeSidebar: () => void; collapsed: boolean }) =>
+          h('button', { class: 'sc-close', 'data-collapsed': String(collapsed) }, typeof closeSidebar),
+        default: '<div>Body</div>',
+      },
+    })
+    expect(wrapper.find('.sc-toggle').text()).toBe('function')
+    expect(wrapper.find('.sc-close').text()).toBe('function')
+
+    const desktop = mount(AyuDesktopLayout, {
+      props: { contained: true },
+      slots: {
+        menubar: ({ toggleSidebar, isMobile }: { toggleSidebar: () => void; isMobile: boolean }) =>
+          h('button', { class: 'dm-toggle', 'data-mobile': String(isMobile) }, typeof toggleSidebar),
+        sidebar: ({ closeSidebar }: { closeSidebar: () => void }) =>
+          h('button', { class: 'dm-close' }, typeof closeSidebar),
+        default: '<div>Editor</div>',
+      },
+    })
+    expect(desktop.find('.dm-toggle').text()).toBe('function')
+    expect(desktop.find('.dm-close').text()).toBe('function')
+  })
+
+  it('AyuSplitLayout renders primary/secondary panes, ratio class, and mobile reverse modifier', () => {
+    const wrapper = mount(AyuSplitLayout, {
+      props: { ratio: '2:1', reverseOnMobile: true, divided: true },
+      slots: {
+        header: '<div class="sp-head">Head</div>',
+        primary: '<div class="sp-primary">Master</div>',
+        secondary: '<div class="sp-secondary">Detail</div>',
+        footer: '<div class="sp-foot">Foot</div>',
+      },
+    })
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining([
+        'ayu-split-layout--ratio-2-1',
+        'ayu-split-layout--reverse-mobile',
+        'ayu-split-layout--divided',
+      ])
+    )
+    expect(wrapper.find('.sp-head').exists()).toBe(true)
+    expect(wrapper.find('.sp-primary').exists()).toBe(true)
+    expect(wrapper.find('.sp-secondary').exists()).toBe(true)
+    expect(wrapper.find('.sp-foot').exists()).toBe(true)
+  })
+})

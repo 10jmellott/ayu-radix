@@ -611,6 +611,28 @@ const previewPanel = ref<AyuPanelBackground>(panelBackground.value === 'solid' ?
 const appearanceOptions = AYU_APPEARANCES.map((m) => ({ value: m.id, label: m.label, icon: m.icon }))
 const panelOptions = AYU_PANEL_BACKGROUNDS.map((p) => ({ value: p.id, label: p.label }))
 
+// ---------------------------------------------------------------------------
+// Navigation & layout chrome demo state
+// ---------------------------------------------------------------------------
+const pgDrawerOpen = ref(false)
+const pgNavActive = ref('overview')
+const pgBottomItems = [
+  { id: 'overview', label: 'Overview', icon: 'home' },
+  { id: 'envs', label: 'Envs', icon: 'layers' },
+  { id: 'logs', label: 'Activity', icon: 'inbox' },
+]
+const pgSidebarSections = [
+  {
+    id: 'console',
+    label: 'Console',
+    items: [
+      { id: 'overview', label: 'Overview', icon: 'home' },
+      { id: 'envs', label: 'Environments', icon: 'layers', badge: 3 },
+      { id: 'logs', label: 'Activity', icon: 'inbox' },
+    ],
+  },
+]
+
 onBeforeUnmount(() => {
   stopRunTimer()
   if (refreshTimer) clearTimeout(refreshTimer)
@@ -620,17 +642,24 @@ onBeforeUnmount(() => {
 <template>
   <section class="pg" aria-label="Release console example" @keydown="onShortcut">
     <!-- App bar -->
-    <AyuCard variant="elevated" padding="sm" class="pg-bar">
-      <div class="pg-row">
-        <AyuMenubar :menus="menus" @select="(_menu, item) => runCommand(item)" />
-        <AyuNavigationMenu :items="navItems" @navigate="onNavigate" />
-      </div>
-      <div class="pg-bar__end">
-        <AyuPopover label="Preferences" icon="tune" title="Preferences" align="right">
-          <AyuSwitch v-model="toastsEnabled" label="Toasts" description="Notify me about changes" />
-          <AyuSwitch v-model="autoRollback" label="Auto-rollback" description="Restore on failed checks" />
-        </AyuPopover>
-      </div>
+    <AyuCard variant="elevated" padding="none" class="pg-bar">
+      <AyuHeader variant="transparent" density="compact" :bordered="false">
+        <template #leading>
+          <AyuHamburgerMenu v-model="pgDrawerOpen" side="left" title="Console" size="sm">
+            <AyuSidebarNav v-model="pgNavActive" :sections="pgSidebarSections" @select="pgDrawerOpen = false" />
+          </AyuHamburgerMenu>
+        </template>
+        <div class="pg-row">
+          <AyuMenubar :menus="menus" @select="(_menu, item) => runCommand(item)" />
+          <AyuNavigationMenu :items="navItems" @navigate="onNavigate" />
+        </div>
+        <template #actions>
+          <AyuPopover label="Preferences" icon="tune" title="Preferences" align="right">
+            <AyuSwitch v-model="toastsEnabled" label="Toasts" description="Notify me about changes" />
+            <AyuSwitch v-model="autoRollback" label="Auto-rollback" description="Restore on failed checks" />
+          </AyuPopover>
+        </template>
+      </AyuHeader>
     </AyuCard>
 
     <!-- Clickable status summary -->
@@ -890,6 +919,43 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
+    <!-- Responsive shells & desktop status bar -->
+    <AyuCard variant="elevated" padding="none" class="pg-shell-card">
+      <AyuCollapsible title="Layout shell previews (Site · Sidebar · Desktop · Split)" :default-open="false">
+        <div class="pg-shells">
+          <AyuSplitLayout ratio="1:1" divided min-height="100px">
+            <template #primary>
+              <AyuSiteLayout min-height="100px" show-bottom-nav="always">
+                <AyuText variant="body-sm" tone="muted">SiteLayout content</AyuText>
+                <template #bottom-nav>
+                  <AyuBottomNav v-model="pgNavActive" :items="pgBottomItems" :sticky="false" />
+                </template>
+              </AyuSiteLayout>
+            </template>
+            <template #secondary>
+              <AyuSidebarLayout sidebar-width="sm" contained min-height="100px">
+                <template #sidebar>
+                  <AyuText variant="label-sm" tone="muted">Sidebar</AyuText>
+                </template>
+                <AyuDesktopLayout framed contained min-height="96px">
+                  <AyuText variant="body-sm" tone="muted">DesktopLayout workspace</AyuText>
+                </AyuDesktopLayout>
+              </AyuSidebarLayout>
+            </template>
+          </AyuSplitLayout>
+        </div>
+      </AyuCollapsible>
+      <AyuStatusBar variant="surface" density="compact">
+        <template #left>
+          <AyuText variant="code-sm" tone="muted">{{ releaseVersion }}</AyuText>
+          <AyuText variant="label-sm" tone="muted">{{ selection.length }} env selected</AyuText>
+        </template>
+        <template #right>
+          <AyuText variant="label-sm" tone="muted">Ayu Radix Ready</AyuText>
+        </template>
+      </AyuStatusBar>
+    </AyuCard>
+
     <!-- New release -->
     <AyuDialog v-model="newOpen" title="New release" description="It becomes the target release for the console.">
       <form id="pg-new-release" class="pg-stack" @submit.prevent="createRelease">
@@ -946,10 +1012,17 @@ onBeforeUnmount(() => {
 }
 
 .pg-bar {
-  flex-flow: row wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  overflow: visible;
+}
+
+.pg-shell-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pg-shells {
+  padding-top: var(--space-2);
 }
 
 /* Keep open menus above the cards below. The extra classes outrank the z-index

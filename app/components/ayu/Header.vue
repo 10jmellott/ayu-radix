@@ -1,0 +1,154 @@
+<script setup lang="ts">
+import { hasSlotContent } from '~/composables/slotContent'
+
+export type AyuHeaderVariant = 'surface' | 'elevated' | 'transparent'
+export type AyuHeaderDensity = 'compact' | 'default' | 'comfortable'
+
+withDefaults(
+  defineProps<{
+    sticky?: boolean
+    bordered?: boolean
+    variant?: AyuHeaderVariant
+    density?: AyuHeaderDensity
+    contained?: boolean
+  }>(),
+  {
+    sticky: false,
+    bordered: true,
+    variant: 'surface',
+    density: 'default',
+    contained: false,
+  }
+)
+</script>
+
+<template>
+  <header
+    class="ayu-header"
+    :class="[
+      `ayu-header--${variant}`,
+      `ayu-header--${density}`,
+      {
+        'ayu-header--sticky': sticky,
+        'ayu-header--bordered': bordered,
+        'ayu-header--contained': contained,
+      },
+    ]"
+  >
+    <div class="ayu-header__inner">
+      <div v-if="hasSlotContent($slots.leading) || hasSlotContent($slots.brand)" class="ayu-header__start">
+        <div v-if="hasSlotContent($slots.leading)" class="ayu-header__leading">
+          <slot name="leading" />
+        </div>
+        <div v-if="hasSlotContent($slots.brand)" class="ayu-header__brand">
+          <slot name="brand" />
+        </div>
+      </div>
+
+      <div v-if="hasSlotContent($slots.default)" class="ayu-header__center">
+        <slot />
+      </div>
+
+      <div v-if="hasSlotContent($slots.actions)" class="ayu-header__actions">
+        <slot name="actions" />
+      </div>
+    </div>
+  </header>
+</template>
+
+<style scoped>
+.ayu-header {
+  width: 100%;
+  min-width: 0;
+  color: var(--text-primary);
+  transition:
+    background-color var(--duration-theme-switch) var(--ease-out-expo),
+    border-color var(--duration-theme-switch) var(--ease-out-expo),
+    color var(--duration-theme-switch) var(--ease-out-expo);
+}
+
+.ayu-header--surface {
+  background-color: var(--surface-card-bg);
+  backdrop-filter: var(--surface-backdrop-filter);
+}
+
+.ayu-header--elevated {
+  background-color: var(--bg-elevated);
+  box-shadow: var(--shadow-1);
+}
+
+.ayu-header--transparent {
+  background-color: transparent;
+}
+
+.ayu-header--bordered {
+  border-bottom: var(--border-width-thin) solid var(--border-default);
+}
+
+.ayu-header--sticky {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+}
+
+.ayu-header__inner {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-inline: var(--space-4);
+}
+
+.ayu-header--contained .ayu-header__inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+
+.ayu-header--compact .ayu-header__inner {
+  min-height: calc(44px * var(--ayu-scaling));
+  padding-block: var(--space-1);
+}
+
+.ayu-header--default .ayu-header__inner {
+  min-height: calc(56px * var(--ayu-scaling));
+  padding-block: var(--space-2);
+}
+
+.ayu-header--comfortable .ayu-header__inner {
+  min-height: calc(68px * var(--ayu-scaling));
+  padding-block: var(--space-3);
+}
+
+.ayu-header__start,
+.ayu-header__leading,
+.ayu-header__brand,
+.ayu-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.ayu-header__brand {
+  gap: var(--space-3);
+}
+
+.ayu-header__center {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.ayu-header__actions {
+  margin-inline-start: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+</style>
