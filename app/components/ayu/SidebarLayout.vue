@@ -171,7 +171,7 @@ onBeforeUnmount(() => {
 }
 
 .ayu-sidebar-layout--w-sm {
-  --ayu-sidebar-w: 204px;
+  --ayu-sidebar-w: 220px;
 }
 
 .ayu-sidebar-layout--w-md {

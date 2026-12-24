@@ -95,6 +95,7 @@ withDefaults(
   width: 100%;
   min-width: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
@@ -124,8 +125,7 @@ withDefaults(
 
 .ayu-header__start,
 .ayu-header__leading,
-.ayu-header__brand,
-.ayu-header__actions {
+.ayu-header__brand {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -147,6 +147,12 @@ withDefaults(
 }
 
 .ayu-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+  flex: 0 1 auto;
   margin-inline-start: auto;
   flex-wrap: wrap;
   justify-content: flex-end;

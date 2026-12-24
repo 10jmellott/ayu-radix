@@ -173,8 +173,8 @@ function onSelect(item: BottomNavItem) {
 
 .ayu-bottom-nav__badge {
   position: absolute;
-  top: -4px;
-  right: -10px;
+  top: -5px;
+  right: -13px;
   min-width: 16px;
   height: 16px;
   padding-inline: 4px;

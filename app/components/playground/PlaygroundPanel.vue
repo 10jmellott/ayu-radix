@@ -999,6 +999,10 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.pg {
+  container-type: inline-size;
+}
+
 .pg,
 .pg-col {
   display: flex;
@@ -1074,7 +1078,7 @@ onBeforeUnmount(() => {
   align-items: start;
 }
 
-@media (min-width: 1024px) {
+@container (min-width: 900px) {
   .pg-grid {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }

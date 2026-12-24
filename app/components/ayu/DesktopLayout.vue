@@ -178,13 +178,13 @@ onBeforeUnmount(() => {
   min-width: 0;
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  overflow: hidden;
   transition:
     background-color var(--duration-theme-switch) var(--ease-out-expo),
     color var(--duration-theme-switch) var(--ease-out-expo);
 }
 
 .ayu-desktop-layout--framed {
+  overflow: hidden;
   border: var(--border-width-thin) solid var(--border-default);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-2);
