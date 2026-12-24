@@ -1065,6 +1065,8 @@ const bentoSnippet = `<template>
 
 .preview-frame {
   position: relative;
+  isolation: isolate;
+  z-index: 0;
   margin-inline: auto;
   border-radius: var(--radius-card);
   border: var(--border-width-thin) solid var(--border-default);

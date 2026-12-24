@@ -2036,6 +2036,9 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
 }
 
 .gal-layout-frame {
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
   border: var(--border-width-thin) solid var(--border-default);
   border-radius: var(--radius-panel);
   overflow: hidden;

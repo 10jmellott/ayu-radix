@@ -199,6 +199,8 @@ onBeforeUnmount(() => {
   container-type: inline-size;
   container-name: ayu-desktop;
   position: relative;
+  isolation: isolate;
+  z-index: 0;
   display: flex;
   flex-direction: column;
   width: 100%;

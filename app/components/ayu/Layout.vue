@@ -310,6 +310,8 @@ const rootClasses = computed(() => [
   container-name: ayu-layout;
   --ayu-sidebar-w: 248px;
   position: relative;
+  isolation: isolate;
+  z-index: 0;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -329,6 +331,11 @@ const rootClasses = computed(() => [
   position: relative;
   z-index: var(--z-sticky);
   flex-shrink: 0;
+}
+
+.ayu-layout > .ayu-layout__header:focus-within,
+.ayu-layout > .ayu-layout__header:has([aria-expanded='true']) {
+  z-index: var(--z-popover);
 }
 
 .ayu-layout--sticky-header > .ayu-layout__header {

@@ -686,5 +686,15 @@ describe('Responsive Layout Components', () => {
 
     const layoutsPanelSrc = readFileSync(join(process.cwd(), 'app/components/playground/LayoutsPanel.vue'), 'utf8')
     expect(layoutsPanelSrc).toMatch(/watch\(activeLayoutTab,\s*\(\)\s*=>\s*\{[\s\S]*?siteMenuOpen\.value\s*=\s*false[\s\S]*?sidebarOpen\.value\s*=\s*false[\s\S]*?desktopSidebarOpen\.value\s*=\s*false/)
+    expect(layoutsPanelSrc).toMatch(/\.preview-frame\s*\{[^}]*isolation:\s*isolate[^}]*z-index:\s*0/)
+  })
+
+  it('isolates nested layout stacking contexts and elevates outer header above content when a popover is open', () => {
+    const layoutSrc = readFileSync(join(process.cwd(), 'app/components/ayu/Layout.vue'), 'utf8')
+    expect(layoutSrc).toMatch(/\.ayu-layout\s*\{[^}]*isolation:\s*isolate[^}]*z-index:\s*0/)
+    expect(layoutSrc).toMatch(/\.ayu-layout\s*>\s*\.ayu-layout__header:has\(\[aria-expanded='true'\]\)\s*\{[^}]*z-index:\s*var\(--z-popover\)/)
+
+    const desktopSrc = readFileSync(join(process.cwd(), 'app/components/ayu/DesktopLayout.vue'), 'utf8')
+    expect(desktopSrc).toMatch(/\.ayu-desktop-layout\s*\{[^}]*isolation:\s*isolate[^}]*z-index:\s*0/)
   })
 })
