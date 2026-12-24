@@ -369,23 +369,6 @@ async function copyThemeConfig() {
               @update:model-value="appearance = $event as AyuAppearance"
             />
 
-            <AyuToggleGroup
-              :model-value="radius"
-              :options="radiusOptions"
-              size="sm"
-              aria-label="Corner radius"
-              @update:model-value="radius = $event as AyuRadius"
-            />
-
-            <div class="layout-select">
-              <AyuSelect
-                :model-value="pageLayout"
-                :options="layoutOptions"
-                aria-label="Page layout"
-                @update:model-value="pageLayout = $event as SiteLayoutId"
-              />
-            </div>
-
             <AyuPopover label="Customize" icon="palette" title="Theme Provider" align="right">
               <div class="customizer-stack">
                 <div class="customizer-group">
@@ -403,6 +386,17 @@ async function copyThemeConfig() {
                       <span class="ayu-text-label-sm">{{ acc.label }}</span>
                     </button>
                   </div>
+                </div>
+
+                <div class="customizer-group">
+                  <AyuText variant="label-sm" tone="muted">RADIUS</AyuText>
+                  <AyuToggleGroup
+                    :model-value="radius"
+                    :options="radiusOptions"
+                    size="sm"
+                    aria-label="Corner radius"
+                    @update:model-value="radius = $event as AyuRadius"
+                  />
                 </div>
 
                 <div class="customizer-group">
@@ -491,15 +485,6 @@ async function copyThemeConfig() {
           @update:model-value="appearance = $event as AyuAppearance"
         />
 
-        <div class="layout-select">
-          <AyuSelect
-            :model-value="pageLayout"
-            :options="layoutOptions"
-            aria-label="Page layout"
-            @update:model-value="pageLayout = $event as SiteLayoutId"
-          />
-        </div>
-
         <AyuPopover label="Customize" icon="palette" title="Theme Provider" align="right">
           <div class="customizer-stack">
             <div class="customizer-group">
@@ -552,6 +537,16 @@ async function copyThemeConfig() {
               />
             </div>
 
+            <div class="customizer-group customizer-group--stretch">
+              <AyuText variant="label-sm" tone="muted">PAGE LAYOUT</AyuText>
+              <AyuSelect
+                :model-value="pageLayout"
+                :options="layoutOptions"
+                aria-label="Page layout in theme settings"
+                @update:model-value="pageLayout = $event as SiteLayoutId"
+              />
+            </div>
+
             <div class="customizer-group">
               <AyuText variant="label-sm" tone="muted">MENU STYLE</AyuText>
               <AyuToggleGroup
@@ -577,14 +572,6 @@ async function copyThemeConfig() {
     <!-- Desktop Layout Toolbar -->
     <template v-if="pageLayout === 'desktop'" #toolbar>
       <AyuToolbar aria-label="Workbench controls">
-        <AyuToggleGroup
-          :model-value="radius"
-          :options="radiusOptions"
-          size="sm"
-          aria-label="Corner radius"
-          @update:model-value="radius = $event as AyuRadius"
-        />
-        <AyuSeparator orientation="vertical" />
         <AyuButton variant="ghost" size="sm" @click="desktopInspector = !desktopInspector">
           <AyuIcon name="panelRight" size="sm" />
           <span>Inspector</span>
@@ -976,11 +963,6 @@ async function copyThemeConfig() {
   min-width: 0;
 }
 
-.layout-select {
-  width: 124px;
-  flex-shrink: 0;
-}
-
 .desktop-menubar-start {
   display: flex;
   flex-wrap: wrap;
@@ -1131,7 +1113,7 @@ async function copyThemeConfig() {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  min-width: 248px;
+  min-width: min(304px, calc(100vw - 48px));
 }
 
 .customizer-group {
