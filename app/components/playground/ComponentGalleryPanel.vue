@@ -42,7 +42,6 @@ const catalog: GalleryMeta[] = [
   { id: 'aspect-ratio', category: 'data', keywords: 'aspect ratio 16:9 4:3 1:1 21:9 3:4 media landscape' },
   { id: 'avatar', category: 'data', keywords: 'avatar image initials editable group stacked team' },
   { id: 'badge', category: 'actions', keywords: 'badge numeric dot pill status' },
-  { id: 'bento-layout', category: 'layouts', keywords: 'bento box grid layout dashboard featured asymmetric balanced tiles' },
   { id: 'blockquote', category: 'data', keywords: 'blockquote quote citation excerpt prose attribution' },
   { id: 'bottom-nav', category: 'layouts', keywords: 'bottom nav mobile navigation bar tabbar' },
   { id: 'button', category: 'actions', keywords: 'button primary secondary ghost destructive icon' },
@@ -60,6 +59,7 @@ const catalog: GalleryMeta[] = [
   { id: 'icon-button', category: 'actions', keywords: 'icon button solid soft surface outline ghost destructive sizes' },
   { id: 'input', category: 'forms', keywords: 'input field text email icon soft surface error disabled' },
   { id: 'kbd', category: 'data', keywords: 'kbd keyboard shortcut code inline command hotkey' },
+  { id: 'layout', category: 'layouts', keywords: 'layout site sidebar split bento responsive grid drawer shell floating' },
   { id: 'menubar', category: 'overlays', keywords: 'menubar file edit view desktop' },
   { id: 'modal', category: 'overlays', keywords: 'modal dialog alert drawer tooltip' },
   { id: 'nav-menu', category: 'overlays', keywords: 'navigation menu navbar links' },
@@ -71,13 +71,10 @@ const catalog: GalleryMeta[] = [
   { id: 'scroll-area', category: 'data', keywords: 'scroll area vertical horizontal both scrollbar' },
   { id: 'select', category: 'forms', keywords: 'select native custom picker dropdown' },
   { id: 'separator', category: 'data', keywords: 'separator divider horizontal vertical' },
-  { id: 'sidebar-layout', category: 'layouts', keywords: 'sidebar layout dashboard docs responsive aside drawer' },
   { id: 'sidebar-nav', category: 'layouts', keywords: 'sidebar nav vertical navigation rail sections badges' },
-  { id: 'site-layout', category: 'layouts', keywords: 'site layout marketing web hero footer bottom nav' },
   { id: 'skeleton', category: 'actions', keywords: 'skeleton loader placeholder shimmer loading' },
   { id: 'slider', category: 'forms', keywords: 'slider continuous discrete range' },
   { id: 'spinner', category: 'actions', keywords: 'spinner loading indicator radix leaves busy' },
-  { id: 'split-layout', category: 'layouts', keywords: 'split layout two pane master detail responsive' },
   { id: 'status-bar', category: 'layouts', keywords: 'status bar footer desktop app chrome' },
   { id: 'switch', category: 'forms', keywords: 'toggle switch binary' },
   { id: 'table', category: 'data', keywords: 'table selectable standard striped data grid' },
@@ -510,45 +507,19 @@ const sidebarNavVariations: GalleryVariation<typeof galSidebarNav.value>[] = [
   floatingStyleVariation,
 ]
 
-const galSiteLayout = ref({ maxWidth: 'default' })
-const siteLayoutVariations: GalleryVariation<typeof galSiteLayout.value>[] = [
+const galLayout = ref({ variant: 'site', style: 'docked' })
+const layoutVariations: GalleryVariation<typeof galLayout.value>[] = [
   {
-    key: 'maxWidth',
-    label: 'Max Width',
+    key: 'variant',
+    label: 'Variant',
     options: [
-      { value: 'narrow', label: 'Narrow' },
-      { value: 'default', label: 'Default' },
-      { value: 'full', label: 'Full' },
-    ],
-  },
-]
-
-const galBentoLayout = ref({ preset: 'featured', style: 'docked' })
-const bentoLayoutVariations: GalleryVariation<typeof galBentoLayout.value>[] = [
-  {
-    key: 'preset',
-    label: 'Preset',
-    options: [
-      { value: 'featured', label: 'Featured' },
-      { value: 'balanced', label: 'Balanced' },
-      { value: 'asymmetric', label: 'Asymmetric' },
-      { value: 'dashboard', label: 'Dashboard' },
+      { value: 'site', label: 'Site' },
+      { value: 'sidebar', label: 'Sidebar' },
+      { value: 'split', label: 'Split' },
+      { value: 'bento', label: 'Bento' },
     ],
   },
   floatingStyleVariation,
-]
-
-const galSplitLayout = ref({ ratio: '1:2' })
-const splitLayoutVariations: GalleryVariation<typeof galSplitLayout.value>[] = [
-  {
-    key: 'ratio',
-    label: 'Ratio',
-    options: [
-      { value: '1:2', label: '1:2' },
-      { value: '1:1', label: '1:1' },
-      { value: '2:1', label: '2:1' },
-    ],
-  },
 ]
 
 const galStatusBar = ref({ variant: 'surface', style: 'docked' })
@@ -724,46 +695,6 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Six semantic tones per variant. Corners follow the theme radius; <code>pill</code> forces a capsule.
-        </AyuText>
-      </GalleryCard>
-
-      <!-- Bento Layout -->
-      <GalleryCard
-        v-if="isVisible('bento-layout')"
-        v-model="galBentoLayout"
-        title="Bento Layout"
-        :variations="bentoLayoutVariations"
-        :code="gallerySnippets.bentoLayout(galBentoLayout)"
-      >
-        <div class="gal-layout-frame">
-          <AyuBentoLayout
-            :preset="(galBentoLayout.preset as 'featured' | 'balanced' | 'asymmetric' | 'dashboard')"
-            gap="sm"
-            max-width="full"
-            :sticky-header="false"
-            :floating="galBentoLayout.style === 'floating'"
-            show-bottom-nav="never"
-            min-height="150px"
-          >
-            <template #hero>
-              <AyuText variant="label-lg" tone="strong">Hero</AyuText>
-            </template>
-            <template #secondary>
-              <AyuText variant="label-sm" tone="strong">Metrics</AyuText>
-            </template>
-            <template #accent>
-              <AyuText variant="label-sm" tone="accent">99.9%</AyuText>
-            </template>
-            <template #side>
-              <AyuText variant="label-sm" tone="muted">Rail</AyuText>
-            </template>
-            <template #wide>
-              <AyuText variant="body-sm" tone="muted">Wide summary tile</AyuText>
-            </template>
-          </AyuBentoLayout>
-        </div>
-        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-          Modular bento-box tile grid with four responsive presets and floating card support.
         </AyuText>
       </GalleryCard>
 
@@ -1200,6 +1131,119 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
         </AyuText>
       </GalleryCard>
 
+      <!-- Layout -->
+      <GalleryCard
+        v-if="isVisible('layout')"
+        v-model="galLayout"
+        title="Layout"
+        :variations="layoutVariations"
+        :code="gallerySnippets.layout(galLayout)"
+      >
+        <div class="gal-layout-frame">
+          <AyuLayout
+            v-if="galLayout.variant === 'site'"
+            variant="site"
+            max-width="default"
+            :sticky-header="false"
+            :floating="galLayout.style === 'floating'"
+            min-height="168px"
+          >
+            <template #header>
+              <AyuHeader density="compact" bordered :floating="galLayout.style === 'floating'">
+                <template #brand>
+                  <AyuText variant="label-md" tone="strong">Brand</AyuText>
+                </template>
+              </AyuHeader>
+            </template>
+            <template #hero>
+              <AyuText variant="label-md" tone="strong">Hero Band</AyuText>
+            </template>
+            <AyuText variant="body-sm" tone="muted">Responsive site content</AyuText>
+            <template #footer>
+              <AyuText variant="body-sm" tone="muted">Footer</AyuText>
+            </template>
+          </AyuLayout>
+
+          <AyuLayout
+            v-else-if="galLayout.variant === 'sidebar'"
+            variant="sidebar"
+            sidebar-width="sm"
+            :sticky-header="false"
+            :floating="galLayout.style === 'floating'"
+            contained
+            min-height="168px"
+          >
+            <template #header="{ isMobile, toggleSidebar }">
+              <AyuHeader density="compact" bordered :floating="galLayout.style === 'floating'">
+                <template #brand>
+                  <AyuText variant="label-md" tone="strong">App</AyuText>
+                </template>
+                <template #actions>
+                  <AyuIconButton
+                    v-if="isMobile"
+                    variant="ghost"
+                    size="sm"
+                    aria-label="Toggle sidebar navigation"
+                    @click="toggleSidebar"
+                  >
+                    <AyuIcon name="menu" size="sm" />
+                  </AyuIconButton>
+                </template>
+              </AyuHeader>
+            </template>
+            <template #sidebar>
+              <AyuSidebarNav v-model="galSidebarActive" :sections="galSidebarMini" density="compact" />
+            </template>
+            <AyuText variant="body-sm" tone="muted">Main dashboard content</AyuText>
+          </AyuLayout>
+
+          <AyuLayout
+            v-else-if="galLayout.variant === 'split'"
+            variant="split"
+            ratio="1:2"
+            divided
+            :floating="galLayout.style === 'floating'"
+            min-height="120px"
+          >
+            <template #sidebar>
+              <AyuText variant="label-md" tone="strong">Primary</AyuText>
+            </template>
+            <AyuText variant="body-sm" tone="muted">Detail pane</AyuText>
+          </AyuLayout>
+
+          <AyuLayout
+            v-else
+            variant="bento"
+            preset="featured"
+            gap="sm"
+            max-width="full"
+            :sticky-header="false"
+            :floating="galLayout.style === 'floating'"
+            show-bottom-nav="never"
+            min-height="150px"
+          >
+            <template #hero>
+              <AyuText variant="label-lg" tone="strong">Hero</AyuText>
+            </template>
+            <template #aside>
+              <AyuText variant="label-sm" tone="strong">Metrics</AyuText>
+            </template>
+            <template #accent>
+              <AyuText variant="label-sm" tone="accent">99.9%</AyuText>
+            </template>
+            <template #sidebar>
+              <AyuText variant="label-sm" tone="muted">Rail</AyuText>
+            </template>
+            <template #wide>
+              <AyuText variant="body-sm" tone="muted">Wide summary tile</AyuText>
+            </template>
+          </AyuLayout>
+        </div>
+        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
+          Unified responsive layout shell supporting <code>site</code>, <code>sidebar</code>, <code>split</code>, and <code>bento</code> variants with shared slot names and floating card mode.
+        </AyuText>
+      </GalleryCard>
+
       <!-- Menubar -->
       <GalleryCard
         v-if="isVisible('menubar')"
@@ -1426,43 +1470,6 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
         </div>
       </GalleryCard>
 
-      <!-- Sidebar Layout -->
-      <GalleryCard
-        v-if="isVisible('sidebar-layout')"
-        title="Sidebar Layout"
-        :code="gallerySnippets.sidebarLayout()"
-      >
-        <div class="gal-layout-frame">
-          <AyuSidebarLayout sidebar-width="sm" contained min-height="168px">
-            <template #header="{ isMobile, toggleSidebar }">
-              <AyuHeader density="compact" bordered>
-                <template #brand>
-                  <AyuText variant="label-md" tone="strong">App</AyuText>
-                </template>
-                <template #actions>
-                  <AyuIconButton
-                    v-if="isMobile"
-                    variant="ghost"
-                    size="sm"
-                    aria-label="Toggle sidebar navigation"
-                    @click="toggleSidebar"
-                  >
-                    <AyuIcon name="menu" size="sm" />
-                  </AyuIconButton>
-                </template>
-              </AyuHeader>
-            </template>
-            <template #sidebar>
-              <AyuSidebarNav v-model="galSidebarActive" :sections="galSidebarMini" density="compact" />
-            </template>
-            <AyuText variant="body-sm" tone="muted">Main dashboard content</AyuText>
-          </AyuSidebarLayout>
-        </div>
-        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-          Persistent sidebar on desktop that folds into a drawer on narrow screens.
-        </AyuText>
-      </GalleryCard>
-
       <!-- Sidebar Nav -->
       <GalleryCard
         v-if="isVisible('sidebar-nav')"
@@ -1482,37 +1489,6 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Grouped vertical navigation with non-color active indicator and icon rail mode.
-        </AyuText>
-      </GalleryCard>
-
-      <!-- Site Layout -->
-      <GalleryCard
-        v-if="isVisible('site-layout')"
-        v-model="galSiteLayout"
-        title="Site Layout"
-        :variations="siteLayoutVariations"
-        :code="gallerySnippets.siteLayout(galSiteLayout)"
-      >
-        <div class="gal-layout-frame">
-          <AyuSiteLayout :max-width="(galSiteLayout.maxWidth as 'narrow' | 'default' | 'full')" min-height="168px">
-            <template #header>
-              <AyuHeader density="compact" bordered>
-                <template #brand>
-                  <AyuText variant="label-md" tone="strong">Brand</AyuText>
-                </template>
-              </AyuHeader>
-            </template>
-            <template #hero>
-              <AyuText variant="label-md" tone="strong">Hero Band</AyuText>
-            </template>
-            <AyuText variant="body-sm" tone="muted">Responsive site content</AyuText>
-            <template #footer>
-              <AyuText variant="body-sm" tone="muted">Footer</AyuText>
-            </template>
-          </AyuSiteLayout>
-        </div>
-        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-          Website shell with header, hero, main, footer, and mobile bottom-nav slots.
         </AyuText>
       </GalleryCard>
 
@@ -1595,29 +1571,6 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Single rotating arc with layout-preserving button loading overlay.
-        </AyuText>
-      </GalleryCard>
-
-      <!-- Split Layout -->
-      <GalleryCard
-        v-if="isVisible('split-layout')"
-        v-model="galSplitLayout"
-        title="Split Layout"
-        :variations="splitLayoutVariations"
-        :code="gallerySnippets.splitLayout(galSplitLayout)"
-      >
-        <div class="gal-layout-frame">
-          <AyuSplitLayout :ratio="(galSplitLayout.ratio as '1:2' | '1:1' | '2:1')" divided min-height="112px">
-            <template #primary>
-              <AyuText variant="label-md" tone="strong">Primary</AyuText>
-            </template>
-            <template #secondary>
-              <AyuText variant="body-sm" tone="muted">Secondary pane</AyuText>
-            </template>
-          </AyuSplitLayout>
-        </div>
-        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-          Responsive two-pane split that stacks vertically on narrow containers.
         </AyuText>
       </GalleryCard>
 

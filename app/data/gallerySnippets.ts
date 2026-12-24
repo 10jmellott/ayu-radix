@@ -668,26 +668,6 @@ const items: DataListItem[] = [
   Run <AyuCode size="${size}">pnpm dev</AyuCode> to start.
 </AyuText>`),
 
-  bentoLayout: ({ preset, style }: Settings<'preset' | 'style'>) =>
-    sfc(`
-<AyuBentoLayout preset="${preset}" gap="sm"${style === 'floating' ? ' floating' : ''} min-height="160px">
-  <template #hero>
-    <AyuText variant="title-md" tone="strong">Featured Tile</AyuText>
-  </template>
-  <template #secondary>
-    <AyuText variant="label-md" tone="strong">Secondary</AyuText>
-  </template>
-  <template #accent>
-    <AyuText variant="label-md" tone="accent">99.9%</AyuText>
-  </template>
-  <template #side>
-    <AyuText variant="label-md" tone="muted">Side Rail</AyuText>
-  </template>
-  <template #wide>
-    <AyuText variant="body-sm" tone="muted">Wide summary tile</AyuText>
-  </template>
-</AyuBentoLayout>`),
-
   bottomNav: ({ style }: Settings<'style'>) =>
     sfc(
       `<AyuBottomNav v-model="active" :items="items" :sticky="false"${style === 'floating' ? ' floating' : ''} />`,
@@ -773,12 +753,14 @@ const sections = [
   </template>
 </AyuHeader>`),
 
-  sidebarLayout: () =>
-    sfc(
-      `
-<AyuSidebarLayout sidebar-width="sm" min-height="200px">
+  layout: ({ variant, style }: Settings<'variant' | 'style'>) => {
+    const floatAttr = style === 'floating' ? ' floating' : ''
+    if (variant === 'sidebar') {
+      return sfc(
+        `
+<AyuLayout variant="sidebar" sidebar-width="sm"${floatAttr} min-height="200px">
   <template #header="{ isMobile, toggleSidebar }">
-    <AyuHeader density="compact" bordered>
+    <AyuHeader density="compact" bordered${floatAttr}>
       <template #brand>
         <AyuText variant="label-lg" tone="strong">App</AyuText>
       </template>
@@ -799,14 +781,62 @@ const sections = [
     <AyuSidebarNav v-model="active" :sections="sections" density="compact" />
   </template>
   <AyuText variant="body-sm">Main dashboard content</AyuText>
-</AyuSidebarLayout>`,
-      `
+</AyuLayout>`,
+        `
 ${REF}
 const active = ref('home')
 const sections = [
   { id: 'ws', items: [{ id: 'home', label: 'Home', icon: 'home' }, { id: 'settings', label: 'Settings', icon: 'settings' }] },
 ]`
-    ),
+      )
+    }
+    if (variant === 'split') {
+      return sfc(`
+<AyuLayout variant="split" ratio="1:2" divided${floatAttr} min-height="140px">
+  <template #sidebar>
+    <AyuText variant="label-md" tone="strong">Primary Pane</AyuText>
+  </template>
+  <AyuText variant="body-sm">Detail pane content</AyuText>
+</AyuLayout>`)
+    }
+    if (variant === 'bento') {
+      return sfc(`
+<AyuLayout variant="bento" preset="featured" gap="sm"${floatAttr} show-bottom-nav="never" min-height="160px">
+  <template #hero>
+    <AyuText variant="title-md" tone="strong">Featured Tile</AyuText>
+  </template>
+  <template #aside>
+    <AyuText variant="label-md" tone="strong">Metrics</AyuText>
+  </template>
+  <template #accent>
+    <AyuText variant="label-md" tone="accent">99.9%</AyuText>
+  </template>
+  <template #sidebar>
+    <AyuText variant="label-md" tone="muted">Rail</AyuText>
+  </template>
+  <template #wide>
+    <AyuText variant="body-sm" tone="muted">Wide summary tile</AyuText>
+  </template>
+</AyuLayout>`)
+    }
+    return sfc(`
+<AyuLayout variant="site" max-width="default"${floatAttr} min-height="200px">
+  <template #header>
+    <AyuHeader density="compact" bordered${floatAttr}>
+      <template #brand>
+        <AyuText variant="label-lg" tone="strong">Brand</AyuText>
+      </template>
+    </AyuHeader>
+  </template>
+  <template #hero>
+    <AyuText variant="title-md" tone="strong">Hero Band</AyuText>
+  </template>
+  <AyuText variant="body-sm">Responsive site content</AyuText>
+  <template #footer>
+    <AyuText variant="body-sm" tone="muted">Footer</AyuText>
+  </template>
+</AyuLayout>`)
+  },
 
   sidebarNav: ({ collapsed, style }: Settings<'collapsed' | 'style'>) =>
     sfc(
@@ -826,36 +856,6 @@ const sections = [
   },
 ]`
     ),
-
-  siteLayout: ({ maxWidth }: Settings<'maxWidth'>) =>
-    sfc(`
-<AyuSiteLayout max-width="${maxWidth}" min-height="200px">
-  <template #header>
-    <AyuHeader density="compact" bordered>
-      <template #brand>
-        <AyuText variant="label-lg" tone="strong">Brand</AyuText>
-      </template>
-    </AyuHeader>
-  </template>
-  <template #hero>
-    <AyuText variant="title-md" tone="strong">Hero Band</AyuText>
-  </template>
-  <AyuText variant="body-sm">Responsive site content</AyuText>
-  <template #footer>
-    <AyuText variant="body-sm" tone="muted">Footer</AyuText>
-  </template>
-</AyuSiteLayout>`),
-
-  splitLayout: ({ ratio }: Settings<'ratio'>) =>
-    sfc(`
-<AyuSplitLayout ratio="${ratio}" divided min-height="140px">
-  <template #primary>
-    <AyuText variant="label-md" tone="strong">Primary Pane</AyuText>
-  </template>
-  <template #secondary>
-    <AyuText variant="body-sm">Secondary Detail Pane</AyuText>
-  </template>
-</AyuSplitLayout>`),
 
   statusBar: ({ variant, style }: Settings<'variant' | 'style'>) =>
     sfc(`

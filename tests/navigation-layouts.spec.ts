@@ -3,15 +3,12 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { h, nextTick } from 'vue'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
-import AyuBentoLayout from '~/components/ayu/BentoLayout.vue'
 import AyuBottomNav from '~/components/ayu/BottomNav.vue'
 import AyuDesktopLayout from '~/components/ayu/DesktopLayout.vue'
 import AyuHamburgerMenu from '~/components/ayu/HamburgerMenu.vue'
 import AyuHeader from '~/components/ayu/Header.vue'
-import AyuSidebarLayout from '~/components/ayu/SidebarLayout.vue'
+import AyuLayout from '~/components/ayu/Layout.vue'
 import AyuSidebarNav from '~/components/ayu/SidebarNav.vue'
-import AyuSiteLayout from '~/components/ayu/SiteLayout.vue'
-import AyuSplitLayout from '~/components/ayu/SplitLayout.vue'
 import AyuStatusBar from '~/components/ayu/StatusBar.vue'
 
 enableAutoUnmount(afterEach)
@@ -234,9 +231,9 @@ describe('AyuBottomNav', () => {
 })
 
 describe('Responsive Layout Components', () => {
-  it('AyuSiteLayout renders all named slots and width classes', () => {
-    const wrapper = mount(AyuSiteLayout, {
-      props: { maxWidth: 'narrow', showBottomNav: 'always' },
+  it('AyuLayout variant="site" renders all named slots and width classes', () => {
+    const wrapper = mount(AyuLayout, {
+      props: { variant: 'site', maxWidth: 'narrow', showBottomNav: 'always' },
       slots: {
         header: '<div class="s-head">Header</div>',
         hero: '<div class="s-hero">Hero</div>',
@@ -246,7 +243,7 @@ describe('Responsive Layout Components', () => {
       },
     })
     expect(wrapper.classes()).toEqual(
-      expect.arrayContaining(['ayu-site-layout--width-narrow', 'ayu-site-layout--bottom-always'])
+      expect.arrayContaining(['ayu-layout--site', 'ayu-layout--width-narrow', 'ayu-layout--bottom-always'])
     )
     expect(wrapper.find('.s-head').exists()).toBe(true)
     expect(wrapper.find('.s-hero').exists()).toBe(true)
@@ -255,9 +252,9 @@ describe('Responsive Layout Components', () => {
     expect(wrapper.find('.s-bnav').exists()).toBe(true)
   })
 
-  it('AyuSidebarLayout exposes toggleSidebar and closeSidebar scoped props', async () => {
-    const wrapper = mount(AyuSidebarLayout, {
-      props: { sidebarWidth: 'lg', sidebarCollapsed: true, sidebarSide: 'right', contained: true },
+  it('AyuLayout variant="sidebar" exposes toggleSidebar and closeSidebar scoped props', async () => {
+    const wrapper = mount(AyuLayout, {
+      props: { variant: 'sidebar', sidebarWidth: 'lg', sidebarCollapsed: true, sidebarSide: 'right', contained: true },
       slots: {
         header: `<template #header="{ toggleSidebar }"><button class="toggle" @click="toggleSidebar">Toggle</button></template>`,
         sidebar: `<template #sidebar="{ closeSidebar }"><button class="close" @click="closeSidebar">Close</button></template>`,
@@ -268,9 +265,10 @@ describe('Responsive Layout Components', () => {
     })
     expect(wrapper.classes()).toEqual(
       expect.arrayContaining([
-        'ayu-sidebar-layout--w-lg',
-        'ayu-sidebar-layout--collapsed',
-        'ayu-sidebar-layout--side-right',
+        'ayu-layout--sidebar',
+        'ayu-layout--w-lg',
+        'ayu-layout--collapsed',
+        'ayu-layout--side-right',
       ])
     )
     expect(wrapper.find('.sb-main').exists()).toBe(true)
@@ -312,8 +310,8 @@ describe('Responsive Layout Components', () => {
   })
 
   it('supports destructured scoped slots without throwing in hasSlotContent', () => {
-    const wrapper = mount(AyuSidebarLayout, {
-      props: { contained: true },
+    const wrapper = mount(AyuLayout, {
+      props: { variant: 'sidebar', contained: true },
       slots: {
         header: ({ toggleSidebar, isMobile }: { toggleSidebar: () => void; isMobile: boolean }) =>
           h('button', { class: 'sc-toggle', 'data-mobile': String(isMobile) }, typeof toggleSidebar),
@@ -339,21 +337,22 @@ describe('Responsive Layout Components', () => {
     expect(desktop.find('.dm-close').text()).toBe('function')
   })
 
-  it('AyuSplitLayout renders primary/secondary panes, ratio class, and mobile reverse modifier', () => {
-    const wrapper = mount(AyuSplitLayout, {
-      props: { ratio: '2:1', reverseOnMobile: true, divided: true },
+  it('AyuLayout variant="split" renders sidebar/default panes, ratio class, and mobile reverse modifier', () => {
+    const wrapper = mount(AyuLayout, {
+      props: { variant: 'split', ratio: '2:1', reverseOnMobile: true, divided: true },
       slots: {
         header: '<div class="sp-head">Head</div>',
-        primary: '<div class="sp-primary">Master</div>',
-        secondary: '<div class="sp-secondary">Detail</div>',
+        sidebar: '<div class="sp-primary">Master</div>',
+        default: '<div class="sp-secondary">Detail</div>',
         footer: '<div class="sp-foot">Foot</div>',
       },
     })
     expect(wrapper.classes()).toEqual(
       expect.arrayContaining([
-        'ayu-split-layout--ratio-2-1',
-        'ayu-split-layout--reverse-mobile',
-        'ayu-split-layout--divided',
+        'ayu-layout--split',
+        'ayu-layout--ratio-2-1',
+        'ayu-layout--reverse-mobile',
+        'ayu-layout--divided',
       ])
     )
     expect(wrapper.find('.sp-head').exists()).toBe(true)
@@ -386,9 +385,9 @@ describe('Responsive Layout Components', () => {
     document.body.appendChild(outsideTrigger)
     outsideTrigger.focus()
 
-    // SidebarLayout mobile uncontained drawer
-    const sidebar = mount(AyuSidebarLayout, {
-      props: { sidebarOpen: false },
+    // AyuLayout variant="sidebar" mobile uncontained drawer
+    const sidebar = mount(AyuLayout, {
+      props: { variant: 'sidebar', sidebarOpen: false },
       slots: {
         sidebar: '<button class="sb-link">Home</button>',
         default: '<main>Content</main>',
@@ -457,23 +456,19 @@ describe('Responsive Layout Components', () => {
     expect(desktopSrc).toContain('@container ayu-desktop (width < 720px)')
     expect(desktopSrc).not.toContain('@container ayu-desktop (max-width: 719px)')
 
-    const sidebarSrc = readFileSync(join(process.cwd(), 'app/components/ayu/SidebarLayout.vue'), 'utf8')
-    expect(sidebarSrc).toContain('@container ayu-sidebar (width < 768px)')
-    expect(sidebarSrc).not.toContain('@container ayu-sidebar (max-width: 767px)')
-    expect(sidebarSrc).toMatch(
-      /\.ayu-sidebar-layout--side-right\s*>\s*\.ayu-sidebar-layout__body\s*>\s*\.ayu-sidebar-layout__sidebar\.ayu-sidebar-layout__sidebar--open\s*\{[^}]*transform:\s*translateX\(0\)/
+    const layoutSrc = readFileSync(join(process.cwd(), 'app/components/ayu/Layout.vue'), 'utf8')
+    expect(layoutSrc).toContain('@container ayu-layout (width < 768px)')
+    expect(layoutSrc).not.toContain('@container ayu-layout (max-width: 767px)')
+    expect(layoutSrc).toMatch(
+      /\.ayu-layout--side-right\s*>\s*\.ayu-layout__body\s*>\s*\.ayu-layout__sidebar\.ayu-layout__sidebar--open\s*\{[^}]*transform:\s*translateX\(0\)/
     )
-
-    const siteSrc = readFileSync(join(process.cwd(), 'app/components/ayu/SiteLayout.vue'), 'utf8')
-    expect(siteSrc).toContain('.ayu-site-layout--bottom-mobile > .ayu-site-layout__bottom-nav')
-    expect(siteSrc).toContain('.ayu-site-layout--width-narrow > .ayu-site-layout__main > .ayu-site-layout__container')
-
-    const splitSrc = readFileSync(join(process.cwd(), 'app/components/ayu/SplitLayout.vue'), 'utf8')
-    expect(splitSrc).toContain('.ayu-split-layout--ratio-1-3 > .ayu-split-layout__grid')
-    expect(splitSrc).toContain('.ayu-split-layout--divided > .ayu-split-layout__grid > .ayu-split-layout__primary')
-    const splitHeaderRule = splitSrc.match(/\.ayu-split-layout\s*>\s*\.ayu-split-layout__header\s*\{([^}]*)\}/)?.[1] ?? ''
-    expect(splitHeaderRule).toContain('position: relative')
-    expect(splitHeaderRule).toContain('z-index: var(--z-sticky)')
+    expect(layoutSrc).toContain('.ayu-layout--bottom-mobile > .ayu-layout__bottom-nav')
+    expect(layoutSrc).toContain('.ayu-layout--width-narrow > .ayu-layout__main > .ayu-layout__container')
+    expect(layoutSrc).toContain('.ayu-layout--ratio-1-3 > .ayu-layout__split-grid')
+    expect(layoutSrc).toContain('.ayu-layout--divided > .ayu-layout__split-grid > .ayu-layout__split-primary')
+    const headerRule = layoutSrc.match(/\.ayu-layout\s*>\s*\.ayu-layout__header\s*\{([^}]*)\}/)?.[1] ?? ''
+    expect(headerRule).toContain('position: relative')
+    expect(headerRule).toContain('z-index: var(--z-sticky)')
   })
 
   it('gates modal scroll lock on mounted sidebar and coordinates contained focus restoration & Escape stack', async () => {
@@ -501,9 +496,9 @@ describe('Responsive Layout Components', () => {
     expect(document.documentElement.style.overflow).toBe('')
     emptyDesktop.unmount()
 
-    // 2. SidebarLayout with empty sidebar slot must NOT activate modal/scroll lock
-    const emptySidebar = mount(AyuSidebarLayout, {
-      props: { sidebarOpen: true },
+    // 2. AyuLayout variant="sidebar" with empty sidebar slot must NOT activate modal/scroll lock
+    const emptySidebar = mount(AyuLayout, {
+      props: { variant: 'sidebar', sidebarOpen: true },
       slots: { default: '<main>Content</main>' },
       attachTo: document.body,
     })
@@ -545,13 +540,13 @@ describe('Responsive Layout Components', () => {
     expect(document.activeElement).toBe(trigger)
     hmenu.unmount()
 
-    // 4. Contained SidebarLayout restores opener focus when closed with focus inside
+    // 4. Contained AyuLayout variant="sidebar" restores opener focus when closed with focus inside
     const opener = document.createElement('button')
     opener.textContent = 'Open Sidebar'
     document.body.appendChild(opener)
     opener.focus()
-    const sidebar = mount(AyuSidebarLayout, {
-      props: { contained: true, sidebarOpen: false },
+    const sidebar = mount(AyuLayout, {
+      props: { variant: 'sidebar', contained: true, sidebarOpen: false },
       slots: { sidebar: '<button class="sb-item">Link</button>', default: '<main>Main</main>' },
       attachTo: document.body,
     })
@@ -586,11 +581,19 @@ describe('Responsive Layout Components', () => {
     expect(mount(AyuBottomNav, { props: { items: [], floating: true } }).classes()).toContain('ayu-bottom-nav--floating')
     expect(mount(AyuStatusBar, { props: { floating: true } }).classes()).toContain('ayu-status-bar--floating')
     expect(mount(AyuSidebarNav, { props: { sections: [], floating: true } }).classes()).toContain('ayu-sidenav--floating')
-    expect(mount(AyuSiteLayout, { props: { floating: true } }).classes()).toContain('ayu-site-layout--floating')
-    expect(mount(AyuSidebarLayout, { props: { floating: true } }).classes()).toContain('ayu-sidebar-layout--floating')
+    expect(mount(AyuLayout, { props: { variant: 'site', floating: true } }).classes()).toEqual(
+      expect.arrayContaining(['ayu-layout--site', 'ayu-layout--floating'])
+    )
+    expect(mount(AyuLayout, { props: { variant: 'sidebar', floating: true } }).classes()).toEqual(
+      expect.arrayContaining(['ayu-layout--sidebar', 'ayu-layout--floating'])
+    )
     expect(mount(AyuDesktopLayout, { props: { floating: true } }).classes()).toContain('ayu-desktop-layout--floating')
-    expect(mount(AyuSplitLayout, { props: { floating: true } }).classes()).toContain('ayu-split-layout--floating')
-    expect(mount(AyuBentoLayout, { props: { floating: true } }).classes()).toContain('ayu-bento-layout--floating')
+    expect(mount(AyuLayout, { props: { variant: 'split', floating: true } }).classes()).toEqual(
+      expect.arrayContaining(['ayu-layout--split', 'ayu-layout--floating'])
+    )
+    expect(mount(AyuLayout, { props: { variant: 'bento', floating: true } }).classes()).toEqual(
+      expect.arrayContaining(['ayu-layout--bento', 'ayu-layout--floating'])
+    )
 
     const hmenu = mount(AyuHamburgerMenu, {
       props: { modelValue: true, floating: true, contained: true },
@@ -612,18 +615,19 @@ describe('Responsive Layout Components', () => {
     expect(hmenuSrc).toContain('.ayu-hmenu-leave-to .ayu-hmenu__panel--left')
     expect(hmenuSrc).toContain('.ayu-hmenu-leave-to .ayu-hmenu__panel--right')
 
-    const sidebarSrc = readFileSync(join(process.cwd(), 'app/components/ayu/SidebarLayout.vue'), 'utf8')
-    expect(sidebarSrc).toContain('<Transition name="ayu-backdrop">')
-    expect(sidebarSrc).toContain('visibility 0s var(--duration-surface-exit)')
+    const layoutSrc = readFileSync(join(process.cwd(), 'app/components/ayu/Layout.vue'), 'utf8')
+    expect(layoutSrc).toContain('<Transition name="ayu-backdrop">')
+    expect(layoutSrc).toContain('visibility 0s var(--duration-surface-exit)')
 
     const desktopSrc = readFileSync(join(process.cwd(), 'app/components/ayu/DesktopLayout.vue'), 'utf8')
     expect(desktopSrc).toContain('<Transition name="ayu-backdrop">')
     expect(desktopSrc).toContain('visibility 0s var(--duration-surface-exit)')
   })
 
-  it('renders AyuBentoLayout with named tile slots, preset/gap/width modifiers, and bottom-nav gating', () => {
-    const wrapper = mount(AyuBentoLayout, {
+  it('renders AyuLayout variant="bento" with named tile slots, preset/gap/width modifiers, and bottom-nav gating', () => {
+    const wrapper = mount(AyuLayout, {
       props: {
+        variant: 'bento',
         preset: 'dashboard',
         gap: 'lg',
         maxWidth: 'wide',
@@ -633,9 +637,9 @@ describe('Responsive Layout Components', () => {
       },
       slots: {
         header: '<div class="bento-h">Header</div>',
-        side: '<div class="bento-side">Nav</div>',
+        sidebar: '<div class="bento-side">Nav</div>',
         hero: '<div class="bento-hero">Hero</div>',
-        secondary: '<div class="bento-sec">Secondary</div>',
+        aside: '<div class="bento-sec">Secondary</div>',
         accent: '<div class="bento-acc">Accent</div>',
         wide: '<div class="bento-wide">Wide</div>',
         default: '<div class="bento-main">Main</div>',
@@ -645,14 +649,15 @@ describe('Responsive Layout Components', () => {
     })
     expect(wrapper.classes()).toEqual(
       expect.arrayContaining([
-        'ayu-bento-layout--preset-dashboard',
-        'ayu-bento-layout--gap-lg',
-        'ayu-bento-layout--width-wide',
-        'ayu-bento-layout--bottom-always',
+        'ayu-layout--bento',
+        'ayu-layout--preset-dashboard',
+        'ayu-layout--gap-lg',
+        'ayu-layout--width-wide',
+        'ayu-layout--bottom-always',
       ])
     )
-    expect(wrapper.classes()).not.toContain('ayu-bento-layout--sticky-header')
-    expect(wrapper.classes()).not.toContain('ayu-bento-layout--padded')
+    expect(wrapper.classes()).not.toContain('ayu-layout--sticky-header')
+    expect(wrapper.classes()).not.toContain('ayu-layout--padded')
     expect(wrapper.find('.bento-h').text()).toBe('Header')
     expect(wrapper.find('.bento-side').text()).toBe('Nav')
     expect(wrapper.find('.bento-hero').text()).toBe('Hero')
@@ -663,8 +668,8 @@ describe('Responsive Layout Components', () => {
     expect(wrapper.find('.bento-f').text()).toBe('Footer')
     expect(wrapper.find('.bento-bn').text()).toBe('BottomNav')
 
-    const hiddenNav = mount(AyuBentoLayout, {
-      props: { showBottomNav: 'never' },
+    const hiddenNav = mount(AyuLayout, {
+      props: { variant: 'bento', showBottomNav: 'never' },
       slots: { 'bottom-nav': '<div class="bento-bn">Hidden</div>' },
     })
     expect(hiddenNav.find('.bento-bn').exists()).toBe(false)

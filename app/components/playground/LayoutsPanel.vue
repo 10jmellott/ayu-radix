@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import type { AyuBentoGap, AyuBentoPreset } from '~/components/ayu/BentoLayout.vue'
+import type { AyuBentoGap, AyuBentoPreset, AyuLayoutWidth, AyuSplitRatio } from '~/components/ayu/Layout.vue'
 import type { BottomNavItem } from '~/components/ayu/BottomNav.vue'
 import type { MenubarSection } from '~/components/ayu/Menubar.vue'
 import type { NavMenuItem } from '~/components/ayu/NavigationMenu.vue'
 import type { SidebarNavSection } from '~/components/ayu/SidebarNav.vue'
-import type { AyuSiteLayoutWidth } from '~/components/ayu/SiteLayout.vue'
-import type { AyuSplitRatio } from '~/components/ayu/SplitLayout.vue'
 import GalleryCode from './GalleryCode.vue'
 
 type ViewportMode = 'desktop' | 'tablet' | 'mobile'
@@ -66,9 +64,9 @@ function toggleCode(key: string) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. SiteLayout demo state
+// 1. Site (AyuLayout) demo state
 // ---------------------------------------------------------------------------
-const siteWidth = ref<AyuSiteLayoutWidth>('default')
+const siteWidth = ref<AyuLayoutWidth>('default')
 const siteMenuOpen = ref(false)
 const siteBottomActive = ref('home')
 
@@ -108,7 +106,7 @@ const siteDrawerSections: SidebarNavSection[] = [
 ]
 
 // ---------------------------------------------------------------------------
-// 2. SidebarLayout demo state
+// 2. Sidebar (AyuLayout) demo state
 // ---------------------------------------------------------------------------
 const sidebarActive = ref('overview')
 const sidebarCollapsed = ref(false)
@@ -180,7 +178,7 @@ function onDesktopMenu(_menu: string, itemId: string) {
 }
 
 // ---------------------------------------------------------------------------
-// 4. SplitLayout demo state
+// 4. Split (AyuLayout) demo state
 // ---------------------------------------------------------------------------
 const splitRatio = ref<AyuSplitRatio>('1:2')
 const splitReverse = ref(false)
@@ -213,7 +211,7 @@ const activeSplitItem = computed(
 
 // Snippets
 const siteSnippet = `<template>
-  <AyuSiteLayout max-width="default" show-bottom-nav="mobile">
+  <AyuLayout variant="site" max-width="default" show-bottom-nav="mobile">
     <template #header>
       <AyuHeader sticky bordered variant="surface">
         <template #brand>
@@ -242,11 +240,11 @@ const siteSnippet = `<template>
     <template #bottom-nav>
       <AyuBottomNav v-model="active" :items="bottomItems" />
     </template>
-  </AyuSiteLayout>
+  </AyuLayout>
 </template>`
 
 const sidebarSnippet = `<template>
-  <AyuSidebarLayout v-model:sidebar-open="sidebarOpen" :sidebar-collapsed="collapsed">
+  <AyuLayout variant="sidebar" v-model:sidebar-open="sidebarOpen" :sidebar-collapsed="collapsed">
     <template #header="{ toggleSidebar, isMobile }">
       <AyuHeader bordered>
         <template #brand>
@@ -280,7 +278,7 @@ const sidebarSnippet = `<template>
     <template #aside>
       <!-- Complementary panel (stacks on tablet/mobile) -->
     </template>
-  </AyuSidebarLayout>
+  </AyuLayout>
 </template>`
 
 const desktopSnippet = `<template>
@@ -324,7 +322,7 @@ const desktopSnippet = `<template>
 </template>`
 
 const splitSnippet = `<template>
-  <AyuSplitLayout ratio="1:2" :reverse-on-mobile="false" divided>
+  <AyuLayout variant="split" ratio="1:2" :reverse-on-mobile="false" divided>
     <template #header>
       <AyuHeader density="compact" bordered>
         <template #brand>
@@ -333,18 +331,16 @@ const splitSnippet = `<template>
       </AyuHeader>
     </template>
 
-    <template #primary>
+    <template #sidebar>
       <!-- Master list pane -->
     </template>
 
-    <template #secondary>
-      <!-- Detail view pane -->
-    </template>
-  </AyuSplitLayout>
+    <!-- Detail view pane (default slot) -->
+  </AyuLayout>
 </template>`
 
 const bentoSnippet = `<template>
-  <AyuBentoLayout preset="featured" gap="md">
+  <AyuLayout variant="bento" preset="featured" gap="md">
     <template #header>
       <AyuHeader density="compact" bordered>
         <template #brand>
@@ -357,7 +353,7 @@ const bentoSnippet = `<template>
       <!-- Primary featured tile -->
     </template>
 
-    <template #secondary>
+    <template #aside>
       <!-- Secondary metric or preview tile -->
     </template>
 
@@ -365,14 +361,14 @@ const bentoSnippet = `<template>
       <!-- Subtle accent highlight tile -->
     </template>
 
-    <template #side>
+    <template #sidebar>
       <!-- Compact side tile (tall rail in asymmetric/dashboard) -->
     </template>
 
     <template #wide>
       <!-- Wide summary or activity strip -->
     </template>
-  </AyuBentoLayout>
+  </AyuLayout>
 </template>`
 </script>
 
@@ -410,7 +406,7 @@ const bentoSnippet = `<template>
     </AyuCard>
 
     <AyuTabs v-model="activeLayoutTab" :tabs="layoutTabs" compact aria-label="Layout previews">
-      <!-- 1. SiteLayout -->
+      <!-- 1. Site (AyuLayout) -->
       <template #site>
         <section class="layout-section" aria-labelledby="layout-site-heading">
       <div class="layout-section__head">
@@ -432,7 +428,7 @@ const bentoSnippet = `<template>
             ]"
             size="sm"
             aria-label="Site max width"
-            @update:model-value="siteWidth = $event as AyuSiteLayoutWidth"
+            @update:model-value="siteWidth = $event as AyuLayoutWidth"
           />
           <AyuButton variant="ghost" size="sm" @click="toggleCode('site')">
             <AyuIcon name="code" size="sm" />
@@ -443,7 +439,8 @@ const bentoSnippet = `<template>
 
       <div class="preview-frame-wrap">
         <div class="preview-frame" :style="frameStyle">
-          <AyuSiteLayout
+          <AyuLayout
+            variant="site"
             :max-width="siteWidth"
             :sticky-header="false"
             :floating="isFloating"
@@ -510,23 +507,23 @@ const bentoSnippet = `<template>
             <template #footer>
               <div class="demo-footer">
                 <AyuText variant="body-sm" tone="muted">© 2026 Acme Inc.</AyuText>
-                <AyuText variant="code-sm" tone="muted">AyuSiteLayout</AyuText>
+                <AyuText variant="code-sm" tone="muted">AyuLayout · site</AyuText>
               </div>
             </template>
 
             <template #bottom-nav>
               <AyuBottomNav v-model="siteBottomActive" :items="siteBottomItems" :sticky="false" :floating="isFloating" />
             </template>
-          </AyuSiteLayout>
+          </AyuLayout>
           <div ref="siteDrawerHost" class="preview-drawer-host" />
         </div>
       </div>
 
-      <GalleryCode v-if="showCode.site" :code="siteSnippet" label="SiteLayout example" />
+      <GalleryCode v-if="showCode.site" :code="siteSnippet" label="AyuLayout (site) example" />
         </section>
       </template>
 
-      <!-- 2. SidebarLayout -->
+      <!-- 2. Sidebar (AyuLayout) -->
       <template #sidebar>
         <section class="layout-section" aria-labelledby="layout-sidebar-heading">
       <div class="layout-section__head">
@@ -552,7 +549,8 @@ const bentoSnippet = `<template>
 
       <div class="preview-frame-wrap">
         <div class="preview-frame" :style="frameStyle">
-          <AyuSidebarLayout
+          <AyuLayout
+            variant="sidebar"
             v-model:sidebar-open="sidebarOpen"
             :sidebar-collapsed="sidebarCollapsed"
             :sticky-header="false"
@@ -635,11 +633,11 @@ const bentoSnippet = `<template>
                 <AyuText variant="body-sm" tone="muted" class="no-m">Schema diff approved by Maya.</AyuText>
               </div>
             </template>
-          </AyuSidebarLayout>
+          </AyuLayout>
         </div>
       </div>
 
-      <GalleryCode v-if="showCode.sidebar" :code="sidebarSnippet" label="SidebarLayout example" />
+      <GalleryCode v-if="showCode.sidebar" :code="sidebarSnippet" label="AyuLayout (sidebar) example" />
         </section>
       </template>
 
@@ -777,7 +775,7 @@ const bentoSnippet = `<template>
         </section>
       </template>
 
-      <!-- 4. SplitLayout -->
+      <!-- 4. Split (AyuLayout) -->
       <template #split>
         <section class="layout-section" aria-labelledby="layout-split-heading">
       <div class="layout-section__head">
@@ -786,7 +784,7 @@ const bentoSnippet = `<template>
             Split Layout
           </AyuText>
           <AyuText variant="body-sm" tone="muted" class="no-m">
-            Two-pane master-detail or settings split with <AyuCode>header</AyuCode>, <AyuCode>primary</AyuCode>, <AyuCode>secondary</AyuCode>, and <AyuCode>footer</AyuCode> slots.
+            Two-pane master-detail or settings split with <AyuCode>header</AyuCode>, <AyuCode>sidebar</AyuCode>, <AyuCode>default</AyuCode>, and <AyuCode>footer</AyuCode> slots.
           </AyuText>
         </div>
         <div class="layout-section__actions">
@@ -814,7 +812,7 @@ const bentoSnippet = `<template>
       <div class="preview-frame-wrap">
         <div class="preview-frame" :style="frameStyle">
           <AyuCard variant="elevated" padding="none" class="demo-split-card">
-            <AyuSplitLayout :ratio="splitRatio" :reverse-on-mobile="splitReverse" divided :floating="isFloating" min-height="280px">
+            <AyuLayout variant="split" :ratio="splitRatio" :reverse-on-mobile="splitReverse" divided :floating="isFloating" min-height="280px">
               <template #header>
                 <AyuHeader variant="surface" density="compact" :bordered="false" :floating="isFloating">
                   <template #brand>
@@ -826,7 +824,7 @@ const bentoSnippet = `<template>
                 </AyuHeader>
               </template>
 
-              <template #primary>
+              <template #sidebar>
                 <div class="demo-split-list">
                   <button
                     v-for="item in splitItems"
@@ -842,28 +840,26 @@ const bentoSnippet = `<template>
                 </div>
               </template>
 
-              <template #secondary>
-                <div class="demo-stack">
-                  <AyuBadge tone="info" size="sm">Detail Pane</AyuBadge>
-                  <AyuText as="h4" variant="title-lg" tone="strong" class="no-m">
-                    {{ activeSplitItem.title }}
-                  </AyuText>
-                  <AyuText variant="body-md" class="no-m">
-                    {{ activeSplitItem.summary }}
-                  </AyuText>
-                  <AyuText variant="code-sm" tone="muted">{{ activeSplitItem.meta }}</AyuText>
-                </div>
-              </template>
-            </AyuSplitLayout>
+              <div class="demo-stack">
+                <AyuBadge tone="info" size="sm">Detail Pane</AyuBadge>
+                <AyuText as="h4" variant="title-lg" tone="strong" class="no-m">
+                  {{ activeSplitItem.title }}
+                </AyuText>
+                <AyuText variant="body-md" class="no-m">
+                  {{ activeSplitItem.summary }}
+                </AyuText>
+                <AyuText variant="code-sm" tone="muted">{{ activeSplitItem.meta }}</AyuText>
+              </div>
+            </AyuLayout>
           </AyuCard>
         </div>
       </div>
 
-      <GalleryCode v-if="showCode.split" :code="splitSnippet" label="SplitLayout example" />
+      <GalleryCode v-if="showCode.split" :code="splitSnippet" label="AyuLayout (split) example" />
         </section>
       </template>
 
-      <!-- 5. BentoLayout -->
+      <!-- 5. Bento (AyuLayout) -->
       <template #bento>
         <section class="layout-section" aria-labelledby="layout-bento-heading">
       <div class="layout-section__head">
@@ -872,7 +868,7 @@ const bentoSnippet = `<template>
             Bento Box Layout
           </AyuText>
           <AyuText variant="body-sm" tone="muted" class="no-m">
-            Asymmetric modular tile grid with <AyuCode>hero</AyuCode>, <AyuCode>secondary</AyuCode>, <AyuCode>accent</AyuCode>, <AyuCode>side</AyuCode>, and <AyuCode>wide</AyuCode> slots. Collapses cleanly from 4 columns to 2 (tablet) to 1 (mobile).
+            Asymmetric modular tile grid with <AyuCode>hero</AyuCode>, <AyuCode>aside</AyuCode>, <AyuCode>accent</AyuCode>, <AyuCode>sidebar</AyuCode>, and <AyuCode>wide</AyuCode> slots. Collapses cleanly from 4 columns to 2 (tablet) to 1 (mobile).
           </AyuText>
         </div>
         <div class="layout-section__actions">
@@ -908,7 +904,8 @@ const bentoSnippet = `<template>
 
       <div class="preview-frame-wrap">
         <div class="preview-frame" :style="frameStyle">
-          <AyuBentoLayout
+          <AyuLayout
+            variant="bento"
             :preset="bentoPreset"
             :gap="bentoGap"
             max-width="full"
@@ -929,7 +926,7 @@ const bentoSnippet = `<template>
               </AyuHeader>
             </template>
 
-            <template #side>
+            <template #sidebar>
               <div class="demo-stack">
                 <AyuText variant="label-sm" tone="muted">QUICK NAV</AyuText>
                 <AyuSidebarNav
@@ -953,7 +950,7 @@ const bentoSnippet = `<template>
               </div>
             </template>
 
-            <template #secondary>
+            <template #aside>
               <div class="demo-stack">
                 <AyuText variant="label-sm" tone="muted">WEEKLY THROUGHPUT</AyuText>
                 <AyuText variant="headline-lg" tone="strong" tabular class="no-m">1,428</AyuText>
@@ -978,16 +975,16 @@ const bentoSnippet = `<template>
                   </AyuText>
                 </div>
                 <div class="demo-inline-badges">
-                  <AyuBadge tone="neutral" mono>48 primitives</AyuBadge>
+                  <AyuBadge tone="neutral" mono>45 primitives</AyuBadge>
                   <AyuBadge tone="primary" mono>{{ isFloating ? 'floating' : 'docked' }}</AyuBadge>
                 </div>
               </div>
             </template>
-          </AyuBentoLayout>
+          </AyuLayout>
         </div>
       </div>
 
-      <GalleryCode v-if="showCode.bento" :code="bentoSnippet" label="BentoLayout example" />
+      <GalleryCode v-if="showCode.bento" :code="bentoSnippet" label="AyuLayout (bento) example" />
         </section>
       </template>
     </AyuTabs>

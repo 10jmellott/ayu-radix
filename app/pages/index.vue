@@ -1,9 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import AyuBentoLayout from '~/components/ayu/BentoLayout.vue'
-import AyuSidebarLayout from '~/components/ayu/SidebarLayout.vue'
-import AyuSiteLayout from '~/components/ayu/SiteLayout.vue'
-import AyuSplitLayout from '~/components/ayu/SplitLayout.vue'
+import type { AyuLayoutVariant } from '~/components/ayu/Layout.vue'
 import type { BottomNavItem } from '~/components/ayu/BottomNav.vue'
 import type { SelectOption } from '~/components/ayu/Select.vue'
 import type { SidebarNavSection } from '~/components/ayu/SidebarNav.vue'
@@ -22,11 +19,9 @@ import {
 import { useAyuTheme } from '~/composables/useAyuTheme'
 import { useToast } from '~/composables/useToast'
 
-type SiteLayoutId = 'site' | 'sidebar' | 'split' | 'bento'
-
 const LAYOUT_STORAGE_KEY = 'ayu-radix-site-layout'
 const FLOATING_STORAGE_KEY = 'ayu-radix-floating-menus'
-const VALID_LAYOUTS: readonly SiteLayoutId[] = ['site', 'sidebar', 'split', 'bento']
+const VALID_LAYOUTS: readonly AyuLayoutVariant[] = ['site', 'sidebar', 'split', 'bento']
 
 const {
   appearance,
@@ -41,7 +36,7 @@ const {
 const { push } = useToast()
 
 const activeTab = ref('playground')
-const pageLayout = ref<SiteLayoutId>('site')
+const pageLayout = ref<AyuLayoutVariant>('site')
 const floatingMenus = ref(false)
 const sidebarOpen = ref(false)
 const sidebarCollapsed = ref(false)
@@ -49,7 +44,7 @@ const hamburgerOpen = ref(false)
 
 onMounted(() => {
   try {
-    const saved = window.localStorage.getItem(LAYOUT_STORAGE_KEY) as SiteLayoutId | null
+    const saved = window.localStorage.getItem(LAYOUT_STORAGE_KEY) as AyuLayoutVariant | null
     if (saved && VALID_LAYOUTS.includes(saved)) {
       pageLayout.value = saved
     }
@@ -98,55 +93,10 @@ const layoutLabel = computed(() =>
   layoutOptions.find((o) => o.value === pageLayout.value)?.label ?? 'Site'
 )
 
-const activeLayoutComponent = computed(() => {
-  if (pageLayout.value === 'sidebar') return AyuSidebarLayout
-  if (pageLayout.value === 'split') return AyuSplitLayout
-  if (pageLayout.value === 'bento') return AyuBentoLayout
-  return AyuSiteLayout
-})
-
-const activeLayoutProps = computed(() => {
-  if (pageLayout.value === 'sidebar') {
-    return {
-      sidebarOpen: sidebarOpen.value,
-      'onUpdate:sidebarOpen': (val: boolean) => { sidebarOpen.value = val },
-      sidebarCollapsed: sidebarCollapsed.value,
-      sidebarWidth: 'sm' as const,
-      stickyHeader: true,
-      floating: floatingMenus.value,
-    }
-  }
-  if (pageLayout.value === 'split') {
-    return {
-      ratio: '1:3' as const,
-      divided: true,
-      floating: floatingMenus.value,
-      minHeight: '100dvh',
-    }
-  }
-  if (pageLayout.value === 'bento') {
-    return {
-      preset: 'dashboard' as const,
-      gap: 'md' as const,
-      maxWidth: 'default' as const,
-      stickyHeader: true,
-      floating: floatingMenus.value,
-      showBottomNav: 'mobile' as const,
-      minHeight: '100dvh',
-    }
-  }
-  return {
-    maxWidth: 'default' as const,
-    stickyHeader: true,
-    floating: floatingMenus.value,
-    showBottomNav: 'mobile' as const,
-  }
-})
-
 const mainTabs = [
   { id: 'playground', label: 'Playground', icon: 'dashboard' },
   { id: 'layouts', label: 'Layouts', icon: 'layout', badge: 5 },
-  { id: 'gallery', label: 'Components', icon: 'grid', badge: 48 },
+  { id: 'gallery', label: 'Components', icon: 'grid', badge: 45 },
   { id: 'typography', label: 'Typography', icon: 'type' },
   { id: 'tokens', label: 'Variables', icon: 'palette' },
   { id: 'bundle', label: 'Bundle', icon: 'layers' },
@@ -163,7 +113,7 @@ const sidebarSections: SidebarNavSection[] = [
     items: [
       { id: 'playground', label: 'Playground', icon: 'dashboard' },
       { id: 'layouts', label: 'Layouts', icon: 'layout', badge: 5 },
-      { id: 'gallery', label: 'Components', icon: 'grid', badge: 48 },
+      { id: 'gallery', label: 'Components', icon: 'grid', badge: 45 },
     ],
   },
   {
@@ -235,9 +185,22 @@ async function copyThemeConfig() {
 </script>
 
 <template>
-  <component :is="activeLayoutComponent" v-bind="activeLayoutProps">
-    <!-- Header (Site, Sidebar, Split, Bento) -->
-    <template #header="slotProps">
+  <AyuLayout
+    :variant="pageLayout"
+    v-model:sidebar-open="sidebarOpen"
+    :sidebar-collapsed="sidebarCollapsed"
+    sidebar-width="sm"
+    ratio="1:3"
+    preset="dashboard"
+    gap="md"
+    max-width="default"
+    :sticky-header="true"
+    :floating="floatingMenus"
+    show-bottom-nav="mobile"
+    min-height="100dvh"
+  >
+    <!-- Header (all variants) -->
+    <template #header="{ isMobile, toggleSidebar }">
       <AyuHeader
         variant="surface"
         :density="pageLayout === 'split' ? 'compact' : 'default'"
@@ -325,7 +288,7 @@ async function copyThemeConfig() {
                     :model-value="pageLayout"
                     :options="layoutOptions"
                     label="Page layout"
-                    @update:model-value="pageLayout = $event as SiteLayoutId"
+                    @update:model-value="pageLayout = $event as AyuLayoutVariant"
                   />
                 </div>
 
@@ -366,11 +329,11 @@ async function copyThemeConfig() {
             </AyuHamburgerMenu>
 
             <AyuIconButton
-              v-else-if="pageLayout === 'sidebar' && 'isMobile' in slotProps && slotProps.isMobile"
+              v-else-if="pageLayout === 'sidebar' && isMobile"
               variant="ghost"
               size="sm"
               aria-label="Toggle sidebar navigation"
-              @click="'toggleSidebar' in slotProps && slotProps.toggleSidebar()"
+              @click="toggleSidebar()"
             >
               <AyuIcon name="menu" size="sm" />
             </AyuIconButton>
@@ -379,34 +342,57 @@ async function copyThemeConfig() {
       </AyuHeader>
     </template>
 
-    <!-- Sidebar (Sidebar layout) -->
-    <template v-if="pageLayout === 'sidebar'" #sidebar="slotProps">
-      <AyuSidebarNav
-        v-model="activeTab"
-        :sections="sidebarSections"
-        :collapsed="Boolean(slotProps?.collapsed)"
-        aria-label="Playground navigation"
-        @select="slotProps?.closeSidebar?.()"
-      >
-        <template v-if="!slotProps?.isMobile" #header="{ collapsed }">
-          <div class="sidebar-collapse-row" :class="{ 'sidebar-collapse-row--collapsed': collapsed }">
-            <AyuIconButton
-              variant="ghost"
-              size="sm"
-              :aria-label="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
-              :title="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
-              @click="sidebarCollapsed = !sidebarCollapsed"
-            >
-              <AyuIcon name="panelLeft" size="sm" />
-            </AyuIconButton>
-          </div>
+    <!-- Shared sidebar slot (used by sidebar, split, and bento variants) -->
+    <template v-if="pageLayout !== 'site'" #sidebar="{ collapsed, closeSidebar, isMobile }">
+      <div class="shell-side-stack">
+        <AyuSidebarNav
+          v-model="activeTab"
+          :sections="sidebarSections"
+          :collapsed="pageLayout === 'sidebar' && collapsed"
+          :density="pageLayout === 'bento' ? 'compact' : 'default'"
+          aria-label="Playground navigation"
+          @select="closeSidebar()"
+        >
+          <template v-if="pageLayout === 'sidebar' && !isMobile" #header>
+            <div class="sidebar-collapse-row" :class="{ 'sidebar-collapse-row--collapsed': collapsed }">
+              <AyuIconButton
+                variant="ghost"
+                size="sm"
+                :aria-label="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+                :title="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+                @click="sidebarCollapsed = !sidebarCollapsed"
+              >
+                <AyuIcon name="panelLeft" size="sm" />
+              </AyuIconButton>
+            </div>
+          </template>
+        </AyuSidebarNav>
+
+        <template v-if="pageLayout === 'split'">
+          <AyuSeparator />
+          <AyuCard variant="elevated" padding="sm" class="config-card">
+            <div class="config-card__head">
+              <AyuText variant="label-sm" tone="muted" class="config-card__eyebrow">
+                ACTIVE THEME CONFIG
+              </AyuText>
+              <AyuIconButton
+                variant="ghost"
+                size="sm"
+                aria-label="Copy theme configuration"
+                @click="copyThemeConfig"
+              >
+                <AyuIcon name="copy" size="sm" />
+              </AyuIconButton>
+            </div>
+            <pre class="config-code ayu-text-code-sm"><code>{{ themeCodeSnippet }}</code></pre>
+          </AyuCard>
         </template>
-      </AyuSidebarNav>
+      </div>
     </template>
 
-    <!-- Sidebar Layout Right Aside -->
-    <template v-if="pageLayout === 'sidebar'" #aside>
-      <div class="shell-side-stack">
+    <!-- Shared aside slot (used by sidebar & bento variants) -->
+    <template v-if="pageLayout === 'sidebar' || pageLayout === 'bento'" #aside>
+      <div v-if="pageLayout === 'sidebar'" class="shell-side-stack">
         <div class="config-card__head">
           <AyuText variant="label-sm" tone="muted" class="config-card__eyebrow">
             ACTIVE CONFIG
@@ -435,48 +421,24 @@ async function copyThemeConfig() {
           <AyuBadge tone="neutral" mono>{{ scaling }}</AyuBadge>
         </div>
       </div>
-    </template>
 
-    <!-- Split Layout Primary Pane -->
-    <template v-if="pageLayout === 'split'" #primary>
-      <div class="shell-side-stack">
-        <AyuSidebarNav
-          v-model="activeTab"
-          :sections="sidebarSections"
-          aria-label="Split layout navigation"
-        />
-        <AyuSeparator />
-        <AyuCard variant="elevated" padding="sm" class="config-card">
-          <div class="config-card__head">
-            <AyuText variant="label-sm" tone="muted" class="config-card__eyebrow">
-              ACTIVE THEME CONFIG
-            </AyuText>
-            <AyuIconButton
-              variant="ghost"
-              size="sm"
-              aria-label="Copy theme configuration"
-              @click="copyThemeConfig"
-            >
-              <AyuIcon name="copy" size="sm" />
-            </AyuIconButton>
+      <div v-else class="shell-side-stack bento-stat-tile">
+        <AyuText variant="label-sm" tone="muted">SYSTEM INVENTORY</AyuText>
+        <div class="bento-stat-tile__row">
+          <div class="bento-stat-tile__metric">
+            <AyuText variant="headline-lg" tone="strong" tabular class="no-m">45</AyuText>
+            <AyuText variant="label-sm" tone="muted">Components</AyuText>
           </div>
-          <pre class="config-code ayu-text-code-sm"><code>{{ themeCodeSnippet }}</code></pre>
-        </AyuCard>
+          <div class="bento-stat-tile__metric">
+            <AyuText variant="headline-lg" tone="strong" tabular class="no-m">5</AyuText>
+            <AyuText variant="label-sm" tone="muted">Layouts</AyuText>
+          </div>
+        </div>
+        <AyuBadge tone="success" dot>Tri-mode AA</AyuBadge>
       </div>
     </template>
 
-    <!-- Bento Layout Named Tile Slots -->
-    <template v-if="pageLayout === 'bento'" #side>
-      <div class="shell-side-stack">
-        <AyuSidebarNav
-          v-model="activeTab"
-          :sections="sidebarSections"
-          density="compact"
-          aria-label="Bento layout navigation"
-        />
-      </div>
-    </template>
-
+    <!-- Bento-specific tiles -->
     <template v-if="pageLayout === 'bento'" #hero>
       <div class="bento-hero-tile">
         <div class="bento-hero-tile__badges">
@@ -489,23 +451,6 @@ async function copyThemeConfig() {
         <AyuText as="p" variant="body-md" class="hero-lead no-m">
           Switch between Ayu Light, Mirage, and Dark palettes, accent roles, corner radii, scaling, and page layouts in real time.
         </AyuText>
-      </div>
-    </template>
-
-    <template v-if="pageLayout === 'bento'" #secondary>
-      <div class="shell-side-stack bento-stat-tile">
-        <AyuText variant="label-sm" tone="muted">SYSTEM INVENTORY</AyuText>
-        <div class="bento-stat-tile__row">
-          <div class="bento-stat-tile__metric">
-            <AyuText variant="headline-lg" tone="strong" tabular class="no-m">48</AyuText>
-            <AyuText variant="label-sm" tone="muted">Components</AyuText>
-          </div>
-          <div class="bento-stat-tile__metric">
-            <AyuText variant="headline-lg" tone="strong" tabular class="no-m">5</AyuText>
-            <AyuText variant="label-sm" tone="muted">Layouts</AyuText>
-          </div>
-        </div>
-        <AyuBadge tone="success" dot>Tri-mode AA</AyuBadge>
       </div>
     </template>
 
@@ -550,7 +495,7 @@ async function copyThemeConfig() {
       </div>
     </template>
 
-    <!-- Main Interactive Tabs (single lazy instance shared by all 5 layouts) -->
+    <!-- Main Interactive Tabs (single lazy instance shared by all 4 variants) -->
     <AyuTabs
       v-model="activeTab"
       lazy
@@ -649,7 +594,7 @@ async function copyThemeConfig() {
         aria-label="Mobile site navigation"
       />
     </template>
-  </component>
+  </AyuLayout>
 </template>
 
 <style scoped>

@@ -198,12 +198,9 @@ describe('Ayu Radix Design System Contract', () => {
     // Full-page layout shells and mobile BottomNav live in the Layouts tab (and parent shell),
     // not nested inside the Playground release console.
     const layoutPrimitives = new Set([
-      'BentoLayout',
       'BottomNav',
       'DesktopLayout',
-      'SidebarLayout',
-      'SiteLayout',
-      'SplitLayout',
+      'Layout',
     ])
 
     const allPrimitives = readdirSync(join(ROOT, 'app', 'components', 'ayu'))
