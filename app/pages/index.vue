@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import AyuBentoLayout from '~/components/ayu/BentoLayout.vue'
-import AyuDesktopLayout from '~/components/ayu/DesktopLayout.vue'
 import AyuSidebarLayout from '~/components/ayu/SidebarLayout.vue'
 import AyuSiteLayout from '~/components/ayu/SiteLayout.vue'
 import AyuSplitLayout from '~/components/ayu/SplitLayout.vue'
 import type { BottomNavItem } from '~/components/ayu/BottomNav.vue'
-import type { MenubarSection } from '~/components/ayu/Menubar.vue'
 import type { SelectOption } from '~/components/ayu/Select.vue'
 import type { SidebarNavSection } from '~/components/ayu/SidebarNav.vue'
 import {
@@ -24,11 +22,11 @@ import {
 import { useAyuTheme } from '~/composables/useAyuTheme'
 import { useToast } from '~/composables/useToast'
 
-type SiteLayoutId = 'site' | 'sidebar' | 'desktop' | 'split' | 'bento'
+type SiteLayoutId = 'site' | 'sidebar' | 'split' | 'bento'
 
 const LAYOUT_STORAGE_KEY = 'ayu-radix-site-layout'
 const FLOATING_STORAGE_KEY = 'ayu-radix-floating-menus'
-const VALID_LAYOUTS: readonly SiteLayoutId[] = ['site', 'sidebar', 'desktop', 'split', 'bento']
+const VALID_LAYOUTS: readonly SiteLayoutId[] = ['site', 'sidebar', 'split', 'bento']
 
 const {
   appearance,
@@ -48,8 +46,6 @@ const floatingMenus = ref(false)
 const sidebarOpen = ref(false)
 const sidebarCollapsed = ref(false)
 const hamburgerOpen = ref(false)
-const desktopInspector = ref(true)
-const desktopPanel = ref(false)
 
 onMounted(() => {
   try {
@@ -94,7 +90,6 @@ const menuStyleOptions = [
 const layoutOptions: SelectOption[] = [
   { value: 'site', label: 'Site' },
   { value: 'sidebar', label: 'Sidebar' },
-  { value: 'desktop', label: 'Desktop' },
   { value: 'split', label: 'Split' },
   { value: 'bento', label: 'Bento' },
 ]
@@ -105,7 +100,6 @@ const layoutLabel = computed(() =>
 
 const activeLayoutComponent = computed(() => {
   if (pageLayout.value === 'sidebar') return AyuSidebarLayout
-  if (pageLayout.value === 'desktop') return AyuDesktopLayout
   if (pageLayout.value === 'split') return AyuSplitLayout
   if (pageLayout.value === 'bento') return AyuBentoLayout
   return AyuSiteLayout
@@ -119,15 +113,6 @@ const activeLayoutProps = computed(() => {
       sidebarCollapsed: sidebarCollapsed.value,
       sidebarWidth: 'sm' as const,
       stickyHeader: true,
-      floating: floatingMenus.value,
-    }
-  }
-  if (pageLayout.value === 'desktop') {
-    return {
-      sidebarOpen: sidebarOpen.value,
-      'onUpdate:sidebarOpen': (val: boolean) => { sidebarOpen.value = val },
-      showInspector: desktopInspector.value,
-      showPanel: desktopPanel.value,
       floating: floatingMenus.value,
     }
   }
@@ -199,37 +184,6 @@ const mobileBottomItems: BottomNavItem[] = [
   { id: 'tokens', label: 'Tokens', icon: 'palette' },
 ]
 
-const desktopMenus: MenubarSection[] = [
-  {
-    id: 'file',
-    label: 'File',
-    items: [
-      { id: 'copy', label: 'Copy Theme Config', shortcut: '⌘C' },
-      { id: 'reset', label: 'Reset Defaults' },
-    ],
-  },
-  {
-    id: 'view',
-    label: 'View',
-    items: [
-      { id: 'playground', label: 'Playground' },
-      { id: 'layouts', label: 'Layouts' },
-      { id: 'gallery', label: 'Components' },
-      { id: 'inspector', label: 'Toggle Inspector', shortcut: '⌘I' },
-      { id: 'panel', label: 'Toggle Panel', shortcut: '⌘J' },
-    ],
-  },
-  {
-    id: 'theme',
-    label: 'Theme',
-    items: [
-      { id: 'light', label: 'Light' },
-      { id: 'mirage', label: 'Mirage' },
-      { id: 'dark', label: 'Dark' },
-    ],
-  },
-]
-
 const modeOptions = AYU_APPEARANCES.map((m) => ({
   value: m.id,
   label: m.label,
@@ -259,23 +213,6 @@ const panelBgOptions = AYU_PANEL_BACKGROUNDS.map((p) => ({
   label: p.label,
 }))
 
-function onDesktopMenuSelect(menuId: string, itemId: string) {
-  if (menuId === 'file') {
-    if (itemId === 'copy') void copyThemeConfig()
-    else if (itemId === 'reset') resetAll()
-    return
-  }
-  if (menuId === 'view') {
-    if (itemId === 'inspector') desktopInspector.value = !desktopInspector.value
-    else if (itemId === 'panel') desktopPanel.value = !desktopPanel.value
-    else activeTab.value = itemId
-    return
-  }
-  if (menuId === 'theme') {
-    appearance.value = itemId as AyuAppearance
-  }
-}
-
 function resetAll() {
   resetTheme()
   pageLayout.value = 'site'
@@ -299,8 +236,8 @@ async function copyThemeConfig() {
 
 <template>
   <component :is="activeLayoutComponent" v-bind="activeLayoutProps">
-    <!-- Header (Site, Sidebar, Split) -->
-    <template v-if="pageLayout !== 'desktop'" #header="slotProps">
+    <!-- Header (Site, Sidebar, Split, Bento) -->
+    <template #header="slotProps">
       <AyuHeader
         variant="surface"
         :density="pageLayout === 'split' ? 'compact' : 'default'"
@@ -429,11 +366,11 @@ async function copyThemeConfig() {
             </AyuHamburgerMenu>
 
             <AyuIconButton
-              v-else-if="pageLayout === 'sidebar' && slotProps?.isMobile"
+              v-else-if="pageLayout === 'sidebar' && 'isMobile' in slotProps && slotProps.isMobile"
               variant="ghost"
               size="sm"
               aria-label="Toggle sidebar navigation"
-              @click="slotProps?.toggleSidebar?.()"
+              @click="'toggleSidebar' in slotProps && slotProps.toggleSidebar()"
             >
               <AyuIcon name="menu" size="sm" />
             </AyuIconButton>
@@ -442,164 +379,16 @@ async function copyThemeConfig() {
       </AyuHeader>
     </template>
 
-    <!-- Desktop Layout Menubar -->
-    <template v-if="pageLayout === 'desktop'" #menubar="slotProps">
-      <div class="desktop-menubar-start">
-        <AyuIconButton
-          v-if="slotProps?.isMobile"
-          variant="ghost"
-          size="sm"
-          aria-label="Toggle explorer sidebar"
-          @click="slotProps?.toggleSidebar?.()"
-        >
-          <AyuIcon name="menu" size="sm" />
-        </AyuIconButton>
-        <div class="app-brand app-brand--compact">
-          <div class="app-brand__mark app-brand__mark--sm" aria-hidden="true">
-            <AyuIcon name="layers" size="sm" />
-          </div>
-          <AyuText as="h1" variant="label-lg" tone="strong" class="no-m">Ayu Radix</AyuText>
-        </div>
-        <AyuMenubar :menus="desktopMenus" @select="onDesktopMenuSelect" />
-      </div>
-
-      <div class="app-controls">
-        <AyuToggleGroup
-          :model-value="appearance"
-          :options="modeOptions"
-          size="sm"
-          aria-label="Color palette mode"
-          @update:model-value="appearance = $event as AyuAppearance"
-        />
-
-        <AyuPopover label="Customize" icon="palette" title="Theme Provider" align="right">
-          <div class="customizer-stack">
-            <div class="customizer-group">
-              <AyuText variant="label-sm" tone="muted">ACCENT COLOR</AyuText>
-              <div class="accent-grid" role="group" aria-label="Accent color">
-                <button
-                  v-for="acc in AYU_ACCENTS"
-                  :key="acc.id"
-                  type="button"
-                  class="accent-chip"
-                  :aria-pressed="accentColor === acc.id"
-                  @click="accentColor = acc.id as AyuAccentColor"
-                >
-                  <span class="accent-dot" :style="{ backgroundColor: `var(${acc.cssVar})` }" />
-                  <span class="ayu-text-label-sm">{{ acc.label }}</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="customizer-group">
-              <AyuText variant="label-sm" tone="muted">RADIUS</AyuText>
-              <AyuToggleGroup
-                :model-value="radius"
-                :options="radiusOptions"
-                size="sm"
-                aria-label="Corner radius"
-                @update:model-value="radius = $event as AyuRadius"
-              />
-            </div>
-
-            <div class="customizer-group">
-              <AyuText variant="label-sm" tone="muted">SCALING</AyuText>
-              <AyuToggleGroup
-                :model-value="scaling"
-                :options="scalingOptions"
-                size="sm"
-                aria-label="UI scaling"
-                @update:model-value="scaling = $event as AyuScaling"
-              />
-            </div>
-
-            <div class="customizer-group">
-              <AyuText variant="label-sm" tone="muted">PANEL BACKGROUND</AyuText>
-              <AyuToggleGroup
-                :model-value="panelBackground"
-                :options="panelBgOptions"
-                size="sm"
-                aria-label="Panel background"
-                @update:model-value="panelBackground = $event as AyuPanelBackground"
-              />
-            </div>
-
-            <div class="customizer-group customizer-group--stretch">
-              <AyuSelect
-                :model-value="pageLayout"
-                :options="layoutOptions"
-                label="Page layout"
-                @update:model-value="pageLayout = $event as SiteLayoutId"
-              />
-            </div>
-
-            <div class="customizer-group">
-              <AyuText variant="label-sm" tone="muted">MENU STYLE</AyuText>
-              <AyuToggleGroup
-                :model-value="floatingMenus ? 'floating' : 'docked'"
-                :options="menuStyleOptions"
-                size="sm"
-                aria-label="Menu style"
-                @update:model-value="floatingMenus = $event === 'floating'"
-              />
-            </div>
-
-            <AyuSeparator />
-
-            <AyuButton variant="ghost" size="sm" block @click="resetAll">
-              <AyuIcon name="rotateCcw" size="sm" />
-              <span>Reset defaults</span>
-            </AyuButton>
-          </div>
-        </AyuPopover>
-      </div>
-    </template>
-
-    <!-- Desktop Layout Toolbar -->
-    <template v-if="pageLayout === 'desktop'" #toolbar>
-      <AyuToolbar aria-label="Workbench controls">
-        <AyuButton variant="ghost" size="sm" @click="desktopInspector = !desktopInspector">
-          <AyuIcon name="panelRight" size="sm" />
-          <span>Inspector</span>
-        </AyuButton>
-        <AyuButton variant="ghost" size="sm" @click="desktopPanel = !desktopPanel">
-          <AyuIcon name="terminal" size="sm" />
-          <span>Panel</span>
-        </AyuButton>
-        <AyuButton variant="soft" size="sm" @click="copyThemeConfig">
-          <AyuIcon name="copy" size="sm" />
-          <span>Copy config</span>
-        </AyuButton>
-      </AyuToolbar>
-    </template>
-
-    <!-- Desktop Layout Activity Bar -->
-    <template v-if="pageLayout === 'desktop'" #activity-bar>
-      <AyuIconButton
-        v-for="tab in mainTabs"
-        :key="tab.id"
-        :variant="activeTab === tab.id ? 'soft' : 'ghost'"
-        size="sm"
-        :aria-label="tab.label"
-        :aria-pressed="activeTab === tab.id"
-        :title="tab.label"
-        @click="activeTab = tab.id"
-      >
-        <AyuIcon :name="tab.icon" size="sm" />
-      </AyuIconButton>
-    </template>
-
-    <!-- Sidebar (Sidebar & Desktop) -->
-    <template v-if="pageLayout === 'sidebar' || pageLayout === 'desktop'" #sidebar="slotProps">
+    <!-- Sidebar (Sidebar layout) -->
+    <template v-if="pageLayout === 'sidebar'" #sidebar="slotProps">
       <AyuSidebarNav
         v-model="activeTab"
         :sections="sidebarSections"
-        :collapsed="pageLayout === 'sidebar' && Boolean(slotProps?.collapsed)"
-        :density="pageLayout === 'desktop' ? 'compact' : 'default'"
+        :collapsed="Boolean(slotProps?.collapsed)"
         aria-label="Playground navigation"
         @select="slotProps?.closeSidebar?.()"
       >
-        <template v-if="pageLayout === 'sidebar' && !slotProps?.isMobile" #header="{ collapsed }">
+        <template v-if="!slotProps?.isMobile" #header="{ collapsed }">
           <div class="sidebar-collapse-row" :class="{ 'sidebar-collapse-row--collapsed': collapsed }">
             <AyuIconButton
               variant="ghost"
@@ -646,64 +435,6 @@ async function copyThemeConfig() {
           <AyuBadge tone="neutral" mono>{{ scaling }}</AyuBadge>
         </div>
       </div>
-    </template>
-
-    <!-- Desktop Layout Inspector -->
-    <template v-if="pageLayout === 'desktop'" #inspector>
-      <div class="shell-side-stack">
-        <div class="config-card__head">
-          <AyuText variant="label-sm" tone="muted" class="config-card__eyebrow">
-            INSPECTOR
-          </AyuText>
-          <AyuBadge tone="primary" mono>{{ appearance }}</AyuBadge>
-        </div>
-        <pre class="config-code ayu-text-code-sm"><code>{{ themeCodeSnippet }}</code></pre>
-        <AyuSeparator />
-        <AyuText variant="label-sm" tone="muted">ACCENT</AyuText>
-        <div class="accent-grid accent-grid--compact" role="group" aria-label="Inspector accent color">
-          <button
-            v-for="acc in AYU_ACCENTS"
-            :key="acc.id"
-            type="button"
-            class="accent-chip"
-            :aria-pressed="accentColor === acc.id"
-            @click="accentColor = acc.id as AyuAccentColor"
-          >
-            <span class="accent-dot" :style="{ backgroundColor: `var(${acc.cssVar})` }" />
-            <span class="ayu-text-label-sm">{{ acc.label }}</span>
-          </button>
-        </div>
-      </div>
-    </template>
-
-    <!-- Desktop Layout Output Panel -->
-    <template v-if="pageLayout === 'desktop'" #panel>
-      <div class="desktop-panel-output">
-        <div class="config-card__head">
-          <AyuText variant="label-sm" tone="muted">OUTPUT</AyuText>
-          <AyuBadge tone="success" size="sm">Ready</AyuBadge>
-        </div>
-        <AyuText variant="code-sm" tone="muted" class="no-m">
-          layout={{ pageLayout }} · view={{ activeTab }} · theme={{ appearance }} · accent={{ accentColor }} · radius={{ radius }} · scaling={{ scaling }}
-        </AyuText>
-      </div>
-    </template>
-
-    <!-- Desktop Layout Status Bar -->
-    <template v-if="pageLayout === 'desktop'" #status-bar>
-      <AyuStatusBar variant="accent" density="compact" :floating="floatingMenus">
-        <template #left>
-          <span class="status-inline">
-            <AyuIcon name="layout" size="sm" />
-            <span>{{ layoutLabel }}</span>
-          </span>
-          <span>{{ activeTabLabel }}</span>
-        </template>
-        <template #right>
-          <span>{{ appearance }} · {{ accentColor }}</span>
-          <span>radius={{ radius }} · {{ scaling }}</span>
-        </template>
-      </AyuStatusBar>
     </template>
 
     <!-- Split Layout Primary Pane -->
@@ -928,10 +659,6 @@ async function copyThemeConfig() {
   gap: var(--space-3);
 }
 
-.app-brand--compact {
-  gap: var(--space-2);
-}
-
 .app-brand__mark {
   width: var(--space-6);
   height: var(--space-6);
@@ -942,11 +669,6 @@ async function copyThemeConfig() {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-}
-
-.app-brand__mark--sm {
-  width: calc(24px * var(--ayu-scaling));
-  height: calc(24px * var(--ayu-scaling));
 }
 
 .app-brand__text {
@@ -960,14 +682,6 @@ async function copyThemeConfig() {
   align-items: center;
   gap: var(--space-2);
   max-width: 100%;
-  min-width: 0;
-}
-
-.desktop-menubar-start {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
   min-width: 0;
 }
 
@@ -1027,18 +741,6 @@ async function copyThemeConfig() {
   display: flex;
   flex-direction: column;
   gap: var(--space-0-5);
-}
-
-.desktop-panel-output {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.status-inline {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
 }
 
 .app-footer {
