@@ -11,6 +11,7 @@ const props = withDefaults(
     label?: string
     variant?: 'ghost' | 'soft' | 'surface' | 'outline'
     size?: AyuSizeAlias
+    floating?: boolean
     contained?: boolean
     teleportTo?: string | HTMLElement | null
   }>(),
@@ -20,6 +21,7 @@ const props = withDefaults(
     label: 'Toggle navigation menu',
     variant: 'ghost',
     size: 'md',
+    floating: false,
     contained: false,
     teleportTo: undefined,
   }
@@ -119,7 +121,10 @@ onBeforeUnmount(() => {
           :class="[
             `ayu-hmenu__panel--${side}`,
             side === 'left' ? 'ayu-anim-drawer-left' : 'ayu-anim-drawer',
-            { 'ayu-hmenu__panel--contained': contained },
+            {
+              'ayu-hmenu__panel--floating': floating,
+              'ayu-hmenu__panel--contained': contained,
+            },
           ]"
         >
           <header class="ayu-hmenu__head">
@@ -225,6 +230,19 @@ onBeforeUnmount(() => {
 .ayu-hmenu__panel--right {
   border-inline-end: none;
   border-radius: var(--radius-dialog) 0 0 var(--radius-dialog);
+}
+
+.ayu-hmenu__panel--floating {
+  margin: var(--space-3);
+  height: calc(100dvh - 2 * var(--space-3));
+  max-height: calc(100dvh - 2 * var(--space-3));
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-dialog);
+}
+
+.ayu-hmenu__panel--floating.ayu-hmenu__panel--contained {
+  height: calc(100% - 2 * var(--space-3));
+  max-height: calc(100% - 2 * var(--space-3));
 }
 
 .ayu-hmenu__panel:focus-visible {

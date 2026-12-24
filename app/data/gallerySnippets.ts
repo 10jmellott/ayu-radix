@@ -668,9 +668,9 @@ const items: DataListItem[] = [
   Run <AyuCode size="${size}">pnpm dev</AyuCode> to start.
 </AyuText>`),
 
-  bottomNav: () =>
+  bottomNav: ({ style }: Settings<'style'>) =>
     sfc(
-      `<AyuBottomNav v-model="active" :items="items" :sticky="false" />`,
+      `<AyuBottomNav v-model="active" :items="items" :sticky="false"${style === 'floating' ? ' floating' : ''} />`,
       `
 ${REF}
 const active = ref('home')
@@ -708,10 +708,10 @@ const explorer = [
 ]`
     ),
 
-  hamburgerMenu: ({ side }: Settings<'side'>) =>
+  hamburgerMenu: ({ side, style }: Settings<'side' | 'style'>) =>
     sfc(
       `
-<AyuHamburgerMenu v-model="open" side="${side}" title="Navigation">
+<AyuHamburgerMenu v-model="open" side="${side}"${style === 'floating' ? ' floating' : ''} title="Navigation">
   <AyuSidebarNav v-model="active" :sections="sections" @select="open = false" />
 </AyuHamburgerMenu>`,
       `
@@ -730,9 +730,9 @@ const sections = [
 ]`
     ),
 
-  header: ({ variant, density }: Settings<'variant' | 'density'>) =>
+  header: ({ variant, density, style }: Settings<'variant' | 'density' | 'style'>) =>
     sfc(`
-<AyuHeader variant="${variant}" density="${density}" bordered>
+<AyuHeader variant="${variant}" density="${density}"${style === 'floating' ? ' floating' : ''} bordered>
   <template #brand>
     <AyuText variant="label-lg" tone="strong">Acme</AyuText>
   </template>
@@ -766,9 +766,9 @@ const sections = [
 ]`
     ),
 
-  sidebarNav: ({ collapsed }: Settings<'collapsed'>) =>
+  sidebarNav: ({ collapsed, style }: Settings<'collapsed' | 'style'>) =>
     sfc(
-      `<AyuSidebarNav v-model="active" :sections="sections"${collapsed === 'true' ? ' collapsed' : ''} />`,
+      `<AyuSidebarNav v-model="active" :sections="sections"${collapsed === 'true' ? ' collapsed' : ''}${style === 'floating' ? ' floating' : ''} />`,
       `
 ${REF}
 const active = ref('overview')
@@ -815,9 +815,9 @@ const sections = [
   </template>
 </AyuSplitLayout>`),
 
-  statusBar: ({ variant }: Settings<'variant'>) =>
+  statusBar: ({ variant, style }: Settings<'variant' | 'style'>) =>
     sfc(`
-<AyuStatusBar variant="${variant}" density="compact">
+<AyuStatusBar variant="${variant}" density="compact"${style === 'floating' ? ' floating' : ''}>
   <template #left>main · Ready</template>
   <template #right>Ln 14, Col 8 · UTF-8</template>
 </AyuStatusBar>`),

@@ -454,4 +454,23 @@ describe('Responsive Layout Components', () => {
       /\.ayu-sidebar-layout--side-right\s+\.ayu-sidebar-layout__sidebar\.ayu-sidebar-layout__sidebar--open\s*\{[^}]*transform:\s*translateX\(0\)/
     )
   })
+
+  it('supports floating card mode across chrome, navigation, and layout components', async () => {
+    expect(mount(AyuHeader, { props: { floating: true } }).classes()).toContain('ayu-header--floating')
+    expect(mount(AyuBottomNav, { props: { items: [], floating: true } }).classes()).toContain('ayu-bottom-nav--floating')
+    expect(mount(AyuStatusBar, { props: { floating: true } }).classes()).toContain('ayu-status-bar--floating')
+    expect(mount(AyuSidebarNav, { props: { sections: [], floating: true } }).classes()).toContain('ayu-sidenav--floating')
+    expect(mount(AyuSiteLayout, { props: { floating: true } }).classes()).toContain('ayu-site-layout--floating')
+    expect(mount(AyuSidebarLayout, { props: { floating: true } }).classes()).toContain('ayu-sidebar-layout--floating')
+    expect(mount(AyuDesktopLayout, { props: { floating: true } }).classes()).toContain('ayu-desktop-layout--floating')
+    expect(mount(AyuSplitLayout, { props: { floating: true } }).classes()).toContain('ayu-split-layout--floating')
+
+    const hmenu = mount(AyuHamburgerMenu, {
+      props: { modelValue: true, floating: true, contained: true },
+      slots: { default: '<span>Links</span>' },
+      attachTo: document.body,
+    })
+    await nextTick()
+    expect(hmenu.get('[role="dialog"]').classes()).toContain('ayu-hmenu__panel--floating')
+  })
 })

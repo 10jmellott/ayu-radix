@@ -8,6 +8,7 @@ withDefaults(
   defineProps<{
     sticky?: boolean
     bordered?: boolean
+    floating?: boolean
     variant?: AyuHeaderVariant
     density?: AyuHeaderDensity
     contained?: boolean
@@ -15,6 +16,7 @@ withDefaults(
   {
     sticky: false,
     bordered: true,
+    floating: false,
     variant: 'surface',
     density: 'default',
     contained: false,
@@ -31,6 +33,7 @@ withDefaults(
       {
         'ayu-header--sticky': sticky,
         'ayu-header--bordered': bordered,
+        'ayu-header--floating': floating,
         'ayu-header--contained': contained,
       },
     ]"
@@ -89,6 +92,24 @@ withDefaults(
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
+}
+
+.ayu-header--floating {
+  width: calc(100% - 2 * var(--space-3));
+  margin: var(--space-3) auto;
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-3);
+  backdrop-filter: var(--surface-backdrop-filter);
+}
+
+.ayu-header--floating.ayu-header--contained {
+  max-width: var(--container-max);
+  width: calc(100% - 2 * var(--space-4));
+}
+
+.ayu-header--floating.ayu-header--sticky {
+  top: var(--space-3);
 }
 
 .ayu-header__inner {

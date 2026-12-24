@@ -26,6 +26,7 @@ import { useToast } from '~/composables/useToast'
 type SiteLayoutId = 'site' | 'sidebar' | 'desktop' | 'split'
 
 const LAYOUT_STORAGE_KEY = 'ayu-radix-site-layout'
+const FLOATING_STORAGE_KEY = 'ayu-radix-floating-menus'
 const VALID_LAYOUTS: readonly SiteLayoutId[] = ['site', 'sidebar', 'desktop', 'split']
 
 const {
@@ -42,6 +43,7 @@ const { push } = useToast()
 
 const activeTab = ref('playground')
 const pageLayout = ref<SiteLayoutId>('site')
+const floatingMenus = ref(false)
 const sidebarOpen = ref(false)
 const sidebarCollapsed = ref(false)
 const hamburgerOpen = ref(false)
@@ -53,6 +55,10 @@ onMounted(() => {
     const saved = window.localStorage.getItem(LAYOUT_STORAGE_KEY) as SiteLayoutId | null
     if (saved && VALID_LAYOUTS.includes(saved)) {
       pageLayout.value = saved
+    }
+    const savedFloating = window.localStorage.getItem(FLOATING_STORAGE_KEY)
+    if (savedFloating === 'true' || savedFloating === 'false') {
+      floatingMenus.value = savedFloating === 'true'
     }
   } catch {
     // Ignore storage errors in restricted browsing modes
@@ -69,6 +75,20 @@ watch(pageLayout, (next) => {
     // Ignore storage errors in restricted browsing modes
   }
 })
+
+watch(floatingMenus, (next) => {
+  if (typeof window === 'undefined') return
+  try {
+    window.localStorage.setItem(FLOATING_STORAGE_KEY, String(next))
+  } catch {
+    // Ignore storage errors in restricted browsing modes
+  }
+})
+
+const menuStyleOptions = [
+  { value: 'docked', label: 'Docked' },
+  { value: 'floating', label: 'Floating' },
+]
 
 const layoutOptions: SelectOption[] = [
   { value: 'site', label: 'Site' },
@@ -96,6 +116,7 @@ const activeLayoutProps = computed(() => {
       sidebarCollapsed: sidebarCollapsed.value,
       sidebarWidth: 'sm' as const,
       stickyHeader: true,
+      floating: floatingMenus.value,
     }
   }
   if (pageLayout.value === 'desktop') {
@@ -104,18 +125,21 @@ const activeLayoutProps = computed(() => {
       'onUpdate:sidebarOpen': (val: boolean) => { sidebarOpen.value = val },
       showInspector: desktopInspector.value,
       showPanel: desktopPanel.value,
+      floating: floatingMenus.value,
     }
   }
   if (pageLayout.value === 'split') {
     return {
       ratio: '1:3' as const,
       divided: true,
+      floating: floatingMenus.value,
       minHeight: '100dvh',
     }
   }
   return {
     maxWidth: 'default' as const,
     stickyHeader: true,
+    floating: floatingMenus.value,
     showBottomNav: 'mobile' as const,
   }
 })
@@ -241,6 +265,7 @@ function onDesktopMenuSelect(menuId: string, itemId: string) {
 function resetAll() {
   resetTheme()
   pageLayout.value = 'site'
+  floatingMenus.value = false
 }
 
 async function copyThemeConfig() {
@@ -266,6 +291,7 @@ async function copyThemeConfig() {
         variant="surface"
         :density="pageLayout === 'split' ? 'compact' : 'default'"
         bordered
+        :floating="floatingMenus"
         :contained="pageLayout === 'site'"
       >
         <template #leading>
@@ -275,6 +301,7 @@ async function copyThemeConfig() {
             side="left"
             title="Ayu Radix"
             size="sm"
+            :floating="floatingMenus"
           >
             <AyuSidebarNav
               v-model="activeTab"
@@ -396,6 +423,17 @@ async function copyThemeConfig() {
                   />
                 </div>
 
+                <div class="customizer-group">
+                  <AyuText variant="label-sm" tone="muted">MENU STYLE</AyuText>
+                  <AyuToggleGroup
+                    :model-value="floatingMenus ? 'floating' : 'docked'"
+                    :options="menuStyleOptions"
+                    size="sm"
+                    aria-label="Menu style"
+                    @update:model-value="floatingMenus = $event === 'floating'"
+                  />
+                </div>
+
                 <AyuSeparator />
 
                 <AyuButton variant="ghost" size="sm" block @click="resetAll">
@@ -497,6 +535,17 @@ async function copyThemeConfig() {
                 size="sm"
                 aria-label="Panel background"
                 @update:model-value="panelBackground = $event as AyuPanelBackground"
+              />
+            </div>
+
+            <div class="customizer-group">
+              <AyuText variant="label-sm" tone="muted">MENU STYLE</AyuText>
+              <AyuToggleGroup
+                :model-value="floatingMenus ? 'floating' : 'docked'"
+                :options="menuStyleOptions"
+                size="sm"
+                aria-label="Menu style"
+                @update:model-value="floatingMenus = $event === 'floating'"
               />
             </div>
 
@@ -641,7 +690,7 @@ async function copyThemeConfig() {
 
     <!-- Desktop Layout Status Bar -->
     <template v-if="pageLayout === 'desktop'" #status-bar>
-      <AyuStatusBar variant="accent" density="compact">
+      <AyuStatusBar variant="accent" density="compact" :floating="floatingMenus">
         <template #left>
           <span class="status-inline">
             <AyuIcon name="layout" size="sm" />
@@ -763,7 +812,7 @@ async function copyThemeConfig() {
     </template>
 
     <template v-else-if="pageLayout === 'split'" #footer>
-      <AyuStatusBar variant="surface" density="compact">
+      <AyuStatusBar variant="surface" density="compact" :floating="floatingMenus">
         <template #left>{{ layoutLabel }} · {{ activeTabLabel }}</template>
         <template #right>{{ appearance }} · {{ accentColor }} · radius={{ radius }}</template>
       </AyuStatusBar>
@@ -775,6 +824,7 @@ async function copyThemeConfig() {
         v-model="activeTab"
         :items="mobileBottomItems"
         :sticky="false"
+        :floating="floatingMenus"
         aria-label="Mobile site navigation"
       />
     </template>

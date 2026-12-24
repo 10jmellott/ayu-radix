@@ -16,11 +16,13 @@ const props = withDefaults(
     modelValue?: string
     ariaLabel?: string
     sticky?: boolean
+    floating?: boolean
   }>(),
   {
     modelValue: undefined,
     ariaLabel: 'Mobile navigation',
     sticky: true,
+    floating: false,
   }
 )
 
@@ -39,7 +41,10 @@ function onSelect(item: BottomNavItem) {
 <template>
   <nav
     class="ayu-bottom-nav"
-    :class="{ 'ayu-bottom-nav--sticky': sticky }"
+    :class="{
+      'ayu-bottom-nav--sticky': sticky,
+      'ayu-bottom-nav--floating': floating,
+    }"
     :aria-label="ariaLabel"
   >
     <ul class="ayu-bottom-nav__list">
@@ -110,6 +115,19 @@ function onSelect(item: BottomNavItem) {
   position: sticky;
   bottom: 0;
   z-index: var(--z-sticky);
+}
+
+.ayu-bottom-nav--floating {
+  width: calc(100% - 2 * var(--space-3));
+  margin: var(--space-2) auto max(var(--space-3), env(safe-area-inset-bottom));
+  padding-bottom: var(--space-1);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-3);
+}
+
+.ayu-bottom-nav--floating.ayu-bottom-nav--sticky {
+  bottom: max(var(--space-3), env(safe-area-inset-bottom));
 }
 
 .ayu-bottom-nav__list {

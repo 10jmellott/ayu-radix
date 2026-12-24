@@ -11,6 +11,7 @@ const props = withDefaults(
     sidebarWidth?: AyuSidebarWidth
     sidebarSide?: 'left' | 'right'
     stickyHeader?: boolean
+    floating?: boolean
     minHeight?: string
     contained?: boolean
   }>(),
@@ -19,6 +20,7 @@ const props = withDefaults(
     sidebarWidth: 'md',
     sidebarSide: 'left',
     stickyHeader: true,
+    floating: false,
     minHeight: '100dvh',
     contained: false,
   }
@@ -103,6 +105,7 @@ onBeforeUnmount(() => {
       {
         'ayu-sidebar-layout--collapsed': sidebarCollapsed,
         'ayu-sidebar-layout--sticky-header': stickyHeader,
+        'ayu-sidebar-layout--floating': floating,
         'ayu-sidebar-layout--drawer-open': sidebarOpen,
         'ayu-sidebar-layout--contained': contained,
       },
@@ -328,6 +331,58 @@ onBeforeUnmount(() => {
   .ayu-sidebar-layout__main {
     flex: 1 1 100%;
     padding: var(--space-3);
+  }
+}
+
+/* Floating mode: header, sidebar, aside, and footer float as rounded cards */
+.ayu-sidebar-layout--floating {
+  padding: var(--space-3);
+  gap: var(--space-3);
+}
+
+.ayu-sidebar-layout--floating .ayu-sidebar-layout__header :deep(.ayu-header--floating) {
+  margin: 0;
+  width: 100%;
+}
+
+.ayu-sidebar-layout--floating.ayu-sidebar-layout--sticky-header .ayu-sidebar-layout__header {
+  top: var(--space-3);
+}
+
+.ayu-sidebar-layout--floating .ayu-sidebar-layout__body {
+  gap: var(--space-3);
+}
+
+.ayu-sidebar-layout--floating .ayu-sidebar-layout__sidebar,
+.ayu-sidebar-layout--floating .ayu-sidebar-layout__aside,
+.ayu-sidebar-layout--floating .ayu-sidebar-layout__footer {
+  background-color: var(--surface-card-bg);
+  backdrop-filter: var(--surface-backdrop-filter);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-2);
+}
+
+.ayu-sidebar-layout--floating .ayu-sidebar-layout__main {
+  padding: var(--space-3);
+}
+
+@container ayu-sidebar (max-width: 767px) {
+  .ayu-sidebar-layout--floating .ayu-sidebar-layout__sidebar {
+    inset-block: var(--space-3);
+    inset-inline-start: var(--space-3);
+    transform: translateX(calc(-100% - var(--space-4)));
+  }
+
+  .ayu-sidebar-layout--floating.ayu-sidebar-layout--side-right .ayu-sidebar-layout__sidebar {
+    inset-inline-start: auto;
+    inset-inline-end: var(--space-3);
+    transform: translateX(calc(100% + var(--space-4)));
+  }
+
+  .ayu-sidebar-layout--floating .ayu-sidebar-layout__sidebar.ayu-sidebar-layout__sidebar--open,
+  .ayu-sidebar-layout--floating.ayu-sidebar-layout--side-right .ayu-sidebar-layout__sidebar.ayu-sidebar-layout__sidebar--open {
+    transform: translateX(0);
   }
 }
 </style>

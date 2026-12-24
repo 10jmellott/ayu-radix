@@ -8,6 +8,7 @@ withDefaults(
     maxWidth?: AyuSiteLayoutWidth
     stickyHeader?: boolean
     padded?: boolean
+    floating?: boolean
     showBottomNav?: 'mobile' | 'always' | 'never'
     minHeight?: string
   }>(),
@@ -15,6 +16,7 @@ withDefaults(
     maxWidth: 'default',
     stickyHeader: true,
     padded: true,
+    floating: false,
     showBottomNav: 'mobile',
     minHeight: '100dvh',
   }
@@ -30,6 +32,7 @@ withDefaults(
       {
         'ayu-site-layout--sticky-header': stickyHeader,
         'ayu-site-layout--padded': padded,
+        'ayu-site-layout--floating': floating,
       },
     ]"
     :style="{ minHeight }"
@@ -165,6 +168,65 @@ withDefaults(
 
   .ayu-site-layout--bottom-mobile .ayu-site-layout__bottom-nav {
     display: block;
+  }
+}
+
+/* Floating mode: header, footer, and mobile bottom nav float as rounded cards */
+.ayu-site-layout--floating .ayu-site-layout__header {
+  padding: var(--space-3) var(--page-margin) 0;
+}
+
+.ayu-site-layout--floating .ayu-site-layout__header :deep(.ayu-header--floating) {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+}
+
+.ayu-site-layout--floating.ayu-site-layout--width-default .ayu-site-layout__header :deep(.ayu-header--floating) {
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.ayu-site-layout--floating.ayu-site-layout--width-narrow .ayu-site-layout__header :deep(.ayu-header--floating) {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.ayu-site-layout--floating.ayu-site-layout--width-wide .ayu-site-layout__header :deep(.ayu-header--floating) {
+  max-width: 1520px;
+  margin-inline: auto;
+}
+
+.ayu-site-layout--floating .ayu-site-layout__footer {
+  background: transparent;
+  border-top: none;
+  padding: 0 var(--page-margin) var(--space-4);
+}
+
+.ayu-site-layout--floating.ayu-site-layout--padded .ayu-site-layout__footer .ayu-site-layout__container {
+  background-color: var(--surface-card-bg);
+  backdrop-filter: var(--surface-backdrop-filter);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-1);
+}
+
+.ayu-site-layout--floating .ayu-site-layout__bottom-nav {
+  padding: 0 var(--space-3) max(var(--space-3), env(safe-area-inset-bottom));
+}
+
+.ayu-site-layout--floating .ayu-site-layout__bottom-nav :deep(.ayu-bottom-nav--floating) {
+  margin: 0 auto;
+  width: 100%;
+}
+
+@container ayu-site (max-width: 768px) {
+  .ayu-site-layout--floating .ayu-site-layout__header {
+    padding: var(--space-2) var(--space-3) 0;
+  }
+
+  .ayu-site-layout--floating .ayu-site-layout__footer {
+    padding: 0 var(--space-3) var(--space-3);
   }
 }
 </style>

@@ -412,7 +412,20 @@ const galNavItems = [
 ]
 
 // Navigation, chrome & responsive layout demos
+const floatingStyleVariation = {
+  key: 'style' as const,
+  label: 'Style',
+  options: [
+    { value: 'docked', label: 'Docked' },
+    { value: 'floating', label: 'Floating' },
+  ],
+}
+
 const galBottomActive = ref('home')
+const galBottomNav = ref({ style: 'docked' })
+const bottomNavVariations: GalleryVariation<typeof galBottomNav.value>[] = [
+  floatingStyleVariation,
+]
 const galBottomItems = [
   { id: 'home', label: 'Home', icon: 'home' },
   { id: 'explore', label: 'Explore', icon: 'compass' },
@@ -426,7 +439,7 @@ const galDesktopExplorer = [
 ]
 
 const galHamburgerOpen = ref(false)
-const galHamburger = ref({ side: 'left' })
+const galHamburger = ref({ side: 'left', style: 'docked' })
 const hamburgerVariations: GalleryVariation<typeof galHamburger.value>[] = [
   {
     key: 'side',
@@ -436,9 +449,10 @@ const hamburgerVariations: GalleryVariation<typeof galHamburger.value>[] = [
       { value: 'right', label: 'Right' },
     ],
   },
+  floatingStyleVariation,
 ]
 
-const galHeader = ref({ variant: 'surface', density: 'compact' })
+const galHeader = ref({ variant: 'surface', density: 'compact', style: 'docked' })
 const headerVariations: GalleryVariation<typeof galHeader.value>[] = [
   {
     key: 'variant',
@@ -458,6 +472,7 @@ const headerVariations: GalleryVariation<typeof galHeader.value>[] = [
       { value: 'comfortable', label: 'Comfortable' },
     ],
   },
+  floatingStyleVariation,
 ]
 
 const galSidebarActive = ref('overview')
@@ -481,7 +496,7 @@ const galSidebarSections = [
     ],
   },
 ]
-const galSidebarNav = ref({ collapsed: 'false' })
+const galSidebarNav = ref({ collapsed: 'false', style: 'docked' })
 const sidebarNavVariations: GalleryVariation<typeof galSidebarNav.value>[] = [
   {
     key: 'collapsed',
@@ -491,6 +506,7 @@ const sidebarNavVariations: GalleryVariation<typeof galSidebarNav.value>[] = [
       { value: 'true', label: 'Icon Rail' },
     ],
   },
+  floatingStyleVariation,
 ]
 
 const galSiteLayout = ref({ maxWidth: 'default' })
@@ -519,7 +535,7 @@ const splitLayoutVariations: GalleryVariation<typeof galSplitLayout.value>[] = [
   },
 ]
 
-const galStatusBar = ref({ variant: 'surface' })
+const galStatusBar = ref({ variant: 'surface', style: 'docked' })
 const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
   {
     key: 'variant',
@@ -530,6 +546,7 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
       { value: 'accent', label: 'Accent' },
     ],
   },
+  floatingStyleVariation,
 ]
 </script>
 
@@ -724,11 +741,18 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
       <!-- Bottom Nav -->
       <GalleryCard
         v-if="isVisible('bottom-nav')"
+        v-model="galBottomNav"
         title="Bottom Nav"
-        :code="gallerySnippets.bottomNav()"
+        :variations="bottomNavVariations"
+        :code="gallerySnippets.bottomNav(galBottomNav)"
       >
         <div class="gal-layout-frame">
-          <AyuBottomNav v-model="galBottomActive" :items="galBottomItems" :sticky="false" />
+          <AyuBottomNav
+            v-model="galBottomActive"
+            :items="galBottomItems"
+            :sticky="false"
+            :floating="galBottomNav.style === 'floating'"
+          />
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Touch-friendly mobile bottom navigation bar with active indicator and badges.
@@ -939,6 +963,7 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
           <AyuHamburgerMenu
             v-model="galHamburgerOpen"
             :side="(galHamburger.side as 'left' | 'right')"
+            :floating="galHamburger.style === 'floating'"
             title="Navigation"
           >
             <AyuSidebarNav
@@ -966,6 +991,7 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
           <AyuHeader
             :variant="(galHeader.variant as 'surface' | 'elevated' | 'transparent')"
             :density="(galHeader.density as 'compact' | 'default' | 'comfortable')"
+            :floating="galHeader.style === 'floating'"
             bordered
           >
             <template #brand>
@@ -1372,6 +1398,7 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
             v-model="galSidebarActive"
             :sections="galSidebarSections"
             :collapsed="galSidebarNav.collapsed === 'true'"
+            :floating="galSidebarNav.style === 'floating'"
             density="compact"
           />
         </div>
@@ -1525,7 +1552,11 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
         :code="gallerySnippets.statusBar(galStatusBar)"
       >
         <div class="gal-layout-frame">
-          <AyuStatusBar :variant="(galStatusBar.variant as 'surface' | 'subtle' | 'accent')" density="compact">
+          <AyuStatusBar
+            :variant="(galStatusBar.variant as 'surface' | 'subtle' | 'accent')"
+            :floating="galStatusBar.style === 'floating'"
+            density="compact"
+          >
             <template #left>main · Ready</template>
             <template #right>Ln 14, Col 8 · UTF-8</template>
           </AyuStatusBar>

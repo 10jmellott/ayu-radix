@@ -9,6 +9,7 @@ withDefaults(
     variant?: AyuStatusBarVariant
     density?: AyuStatusBarDensity
     bordered?: boolean
+    floating?: boolean
     live?: boolean
     ariaLabel?: string
   }>(),
@@ -16,6 +17,7 @@ withDefaults(
     variant: 'surface',
     density: 'compact',
     bordered: true,
+    floating: false,
     live: false,
     ariaLabel: 'Status bar',
   }
@@ -28,7 +30,10 @@ withDefaults(
     :class="[
       `ayu-status-bar--${variant}`,
       `ayu-status-bar--${density}`,
-      { 'ayu-status-bar--bordered': bordered },
+      {
+        'ayu-status-bar--bordered': bordered,
+        'ayu-status-bar--floating': floating,
+      },
     ]"
     :role="live ? 'status' : 'contentinfo'"
     :aria-live="live ? 'polite' : undefined"
@@ -104,6 +109,18 @@ withDefaults(
 
 .ayu-status-bar--accent.ayu-status-bar--bordered {
   border-top-color: color-mix(in srgb, var(--text-on-primary) 16%, transparent);
+}
+
+.ayu-status-bar--floating {
+  width: calc(100% - 2 * var(--space-3));
+  margin: var(--space-2) auto var(--space-3);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-2);
+}
+
+.ayu-status-bar--accent.ayu-status-bar--floating {
+  border-color: color-mix(in srgb, var(--text-on-primary) 16%, transparent);
 }
 
 .ayu-status-bar__slot {

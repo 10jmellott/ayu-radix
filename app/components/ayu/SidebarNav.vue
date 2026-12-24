@@ -22,12 +22,14 @@ const props = withDefaults(
     sections: SidebarNavSection[]
     modelValue?: string
     collapsed?: boolean
+    floating?: boolean
     ariaLabel?: string
     density?: 'compact' | 'default'
   }>(),
   {
     modelValue: undefined,
     collapsed: false,
+    floating: false,
     ariaLabel: 'Sidebar navigation',
     density: 'default',
   }
@@ -50,7 +52,10 @@ function onSelect(item: SidebarNavItem) {
     class="ayu-sidenav"
     :class="[
       `ayu-sidenav--${density}`,
-      { 'ayu-sidenav--collapsed': collapsed },
+      {
+        'ayu-sidenav--collapsed': collapsed,
+        'ayu-sidenav--floating': floating,
+      },
     ]"
     :aria-label="ariaLabel"
   >
@@ -138,6 +143,15 @@ function onSelect(item: SidebarNavItem) {
   height: 100%;
   min-width: 0;
   color: var(--text-primary);
+}
+
+.ayu-sidenav--floating {
+  padding: var(--space-3);
+  background-color: var(--surface-card-bg);
+  backdrop-filter: var(--surface-backdrop-filter);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-2);
 }
 
 .ayu-sidenav__header {

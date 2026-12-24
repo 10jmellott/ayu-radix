@@ -9,9 +9,17 @@ import type { AyuSplitRatio } from '~/components/ayu/SplitLayout.vue'
 import GalleryCode from './GalleryCode.vue'
 
 type ViewportMode = 'desktop' | 'tablet' | 'mobile'
+type MenuStyle = 'docked' | 'floating'
 
 const siteDrawerHost = ref<HTMLElement | null>(null)
 const viewport = ref<ViewportMode>('desktop')
+const menuStyle = ref<MenuStyle>('docked')
+const isFloating = computed(() => menuStyle.value === 'floating')
+
+const menuStyleOptions = [
+  { value: 'docked', label: 'Docked' },
+  { value: 'floating', label: 'Floating' },
+]
 
 const viewportOptions = [
   { value: 'desktop', label: 'Desktop', icon: 'desktop' },
@@ -328,6 +336,13 @@ const splitSnippet = `<template>
       <div class="layouts-toolbar__controls">
         <AyuBadge tone="info" mono>{{ viewportLabel }}</AyuBadge>
         <AyuToggleGroup
+          :model-value="menuStyle"
+          :options="menuStyleOptions"
+          size="sm"
+          aria-label="Preview menu style"
+          @update:model-value="menuStyle = $event as MenuStyle"
+        />
+        <AyuToggleGroup
           :model-value="viewport"
           :options="viewportOptions"
           size="sm"
@@ -372,17 +387,19 @@ const splitSnippet = `<template>
           <AyuSiteLayout
             :max-width="siteWidth"
             :sticky-header="false"
+            :floating="isFloating"
             show-bottom-nav="mobile"
             min-height="380px"
           >
             <template #header>
-              <AyuHeader variant="surface" density="compact" bordered>
+              <AyuHeader variant="surface" density="compact" bordered :floating="isFloating">
                 <template #leading>
                   <AyuHamburgerMenu
                     v-model="siteMenuOpen"
                     side="left"
                     title="Acme Site"
                     size="sm"
+                    :floating="isFloating"
                     contained
                     :teleport-to="siteDrawerHost"
                   >
@@ -441,7 +458,7 @@ const splitSnippet = `<template>
             </template>
 
             <template #bottom-nav>
-              <AyuBottomNav v-model="siteBottomActive" :items="siteBottomItems" :sticky="false" />
+              <AyuBottomNav v-model="siteBottomActive" :items="siteBottomItems" :sticky="false" :floating="isFloating" />
             </template>
           </AyuSiteLayout>
           <div ref="siteDrawerHost" class="preview-drawer-host" />
@@ -480,12 +497,13 @@ const splitSnippet = `<template>
             v-model:sidebar-open="sidebarOpen"
             :sidebar-collapsed="sidebarCollapsed"
             :sticky-header="false"
+            :floating="isFloating"
             sidebar-width="sm"
             contained
             min-height="390px"
           >
             <template #header="{ toggleSidebar, isMobile }">
-              <AyuHeader variant="surface" density="compact" bordered>
+              <AyuHeader variant="surface" density="compact" bordered :floating="isFloating">
                 <template #leading>
                   <AyuIconButton
                     v-if="isMobile"
@@ -596,6 +614,7 @@ const splitSnippet = `<template>
             v-model:sidebar-open="desktopSidebarOpen"
             framed
             contained
+            :floating="isFloating"
             :show-inspector="desktopInspector"
             :show-panel="desktopPanel"
             min-height="420px"
@@ -673,7 +692,7 @@ const splitSnippet = `<template>
             </template>
 
             <template #status-bar>
-              <AyuStatusBar variant="accent" density="compact">
+              <AyuStatusBar variant="accent" density="compact" :floating="isFloating">
                 <template #left>
                   <span class="demo-status-item">
                     <AyuIcon name="gitBranch" size="sm" />
@@ -730,9 +749,9 @@ const splitSnippet = `<template>
       <div class="preview-frame-wrap">
         <div class="preview-frame" :style="frameStyle">
           <AyuCard variant="elevated" padding="none" class="demo-split-card">
-            <AyuSplitLayout :ratio="splitRatio" :reverse-on-mobile="splitReverse" divided min-height="280px">
+            <AyuSplitLayout :ratio="splitRatio" :reverse-on-mobile="splitReverse" divided :floating="isFloating" min-height="280px">
               <template #header>
-                <AyuHeader variant="surface" density="compact" :bordered="false">
+                <AyuHeader variant="surface" density="compact" :bordered="false" :floating="isFloating">
                   <template #brand>
                     <AyuText variant="label-lg" tone="strong">Inbox</AyuText>
                   </template>

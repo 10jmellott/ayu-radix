@@ -9,6 +9,7 @@ const props = withDefaults(
     showInspector?: boolean
     showPanel?: boolean
     framed?: boolean
+    floating?: boolean
     minHeight?: string
     contained?: boolean
   }>(),
@@ -17,6 +18,7 @@ const props = withDefaults(
     showInspector: true,
     showPanel: false,
     framed: false,
+    floating: false,
     minHeight: '100dvh',
     contained: false,
   }
@@ -97,6 +99,7 @@ onBeforeUnmount(() => {
     class="ayu-desktop-layout"
     :class="{
       'ayu-desktop-layout--framed': framed,
+      'ayu-desktop-layout--floating': floating,
       'ayu-desktop-layout--contained': contained,
       'ayu-desktop-layout--drawer-open': sidebarOpen,
     }"
@@ -350,6 +353,51 @@ onBeforeUnmount(() => {
 
   .ayu-desktop-layout__workspace {
     padding: var(--space-3);
+  }
+}
+
+/* Floating mode: workbench chrome panes float as detached rounded cards */
+.ayu-desktop-layout--floating {
+  padding: var(--space-3);
+  gap: var(--space-3);
+}
+
+.ayu-desktop-layout--floating .ayu-desktop-layout__menubar,
+.ayu-desktop-layout--floating .ayu-desktop-layout__toolbar,
+.ayu-desktop-layout--floating .ayu-desktop-layout__activity,
+.ayu-desktop-layout--floating .ayu-desktop-layout__sidebar,
+.ayu-desktop-layout--floating .ayu-desktop-layout__panel,
+.ayu-desktop-layout--floating .ayu-desktop-layout__inspector {
+  background-color: var(--surface-card-bg);
+  backdrop-filter: var(--surface-backdrop-filter);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-2);
+}
+
+.ayu-desktop-layout--floating .ayu-desktop-layout__workbench,
+.ayu-desktop-layout--floating .ayu-desktop-layout__center {
+  gap: var(--space-3);
+}
+
+.ayu-desktop-layout--floating .ayu-desktop-layout__workspace {
+  padding: var(--space-2);
+}
+
+.ayu-desktop-layout--floating .ayu-desktop-layout__status :deep(.ayu-status-bar--floating) {
+  margin: 0;
+  width: 100%;
+}
+
+@container ayu-desktop (max-width: 719px) {
+  .ayu-desktop-layout--floating .ayu-desktop-layout__sidebar {
+    inset-block: var(--space-3);
+    inset-inline-start: var(--space-3);
+    transform: translateX(calc(-100% - var(--space-4)));
+  }
+
+  .ayu-desktop-layout--floating .ayu-desktop-layout__sidebar.ayu-desktop-layout__sidebar--open {
+    transform: translateX(0);
   }
 }
 </style>
