@@ -13,9 +13,18 @@ type ViewportMode = 'desktop' | 'tablet' | 'mobile'
 type MenuStyle = 'docked' | 'floating'
 
 const siteDrawerHost = ref<HTMLElement | null>(null)
+const activeLayoutTab = ref('site')
 const viewport = ref<ViewportMode>('desktop')
 const menuStyle = ref<MenuStyle>('docked')
 const isFloating = computed(() => menuStyle.value === 'floating')
+
+const layoutTabs = [
+  { id: 'site', label: 'Site', icon: 'globe' },
+  { id: 'sidebar', label: 'Sidebar', icon: 'panelLeft' },
+  { id: 'desktop', label: 'Desktop', icon: 'desktop' },
+  { id: 'split', label: 'Split', icon: 'layout' },
+  { id: 'bento', label: 'Bento', icon: 'dashboard' },
+]
 
 const menuStyleOptions = [
   { value: 'docked', label: 'Docked' },
@@ -371,35 +380,39 @@ const bentoSnippet = `<template>
   <div class="layouts-panel">
     <!-- Top Intro + Global Responsive Viewport Switcher -->
     <AyuCard variant="panel" padding="sm" class="layouts-toolbar">
-      <div class="layouts-toolbar__copy">
-        <AyuText as="h2" variant="title-md" tone="strong" class="no-m">
-          Responsive Layouts &amp; App Chrome
-        </AyuText>
-        <AyuText variant="body-sm" tone="muted" class="no-m">
-          Built with CSS Container Queries so every layout adapts to both viewport resizes and embedded frames.
-        </AyuText>
-      </div>
-      <div class="layouts-toolbar__controls">
-        <AyuBadge tone="info" mono>{{ viewportLabel }}</AyuBadge>
-        <AyuToggleGroup
-          :model-value="menuStyle"
-          :options="menuStyleOptions"
-          size="sm"
-          aria-label="Preview menu style"
-          @update:model-value="menuStyle = $event as MenuStyle"
-        />
-        <AyuToggleGroup
-          :model-value="viewport"
-          :options="viewportOptions"
-          size="sm"
-          aria-label="Preview viewport size"
-          @update:model-value="viewport = $event as ViewportMode"
-        />
+      <div class="layouts-toolbar__row">
+        <div class="layouts-toolbar__copy">
+          <AyuText as="h2" variant="title-md" tone="strong" class="no-m">
+            Responsive Layouts &amp; App Chrome
+          </AyuText>
+          <AyuText variant="body-sm" tone="muted" class="no-m">
+            Built with CSS Container Queries so every layout adapts to both viewport resizes and embedded frames.
+          </AyuText>
+        </div>
+        <div class="layouts-toolbar__controls">
+          <AyuBadge tone="info" mono>{{ viewportLabel }}</AyuBadge>
+          <AyuToggleGroup
+            :model-value="menuStyle"
+            :options="menuStyleOptions"
+            size="sm"
+            aria-label="Preview menu style"
+            @update:model-value="menuStyle = $event as MenuStyle"
+          />
+          <AyuToggleGroup
+            :model-value="viewport"
+            :options="viewportOptions"
+            size="sm"
+            aria-label="Preview viewport size"
+            @update:model-value="viewport = $event as ViewportMode"
+          />
+        </div>
       </div>
     </AyuCard>
 
-    <!-- 1. SiteLayout -->
-    <section class="layout-section" aria-labelledby="layout-site-heading">
+    <AyuTabs v-model="activeLayoutTab" :tabs="layoutTabs" compact aria-label="Layout previews">
+      <!-- 1. SiteLayout -->
+      <template #site>
+        <section class="layout-section" aria-labelledby="layout-site-heading">
       <div class="layout-section__head">
         <div>
           <AyuText id="layout-site-heading" as="h3" variant="title-lg" tone="strong" class="no-m">
@@ -510,10 +523,12 @@ const bentoSnippet = `<template>
       </div>
 
       <GalleryCode v-if="showCode.site" :code="siteSnippet" label="SiteLayout example" />
-    </section>
+        </section>
+      </template>
 
-    <!-- 2. SidebarLayout -->
-    <section class="layout-section" aria-labelledby="layout-sidebar-heading">
+      <!-- 2. SidebarLayout -->
+      <template #sidebar>
+        <section class="layout-section" aria-labelledby="layout-sidebar-heading">
       <div class="layout-section__head">
         <div>
           <AyuText id="layout-sidebar-heading" as="h3" variant="title-lg" tone="strong" class="no-m">
@@ -625,10 +640,12 @@ const bentoSnippet = `<template>
       </div>
 
       <GalleryCode v-if="showCode.sidebar" :code="sidebarSnippet" label="SidebarLayout example" />
-    </section>
+        </section>
+      </template>
 
-    <!-- 3. DesktopLayout -->
-    <section class="layout-section" aria-labelledby="layout-desktop-heading">
+      <!-- 3. DesktopLayout -->
+      <template #desktop>
+        <section class="layout-section" aria-labelledby="layout-desktop-heading">
       <div class="layout-section__head">
         <div>
           <AyuText id="layout-desktop-heading" as="h3" variant="title-lg" tone="strong" class="no-m">
@@ -757,10 +774,12 @@ const bentoSnippet = `<template>
       </div>
 
       <GalleryCode v-if="showCode.desktop" :code="desktopSnippet" label="DesktopLayout example" />
-    </section>
+        </section>
+      </template>
 
-    <!-- 4. SplitLayout -->
-    <section class="layout-section" aria-labelledby="layout-split-heading">
+      <!-- 4. SplitLayout -->
+      <template #split>
+        <section class="layout-section" aria-labelledby="layout-split-heading">
       <div class="layout-section__head">
         <div>
           <AyuText id="layout-split-heading" as="h3" variant="title-lg" tone="strong" class="no-m">
@@ -841,10 +860,12 @@ const bentoSnippet = `<template>
       </div>
 
       <GalleryCode v-if="showCode.split" :code="splitSnippet" label="SplitLayout example" />
-    </section>
+        </section>
+      </template>
 
-    <!-- 5. BentoLayout -->
-    <section class="layout-section" aria-labelledby="layout-bento-heading">
+      <!-- 5. BentoLayout -->
+      <template #bento>
+        <section class="layout-section" aria-labelledby="layout-bento-heading">
       <div class="layout-section__head">
         <div>
           <AyuText id="layout-bento-heading" as="h3" variant="title-lg" tone="strong" class="no-m">
@@ -967,7 +988,9 @@ const bentoSnippet = `<template>
       </div>
 
       <GalleryCode v-if="showCode.bento" :code="bentoSnippet" label="BentoLayout example" />
-    </section>
+        </section>
+      </template>
+    </AyuTabs>
   </div>
 </template>
 
@@ -975,24 +998,27 @@ const bentoSnippet = `<template>
 .layouts-panel {
   display: flex;
   flex-direction: column;
-  gap: var(--space-7);
+  gap: var(--space-4);
 }
 
 .no-m {
   margin: 0;
 }
 
-.layouts-toolbar {
+.layouts-toolbar__row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
+  width: 100%;
+  text-align: left;
 }
 
 .layouts-toolbar__copy {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-1);
 }
 
