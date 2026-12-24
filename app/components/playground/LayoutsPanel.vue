@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import type { AyuBentoGap, AyuBentoPreset, AyuLayoutWidth, AyuSplitRatio } from '~/components/ayu/Layout.vue'
 import type { BottomNavItem } from '~/components/ayu/BottomNav.vue'
 import type { MenubarSection } from '~/components/ayu/Menubar.vue'
@@ -139,6 +139,12 @@ const desktopInspector = ref(true)
 const desktopPanel = ref(true)
 const desktopSidebarOpen = ref(false)
 const desktopActiveFile = ref('theme')
+
+watch(activeLayoutTab, () => {
+  siteMenuOpen.value = false
+  sidebarOpen.value = false
+  desktopSidebarOpen.value = false
+})
 
 const desktopMenus: MenubarSection[] = [
   {

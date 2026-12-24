@@ -71,7 +71,7 @@ function onSelect(item: SidebarNavItem) {
       >
         <div
           v-if="section.label && !collapsed"
-          class="ayu-sidenav__heading ayu-text-label-sm ayu-muted"
+          class="ayu-sidenav__heading ayu-text-label-sm"
         >
           {{ section.label }}
         </div>
@@ -263,7 +263,7 @@ function onSelect(item: SidebarNavItem) {
   height: calc(18px * var(--ayu-scaling));
   border-radius: var(--radius-badge);
   background-color: var(--bg-panel);
-  color: var(--text-muted);
+  color: var(--text-primary);
   font-size: var(--text-label-sm);
   display: inline-flex;
   align-items: center;
@@ -289,7 +289,7 @@ function onSelect(item: SidebarNavItem) {
 }
 
 .ayu-sidenav__item--active .ayu-sidenav__indicator {
-  background-color: var(--accent-primary);
+  background-color: var(--accent-text);
 }
 
 .ayu-sidenav__item--active .ayu-sidenav__icon {

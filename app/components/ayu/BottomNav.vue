@@ -226,7 +226,7 @@ function onSelect(item: BottomNavItem) {
 }
 
 .ayu-bottom-nav__item--active .ayu-bottom-nav__indicator {
-  background-color: var(--accent-primary);
+  background-color: var(--accent-text);
 }
 
 .ayu-bottom-nav__item--disabled {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T16:08:02.037Z",
+  "generatedAt": "2026-12-24T16:12:33.827Z",
   "hasProductionBuild": true,
   "optimizations": [
     {
@@ -17,24 +17,24 @@
   ],
   "summary": {
     "totalAssets": 47,
-    "totalRawBytes": 680035,
-    "totalGzipBytes": 226934,
-    "totalBrotliBytes": 203156,
-    "initialRawBytes": 348518,
-    "initialGzipBytes": 105631,
+    "totalRawBytes": 680079,
+    "totalGzipBytes": 226973,
+    "totalBrotliBytes": 203091,
+    "initialRawBytes": 348504,
+    "initialGzipBytes": 105628,
     "initialJsGzipBytes": 91441,
-    "lazyJsGzipBytes": 64384,
-    "jsRawBytes": 469339,
-    "jsGzipBytes": 155825,
-    "cssRawBytes": 162157,
-    "cssGzipBytes": 31186,
-    "entryCssGzipBytes": 14190,
-    "lazyCssGzipBytes": 16996,
+    "lazyJsGzipBytes": 64421,
+    "jsRawBytes": 469387,
+    "jsGzipBytes": 155862,
+    "cssRawBytes": 162153,
+    "cssGzipBytes": 31181,
+    "entryCssGzipBytes": 14187,
+    "lazyCssGzipBytes": 16994,
     "imageRawBytes": 41136,
     "imageGzipBytes": 37137,
     "totalSourceFiles": 103,
-    "totalSourceLines": 22889,
-    "totalSourceBytes": 727862
+    "totalSourceLines": 22908,
+    "totalSourceBytes": 729064
   },
   "categories": [
     {
@@ -52,30 +52,30 @@
     {
       "category": "playground",
       "files": 12,
-      "lines": 7535,
-      "bytes": 251512
+      "lines": 7541,
+      "bytes": 251646
     },
     {
       "category": "primitives",
       "files": 51,
       "lines": 8720,
-      "bytes": 232207
+      "bytes": 232193
     },
     {
       "category": "tooling-tests",
       "files": 22,
-      "lines": 4464,
-      "bytes": 175166
+      "lines": 4477,
+      "bytes": 176248
     }
   ],
   "assets": [
     {
-      "path": "_nuxt/Bmfpjm3_.js",
+      "path": "_nuxt/DKNX0iiM.js",
       "kind": "entry-js",
       "initial": true,
       "rawBytes": 211776,
-      "gzipBytes": 77142,
-      "brotliBytes": 68580
+      "gzipBytes": 77144,
+      "brotliBytes": 68519
     },
     {
       "path": "images/ayu-landscape.jpg",
@@ -86,51 +86,51 @@
       "brotliBytes": 36347
     },
     {
-      "path": "_nuxt/BgB8Hcn9.js",
+      "path": "_nuxt/D6ILQm8z.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 51964,
       "gzipBytes": 13276,
-      "brotliBytes": 11360
+      "brotliBytes": 11356
     },
     {
-      "path": "_nuxt/Jf53anOa.js",
+      "path": "_nuxt/ikfkgP0E.js",
       "kind": "entry-js",
       "initial": true,
-      "rawBytes": 44337,
-      "gzipBytes": 11938,
-      "brotliBytes": 10648
+      "rawBytes": 44327,
+      "gzipBytes": 11936,
+      "brotliBytes": 10629
     },
     {
-      "path": "_nuxt/BH_ZIe_h.js",
+      "path": "_nuxt/B2xN_qXR.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 26035,
-      "gzipBytes": 8449,
-      "brotliBytes": 7493
+      "gzipBytes": 8450,
+      "brotliBytes": 7489
     },
     {
-      "path": "_nuxt/CGNT5hvS.js",
+      "path": "_nuxt/DZdInZlU.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 25062,
-      "gzipBytes": 7853,
-      "brotliBytes": 6895
+      "gzipBytes": 7856,
+      "brotliBytes": 6906
     },
     {
-      "path": "_nuxt/CBsVuQDj.js",
+      "path": "_nuxt/DC_dzMTz.js",
       "kind": "lazy-js",
       "initial": false,
-      "rawBytes": 30687,
-      "gzipBytes": 7584,
-      "brotliBytes": 6540
+      "rawBytes": 30745,
+      "gzipBytes": 7614,
+      "brotliBytes": 6557
     },
     {
-      "path": "_nuxt/BnmTMK8p.js",
+      "path": "_nuxt/CLzEPeNC.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 23600,
-      "gzipBytes": 7087,
+      "gzipBytes": 7088,
       "brotliBytes": 6419
     },
     {
@@ -142,12 +142,12 @@
       "brotliBytes": 5664
     },
     {
-      "path": "_nuxt/pages.Dgg32p1B.css",
+      "path": "_nuxt/pages.UDTObNY8.css",
       "kind": "entry-css",
       "initial": true,
-      "rawBytes": 51056,
-      "gzipBytes": 6589,
-      "brotliBytes": 5777
+      "rawBytes": 51052,
+      "gzipBytes": 6586,
+      "brotliBytes": 5768
     },
     {
       "path": "_nuxt/Dialog.DBF6R6AJ.css",
@@ -158,28 +158,28 @@
       "brotliBytes": 3410
     },
     {
-      "path": "_nuxt/BtWdy8yn.js",
+      "path": "_nuxt/BWEtjWef.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 9152,
-      "gzipBytes": 3348,
-      "brotliBytes": 2890
+      "gzipBytes": 3352,
+      "brotliBytes": 2889
     },
     {
-      "path": "_nuxt/CWk1pEc0.js",
+      "path": "_nuxt/B8LMJQzb.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 9682,
       "gzipBytes": 3270,
-      "brotliBytes": 2878
+      "brotliBytes": 2879
     },
     {
-      "path": "_nuxt/0HTVGRoi.js",
+      "path": "_nuxt/CvtdQ4Lh.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 5807,
-      "gzipBytes": 2316,
-      "brotliBytes": 2068
+      "gzipBytes": 2317,
+      "brotliBytes": 2073
     },
     {
       "path": "_nuxt/FrQL3j7Q.js",
@@ -198,12 +198,12 @@
       "brotliBytes": 1428
     },
     {
-      "path": "_nuxt/DQrUareN.js",
+      "path": "_nuxt/BTmxk9Ht.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 3841,
-      "gzipBytes": 1445,
-      "brotliBytes": 1276
+      "gzipBytes": 1444,
+      "brotliBytes": 1274
     },
     {
       "path": "_nuxt/Bk6x-eer.js",
@@ -214,20 +214,20 @@
       "brotliBytes": 1296
     },
     {
-      "path": "_nuxt/C_OwReZK.js",
+      "path": "_nuxt/ldx_ojpi.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 3677,
-      "gzipBytes": 1366,
-      "brotliBytes": 1216
+      "gzipBytes": 1365,
+      "brotliBytes": 1215
     },
     {
       "path": "index.html",
       "kind": "html",
       "initial": true,
       "rawBytes": 4591,
-      "gzipBytes": 1274,
-      "brotliBytes": 1051
+      "gzipBytes": 1279,
+      "brotliBytes": 1047
     },
     {
       "path": "_nuxt/Input.WLDtoipB.css",
@@ -262,7 +262,7 @@
       "brotliBytes": 988
     },
     {
-      "path": "_nuxt/BYDBi6th.js",
+      "path": "_nuxt/CgvPQpKZ.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 2279,
@@ -278,20 +278,20 @@
       "brotliBytes": 861
     },
     {
-      "path": "_nuxt/q_hsLcLr.js",
+      "path": "_nuxt/qJEUgfP4.js",
       "kind": "lazy-js",
       "initial": false,
       "rawBytes": 1751,
-      "gzipBytes": 1020,
-      "brotliBytes": 918
+      "gzipBytes": 1019,
+      "brotliBytes": 915
     },
     {
-      "path": "_nuxt/LayoutsPanel.D5pcyBhT.css",
+      "path": "_nuxt/LayoutsPanel.CQ0wiypB.css",
       "kind": "lazy-css",
       "initial": false,
       "rawBytes": 4040,
-      "gzipBytes": 960,
-      "brotliBytes": 798
+      "gzipBytes": 958,
+      "brotliBytes": 807
     },
     {
       "path": "_nuxt/DataList.CcrTz-vn.css",
@@ -346,7 +346,7 @@
       "kind": "html",
       "initial": false,
       "rawBytes": 1406,
-      "gzipBytes": 756,
+      "gzipBytes": 757,
       "brotliBytes": 570
     },
     {
@@ -354,7 +354,7 @@
       "kind": "html",
       "initial": false,
       "rawBytes": 1406,
-      "gzipBytes": 756,
+      "gzipBytes": 757,
       "brotliBytes": 570
     },
     {
@@ -583,8 +583,8 @@
     {
       "path": "app/components/playground/LayoutsPanel.vue",
       "category": "playground",
-      "bytes": 42701,
-      "lines": 1222,
+      "bytes": 42835,
+      "lines": 1228,
       "description": "Interactive responsive showcase for Site, Sidebar, Desktop, Split, and Bento layouts"
     },
     {
@@ -688,7 +688,7 @@
     {
       "path": "app/components/ayu/SidebarNav.vue",
       "category": "primitives",
-      "bytes": 8250,
+      "bytes": 8239,
       "lines": 315,
       "description": "Custom accessible AyuSidebarNav UI primitive using pure semantic tokens"
     },
@@ -730,7 +730,7 @@
     {
       "path": "app/components/ayu/BottomNav.vue",
       "category": "primitives",
-      "bytes": 6309,
+      "bytes": 6306,
       "lines": 237,
       "description": "Custom accessible AyuBottomNav UI primitive using pure semantic tokens"
     },
@@ -1017,8 +1017,8 @@
     {
       "path": "tests/navigation-layouts.spec.ts",
       "category": "tooling-tests",
-      "bytes": 29830,
-      "lines": 678,
+      "bytes": 30912,
+      "lines": 691,
       "description": "Vitest unit & interaction test suite for navigation layouts"
     },
     {

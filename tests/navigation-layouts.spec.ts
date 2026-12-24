@@ -674,4 +674,17 @@ describe('Responsive Layout Components', () => {
     })
     expect(hiddenNav.find('.bento-bn').exists()).toBe(false)
   })
+
+  it('uses contrast-safe Light mode tokens in BottomNav/SidebarNav and closes preview drawers on layout tab change', () => {
+    const bottomNavSrc = readFileSync(join(process.cwd(), 'app/components/ayu/BottomNav.vue'), 'utf8')
+    expect(bottomNavSrc).toMatch(/\.ayu-bottom-nav__item--active\s+\.ayu-bottom-nav__indicator\s*\{[^}]*var\(--accent-text\)/)
+
+    const sidebarNavSrc = readFileSync(join(process.cwd(), 'app/components/ayu/SidebarNav.vue'), 'utf8')
+    expect(sidebarNavSrc).toMatch(/\.ayu-sidenav__item--active\s+\.ayu-sidenav__indicator\s*\{[^}]*var\(--accent-text\)/)
+    expect(sidebarNavSrc).not.toMatch(/ayu-sidenav__heading[^"]*ayu-muted/)
+    expect(sidebarNavSrc).toMatch(/\.ayu-sidenav__badge\s*\{[^}]*color:\s*var\(--text-primary\)/)
+
+    const layoutsPanelSrc = readFileSync(join(process.cwd(), 'app/components/playground/LayoutsPanel.vue'), 'utf8')
+    expect(layoutsPanelSrc).toMatch(/watch\(activeLayoutTab,\s*\(\)\s*=>\s*\{[\s\S]*?siteMenuOpen\.value\s*=\s*false[\s\S]*?sidebarOpen\.value\s*=\s*false[\s\S]*?desktopSidebarOpen\.value\s*=\s*false/)
+  })
 })
