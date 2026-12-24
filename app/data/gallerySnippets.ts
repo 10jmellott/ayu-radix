@@ -667,6 +667,202 @@ const items: DataListItem[] = [
 <AyuText as="p" variant="body-sm">
   Run <AyuCode size="${size}">pnpm dev</AyuCode> to start.
 </AyuText>`),
+
+  bottomNav: ({ style }: Settings<'style'>) =>
+    sfc(
+      `<AyuBottomNav v-model="active" :items="items" :sticky="false"${style === 'floating' ? ' floating' : ''} />`,
+      `
+${REF}
+const active = ref('home')
+const items = [
+  { id: 'home', label: 'Home', icon: 'home' },
+  { id: 'explore', label: 'Explore', icon: 'compass' },
+  { id: 'inbox', label: 'Inbox', icon: 'inbox', badge: 3 },
+  { id: 'profile', label: 'Profile', icon: 'user' },
+]`
+    ),
+
+  desktopLayout: () =>
+    sfc(
+      `
+<AyuDesktopLayout framed min-height="220px">
+  <template #menubar="{ isMobile, toggleSidebar }">
+    <div style="display: flex; align-items: center; gap: var(--space-1);">
+      <AyuIconButton
+        v-if="isMobile"
+        variant="ghost"
+        size="sm"
+        aria-label="Toggle explorer sidebar"
+        @click="toggleSidebar"
+      >
+        <AyuIcon name="menu" size="sm" />
+      </AyuIconButton>
+      <AyuText variant="label-md" tone="strong">Studio</AyuText>
+    </div>
+  </template>
+  <template #sidebar>
+    <AyuSidebarNav v-model="file" :sections="explorer" density="compact" />
+  </template>
+  <AyuText variant="body-sm">Workspace editor area</AyuText>
+  <template #status-bar>
+    <AyuStatusBar variant="accent">
+      <template #left>main · UTF-8</template>
+      <template #right>Ln 1, Col 1</template>
+    </AyuStatusBar>
+  </template>
+</AyuDesktopLayout>`,
+      `
+${REF}
+const file = ref('index')
+const explorer = [
+  { id: 'src', label: 'Files', items: [{ id: 'index', label: 'index.vue', icon: 'code' }] },
+]`
+    ),
+
+  hamburgerMenu: ({ side, style }: Settings<'side' | 'style'>) =>
+    sfc(
+      `
+<AyuHamburgerMenu v-model="open" side="${side}"${style === 'floating' ? ' floating' : ''} title="Navigation">
+  <AyuSidebarNav v-model="active" :sections="sections" @select="open = false" />
+</AyuHamburgerMenu>`,
+      `
+${REF}
+const open = ref(false)
+const active = ref('home')
+const sections = [
+  {
+    id: 'main',
+    label: 'Menu',
+    items: [
+      { id: 'home', label: 'Home', icon: 'home' },
+      { id: 'docs', label: 'Docs', icon: 'fileText' },
+    ],
+  },
+]`
+    ),
+
+  header: ({ variant, density, style }: Settings<'variant' | 'density' | 'style'>) =>
+    sfc(`
+<AyuHeader variant="${variant}" density="${density}"${style === 'floating' ? ' floating' : ''} bordered>
+  <template #brand>
+    <AyuText variant="label-lg" tone="strong">Acme</AyuText>
+  </template>
+  <AyuText variant="body-sm" tone="muted">Docs</AyuText>
+  <template #actions>
+    <AyuButton variant="primary" size="sm">Sign in</AyuButton>
+  </template>
+</AyuHeader>`),
+
+  layout: ({ variant, style }: Settings<'variant' | 'style'>) => {
+    const floatAttr = style === 'floating' ? ' floating' : ''
+    if (variant === 'sidebar') {
+      return sfc(
+        `
+<AyuLayout variant="sidebar" sidebar-width="sm"${floatAttr} min-height="200px">
+  <template #header="{ isMobile, toggleSidebar }">
+    <AyuHeader density="compact" bordered${floatAttr}>
+      <template #brand>
+        <AyuText variant="label-lg" tone="strong">App</AyuText>
+      </template>
+      <template #actions>
+        <AyuIconButton
+          v-if="isMobile"
+          variant="ghost"
+          size="sm"
+          aria-label="Toggle sidebar navigation"
+          @click="toggleSidebar"
+        >
+          <AyuIcon name="menu" size="sm" />
+        </AyuIconButton>
+      </template>
+    </AyuHeader>
+  </template>
+  <template #sidebar>
+    <AyuSidebarNav v-model="active" :sections="sections" density="compact" />
+  </template>
+  <AyuText variant="body-sm">Main dashboard content</AyuText>
+</AyuLayout>`,
+        `
+${REF}
+const active = ref('home')
+const sections = [
+  { id: 'ws', items: [{ id: 'home', label: 'Home', icon: 'home' }, { id: 'settings', label: 'Settings', icon: 'settings' }] },
+]`
+      )
+    }
+    if (variant === 'split') {
+      return sfc(`
+<AyuLayout variant="split" ratio="1:2" divided${floatAttr} min-height="140px">
+  <template #sidebar>
+    <AyuText variant="label-md" tone="strong">Primary Pane</AyuText>
+  </template>
+  <AyuText variant="body-sm">Detail pane content</AyuText>
+</AyuLayout>`)
+    }
+    if (variant === 'bento') {
+      return sfc(`
+<AyuLayout variant="bento" preset="featured" gap="sm"${floatAttr} show-bottom-nav="never" min-height="160px">
+  <template #hero>
+    <AyuText variant="title-md" tone="strong">Featured Tile</AyuText>
+  </template>
+  <template #aside>
+    <AyuText variant="label-md" tone="strong">Metrics</AyuText>
+  </template>
+  <template #accent>
+    <AyuText variant="label-md" tone="accent">99.9%</AyuText>
+  </template>
+  <template #sidebar>
+    <AyuText variant="label-md" tone="muted">Rail</AyuText>
+  </template>
+  <template #wide>
+    <AyuText variant="body-sm" tone="muted">Wide summary tile</AyuText>
+  </template>
+</AyuLayout>`)
+    }
+    return sfc(`
+<AyuLayout variant="site" max-width="default"${floatAttr} min-height="200px">
+  <template #header>
+    <AyuHeader density="compact" bordered${floatAttr}>
+      <template #brand>
+        <AyuText variant="label-lg" tone="strong">Brand</AyuText>
+      </template>
+    </AyuHeader>
+  </template>
+  <template #hero>
+    <AyuText variant="title-md" tone="strong">Hero Band</AyuText>
+  </template>
+  <AyuText variant="body-sm">Responsive site content</AyuText>
+  <template #footer>
+    <AyuText variant="body-sm" tone="muted">Footer</AyuText>
+  </template>
+</AyuLayout>`)
+  },
+
+  sidebarNav: ({ collapsed, style }: Settings<'collapsed' | 'style'>) =>
+    sfc(
+      `<AyuSidebarNav v-model="active" :sections="sections"${collapsed === 'true' ? ' collapsed' : ''}${style === 'floating' ? ' floating' : ''} />`,
+      `
+${REF}
+const active = ref('overview')
+const sections = [
+  {
+    id: 'workspace',
+    label: 'Workspace',
+    items: [
+      { id: 'overview', label: 'Overview', icon: 'home' },
+      { id: 'projects', label: 'Projects', icon: 'folder', badge: 4 },
+      { id: 'settings', label: 'Settings', icon: 'settings' },
+    ],
+  },
+]`
+    ),
+
+  statusBar: ({ variant, style }: Settings<'variant' | 'style'>) =>
+    sfc(`
+<AyuStatusBar variant="${variant}" density="compact"${style === 'floating' ? ' floating' : ''}>
+  <template #left>main · Ready</template>
+  <template #right>Ln 14, Col 8 · UTF-8</template>
+</AyuStatusBar>`),
 }
 
 /** Copyable code for the sample blocks in TypographyPanel. */

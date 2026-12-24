@@ -5,6 +5,11 @@ import { tabbableElements } from './focusable'
 const openModals: { returnFocusTo: HTMLElement | null }[] = []
 let pageOverflow = ''
 
+/** True while any modal overlay (dialog or uncontained drawer) is open on the stack. */
+export function hasOpenModal(): boolean {
+  return openModals.length > 0
+}
+
 function lockScroll() {
   const { style } = document.documentElement
   pageOverflow = style.overflow

@@ -10,7 +10,8 @@ function isRenderable(vnode: VNode): boolean {
 /**
  * Whether a slot renders anything besides comments and whitespace. Call it from the
  * template: slots aren't reactive, so a `computed` would miss one that is added later.
+ * Pass `props` for scoped slots that read or destructure their slot props.
  */
-export function hasSlotContent(slot: Slot | undefined): boolean {
-  return Boolean(slot?.().some(isRenderable))
+export function hasSlotContent(slot: Slot | undefined, props: Record<string, unknown> = {}): boolean {
+  return Boolean(slot?.(props).some(isRenderable))
 }

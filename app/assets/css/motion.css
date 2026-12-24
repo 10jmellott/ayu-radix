@@ -47,6 +47,17 @@
   }
 }
 
+@keyframes ayu-drawer-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 @keyframes ayu-progress-indeterminate {
   /* Constant-width bar sweeps fully off-left to fully off-right.
      The bar is 38% of the track, so 100% / 0.38 ≈ 263% clears the far edge. */
@@ -90,6 +101,24 @@
 
 .ayu-anim-drawer {
   animation: ayu-drawer-in var(--duration-surface-enter) var(--ease-out-expo) both;
+}
+
+.ayu-anim-drawer-left {
+  animation: ayu-drawer-in-left var(--duration-surface-enter) var(--ease-out-expo) both;
+}
+
+.ayu-backdrop-enter-active {
+  transition: opacity var(--duration-surface-enter) var(--ease-out-expo);
+}
+
+.ayu-backdrop-leave-active {
+  pointer-events: none;
+  transition: opacity var(--duration-surface-exit) var(--ease-in-exit);
+}
+
+.ayu-backdrop-enter-from,
+.ayu-backdrop-leave-to {
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

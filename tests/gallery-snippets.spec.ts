@@ -69,7 +69,7 @@ describe('gallery code snippets', () => {
   it('gives every card valid code that follows each of its variations', async () => {
     const wrapper = mount(ComponentGalleryPanel, { global })
     const cards = wrapper.findAllComponents(GalleryCard as Component)
-    expect(cards).toHaveLength(38)
+    expect(cards).toHaveLength(45)
 
     for (const card of cards) {
       const props = () => card.props() as CardProps
@@ -89,7 +89,7 @@ describe('gallery code snippets', () => {
       }
     }
     wrapper.unmount()
-  })
+  }, 15_000)
 
   it('renders all gallery cards in alphabetical order by title', () => {
     const wrapper = mount(ComponentGalleryPanel, { global })
