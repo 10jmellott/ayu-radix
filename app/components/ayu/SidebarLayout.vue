@@ -139,12 +139,14 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="ayu-sidebar-layout__body">
-      <div
-        v-if="hasSlotContent($slots.sidebar, { closeSidebar, collapsed: sidebarCollapsed && !isMobile }) && sidebarOpen && isMobile"
-        class="ayu-sidebar-layout__backdrop"
-        aria-hidden="true"
-        @click="closeSidebar"
-      />
+      <Transition name="ayu-backdrop">
+        <div
+          v-if="hasSlotContent($slots.sidebar, { closeSidebar, collapsed: sidebarCollapsed && !isMobile }) && sidebarOpen && isMobile"
+          class="ayu-sidebar-layout__backdrop"
+          aria-hidden="true"
+          @click="closeSidebar"
+        />
+      </Transition>
 
       <aside
         v-if="hasSlotContent($slots.sidebar, { closeSidebar, collapsed: sidebarCollapsed && !isMobile })"
@@ -329,8 +331,8 @@ onBeforeUnmount(() => {
     transform: translateX(-100%);
     visibility: hidden;
     transition:
-      transform var(--duration-surface-enter) var(--ease-out-expo),
-      visibility var(--duration-surface-enter);
+      transform var(--duration-surface-exit) var(--ease-in-exit),
+      visibility 0s var(--duration-surface-exit);
   }
 
   .ayu-sidebar-layout--side-right > .ayu-sidebar-layout__body > .ayu-sidebar-layout__sidebar {
@@ -348,6 +350,9 @@ onBeforeUnmount(() => {
   .ayu-sidebar-layout--side-right > .ayu-sidebar-layout__body > .ayu-sidebar-layout__sidebar.ayu-sidebar-layout__sidebar--open {
     transform: translateX(0);
     visibility: visible;
+    transition:
+      transform var(--duration-surface-enter) var(--ease-out-expo),
+      visibility 0s;
   }
 
   .ayu-sidebar-layout > .ayu-sidebar-layout__body > .ayu-sidebar-layout__main {

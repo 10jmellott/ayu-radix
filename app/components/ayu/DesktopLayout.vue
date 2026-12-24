@@ -143,12 +143,14 @@ onBeforeUnmount(() => {
         <slot name="activity-bar" />
       </div>
 
-      <div
-        v-if="showSidebar && hasSlotContent($slots.sidebar, { closeSidebar }) && sidebarOpen && isMobile"
-        class="ayu-desktop-layout__backdrop"
-        aria-hidden="true"
-        @click="closeSidebar"
-      />
+      <Transition name="ayu-backdrop">
+        <div
+          v-if="showSidebar && hasSlotContent($slots.sidebar, { closeSidebar }) && sidebarOpen && isMobile"
+          class="ayu-desktop-layout__backdrop"
+          aria-hidden="true"
+          @click="closeSidebar"
+        />
+      </Transition>
 
       <aside
         v-if="showSidebar && hasSlotContent($slots.sidebar, { closeSidebar })"
@@ -366,8 +368,8 @@ onBeforeUnmount(() => {
     transform: translateX(-100%);
     visibility: hidden;
     transition:
-      transform var(--duration-surface-enter) var(--ease-out-expo),
-      visibility var(--duration-surface-enter);
+      transform var(--duration-surface-exit) var(--ease-in-exit),
+      visibility 0s var(--duration-surface-exit);
   }
 
   .ayu-desktop-layout--contained > .ayu-desktop-layout__workbench > .ayu-desktop-layout__sidebar {
@@ -378,6 +380,9 @@ onBeforeUnmount(() => {
   .ayu-desktop-layout > .ayu-desktop-layout__workbench > .ayu-desktop-layout__sidebar.ayu-desktop-layout__sidebar--open {
     transform: translateX(0);
     visibility: visible;
+    transition:
+      transform var(--duration-surface-enter) var(--ease-out-expo),
+      visibility 0s;
   }
 
   .ayu-desktop-layout > .ayu-desktop-layout__workbench > .ayu-desktop-layout__center > .ayu-desktop-layout__workspace {

@@ -598,6 +598,26 @@ describe('Responsive Layout Components', () => {
     expect(hmenu.get('[role="dialog"]').classes()).toContain('ayu-hmenu__panel--floating')
   })
 
+  it('animates sidenav drawers and backdrops off on close', () => {
+    const motionSrc = readFileSync(join(process.cwd(), 'app/assets/css/motion.css'), 'utf8')
+    expect(motionSrc).toContain('.ayu-backdrop-leave-active')
+    expect(motionSrc).toContain('var(--duration-surface-exit)')
+
+    const hmenuSrc = readFileSync(join(process.cwd(), 'app/components/ayu/HamburgerMenu.vue'), 'utf8')
+    expect(hmenuSrc).toContain('<Transition name="ayu-hmenu">')
+    expect(hmenuSrc).toContain('.ayu-hmenu-leave-active')
+    expect(hmenuSrc).toContain('.ayu-hmenu-leave-to .ayu-hmenu__panel--left')
+    expect(hmenuSrc).toContain('.ayu-hmenu-leave-to .ayu-hmenu__panel--right')
+
+    const sidebarSrc = readFileSync(join(process.cwd(), 'app/components/ayu/SidebarLayout.vue'), 'utf8')
+    expect(sidebarSrc).toContain('<Transition name="ayu-backdrop">')
+    expect(sidebarSrc).toContain('visibility 0s var(--duration-surface-exit)')
+
+    const desktopSrc = readFileSync(join(process.cwd(), 'app/components/ayu/DesktopLayout.vue'), 'utf8')
+    expect(desktopSrc).toContain('<Transition name="ayu-backdrop">')
+    expect(desktopSrc).toContain('visibility 0s var(--duration-surface-exit)')
+  })
+
   it('renders AyuBentoLayout with named tile slots, preset/gap/width modifiers, and bottom-nav gating', () => {
     const wrapper = mount(AyuBentoLayout, {
       props: {

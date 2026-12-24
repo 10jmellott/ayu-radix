@@ -112,56 +112,57 @@ onBeforeUnmount(() => {
     </button>
 
     <Teleport defer :to="teleportTo || 'body'" :disabled="contained && !teleportTo">
-      <div
-        v-if="isOpen"
-        class="ayu-hmenu__backdrop"
-        :class="[
-          `ayu-hmenu__backdrop--${side}`,
-          { 'ayu-hmenu__backdrop--contained': contained },
-        ]"
-        @click.self="close"
-      >
+      <Transition name="ayu-hmenu">
         <div
-          :id="drawerId"
-          ref="panelRef"
-          role="dialog"
-          :aria-modal="contained ? undefined : 'true'"
-          :aria-labelledby="$slots.header ? undefined : titleId"
-          :aria-label="$slots.header ? title : undefined"
-          tabindex="-1"
-          class="ayu-hmenu__panel"
+          v-if="isOpen"
+          class="ayu-hmenu__backdrop"
           :class="[
-            `ayu-hmenu__panel--${side}`,
-            side === 'left' ? 'ayu-anim-drawer-left' : 'ayu-anim-drawer',
-            {
-              'ayu-hmenu__panel--floating': floating,
-              'ayu-hmenu__panel--contained': contained,
-            },
+            `ayu-hmenu__backdrop--${side}`,
+            { 'ayu-hmenu__backdrop--contained': contained },
           ]"
+          @click.self="close"
         >
-          <header class="ayu-hmenu__head">
-            <slot name="header" :close="close">
-              <h2 :id="titleId" class="ayu-text-title-md ayu-hmenu__title">{{ title }}</h2>
-            </slot>
-            <button
-              type="button"
-              class="ayu-hmenu__close ayu-icon-action"
-              aria-label="Close navigation menu"
-              @click="close"
-            >
-              <AyuIcon name="close" size="md" />
-            </button>
-          </header>
+          <div
+            :id="drawerId"
+            ref="panelRef"
+            role="dialog"
+            :aria-modal="contained ? undefined : 'true'"
+            :aria-labelledby="$slots.header ? undefined : titleId"
+            :aria-label="$slots.header ? title : undefined"
+            tabindex="-1"
+            class="ayu-hmenu__panel"
+            :class="[
+              `ayu-hmenu__panel--${side}`,
+              {
+                'ayu-hmenu__panel--floating': floating,
+                'ayu-hmenu__panel--contained': contained,
+              },
+            ]"
+          >
+            <header class="ayu-hmenu__head">
+              <slot name="header" :close="close">
+                <h2 :id="titleId" class="ayu-text-title-md ayu-hmenu__title">{{ title }}</h2>
+              </slot>
+              <button
+                type="button"
+                class="ayu-hmenu__close ayu-icon-action"
+                aria-label="Close navigation menu"
+                @click="close"
+              >
+                <AyuIcon name="close" size="md" />
+              </button>
+            </header>
 
-          <div class="ayu-hmenu__body">
-            <slot :close="close" />
+            <div class="ayu-hmenu__body">
+              <slot :close="close" />
+            </div>
+
+            <footer v-if="$slots.footer" class="ayu-hmenu__footer">
+              <slot name="footer" :close="close" />
+            </footer>
           </div>
-
-          <footer v-if="$slots.footer" class="ayu-hmenu__footer">
-            <slot name="footer" :close="close" />
-          </footer>
         </div>
-      </div>
+      </Transition>
     </Teleport>
   </div>
 </template>
@@ -288,5 +289,38 @@ onBeforeUnmount(() => {
   padding: var(--space-3) var(--space-4);
   border-top: var(--border-width-thin) solid var(--border-default);
   flex-shrink: 0;
+}
+
+/* Slide & fade enter / leave transitions for drawer and backdrop */
+.ayu-hmenu-enter-active {
+  transition: opacity var(--duration-surface-enter) var(--ease-out-expo);
+}
+
+.ayu-hmenu-leave-active {
+  pointer-events: none;
+  transition: opacity var(--duration-surface-exit) var(--ease-in-exit);
+}
+
+.ayu-hmenu-enter-active .ayu-hmenu__panel {
+  transition: transform var(--duration-surface-enter) var(--ease-out-expo);
+}
+
+.ayu-hmenu-leave-active .ayu-hmenu__panel {
+  transition: transform var(--duration-surface-exit) var(--ease-in-exit);
+}
+
+.ayu-hmenu-enter-from,
+.ayu-hmenu-leave-to {
+  opacity: 0;
+}
+
+.ayu-hmenu-enter-from .ayu-hmenu__panel--left,
+.ayu-hmenu-leave-to .ayu-hmenu__panel--left {
+  transform: translateX(calc(-100% - var(--space-3)));
+}
+
+.ayu-hmenu-enter-from .ayu-hmenu__panel--right,
+.ayu-hmenu-leave-to .ayu-hmenu__panel--right {
+  transform: translateX(calc(100% + var(--space-3)));
 }
 </style>
