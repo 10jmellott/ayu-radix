@@ -90,7 +90,7 @@ function onSelect(item: SidebarNavItem) {
               :aria-disabled="item.disabled ? 'true' : undefined"
               :tabindex="item.disabled ? -1 : undefined"
               :title="collapsed ? item.label : undefined"
-              @click.prevent="onSelect(item)"
+              @click="onSelect(item)"
             >
               <span class="ayu-sidenav__indicator" aria-hidden="true" />
               <AyuIcon v-if="item.icon" :name="item.icon" size="sm" class="ayu-sidenav__icon" />

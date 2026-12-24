@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { hasSlotContent } from '~/composables/slotContent'
+import { useModal } from '~/composables/useModal'
 
 export type AyuSidebarWidth = 'sm' | 'md' | 'lg'
 
@@ -26,7 +27,9 @@ const props = withDefaults(
 const sidebarOpen = defineModel<boolean>('sidebarOpen', { default: false })
 
 const rootRef = ref<HTMLElement | null>(null)
+const sidebarRef = ref<HTMLElement | null>(null)
 const isMobile = ref(false)
+const isModalDrawer = computed(() => sidebarOpen.value && isMobile.value && !props.contained)
 let observer: ResizeObserver | null = null
 
 function updateWidth(width: number) {
@@ -44,19 +47,28 @@ function closeSidebar() {
   sidebarOpen.value = false
 }
 
-function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape' && sidebarOpen.value && isMobile.value) {
+useModal(
+  () => isModalDrawer.value,
+  sidebarRef,
+  (event) => {
+    event.preventDefault()
+    closeSidebar()
+  }
+)
+
+function onContainedKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && sidebarOpen.value && isMobile.value && props.contained) {
     event.preventDefault()
     closeSidebar()
   }
 }
 
 watch(
-  () => sidebarOpen.value && isMobile.value,
+  () => sidebarOpen.value && isMobile.value && props.contained,
   (active) => {
     if (typeof document === 'undefined') return
-    if (active) document.addEventListener('keydown', onKeydown)
-    else document.removeEventListener('keydown', onKeydown)
+    if (active) document.addEventListener('keydown', onContainedKeydown)
+    else document.removeEventListener('keydown', onContainedKeydown)
   }
 )
 
@@ -76,7 +88,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   observer?.disconnect()
   if (typeof document !== 'undefined') {
-    document.removeEventListener('keydown', onKeydown)
+    document.removeEventListener('keydown', onContainedKeydown)
   }
 })
 </script>
@@ -111,11 +123,15 @@ onBeforeUnmount(() => {
 
       <aside
         v-if="hasSlotContent($slots.sidebar, { closeSidebar, collapsed: sidebarCollapsed && !isMobile })"
+        ref="sidebarRef"
         class="ayu-sidebar-layout__sidebar"
         :class="{
           'ayu-sidebar-layout__sidebar--open': sidebarOpen,
           'ayu-sidebar-layout__sidebar--drawer': isMobile,
         }"
+        :role="isModalDrawer ? 'dialog' : undefined"
+        :aria-modal="isModalDrawer ? 'true' : undefined"
+        :tabindex="isModalDrawer ? -1 : undefined"
         aria-label="Sidebar"
       >
         <slot name="sidebar" :close-sidebar="closeSidebar" :collapsed="sidebarCollapsed && !isMobile" />
@@ -303,7 +319,8 @@ onBeforeUnmount(() => {
     width: min(248px, 82%);
   }
 
-  .ayu-sidebar-layout__sidebar--open {
+  .ayu-sidebar-layout__sidebar.ayu-sidebar-layout__sidebar--open,
+  .ayu-sidebar-layout--side-right .ayu-sidebar-layout__sidebar.ayu-sidebar-layout__sidebar--open {
     transform: translateX(0);
     visibility: visible;
   }

@@ -1,4 +1,6 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { h, nextTick } from 'vue'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import AyuBottomNav from '~/components/ayu/BottomNav.vue'
@@ -14,6 +16,7 @@ import AyuStatusBar from '~/components/ayu/StatusBar.vue'
 enableAutoUnmount(afterEach)
 
 afterEach(() => {
+  vi.unstubAllGlobals()
   document.body.innerHTML = ''
 })
 
@@ -64,6 +67,9 @@ describe('AyuHamburgerMenu', () => {
     expect(trigger.attributes('aria-expanded')).toBe('true')
     const dialog = wrapper.get('[role="dialog"]')
     expect(dialog.attributes('id')).toBe(trigger.attributes('aria-controls'))
+    expect(dialog.attributes('aria-modal')).toBeUndefined()
+    expect(dialog.attributes('aria-labelledby')).toBeTruthy()
+    expect(dialog.attributes('aria-label')).toBeUndefined()
     expect(dialog.classes()).toContain('ayu-hmenu__panel--right')
     expect(dialog.text()).toContain('Site Menu')
     expect(dialog.text()).toContain('Links')
@@ -99,12 +105,29 @@ describe('AyuHamburgerMenu', () => {
     await nextTick()
     const panel = document.body.querySelector('[role="dialog"]')
     expect(panel).toBeTruthy()
+    expect(panel?.getAttribute('aria-modal')).toBe('true')
     expect(panel?.classList.contains('ayu-hmenu__panel--left')).toBe(true)
 
     const closeBtn = document.body.querySelector<HTMLButtonElement>('.ayu-hmenu__close')
     closeBtn?.click()
     await nextTick()
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual([false])
+  })
+
+  it('falls back to aria-label when a custom header slot replaces the default heading', async () => {
+    const wrapper = mount(AyuHamburgerMenu, {
+      props: { modelValue: true, title: 'Custom Drawer', contained: true },
+      slots: {
+        header: '<div class="custom-head">Brand</div>',
+        default: '<span>Links</span>',
+      },
+      attachTo: document.body,
+    })
+    await nextTick()
+    const dialog = wrapper.get('[role="dialog"]')
+    expect(dialog.find('.custom-head').text()).toBe('Brand')
+    expect(dialog.attributes('aria-labelledby')).toBeUndefined()
+    expect(dialog.attributes('aria-label')).toBe('Custom Drawer')
   })
 })
 
@@ -138,7 +161,10 @@ describe('AyuSidebarNav', () => {
     expect(items[1]!.attributes('aria-current')).toBeUndefined()
     expect(items[1]!.text()).toContain('5')
 
-    await items[1]!.trigger('click')
+    const clickEvent = new MouseEvent('click', { bubbles: true, cancelable: true })
+    items[1]!.element.dispatchEvent(clickEvent)
+    await nextTick()
+    expect(clickEvent.defaultPrevented).toBe(false)
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['projects'])
     expect(wrapper.emitted('select')?.[0]).toEqual([sections[0]!.items[1]])
 
@@ -181,11 +207,11 @@ describe('AyuStatusBar', () => {
 describe('AyuBottomNav', () => {
   const items = [
     { id: 'home', label: 'Home', icon: 'home' },
-    { id: 'inbox', label: 'Inbox', icon: 'inbox', badge: 2 },
+    { id: 'inbox', label: 'Inbox', icon: 'inbox', badge: 2, href: '#inbox' },
     { id: 'disabled', label: 'Soon', icon: 'settings', disabled: true },
   ]
 
-  it('handles selection, badges, disabled items, and aria-current', async () => {
+  it('handles selection, native href clicks, badges, disabled items, and aria-current', async () => {
     const wrapper = mount(AyuBottomNav, {
       props: { items, modelValue: 'home', sticky: false },
     })
@@ -194,7 +220,10 @@ describe('AyuBottomNav', () => {
     expect(btns[0]!.attributes('aria-current')).toBe('page')
     expect(btns[1]!.text()).toContain('2')
 
-    await btns[1]!.trigger('click')
+    const clickEvent = new MouseEvent('click', { bubbles: true, cancelable: true })
+    btns[1]!.element.dispatchEvent(clickEvent)
+    await nextTick()
+    expect(clickEvent.defaultPrevented).toBe(false)
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['inbox'])
     expect(wrapper.emitted('select')?.[0]).toEqual([items[1]])
 
@@ -330,5 +359,99 @@ describe('Responsive Layout Components', () => {
     expect(wrapper.find('.sp-primary').exists()).toBe(true)
     expect(wrapper.find('.sp-secondary').exists()).toBe(true)
     expect(wrapper.find('.sp-foot').exists()).toBe(true)
+  })
+
+  it('gives uncontained mobile drawers modal dialog semantics, focus management, and Escape close', async () => {
+    function stubWidth(width: number) {
+      let cb: ResizeObserverCallback | null = null
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          constructor(callback: ResizeObserverCallback) {
+            cb = callback
+          }
+          observe(target: Element) {
+            cb?.([{ contentRect: { width } } as ResizeObserverEntry], this as unknown as ResizeObserver)
+            void target
+          }
+          disconnect() {}
+        }
+      )
+    }
+
+    stubWidth(390)
+    const outsideTrigger = document.createElement('button')
+    outsideTrigger.textContent = 'Open sidebar'
+    document.body.appendChild(outsideTrigger)
+    outsideTrigger.focus()
+
+    // SidebarLayout mobile uncontained drawer
+    const sidebar = mount(AyuSidebarLayout, {
+      props: { sidebarOpen: false },
+      slots: {
+        sidebar: '<button class="sb-link">Home</button>',
+        default: '<main>Content</main>',
+      },
+      attachTo: document.body,
+    })
+    const sbAside = sidebar.get('aside')
+    expect(sbAside.attributes('role')).toBeUndefined()
+    expect(sbAside.attributes('aria-modal')).toBeUndefined()
+
+    await sidebar.setProps({ sidebarOpen: true })
+    await nextTick()
+    expect(sbAside.attributes('role')).toBe('dialog')
+    expect(sbAside.attributes('aria-modal')).toBe('true')
+    expect(sbAside.attributes('tabindex')).toBe('-1')
+    expect(document.activeElement).toBe(sbAside.element)
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+    await nextTick()
+    expect(sidebar.emitted('update:sidebarOpen')?.[0]).toEqual([false])
+    await sidebar.setProps({ sidebarOpen: false })
+    await nextTick()
+    expect(document.activeElement).toBe(outsideTrigger)
+    sidebar.unmount()
+
+    // DesktopLayout mobile uncontained drawer
+    outsideTrigger.focus()
+    const desktop = mount(AyuDesktopLayout, {
+      props: { sidebarOpen: false },
+      slots: {
+        sidebar: '<button class="dk-link">Explorer</button>',
+        default: '<main>Editor</main>',
+      },
+      attachTo: document.body,
+    })
+    const dkAside = desktop.get('aside')
+    expect(dkAside.attributes('role')).toBeUndefined()
+    expect(dkAside.attributes('aria-modal')).toBeUndefined()
+
+    await desktop.setProps({ sidebarOpen: true })
+    await nextTick()
+    expect(dkAside.attributes('role')).toBe('dialog')
+    expect(dkAside.attributes('aria-modal')).toBe('true')
+    expect(dkAside.attributes('tabindex')).toBe('-1')
+    expect(document.activeElement).toBe(dkAside.element)
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+    await nextTick()
+    expect(desktop.emitted('update:sidebarOpen')?.[0]).toEqual([false])
+    await desktop.setProps({ sidebarOpen: false })
+    await nextTick()
+    expect(document.activeElement).toBe(outsideTrigger)
+    desktop.unmount()
+  })
+
+  it('keeps DesktopLayout menubar unclipped and overrides right-side SidebarLayout transform when open', () => {
+    const desktopSrc = readFileSync(join(process.cwd(), 'app/components/ayu/DesktopLayout.vue'), 'utf8')
+    const menubarRule = desktopSrc.match(/\.ayu-desktop-layout__menubar\s*\{([^}]*)\}/)?.[1] ?? ''
+    expect(menubarRule).not.toMatch(/overflow(-[xy])?:\s*(auto|scroll|hidden|clip)/)
+    expect(menubarRule).toContain('z-index: var(--z-dropdown)')
+
+    const sidebarSrc = readFileSync(join(process.cwd(), 'app/components/ayu/SidebarLayout.vue'), 'utf8')
+    expect(sidebarSrc).toMatch(
+      /\.ayu-sidebar-layout--side-right\s+\.ayu-sidebar-layout__sidebar\.ayu-sidebar-layout__sidebar--open\s*\{[^}]*transform:\s*translateX\(0\)/
+    )
   })
 })

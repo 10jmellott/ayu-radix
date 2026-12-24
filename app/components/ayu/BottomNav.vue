@@ -55,7 +55,7 @@ function onSelect(item: BottomNavItem) {
           :aria-current="props.modelValue === item.id ? 'page' : undefined"
           :aria-disabled="item.disabled ? 'true' : undefined"
           :tabindex="item.disabled ? -1 : undefined"
-          @click.prevent="onSelect(item)"
+          @click="onSelect(item)"
         >
           <span class="ayu-bottom-nav__indicator" aria-hidden="true" />
           <span class="ayu-bottom-nav__icon-wrap">
