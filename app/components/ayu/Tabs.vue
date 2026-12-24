@@ -128,7 +128,7 @@ watch(() => [props.tabs, props.compact, props.hideTabs], refresh, { deep: true, 
 
 <template>
   <div class="ayu-tabs">
-    <div v-if="!hideTabs" class="ayu-tablist-track">
+    <div v-show="!hideTabs" class="ayu-tablist-track">
       <div
         ref="tablistRef"
         role="tablist"

@@ -239,6 +239,7 @@ async function copyThemeConfig() {
   <AyuDesktopLayout
     v-if="pageLayout === 'desktop'"
     v-model:sidebar-open="sidebarOpen"
+    class="desktop-shell"
     :show-toolbar="desktopToolbar"
     :show-inspector="desktopInspector"
     :show-panel="desktopPanel"
@@ -434,7 +435,7 @@ async function copyThemeConfig() {
       </template>
 
       <template #layouts>
-        <LazyLayoutsPanel />
+        <LazyLayoutsPanel :active="activeTab === 'layouts'" />
       </template>
 
       <template #gallery>
@@ -867,7 +868,7 @@ async function copyThemeConfig() {
       </template>
 
       <template #layouts>
-        <LazyLayoutsPanel />
+        <LazyLayoutsPanel :active="activeTab === 'layouts'" />
       </template>
 
       <template #gallery>
@@ -921,6 +922,10 @@ async function copyThemeConfig() {
 </template>
 
 <style scoped>
+.desktop-shell {
+  height: 100dvh;
+}
+
 .app-brand {
   display: flex;
   align-items: center;

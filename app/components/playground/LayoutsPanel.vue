@@ -10,6 +10,10 @@ import GalleryCode from './GalleryCode.vue'
 type ViewportMode = 'desktop' | 'tablet' | 'mobile'
 type MenuStyle = 'docked' | 'floating'
 
+const props = withDefaults(defineProps<{ active?: boolean }>(), {
+  active: true,
+})
+
 const siteDrawerHost = ref<HTMLElement | null>(null)
 const activeLayoutTab = ref('site')
 const viewport = ref<ViewportMode>('desktop')
@@ -141,11 +145,19 @@ const desktopPanel = ref(true)
 const desktopSidebarOpen = ref(false)
 const desktopActiveFile = ref('theme')
 
-watch(activeLayoutTab, () => {
+function closePreviewDrawers() {
   siteMenuOpen.value = false
   sidebarOpen.value = false
   desktopSidebarOpen.value = false
-})
+}
+
+watch(activeLayoutTab, closePreviewDrawers)
+watch(
+  () => props.active,
+  (isActive) => {
+    if (!isActive) closePreviewDrawers()
+  }
+)
 
 const desktopMenus: MenubarSection[] = [
   {

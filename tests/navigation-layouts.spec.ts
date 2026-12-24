@@ -688,7 +688,9 @@ describe('Responsive Layout Components', () => {
     expect(sidebarNavSrc).toMatch(/\.ayu-sidenav__badge\s*\{[^}]*color:\s*var\(--text-primary\)/)
 
     const layoutsPanelSrc = readFileSync(join(process.cwd(), 'app/components/playground/LayoutsPanel.vue'), 'utf8')
-    expect(layoutsPanelSrc).toMatch(/watch\(activeLayoutTab,\s*\(\)\s*=>\s*\{[\s\S]*?siteMenuOpen\.value\s*=\s*false[\s\S]*?sidebarOpen\.value\s*=\s*false[\s\S]*?desktopSidebarOpen\.value\s*=\s*false/)
+    expect(layoutsPanelSrc).toMatch(/function closePreviewDrawers\(\)\s*\{[\s\S]*?siteMenuOpen\.value\s*=\s*false[\s\S]*?sidebarOpen\.value\s*=\s*false[\s\S]*?desktopSidebarOpen\.value\s*=\s*false/)
+    expect(layoutsPanelSrc).toContain('watch(activeLayoutTab, closePreviewDrawers)')
+    expect(layoutsPanelSrc).toMatch(/watch\(\s*\(\)\s*=>\s*props\.active,[\s\S]*?if\s*\(!isActive\)\s*closePreviewDrawers\(\)/)
     expect(layoutsPanelSrc).toMatch(/\.preview-frame\s*\{[^}]*isolation:\s*isolate[^}]*z-index:\s*0/)
   })
 
@@ -696,9 +698,17 @@ describe('Responsive Layout Components', () => {
     const layoutSrc = readFileSync(join(process.cwd(), 'app/components/ayu/Layout.vue'), 'utf8')
     expect(layoutSrc).toMatch(/\.ayu-layout\s*\{[^}]*isolation:\s*isolate[^}]*z-index:\s*0/)
     expect(layoutSrc).toMatch(/\.ayu-layout\s*>\s*\.ayu-layout__header:has\(\[aria-expanded='true'\]\)\s*\{[^}]*z-index:\s*var\(--z-popover\)/)
+    expect(layoutSrc).toMatch(/\.ayu-layout\s*>\s*\.ayu-layout__split-grid\s*>\s*\.ayu-layout__split-secondary:only-child\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/)
 
     const desktopSrc = readFileSync(join(process.cwd(), 'app/components/ayu/DesktopLayout.vue'), 'utf8')
     expect(desktopSrc).toMatch(/\.ayu-desktop-layout\s*\{[^}]*isolation:\s*isolate[^}]*z-index:\s*0/)
+
+    const tabsSrc = readFileSync(join(process.cwd(), 'app/components/ayu/Tabs.vue'), 'utf8')
+    expect(tabsSrc).toContain('<div v-show="!hideTabs" class="ayu-tablist-track">')
+
+    const indexSrc = readFileSync(join(process.cwd(), 'app/pages/index.vue'), 'utf8')
+    expect(indexSrc.match(/<LazyLayoutsPanel :active="activeTab === 'layouts'" \/>/g)).toHaveLength(2)
+    expect(indexSrc).toMatch(/\.desktop-shell\s*\{[^}]*height:\s*100dvh/)
   })
 
   it('toggles DesktopLayout toolbar with showToolbar prop', () => {

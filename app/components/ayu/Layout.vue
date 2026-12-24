@@ -636,6 +636,10 @@ const rootClasses = computed(() => [
   padding: var(--space-4);
 }
 
+.ayu-layout > .ayu-layout__split-grid > .ayu-layout__split-secondary:only-child {
+  grid-column: 1 / -1;
+}
+
 .ayu-layout > .ayu-layout__split-grid > .ayu-layout__split-primary {
   background-color: var(--bg-panel);
 }
