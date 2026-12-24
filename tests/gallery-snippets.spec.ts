@@ -69,7 +69,7 @@ describe('gallery code snippets', () => {
   it('gives every card valid code that follows each of its variations', async () => {
     const wrapper = mount(ComponentGalleryPanel, { global })
     const cards = wrapper.findAllComponents(GalleryCard as Component)
-    expect(cards).toHaveLength(47)
+    expect(cards).toHaveLength(48)
 
     for (const card of cards) {
       const props = () => card.props() as CardProps

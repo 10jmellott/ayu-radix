@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import AyuBentoLayout from '~/components/ayu/BentoLayout.vue'
 import AyuDesktopLayout from '~/components/ayu/DesktopLayout.vue'
 import AyuSidebarLayout from '~/components/ayu/SidebarLayout.vue'
 import AyuSiteLayout from '~/components/ayu/SiteLayout.vue'
@@ -23,11 +24,11 @@ import {
 import { useAyuTheme } from '~/composables/useAyuTheme'
 import { useToast } from '~/composables/useToast'
 
-type SiteLayoutId = 'site' | 'sidebar' | 'desktop' | 'split'
+type SiteLayoutId = 'site' | 'sidebar' | 'desktop' | 'split' | 'bento'
 
 const LAYOUT_STORAGE_KEY = 'ayu-radix-site-layout'
 const FLOATING_STORAGE_KEY = 'ayu-radix-floating-menus'
-const VALID_LAYOUTS: readonly SiteLayoutId[] = ['site', 'sidebar', 'desktop', 'split']
+const VALID_LAYOUTS: readonly SiteLayoutId[] = ['site', 'sidebar', 'desktop', 'split', 'bento']
 
 const {
   appearance,
@@ -95,6 +96,7 @@ const layoutOptions: SelectOption[] = [
   { value: 'sidebar', label: 'Sidebar' },
   { value: 'desktop', label: 'Desktop' },
   { value: 'split', label: 'Split' },
+  { value: 'bento', label: 'Bento' },
 ]
 
 const layoutLabel = computed(() =>
@@ -105,6 +107,7 @@ const activeLayoutComponent = computed(() => {
   if (pageLayout.value === 'sidebar') return AyuSidebarLayout
   if (pageLayout.value === 'desktop') return AyuDesktopLayout
   if (pageLayout.value === 'split') return AyuSplitLayout
+  if (pageLayout.value === 'bento') return AyuBentoLayout
   return AyuSiteLayout
 })
 
@@ -136,6 +139,17 @@ const activeLayoutProps = computed(() => {
       minHeight: '100dvh',
     }
   }
+  if (pageLayout.value === 'bento') {
+    return {
+      preset: 'dashboard' as const,
+      gap: 'md' as const,
+      maxWidth: 'default' as const,
+      stickyHeader: true,
+      floating: floatingMenus.value,
+      showBottomNav: 'mobile' as const,
+      minHeight: '100dvh',
+    }
+  }
   return {
     maxWidth: 'default' as const,
     stickyHeader: true,
@@ -146,8 +160,8 @@ const activeLayoutProps = computed(() => {
 
 const mainTabs = [
   { id: 'playground', label: 'Playground', icon: 'dashboard' },
-  { id: 'layouts', label: 'Layouts', icon: 'layout', badge: 4 },
-  { id: 'gallery', label: 'Components', icon: 'grid', badge: 47 },
+  { id: 'layouts', label: 'Layouts', icon: 'layout', badge: 5 },
+  { id: 'gallery', label: 'Components', icon: 'grid', badge: 48 },
   { id: 'typography', label: 'Typography', icon: 'type' },
   { id: 'tokens', label: 'Variables', icon: 'palette' },
   { id: 'bundle', label: 'Bundle', icon: 'layers' },
@@ -163,8 +177,8 @@ const sidebarSections: SidebarNavSection[] = [
     label: 'Explore',
     items: [
       { id: 'playground', label: 'Playground', icon: 'dashboard' },
-      { id: 'layouts', label: 'Layouts', icon: 'layout', badge: 4 },
-      { id: 'gallery', label: 'Components', icon: 'grid', badge: 47 },
+      { id: 'layouts', label: 'Layouts', icon: 'layout', badge: 5 },
+      { id: 'gallery', label: 'Components', icon: 'grid', badge: 48 },
     ],
   },
   {
@@ -180,7 +194,7 @@ const sidebarSections: SidebarNavSection[] = [
 
 const mobileBottomItems: BottomNavItem[] = [
   { id: 'playground', label: 'Play', icon: 'dashboard' },
-  { id: 'layouts', label: 'Layouts', icon: 'layout', badge: 4 },
+  { id: 'layouts', label: 'Layouts', icon: 'layout', badge: 5 },
   { id: 'gallery', label: 'UI', icon: 'grid' },
   { id: 'tokens', label: 'Tokens', icon: 'palette' },
 ]
@@ -292,11 +306,11 @@ async function copyThemeConfig() {
         :density="pageLayout === 'split' ? 'compact' : 'default'"
         bordered
         :floating="floatingMenus"
-        :contained="pageLayout === 'site'"
+        :contained="pageLayout === 'site' || pageLayout === 'bento'"
       >
         <template #leading>
           <AyuHamburgerMenu
-            v-if="pageLayout === 'site'"
+            v-if="pageLayout === 'site' || pageLayout === 'bento'"
             v-model="hamburgerOpen"
             side="left"
             title="Ayu Radix"
@@ -733,7 +747,92 @@ async function copyThemeConfig() {
       </div>
     </template>
 
-    <!-- Main Interactive Tabs (single lazy instance shared by all 4 layouts) -->
+    <!-- Bento Layout Named Tile Slots -->
+    <template v-if="pageLayout === 'bento'" #side>
+      <div class="shell-side-stack">
+        <AyuSidebarNav
+          v-model="activeTab"
+          :sections="sidebarSections"
+          density="compact"
+          aria-label="Bento layout navigation"
+        />
+      </div>
+    </template>
+
+    <template v-if="pageLayout === 'bento'" #hero>
+      <div class="bento-hero-tile">
+        <div class="bento-hero-tile__badges">
+          <AyuBadge tone="primary" mono>Bento Grid</AyuBadge>
+          <AyuBadge tone="neutral" mono>{{ floatingMenus ? 'floating' : 'docked' }}</AyuBadge>
+        </div>
+        <AyuText as="h2" variant="headline-lg" tone="strong" class="no-m">
+          Interactive Ayu × Radix UI Playground
+        </AyuText>
+        <AyuText as="p" variant="body-md" class="hero-lead no-m">
+          Switch between Ayu Light, Mirage, and Dark palettes, accent roles, corner radii, scaling, and page layouts in real time.
+        </AyuText>
+      </div>
+    </template>
+
+    <template v-if="pageLayout === 'bento'" #secondary>
+      <div class="shell-side-stack bento-stat-tile">
+        <AyuText variant="label-sm" tone="muted">SYSTEM INVENTORY</AyuText>
+        <div class="bento-stat-tile__row">
+          <div class="bento-stat-tile__metric">
+            <AyuText variant="headline-lg" tone="strong" tabular class="no-m">48</AyuText>
+            <AyuText variant="label-sm" tone="muted">Components</AyuText>
+          </div>
+          <div class="bento-stat-tile__metric">
+            <AyuText variant="headline-lg" tone="strong" tabular class="no-m">5</AyuText>
+            <AyuText variant="label-sm" tone="muted">Layouts</AyuText>
+          </div>
+        </div>
+        <AyuBadge tone="success" dot>Tri-mode AA</AyuBadge>
+      </div>
+    </template>
+
+    <template v-if="pageLayout === 'bento'" #accent>
+      <div class="shell-side-stack">
+        <AyuText variant="label-sm" tone="muted">ACCENT</AyuText>
+        <div class="accent-grid accent-grid--compact" role="group" aria-label="Bento accent color">
+          <button
+            v-for="acc in AYU_ACCENTS"
+            :key="acc.id"
+            type="button"
+            class="accent-chip"
+            :aria-pressed="accentColor === acc.id"
+            @click="accentColor = acc.id as AyuAccentColor"
+          >
+            <span class="accent-dot" :style="{ backgroundColor: `var(${acc.cssVar})` }" />
+            <span class="ayu-text-label-sm">{{ acc.label }}</span>
+          </button>
+        </div>
+      </div>
+    </template>
+
+    <template v-if="pageLayout === 'bento'" #wide>
+      <div class="shell-side-stack">
+        <div class="config-card__head">
+          <AyuText variant="label-sm" tone="muted" class="config-card__eyebrow">
+            ACTIVE THEME CONFIG
+          </AyuText>
+          <div class="config-card__actions">
+            <AyuBadge tone="primary" mono>{{ appearance }}</AyuBadge>
+            <AyuIconButton
+              variant="ghost"
+              size="sm"
+              aria-label="Copy theme configuration"
+              @click="copyThemeConfig"
+            >
+              <AyuIcon name="copy" size="sm" />
+            </AyuIconButton>
+          </div>
+        </div>
+        <pre class="config-code ayu-text-code-sm"><code>{{ themeCodeSnippet }}</code></pre>
+      </div>
+    </template>
+
+    <!-- Main Interactive Tabs (single lazy instance shared by all 5 layouts) -->
     <AyuTabs
       v-model="activeTab"
       lazy
@@ -742,7 +841,11 @@ async function copyThemeConfig() {
     >
       <template #playground>
         <div class="playground-view">
-          <section class="hero-grid" :class="{ 'hero-grid--single': pageLayout !== 'site' }">
+          <section
+            v-if="pageLayout !== 'bento'"
+            class="hero-grid"
+            :class="{ 'hero-grid--single': pageLayout !== 'site' }"
+          >
             <div class="hero-copy">
               <AyuText as="h2" variant="headline-lg" tone="strong" class="no-m">
                 Interactive Ayu × Radix UI Playground
@@ -798,8 +901,8 @@ async function copyThemeConfig() {
       </template>
     </AyuTabs>
 
-    <!-- Footer (Site, Sidebar, Split) -->
-    <template v-if="pageLayout === 'site' || pageLayout === 'sidebar'" #footer>
+    <!-- Footer (Site, Sidebar, Split, Bento) -->
+    <template v-if="pageLayout === 'site' || pageLayout === 'sidebar' || pageLayout === 'bento'" #footer>
       <div class="app-footer" :class="{ 'app-footer--padded': pageLayout === 'sidebar' }">
         <AyuText variant="body-sm" tone="muted" class="no-m">
           Ayu Radix Design System · Tri-mode semantic primitives
@@ -818,8 +921,8 @@ async function copyThemeConfig() {
       </AyuStatusBar>
     </template>
 
-    <!-- Mobile Bottom Navigation (Site layout only) -->
-    <template v-if="pageLayout === 'site'" #bottom-nav>
+    <!-- Mobile Bottom Navigation (Site & Bento layouts) -->
+    <template v-if="pageLayout === 'site' || pageLayout === 'bento'" #bottom-nav>
       <AyuBottomNav
         v-model="activeTab"
         :items="mobileBottomItems"
@@ -897,6 +1000,39 @@ async function copyThemeConfig() {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
+}
+
+.bento-hero-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  height: 100%;
+}
+
+.bento-hero-tile__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.bento-stat-tile {
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.bento-stat-tile__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.bento-stat-tile__metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
 }
 
 .desktop-panel-output {

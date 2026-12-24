@@ -42,6 +42,7 @@ const catalog: GalleryMeta[] = [
   { id: 'aspect-ratio', category: 'data', keywords: 'aspect ratio 16:9 4:3 1:1 21:9 3:4 media landscape' },
   { id: 'avatar', category: 'data', keywords: 'avatar image initials editable group stacked team' },
   { id: 'badge', category: 'actions', keywords: 'badge numeric dot pill status' },
+  { id: 'bento-layout', category: 'layouts', keywords: 'bento box grid layout dashboard featured asymmetric balanced tiles' },
   { id: 'blockquote', category: 'data', keywords: 'blockquote quote citation excerpt prose attribution' },
   { id: 'bottom-nav', category: 'layouts', keywords: 'bottom nav mobile navigation bar tabbar' },
   { id: 'button', category: 'actions', keywords: 'button primary secondary ghost destructive icon' },
@@ -522,6 +523,21 @@ const siteLayoutVariations: GalleryVariation<typeof galSiteLayout.value>[] = [
   },
 ]
 
+const galBentoLayout = ref({ preset: 'featured', style: 'docked' })
+const bentoLayoutVariations: GalleryVariation<typeof galBentoLayout.value>[] = [
+  {
+    key: 'preset',
+    label: 'Preset',
+    options: [
+      { value: 'featured', label: 'Featured' },
+      { value: 'balanced', label: 'Balanced' },
+      { value: 'asymmetric', label: 'Asymmetric' },
+      { value: 'dashboard', label: 'Dashboard' },
+    ],
+  },
+  floatingStyleVariation,
+]
+
 const galSplitLayout = ref({ ratio: '1:2' })
 const splitLayoutVariations: GalleryVariation<typeof galSplitLayout.value>[] = [
   {
@@ -708,6 +724,46 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
         </div>
         <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
           Six semantic tones per variant. Corners follow the theme radius; <code>pill</code> forces a capsule.
+        </AyuText>
+      </GalleryCard>
+
+      <!-- Bento Layout -->
+      <GalleryCard
+        v-if="isVisible('bento-layout')"
+        v-model="galBentoLayout"
+        title="Bento Layout"
+        :variations="bentoLayoutVariations"
+        :code="gallerySnippets.bentoLayout(galBentoLayout)"
+      >
+        <div class="gal-layout-frame">
+          <AyuBentoLayout
+            :preset="(galBentoLayout.preset as 'featured' | 'balanced' | 'asymmetric' | 'dashboard')"
+            gap="sm"
+            max-width="full"
+            :sticky-header="false"
+            :floating="galBentoLayout.style === 'floating'"
+            show-bottom-nav="never"
+            min-height="150px"
+          >
+            <template #hero>
+              <AyuText variant="label-lg" tone="strong">Hero</AyuText>
+            </template>
+            <template #secondary>
+              <AyuText variant="label-sm" tone="strong">Metrics</AyuText>
+            </template>
+            <template #accent>
+              <AyuText variant="label-sm" tone="accent">99.9%</AyuText>
+            </template>
+            <template #side>
+              <AyuText variant="label-sm" tone="muted">Rail</AyuText>
+            </template>
+            <template #wide>
+              <AyuText variant="body-sm" tone="muted">Wide summary tile</AyuText>
+            </template>
+          </AyuBentoLayout>
+        </div>
+        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
+          Modular bento-box tile grid with four responsive presets and floating card support.
         </AyuText>
       </GalleryCard>
 

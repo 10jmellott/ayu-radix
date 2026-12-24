@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import type { AyuBentoGap, AyuBentoPreset } from '~/components/ayu/BentoLayout.vue'
 import type { BottomNavItem } from '~/components/ayu/BottomNav.vue'
 import type { MenubarSection } from '~/components/ayu/Menubar.vue'
 import type { NavMenuItem } from '~/components/ayu/NavigationMenu.vue'
@@ -45,7 +46,11 @@ const showCode = ref<Record<string, boolean>>({
   sidebar: false,
   desktop: false,
   split: false,
+  bento: false,
 })
+
+const bentoPreset = ref<AyuBentoPreset>('featured')
+const bentoGap = ref<AyuBentoGap>('md')
 
 function toggleCode(key: string) {
   showCode.value[key] = !showCode.value[key]
@@ -318,6 +323,38 @@ const splitSnippet = `<template>
       <!-- Detail view pane -->
     </template>
   </AyuSplitLayout>
+</template>`
+
+const bentoSnippet = `<template>
+  <AyuBentoLayout preset="featured" gap="md">
+    <template #header>
+      <AyuHeader density="compact" bordered>
+        <template #brand>
+          <AyuText variant="label-lg" tone="strong">Overview</AyuText>
+        </template>
+      </AyuHeader>
+    </template>
+
+    <template #hero>
+      <!-- Primary featured tile -->
+    </template>
+
+    <template #secondary>
+      <!-- Secondary metric or preview tile -->
+    </template>
+
+    <template #accent>
+      <!-- Subtle accent highlight tile -->
+    </template>
+
+    <template #side>
+      <!-- Compact side tile (tall rail in asymmetric/dashboard) -->
+    </template>
+
+    <template #wide>
+      <!-- Wide summary or activity strip -->
+    </template>
+  </AyuBentoLayout>
 </template>`
 </script>
 
@@ -796,6 +833,132 @@ const splitSnippet = `<template>
 
       <GalleryCode v-if="showCode.split" :code="splitSnippet" label="SplitLayout example" />
     </section>
+
+    <!-- 5. BentoLayout -->
+    <section class="layout-section" aria-labelledby="layout-bento-heading">
+      <div class="layout-section__head">
+        <div>
+          <AyuText id="layout-bento-heading" as="h3" variant="title-lg" tone="strong" class="no-m">
+            Bento Box Layout
+          </AyuText>
+          <AyuText variant="body-sm" tone="muted" class="no-m">
+            Asymmetric modular tile grid with <AyuCode>hero</AyuCode>, <AyuCode>secondary</AyuCode>, <AyuCode>accent</AyuCode>, <AyuCode>side</AyuCode>, and <AyuCode>wide</AyuCode> slots. Collapses cleanly from 4 columns to 2 (tablet) to 1 (mobile).
+          </AyuText>
+        </div>
+        <div class="layout-section__actions">
+          <AyuToggleGroup
+            :model-value="bentoPreset"
+            :options="[
+              { value: 'featured', label: 'Featured' },
+              { value: 'balanced', label: 'Balanced' },
+              { value: 'asymmetric', label: 'Asymmetric' },
+              { value: 'dashboard', label: 'Dashboard' },
+            ]"
+            size="sm"
+            aria-label="Bento preset"
+            @update:model-value="bentoPreset = $event as AyuBentoPreset"
+          />
+          <AyuToggleGroup
+            :model-value="bentoGap"
+            :options="[
+              { value: 'sm', label: 'S' },
+              { value: 'md', label: 'M' },
+              { value: 'lg', label: 'L' },
+            ]"
+            size="sm"
+            aria-label="Bento grid gap"
+            @update:model-value="bentoGap = $event as AyuBentoGap"
+          />
+          <AyuButton variant="ghost" size="sm" @click="toggleCode('bento')">
+            <AyuIcon name="code" size="sm" />
+            <span>{{ showCode.bento ? 'Hide code' : 'Code' }}</span>
+          </AyuButton>
+        </div>
+      </div>
+
+      <div class="preview-frame-wrap">
+        <div class="preview-frame" :style="frameStyle">
+          <AyuBentoLayout
+            :preset="bentoPreset"
+            :gap="bentoGap"
+            max-width="full"
+            :sticky-header="false"
+            :floating="isFloating"
+            show-bottom-nav="never"
+            min-height="320px"
+          >
+            <template #header>
+              <AyuHeader variant="surface" density="compact" bordered :floating="isFloating">
+                <template #brand>
+                  <AyuText variant="label-lg" tone="strong">Studio Pulse</AyuText>
+                </template>
+                <template #actions>
+                  <AyuBadge tone="primary" mono>{{ bentoPreset }}</AyuBadge>
+                  <AyuButton variant="primary" size="sm">Share</AyuButton>
+                </template>
+              </AyuHeader>
+            </template>
+
+            <template #side>
+              <div class="demo-stack">
+                <AyuText variant="label-sm" tone="muted">QUICK NAV</AyuText>
+                <AyuSidebarNav
+                  v-model="sidebarActive"
+                  :sections="[sidebarSections[0]!]"
+                  density="compact"
+                  aria-label="Bento quick navigation"
+                />
+              </div>
+            </template>
+
+            <template #hero>
+              <div class="demo-bento-hero">
+                <AyuBadge tone="info" size="sm" mono>Featured Tile</AyuBadge>
+                <AyuText as="h4" variant="headline-md" tone="strong" class="no-m">
+                  Ship modular dashboards with zero layout shift
+                </AyuText>
+                <AyuText variant="body-sm" tone="muted" class="no-m">
+                  CSS Grid dense auto-placement keeps omitted slots gap-free while container queries adapt every tile to desktop, tablet, and mobile frames.
+                </AyuText>
+              </div>
+            </template>
+
+            <template #secondary>
+              <div class="demo-stack">
+                <AyuText variant="label-sm" tone="muted">WEEKLY THROUGHPUT</AyuText>
+                <AyuText variant="headline-lg" tone="strong" tabular class="no-m">1,428</AyuText>
+                <AyuProgress :value="74" size="sm" label="Sprint progress" />
+              </div>
+            </template>
+
+            <template #accent>
+              <div class="demo-stack">
+                <AyuText variant="label-sm" tone="accent">UPTIME</AyuText>
+                <AyuText variant="title-lg" tone="strong" tabular class="no-m">99.98%</AyuText>
+                <AyuBadge tone="success" dot size="sm">Healthy</AyuBadge>
+              </div>
+            </template>
+
+            <template #wide>
+              <div class="demo-row-between demo-wrap">
+                <div class="demo-bento-wide-copy">
+                  <AyuText variant="label-lg" tone="strong" class="no-m">Recent Activity</AyuText>
+                  <AyuText variant="body-sm" tone="muted" class="no-m">
+                    Design tokens v2.4 synced across Light, Mirage, and Dark modes.
+                  </AyuText>
+                </div>
+                <div class="demo-inline-badges">
+                  <AyuBadge tone="neutral" mono>48 primitives</AyuBadge>
+                  <AyuBadge tone="primary" mono>{{ isFloating ? 'floating' : 'docked' }}</AyuBadge>
+                </div>
+              </div>
+            </template>
+          </AyuBentoLayout>
+        </div>
+      </div>
+
+      <GalleryCode v-if="showCode.bento" :code="bentoSnippet" label="BentoLayout example" />
+    </section>
   </div>
 </template>
 
@@ -984,5 +1147,31 @@ const splitSnippet = `<template>
   background-color: var(--accent-primary-soft);
   border-color: var(--accent-primary);
   color: var(--accent-text);
+}
+
+.demo-bento-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 100%;
+}
+
+.demo-bento-wide-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+}
+
+.demo-wrap {
+  flex-wrap: wrap;
+}
+
+.demo-inline-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
 }
 </style>

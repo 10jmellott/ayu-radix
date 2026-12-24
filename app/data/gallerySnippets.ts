@@ -668,6 +668,26 @@ const items: DataListItem[] = [
   Run <AyuCode size="${size}">pnpm dev</AyuCode> to start.
 </AyuText>`),
 
+  bentoLayout: ({ preset, style }: Settings<'preset' | 'style'>) =>
+    sfc(`
+<AyuBentoLayout preset="${preset}" gap="sm"${style === 'floating' ? ' floating' : ''} min-height="160px">
+  <template #hero>
+    <AyuText variant="title-md" tone="strong">Featured Tile</AyuText>
+  </template>
+  <template #secondary>
+    <AyuText variant="label-md" tone="strong">Secondary</AyuText>
+  </template>
+  <template #accent>
+    <AyuText variant="label-md" tone="accent">99.9%</AyuText>
+  </template>
+  <template #side>
+    <AyuText variant="label-md" tone="muted">Side Rail</AyuText>
+  </template>
+  <template #wide>
+    <AyuText variant="body-sm" tone="muted">Wide summary tile</AyuText>
+  </template>
+</AyuBentoLayout>`),
+
   bottomNav: ({ style }: Settings<'style'>) =>
     sfc(
       `<AyuBottomNav v-model="active" :items="items" :sticky="false"${style === 'floating' ? ' floating' : ''} />`,

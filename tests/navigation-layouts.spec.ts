@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { h, nextTick } from 'vue'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
+import AyuBentoLayout from '~/components/ayu/BentoLayout.vue'
 import AyuBottomNav from '~/components/ayu/BottomNav.vue'
 import AyuDesktopLayout from '~/components/ayu/DesktopLayout.vue'
 import AyuHamburgerMenu from '~/components/ayu/HamburgerMenu.vue'
@@ -464,6 +465,7 @@ describe('Responsive Layout Components', () => {
     expect(mount(AyuSidebarLayout, { props: { floating: true } }).classes()).toContain('ayu-sidebar-layout--floating')
     expect(mount(AyuDesktopLayout, { props: { floating: true } }).classes()).toContain('ayu-desktop-layout--floating')
     expect(mount(AyuSplitLayout, { props: { floating: true } }).classes()).toContain('ayu-split-layout--floating')
+    expect(mount(AyuBentoLayout, { props: { floating: true } }).classes()).toContain('ayu-bento-layout--floating')
 
     const hmenu = mount(AyuHamburgerMenu, {
       props: { modelValue: true, floating: true, contained: true },
@@ -472,5 +474,54 @@ describe('Responsive Layout Components', () => {
     })
     await nextTick()
     expect(hmenu.get('[role="dialog"]').classes()).toContain('ayu-hmenu__panel--floating')
+  })
+
+  it('renders AyuBentoLayout with named tile slots, preset/gap/width modifiers, and bottom-nav gating', () => {
+    const wrapper = mount(AyuBentoLayout, {
+      props: {
+        preset: 'dashboard',
+        gap: 'lg',
+        maxWidth: 'wide',
+        stickyHeader: false,
+        padded: false,
+        showBottomNav: 'always',
+      },
+      slots: {
+        header: '<div class="bento-h">Header</div>',
+        side: '<div class="bento-side">Nav</div>',
+        hero: '<div class="bento-hero">Hero</div>',
+        secondary: '<div class="bento-sec">Secondary</div>',
+        accent: '<div class="bento-acc">Accent</div>',
+        wide: '<div class="bento-wide">Wide</div>',
+        default: '<div class="bento-main">Main</div>',
+        footer: '<div class="bento-f">Footer</div>',
+        'bottom-nav': '<div class="bento-bn">BottomNav</div>',
+      },
+    })
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining([
+        'ayu-bento-layout--preset-dashboard',
+        'ayu-bento-layout--gap-lg',
+        'ayu-bento-layout--width-wide',
+        'ayu-bento-layout--bottom-always',
+      ])
+    )
+    expect(wrapper.classes()).not.toContain('ayu-bento-layout--sticky-header')
+    expect(wrapper.classes()).not.toContain('ayu-bento-layout--padded')
+    expect(wrapper.find('.bento-h').text()).toBe('Header')
+    expect(wrapper.find('.bento-side').text()).toBe('Nav')
+    expect(wrapper.find('.bento-hero').text()).toBe('Hero')
+    expect(wrapper.find('.bento-sec').text()).toBe('Secondary')
+    expect(wrapper.find('.bento-acc').text()).toBe('Accent')
+    expect(wrapper.find('.bento-wide').text()).toBe('Wide')
+    expect(wrapper.find('.bento-main').text()).toBe('Main')
+    expect(wrapper.find('.bento-f').text()).toBe('Footer')
+    expect(wrapper.find('.bento-bn').text()).toBe('BottomNav')
+
+    const hiddenNav = mount(AyuBentoLayout, {
+      props: { showBottomNav: 'never' },
+      slots: { 'bottom-nav': '<div class="bento-bn">Hidden</div>' },
+    })
+    expect(hiddenNav.find('.bento-bn').exists()).toBe(false)
   })
 })
