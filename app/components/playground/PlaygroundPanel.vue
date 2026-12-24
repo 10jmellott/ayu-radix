@@ -616,11 +616,6 @@ const panelOptions = AYU_PANEL_BACKGROUNDS.map((p) => ({ value: p.id, label: p.l
 // ---------------------------------------------------------------------------
 const pgDrawerOpen = ref(false)
 const pgNavActive = ref('overview')
-const pgBottomItems = [
-  { id: 'overview', label: 'Overview', icon: 'home' },
-  { id: 'envs', label: 'Envs', icon: 'layers' },
-  { id: 'logs', label: 'Activity', icon: 'inbox' },
-]
 const pgSidebarSections = [
   {
     id: 'console',
@@ -919,40 +914,8 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <!-- Responsive shells & desktop status bar -->
+    <!-- Console status bar -->
     <AyuCard variant="elevated" padding="none" class="pg-shell-card">
-      <AyuCollapsible title="Layout shell previews (Site · Sidebar · Desktop · Split · Bento)" :default-open="false">
-        <div class="pg-shells">
-          <AyuSplitLayout ratio="1:1" divided min-height="100px">
-            <template #primary>
-              <AyuSiteLayout min-height="100px" show-bottom-nav="always">
-                <AyuText variant="body-sm" tone="muted">SiteLayout content</AyuText>
-                <template #bottom-nav>
-                  <AyuBottomNav v-model="pgNavActive" :items="pgBottomItems" :sticky="false" />
-                </template>
-              </AyuSiteLayout>
-            </template>
-            <template #secondary>
-              <AyuSidebarLayout sidebar-width="sm" contained min-height="100px">
-                <template #sidebar>
-                  <AyuText variant="label-sm" tone="muted">Sidebar</AyuText>
-                </template>
-                <AyuDesktopLayout framed contained min-height="96px">
-                  <AyuText variant="body-sm" tone="muted">DesktopLayout workspace</AyuText>
-                </AyuDesktopLayout>
-              </AyuSidebarLayout>
-            </template>
-          </AyuSplitLayout>
-          <AyuBentoLayout preset="balanced" gap="sm" :sticky-header="false" show-bottom-nav="never" min-height="80px">
-            <template #hero>
-              <AyuText variant="label-sm" tone="strong">BentoLayout hero</AyuText>
-            </template>
-            <template #secondary>
-              <AyuText variant="label-sm" tone="muted">BentoLayout tile</AyuText>
-            </template>
-          </AyuBentoLayout>
-        </div>
-      </AyuCollapsible>
       <AyuStatusBar variant="surface" density="compact">
         <template #left>
           <AyuText variant="code-sm" tone="muted">{{ releaseVersion }}</AyuText>
@@ -1031,10 +994,6 @@ onBeforeUnmount(() => {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-}
-
-.pg-shells {
-  padding-top: var(--space-2);
 }
 
 /* Keep open menus above the cards below. The extra classes outrank the z-index

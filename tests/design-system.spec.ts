@@ -189,17 +189,39 @@ describe('Ayu Radix Design System Contract', () => {
     expect(violations).toEqual([])
   })
 
-  it('uses every Ayu primitive in the Playground example', () => {
-    const source = readFileSync(join(ROOT, 'app', 'components', 'playground', 'PlaygroundPanel.vue'), 'utf8')
-    const template = source.slice(source.indexOf('<template>'))
-    const missing = readdirSync(join(ROOT, 'app', 'components', 'ayu'))
+  it('uses every Ayu primitive across Playground and Layouts examples', () => {
+    const playgroundSource = readFileSync(join(ROOT, 'app', 'components', 'playground', 'PlaygroundPanel.vue'), 'utf8')
+    const playgroundTemplate = playgroundSource.slice(playgroundSource.indexOf('<template>'))
+    const layoutsSource = readFileSync(join(ROOT, 'app', 'components', 'playground', 'LayoutsPanel.vue'), 'utf8')
+    const layoutsTemplate = layoutsSource.slice(layoutsSource.indexOf('<template>'))
+
+    // Full-page layout shells and mobile BottomNav live in the Layouts tab (and parent shell),
+    // not nested inside the Playground release console.
+    const layoutPrimitives = new Set([
+      'BentoLayout',
+      'BottomNav',
+      'DesktopLayout',
+      'SidebarLayout',
+      'SiteLayout',
+      'SplitLayout',
+    ])
+
+    const allPrimitives = readdirSync(join(ROOT, 'app', 'components', 'ayu'))
       .map((file) => file.replace('.vue', ''))
       // The viewport is mounted once in app.vue; the example drives it through useToast()
       .filter((name) => name !== 'ToastViewport')
-      .filter((name) => !new RegExp(`<Ayu${name}[\\s>]`).test(template))
 
-    expect(missing).toEqual([])
-    expect(source).toContain('useToast()')
+    const missingInPlayground = allPrimitives
+      .filter((name) => !layoutPrimitives.has(name))
+      .filter((name) => !new RegExp(`<Ayu${name}[\\s>]`).test(playgroundTemplate))
+
+    const missingInLayouts = allPrimitives
+      .filter((name) => layoutPrimitives.has(name))
+      .filter((name) => !new RegExp(`<Ayu${name}[\\s>]`).test(layoutsTemplate))
+
+    expect(missingInPlayground).toEqual([])
+    expect(missingInLayouts).toEqual([])
+    expect(playgroundSource).toContain('useToast()')
   })
 
   it('does not include any Radix UI npm package in package.json', () => {

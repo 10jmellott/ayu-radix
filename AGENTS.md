@@ -9,7 +9,7 @@ Enforced by `tests/design-system.spec.ts`:
 - **Semantic tokens only** (`--bg-*`, `--surface-*`, `--text-*`, `--border-*`, `--accent-*`, `--status-*`, `--space-*`, `--radius-*`, `--duration-*`, `--ease-*`).
 - **`pnpm` only:** Never use `npm install`/`yarn` or commit `package-lock.json`.
 - **Touch hover & iOS floor:** Gate decorative `:hover` with `@media (hover: hover)` (and ignore `pointerType === 'touch'`). Text fields use `--field-font-size-min`.
-- **Playground coverage:** Every `Ayu*` primitive (except `ToastViewport`) must be used in `PlaygroundPanel.vue`.
+- **Playground coverage:** Every `Ayu*` primitive (except `ToastViewport`) must be used in `PlaygroundPanel.vue`, except page-level layout shells and `BottomNav` which are covered in `LayoutsPanel.vue`.
 
 ## Non-Obvious Traps
 - **Color tokens (`app/assets/css/theme.css`):**
