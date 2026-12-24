@@ -72,6 +72,8 @@ withDefaults(
 }
 
 .ayu-split-layout > .ayu-split-layout__header {
+  position: relative;
+  z-index: var(--z-sticky);
   flex-shrink: 0;
   border-bottom: var(--border-width-thin) solid var(--border-default);
 }

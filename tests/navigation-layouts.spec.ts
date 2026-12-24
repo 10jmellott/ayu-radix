@@ -471,6 +471,9 @@ describe('Responsive Layout Components', () => {
     const splitSrc = readFileSync(join(process.cwd(), 'app/components/ayu/SplitLayout.vue'), 'utf8')
     expect(splitSrc).toContain('.ayu-split-layout--ratio-1-3 > .ayu-split-layout__grid')
     expect(splitSrc).toContain('.ayu-split-layout--divided > .ayu-split-layout__grid > .ayu-split-layout__primary')
+    const splitHeaderRule = splitSrc.match(/\.ayu-split-layout\s*>\s*\.ayu-split-layout__header\s*\{([^}]*)\}/)?.[1] ?? ''
+    expect(splitHeaderRule).toContain('position: relative')
+    expect(splitHeaderRule).toContain('z-index: var(--z-sticky)')
   })
 
   it('gates modal scroll lock on mounted sidebar and coordinates contained focus restoration & Escape stack', async () => {
