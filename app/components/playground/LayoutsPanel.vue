@@ -135,6 +135,7 @@ const sidebarSections: SidebarNavSection[] = [
 // ---------------------------------------------------------------------------
 // 3. DesktopLayout demo state
 // ---------------------------------------------------------------------------
+const desktopToolbar = ref(true)
 const desktopInspector = ref(true)
 const desktopPanel = ref(true)
 const desktopSidebarOpen = ref(false)
@@ -159,6 +160,7 @@ const desktopMenus: MenubarSection[] = [
     id: 'view',
     label: 'View',
     items: [
+      { id: 'toolbar', label: 'Toggle Toolbar', shortcut: '⌘T' },
       { id: 'inspector', label: 'Toggle Inspector', shortcut: '⌘I' },
       { id: 'panel', label: 'Toggle Terminal', shortcut: '⌘J' },
     ],
@@ -179,6 +181,7 @@ const desktopExplorer: SidebarNavSection[] = [
 ]
 
 function onDesktopMenu(_menu: string, itemId: string) {
+  if (itemId === 'toolbar') desktopToolbar.value = !desktopToolbar.value
   if (itemId === 'inspector') desktopInspector.value = !desktopInspector.value
   if (itemId === 'panel') desktopPanel.value = !desktopPanel.value
 }
@@ -266,7 +269,7 @@ const sidebarSnippet = `<template>
 
     <template #sidebar="{ closeSidebar, collapsed: isCollapsed, isMobile }">
       <AyuSidebarNav v-model="active" :sections="sections" :collapsed="isCollapsed" @select="closeSidebar">
-        <template v-if="!isMobile" #header>
+        <template v-if="!isMobile" #footer>
           <AyuIconButton
             variant="ghost"
             size="sm"
@@ -288,7 +291,7 @@ const sidebarSnippet = `<template>
 </template>`
 
 const desktopSnippet = `<template>
-  <AyuDesktopLayout framed :show-inspector="showInspector" :show-panel="showPanel">
+  <AyuDesktopLayout framed :show-toolbar="showToolbar" :show-inspector="showInspector" :show-panel="showPanel">
     <template #menubar="{ toggleSidebar }">
       <AyuIconButton variant="ghost" size="sm" aria-label="Toggle explorer" @click="toggleSidebar">
         <AyuIcon name="panelLeft" size="sm" />
@@ -594,7 +597,7 @@ const bentoSnippet = `<template>
                 density="compact"
                 @select="closeSidebar"
               >
-                <template v-if="!isMobile" #header>
+                <template v-if="!isMobile" #footer>
                   <div class="demo-sidebar-collapse" :class="{ 'demo-sidebar-collapse--collapsed': collapsed }">
                     <AyuIconButton
                       variant="ghost"
@@ -660,11 +663,30 @@ const bentoSnippet = `<template>
           </AyuText>
         </div>
         <div class="layout-section__actions">
-          <AyuButton variant="soft" size="sm" @click="desktopInspector = !desktopInspector">
+          <AyuButton
+            :variant="desktopToolbar ? 'soft' : 'ghost'"
+            size="sm"
+            :aria-pressed="desktopToolbar"
+            @click="desktopToolbar = !desktopToolbar"
+          >
+            <AyuIcon name="tune" size="sm" />
+            <span>Toolbar</span>
+          </AyuButton>
+          <AyuButton
+            :variant="desktopInspector ? 'soft' : 'ghost'"
+            size="sm"
+            :aria-pressed="desktopInspector"
+            @click="desktopInspector = !desktopInspector"
+          >
             <AyuIcon name="panelRight" size="sm" />
             <span>Inspector</span>
           </AyuButton>
-          <AyuButton variant="soft" size="sm" @click="desktopPanel = !desktopPanel">
+          <AyuButton
+            :variant="desktopPanel ? 'soft' : 'ghost'"
+            size="sm"
+            :aria-pressed="desktopPanel"
+            @click="desktopPanel = !desktopPanel"
+          >
             <AyuIcon name="terminal" size="sm" />
             <span>Panel</span>
           </AyuButton>
@@ -682,6 +704,7 @@ const bentoSnippet = `<template>
             framed
             contained
             :floating="isFloating"
+            :show-toolbar="desktopToolbar"
             :show-inspector="desktopInspector"
             :show-panel="desktopPanel"
             min-height="420px"
@@ -1220,6 +1243,18 @@ const bentoSnippet = `<template>
   align-items: center;
   justify-content: flex-end;
   padding-inline: var(--space-1);
+  opacity: 0.55;
+  transition: opacity var(--duration-state-change) var(--ease-out-expo);
+}
+
+.demo-sidebar-collapse:focus-within {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .demo-sidebar-collapse:hover {
+    opacity: 1;
+  }
 }
 
 .demo-sidebar-collapse--collapsed {

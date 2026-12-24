@@ -183,8 +183,11 @@ describe('AyuSidebarNav', () => {
 
 describe('AyuStatusBar', () => {
   it('renders left, default, and right slots with semantic variant and live role', () => {
+    const plain = mount(AyuStatusBar)
+    expect(plain.classes()).not.toContain('ayu-status-bar--bordered')
+
     const wrapper = mount(AyuStatusBar, {
-      props: { variant: 'accent', live: true, density: 'default' },
+      props: { variant: 'accent', live: true, density: 'default', bordered: true },
       slots: {
         left: '<span class="sb-left">main</span>',
         default: '<span class="sb-center">Building...</span>',
@@ -696,5 +699,18 @@ describe('Responsive Layout Components', () => {
 
     const desktopSrc = readFileSync(join(process.cwd(), 'app/components/ayu/DesktopLayout.vue'), 'utf8')
     expect(desktopSrc).toMatch(/\.ayu-desktop-layout\s*\{[^}]*isolation:\s*isolate[^}]*z-index:\s*0/)
+  })
+
+  it('toggles DesktopLayout toolbar with showToolbar prop', () => {
+    const shown = mount(AyuDesktopLayout, {
+      slots: { toolbar: '<div class="dt-tool">Toolbar</div>', default: '<main>Editor</main>' },
+    })
+    expect(shown.find('.dt-tool').exists()).toBe(true)
+
+    const hidden = mount(AyuDesktopLayout, {
+      props: { showToolbar: false },
+      slots: { toolbar: '<div class="dt-tool">Toolbar</div>', default: '<main>Editor</main>' },
+    })
+    expect(hidden.find('.dt-tool').exists()).toBe(false)
   })
 })

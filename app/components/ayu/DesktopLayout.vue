@@ -6,6 +6,7 @@ import { hasOpenModal, useModal } from '~/composables/useModal'
 const props = withDefaults(
   defineProps<{
     showSidebar?: boolean
+    showToolbar?: boolean
     showInspector?: boolean
     showPanel?: boolean
     framed?: boolean
@@ -15,6 +16,7 @@ const props = withDefaults(
   }>(),
   {
     showSidebar: true,
+    showToolbar: true,
     showInspector: true,
     showPanel: false,
     framed: false,
@@ -131,7 +133,7 @@ onBeforeUnmount(() => {
       <slot name="menubar" :toggle-sidebar="toggleSidebar" :sidebar-open="sidebarOpen" :is-mobile="isMobile" />
     </div>
 
-    <div v-if="hasSlotContent($slots.toolbar)" class="ayu-desktop-layout__toolbar">
+    <div v-if="showToolbar && hasSlotContent($slots.toolbar)" class="ayu-desktop-layout__toolbar">
       <slot name="toolbar" />
     </div>
 

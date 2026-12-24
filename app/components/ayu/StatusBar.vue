@@ -16,7 +16,7 @@ withDefaults(
   {
     variant: 'surface',
     density: 'compact',
-    bordered: true,
+    bordered: false,
     floating: false,
     live: false,
     ariaLabel: 'Status bar',

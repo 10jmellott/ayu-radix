@@ -105,7 +105,8 @@ withDefaults(
 
 .ayu-header--floating.ayu-header--contained {
   max-width: var(--container-max);
-  width: calc(100% - 2 * var(--space-4));
+  width: calc(100% - 2 * var(--page-margin));
+  padding-inline: 0;
 }
 
 .ayu-header--floating.ayu-header--sticky {
@@ -123,10 +124,14 @@ withDefaults(
   padding-inline: var(--space-4);
 }
 
-.ayu-header--contained .ayu-header__inner {
+.ayu-header--contained:not(.ayu-header--floating) {
+  padding-inline: var(--page-margin);
+}
+
+.ayu-header--contained:not(.ayu-header--floating) .ayu-header__inner {
   max-width: var(--container-max);
   margin-inline: auto;
-  padding-inline: var(--page-margin);
+  padding-inline: 0;
 }
 
 .ayu-header--compact .ayu-header__inner {

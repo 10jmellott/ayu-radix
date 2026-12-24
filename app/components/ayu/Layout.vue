@@ -355,6 +355,7 @@ const rootClasses = computed(() => [
 
 .ayu-layout--split > .ayu-layout__footer {
   background-color: transparent;
+  border-top: none;
 }
 
 /* Max-width containers (site & bento) */
@@ -427,25 +428,27 @@ const rootClasses = computed(() => [
   min-width: 0;
 }
 
-.ayu-layout--padded > .ayu-layout__hero > .ayu-layout__container {
+.ayu-layout--padded > .ayu-layout__hero {
   padding: var(--space-6) var(--page-margin);
 }
 
-.ayu-layout--site.ayu-layout--padded > .ayu-layout__main > .ayu-layout__container {
+.ayu-layout--site.ayu-layout--padded > .ayu-layout__main {
   padding: var(--space-5) var(--page-margin);
 }
 
-.ayu-layout--padded > .ayu-layout__footer > .ayu-layout__footer-inner {
+.ayu-layout--site.ayu-layout--padded > .ayu-layout__footer,
+.ayu-layout--bento.ayu-layout--padded > .ayu-layout__footer {
   padding: var(--space-4) var(--page-margin);
 }
 
 @container ayu-layout (width < 768px) {
-  .ayu-layout--padded > .ayu-layout__hero > .ayu-layout__container,
-  .ayu-layout--site.ayu-layout--padded > .ayu-layout__main > .ayu-layout__container {
+  .ayu-layout--padded > .ayu-layout__hero,
+  .ayu-layout--site.ayu-layout--padded > .ayu-layout__main {
     padding: var(--space-4);
   }
 
-  .ayu-layout--padded > .ayu-layout__footer > .ayu-layout__footer-inner {
+  .ayu-layout--site.ayu-layout--padded > .ayu-layout__footer,
+  .ayu-layout--bento.ayu-layout--padded > .ayu-layout__footer {
     padding: var(--space-3) var(--space-4);
   }
 }
@@ -863,6 +866,12 @@ const rootClasses = computed(() => [
   padding: var(--space-3) var(--page-margin) 0;
 }
 
+.ayu-layout--site.ayu-layout--floating > .ayu-layout__header :deep(.ayu-header--floating),
+.ayu-layout--bento.ayu-layout--floating > .ayu-layout__header :deep(.ayu-header--floating) {
+  width: 100%;
+  margin: 0 auto;
+}
+
 .ayu-layout--site.ayu-layout--floating.ayu-layout--width-default > .ayu-layout__header :deep(.ayu-header--floating),
 .ayu-layout--bento.ayu-layout--floating.ayu-layout--width-default > .ayu-layout__header :deep(.ayu-header--floating) {
   max-width: var(--container-max);
@@ -890,6 +899,7 @@ const rootClasses = computed(() => [
 
 .ayu-layout--site.ayu-layout--floating.ayu-layout--padded > .ayu-layout__footer > .ayu-layout__footer-inner,
 .ayu-layout--bento.ayu-layout--floating.ayu-layout--padded > .ayu-layout__footer > .ayu-layout__footer-inner {
+  padding: var(--space-4);
   background-color: var(--surface-card-bg);
   backdrop-filter: var(--surface-backdrop-filter);
   border: var(--border-width-thin) solid var(--border-default);
@@ -911,6 +921,11 @@ const rootClasses = computed(() => [
   .ayu-layout--site.ayu-layout--floating > .ayu-layout__header,
   .ayu-layout--bento.ayu-layout--floating > .ayu-layout__header {
     padding: var(--space-2) var(--space-3) 0;
+  }
+
+  .ayu-layout--site.ayu-layout--floating.ayu-layout--padded > .ayu-layout__hero,
+  .ayu-layout--site.ayu-layout--floating.ayu-layout--padded > .ayu-layout__main {
+    padding-inline: var(--space-3);
   }
 
   .ayu-layout--site.ayu-layout--floating > .ayu-layout__footer,

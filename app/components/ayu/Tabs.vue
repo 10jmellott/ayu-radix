@@ -18,11 +18,13 @@ const props = withDefaults(
     ariaLabel?: string
     compact?: boolean
     lazy?: boolean
+    hideTabs?: boolean
   }>(),
   {
     ariaLabel: 'Tabs',
     compact: false,
     lazy: false,
+    hideTabs: false,
   }
 )
 
@@ -121,12 +123,12 @@ watch(
   { flush: 'post' }
 )
 
-watch(() => [props.tabs, props.compact], refresh, { deep: true, flush: 'post' })
+watch(() => [props.tabs, props.compact, props.hideTabs], refresh, { deep: true, flush: 'post' })
 </script>
 
 <template>
   <div class="ayu-tabs">
-    <div class="ayu-tablist-track">
+    <div v-if="!hideTabs" class="ayu-tablist-track">
       <div
         ref="tablistRef"
         role="tablist"
@@ -173,9 +175,10 @@ watch(() => [props.tabs, props.compact], refresh, { deep: true, flush: 'post' })
       v-show="tab.id === modelValue"
       :id="`${uid}-panel-${tab.id}`"
       :key="`panel-${tab.id}`"
-      role="tabpanel"
-      :aria-labelledby="`${uid}-tab-${tab.id}`"
-      :tabindex="0"
+      :role="hideTabs ? 'region' : 'tabpanel'"
+      :aria-labelledby="!hideTabs ? `${uid}-tab-${tab.id}` : undefined"
+      :aria-label="hideTabs ? tab.label : undefined"
+      :tabindex="hideTabs ? undefined : 0"
       class="ayu-tabpanel"
     >
       <slot v-if="!lazy || visitedTabs.has(tab.id)" :name="tab.id" />
