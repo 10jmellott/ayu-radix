@@ -308,44 +308,6 @@ async function copyThemeConfig() {
         :floating="floatingMenus"
         :contained="pageLayout === 'site' || pageLayout === 'bento'"
       >
-        <template #leading>
-          <AyuHamburgerMenu
-            v-if="pageLayout === 'site' || pageLayout === 'bento'"
-            v-model="hamburgerOpen"
-            side="left"
-            title="Ayu Radix"
-            size="sm"
-            :floating="floatingMenus"
-          >
-            <AyuSidebarNav
-              v-model="activeTab"
-              :sections="sidebarSections"
-              aria-label="Site navigation"
-              @select="hamburgerOpen = false"
-            />
-          </AyuHamburgerMenu>
-          <template v-else-if="pageLayout === 'sidebar'">
-            <AyuIconButton
-              v-if="slotProps?.isMobile"
-              variant="ghost"
-              size="sm"
-              aria-label="Toggle sidebar navigation"
-              @click="slotProps?.toggleSidebar?.()"
-            >
-              <AyuIcon name="menu" size="sm" />
-            </AyuIconButton>
-            <AyuIconButton
-              v-else
-              variant="ghost"
-              size="sm"
-              :aria-label="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
-              @click="sidebarCollapsed = !sidebarCollapsed"
-            >
-              <AyuIcon name="panelLeft" size="sm" />
-            </AyuIconButton>
-          </template>
-        </template>
-
         <template #brand>
           <div class="app-brand">
             <div class="app-brand__mark" aria-hidden="true">
@@ -449,6 +411,32 @@ async function copyThemeConfig() {
                 </AyuButton>
               </div>
             </AyuPopover>
+
+            <AyuHamburgerMenu
+              v-if="pageLayout === 'site' || pageLayout === 'bento'"
+              v-model="hamburgerOpen"
+              side="right"
+              title="Ayu Radix"
+              size="sm"
+              :floating="floatingMenus"
+            >
+              <AyuSidebarNav
+                v-model="activeTab"
+                :sections="sidebarSections"
+                aria-label="Site navigation"
+                @select="hamburgerOpen = false"
+              />
+            </AyuHamburgerMenu>
+
+            <AyuIconButton
+              v-else-if="pageLayout === 'sidebar' && slotProps?.isMobile"
+              variant="ghost"
+              size="sm"
+              aria-label="Toggle sidebar navigation"
+              @click="slotProps?.toggleSidebar?.()"
+            >
+              <AyuIcon name="menu" size="sm" />
+            </AyuIconButton>
           </div>
         </template>
       </AyuHeader>
@@ -610,7 +598,21 @@ async function copyThemeConfig() {
         :density="pageLayout === 'desktop' ? 'compact' : 'default'"
         aria-label="Playground navigation"
         @select="slotProps?.closeSidebar?.()"
-      />
+      >
+        <template v-if="pageLayout === 'sidebar' && !slotProps?.isMobile" #header="{ collapsed }">
+          <div class="sidebar-collapse-row" :class="{ 'sidebar-collapse-row--collapsed': collapsed }">
+            <AyuIconButton
+              variant="ghost"
+              size="sm"
+              :aria-label="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+              :title="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+              @click="sidebarCollapsed = !sidebarCollapsed"
+            >
+              <AyuIcon name="panelLeft" size="sm" />
+            </AyuIconButton>
+          </div>
+        </template>
+      </AyuSidebarNav>
     </template>
 
     <!-- Sidebar Layout Right Aside -->
@@ -973,6 +975,18 @@ async function copyThemeConfig() {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+}
+
+.sidebar-collapse-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: var(--space-1);
+}
+
+.sidebar-collapse-row--collapsed {
+  justify-content: center;
+  padding-inline: 0;
 }
 
 .shell-meta-row {

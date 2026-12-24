@@ -779,7 +779,10 @@ const sections = [
 <AyuSidebarLayout sidebar-width="sm" min-height="200px">
   <template #header="{ isMobile, toggleSidebar }">
     <AyuHeader density="compact" bordered>
-      <template #leading>
+      <template #brand>
+        <AyuText variant="label-lg" tone="strong">App</AyuText>
+      </template>
+      <template #actions>
         <AyuIconButton
           v-if="isMobile"
           variant="ghost"
@@ -789,9 +792,6 @@ const sections = [
         >
           <AyuIcon name="menu" size="sm" />
         </AyuIconButton>
-      </template>
-      <template #brand>
-        <AyuText variant="label-lg" tone="strong">App</AyuText>
       </template>
     </AyuHeader>
   </template>

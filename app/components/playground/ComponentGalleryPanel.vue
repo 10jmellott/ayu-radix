@@ -1436,7 +1436,10 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
           <AyuSidebarLayout sidebar-width="sm" contained min-height="168px">
             <template #header="{ isMobile, toggleSidebar }">
               <AyuHeader density="compact" bordered>
-                <template #leading>
+                <template #brand>
+                  <AyuText variant="label-md" tone="strong">App</AyuText>
+                </template>
+                <template #actions>
                   <AyuIconButton
                     v-if="isMobile"
                     variant="ghost"
@@ -1446,9 +1449,6 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
                   >
                     <AyuIcon name="menu" size="sm" />
                   </AyuIconButton>
-                </template>
-                <template #brand>
-                  <AyuText variant="label-md" tone="strong">App</AyuText>
                 </template>
               </AyuHeader>
             </template>

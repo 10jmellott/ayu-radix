@@ -639,11 +639,6 @@ onBeforeUnmount(() => {
     <!-- App bar -->
     <AyuCard variant="elevated" padding="none" class="pg-bar">
       <AyuHeader variant="transparent" density="compact" :bordered="false">
-        <template #leading>
-          <AyuHamburgerMenu v-model="pgDrawerOpen" side="left" title="Console" size="sm">
-            <AyuSidebarNav v-model="pgNavActive" :sections="pgSidebarSections" @select="pgDrawerOpen = false" />
-          </AyuHamburgerMenu>
-        </template>
         <div class="pg-row">
           <AyuMenubar :menus="menus" @select="(_menu, item) => runCommand(item)" />
           <AyuNavigationMenu :items="navItems" @navigate="onNavigate" />
@@ -653,6 +648,9 @@ onBeforeUnmount(() => {
             <AyuSwitch v-model="toastsEnabled" label="Toasts" description="Notify me about changes" />
             <AyuSwitch v-model="autoRollback" label="Auto-rollback" description="Restore on failed checks" />
           </AyuPopover>
+          <AyuHamburgerMenu v-model="pgDrawerOpen" side="right" title="Console" size="sm">
+            <AyuSidebarNav v-model="pgNavActive" :sections="pgSidebarSections" @select="pgDrawerOpen = false" />
+          </AyuHamburgerMenu>
         </template>
       </AyuHeader>
     </AyuCard>

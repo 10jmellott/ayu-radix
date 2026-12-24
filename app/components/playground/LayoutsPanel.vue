@@ -207,17 +207,15 @@ const siteSnippet = `<template>
   <AyuSiteLayout max-width="default" show-bottom-nav="mobile">
     <template #header>
       <AyuHeader sticky bordered variant="surface">
-        <template #leading>
-          <AyuHamburgerMenu title="Menu" side="left">
-            <AyuSidebarNav v-model="active" :sections="sections" />
-          </AyuHamburgerMenu>
-        </template>
         <template #brand>
           <AyuText variant="title-md" tone="strong">Acme</AyuText>
         </template>
         <AyuNavigationMenu :items="navItems" />
         <template #actions>
           <AyuButton variant="primary" size="sm">Sign in</AyuButton>
+          <AyuHamburgerMenu title="Menu" side="right">
+            <AyuSidebarNav v-model="active" :sections="sections" />
+          </AyuHamburgerMenu>
         </template>
       </AyuHeader>
     </template>
@@ -240,21 +238,32 @@ const siteSnippet = `<template>
 
 const sidebarSnippet = `<template>
   <AyuSidebarLayout v-model:sidebar-open="sidebarOpen" :sidebar-collapsed="collapsed">
-    <template #header="{ toggleSidebar }">
+    <template #header="{ toggleSidebar, isMobile }">
       <AyuHeader bordered>
-        <template #leading>
-          <AyuIconButton variant="ghost" aria-label="Toggle sidebar" @click="toggleSidebar">
-            <AyuIcon name="panelLeft" size="sm" />
-          </AyuIconButton>
-        </template>
         <template #brand>
           <AyuText variant="title-md" tone="strong">Dashboard</AyuText>
+        </template>
+        <template #actions>
+          <AyuIconButton v-if="isMobile" variant="ghost" aria-label="Toggle sidebar" @click="toggleSidebar">
+            <AyuIcon name="menu" size="sm" />
+          </AyuIconButton>
         </template>
       </AyuHeader>
     </template>
 
-    <template #sidebar="{ closeSidebar }">
-      <AyuSidebarNav v-model="active" :sections="sections" @select="closeSidebar" />
+    <template #sidebar="{ closeSidebar, collapsed: isCollapsed, isMobile }">
+      <AyuSidebarNav v-model="active" :sections="sections" :collapsed="isCollapsed" @select="closeSidebar">
+        <template v-if="!isMobile" #header>
+          <AyuIconButton
+            variant="ghost"
+            size="sm"
+            :aria-label="collapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+            @click="collapsed = !collapsed"
+          >
+            <AyuIcon name="panelLeft" size="sm" />
+          </AyuIconButton>
+        </template>
+      </AyuSidebarNav>
     </template>
 
     <!-- Main workspace -->
@@ -430,10 +439,17 @@ const bentoSnippet = `<template>
           >
             <template #header>
               <AyuHeader variant="surface" density="compact" bordered :floating="isFloating">
-                <template #leading>
+                <template #brand>
+                  <AyuText variant="label-lg" tone="strong">Acme</AyuText>
+                </template>
+                <div v-if="viewport !== 'mobile'">
+                  <AyuNavigationMenu :items="siteNavItems" />
+                </div>
+                <template #actions>
+                  <AyuButton variant="primary" size="sm">Get started</AyuButton>
                   <AyuHamburgerMenu
                     v-model="siteMenuOpen"
-                    side="left"
+                    side="right"
                     title="Acme Site"
                     size="sm"
                     :floating="isFloating"
@@ -447,15 +463,6 @@ const bentoSnippet = `<template>
                       @select="siteMenuOpen = false"
                     />
                   </AyuHamburgerMenu>
-                </template>
-                <template #brand>
-                  <AyuText variant="label-lg" tone="strong">Acme</AyuText>
-                </template>
-                <div v-if="viewport !== 'mobile'">
-                  <AyuNavigationMenu :items="siteNavItems" />
-                </div>
-                <template #actions>
-                  <AyuButton variant="primary" size="sm">Get started</AyuButton>
                 </template>
               </AyuHeader>
             </template>
@@ -541,7 +548,12 @@ const bentoSnippet = `<template>
           >
             <template #header="{ toggleSidebar, isMobile }">
               <AyuHeader variant="surface" density="compact" bordered :floating="isFloating">
-                <template #leading>
+                <template #brand>
+                  <AyuText variant="label-lg" tone="strong">Console</AyuText>
+                </template>
+                <template #actions>
+                  <AyuBadge tone="success" dot>Healthy</AyuBadge>
+                  <AyuAvatar name="Jordan Lee" size="sm" tone="primary" />
                   <AyuIconButton
                     v-if="isMobile"
                     variant="ghost"
@@ -551,34 +563,31 @@ const bentoSnippet = `<template>
                   >
                     <AyuIcon name="menu" size="sm" />
                   </AyuIconButton>
-                  <AyuIconButton
-                    v-else
-                    variant="ghost"
-                    size="sm"
-                    aria-label="Collapse sidebar rail"
-                    @click="sidebarCollapsed = !sidebarCollapsed"
-                  >
-                    <AyuIcon name="panelLeft" size="sm" />
-                  </AyuIconButton>
-                </template>
-                <template #brand>
-                  <AyuText variant="label-lg" tone="strong">Console</AyuText>
-                </template>
-                <template #actions>
-                  <AyuBadge tone="success" dot>Healthy</AyuBadge>
-                  <AyuAvatar name="Jordan Lee" size="sm" tone="primary" />
                 </template>
               </AyuHeader>
             </template>
 
-            <template #sidebar="{ closeSidebar, collapsed }">
+            <template #sidebar="{ closeSidebar, collapsed, isMobile }">
               <AyuSidebarNav
                 v-model="sidebarActive"
                 :sections="sidebarSections"
                 :collapsed="collapsed"
                 density="compact"
                 @select="closeSidebar"
-              />
+              >
+                <template v-if="!isMobile" #header>
+                  <div class="demo-sidebar-collapse" :class="{ 'demo-sidebar-collapse--collapsed': collapsed }">
+                    <AyuIconButton
+                      variant="ghost"
+                      size="sm"
+                      :aria-label="sidebarCollapsed ? 'Expand sidebar rail' : 'Collapse sidebar rail'"
+                      @click="sidebarCollapsed = !sidebarCollapsed"
+                    >
+                      <AyuIcon name="panelLeft" size="sm" />
+                    </AyuIconButton>
+                  </div>
+                </template>
+              </AyuSidebarNav>
             </template>
 
             <div class="demo-stack">
@@ -1173,5 +1182,17 @@ const bentoSnippet = `<template>
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
+}
+
+.demo-sidebar-collapse {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: var(--space-1);
+}
+
+.demo-sidebar-collapse--collapsed {
+  justify-content: center;
+  padding-inline: 0;
 }
 </style>

@@ -141,7 +141,7 @@ onBeforeUnmount(() => {
     <div class="ayu-sidebar-layout__body">
       <Transition name="ayu-backdrop">
         <div
-          v-if="hasSlotContent($slots.sidebar, { closeSidebar, collapsed: sidebarCollapsed && !isMobile }) && sidebarOpen && isMobile"
+          v-if="hasSlotContent($slots.sidebar, { closeSidebar, collapsed: sidebarCollapsed && !isMobile, isMobile }) && sidebarOpen && isMobile"
           class="ayu-sidebar-layout__backdrop"
           aria-hidden="true"
           @click="closeSidebar"
@@ -149,7 +149,7 @@ onBeforeUnmount(() => {
       </Transition>
 
       <aside
-        v-if="hasSlotContent($slots.sidebar, { closeSidebar, collapsed: sidebarCollapsed && !isMobile })"
+        v-if="hasSlotContent($slots.sidebar, { closeSidebar, collapsed: sidebarCollapsed && !isMobile, isMobile })"
         ref="sidebarRef"
         class="ayu-sidebar-layout__sidebar"
         :class="{
@@ -161,7 +161,7 @@ onBeforeUnmount(() => {
         :tabindex="isModalDrawer ? -1 : undefined"
         aria-label="Sidebar"
       >
-        <slot name="sidebar" :close-sidebar="closeSidebar" :collapsed="sidebarCollapsed && !isMobile" />
+        <slot name="sidebar" :close-sidebar="closeSidebar" :collapsed="sidebarCollapsed && !isMobile" :is-mobile="isMobile" />
       </aside>
 
       <main class="ayu-sidebar-layout__main">
