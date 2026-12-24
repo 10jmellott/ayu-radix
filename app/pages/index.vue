@@ -422,11 +422,10 @@ async function copyThemeConfig() {
                 </div>
 
                 <div class="customizer-group customizer-group--stretch">
-                  <AyuText variant="label-sm" tone="muted">PAGE LAYOUT</AyuText>
                   <AyuSelect
                     :model-value="pageLayout"
                     :options="layoutOptions"
-                    aria-label="Page layout in theme settings"
+                    label="Page layout"
                     @update:model-value="pageLayout = $event as SiteLayoutId"
                   />
                 </div>
@@ -538,11 +537,10 @@ async function copyThemeConfig() {
             </div>
 
             <div class="customizer-group customizer-group--stretch">
-              <AyuText variant="label-sm" tone="muted">PAGE LAYOUT</AyuText>
               <AyuSelect
                 :model-value="pageLayout"
                 :options="layoutOptions"
-                aria-label="Page layout in theme settings"
+                label="Page layout"
                 @update:model-value="pageLayout = $event as SiteLayoutId"
               />
             </div>

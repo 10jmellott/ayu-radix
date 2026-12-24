@@ -444,16 +444,138 @@ describe('Responsive Layout Components', () => {
     desktop.unmount()
   })
 
-  it('keeps DesktopLayout menubar unclipped and overrides right-side SidebarLayout transform when open', () => {
+  it('keeps DesktopLayout menubar/toolbar/framed unclipped, matches fractional width boundaries, and scopes nested layout selectors', () => {
     const desktopSrc = readFileSync(join(process.cwd(), 'app/components/ayu/DesktopLayout.vue'), 'utf8')
-    const menubarRule = desktopSrc.match(/\.ayu-desktop-layout__menubar\s*\{([^}]*)\}/)?.[1] ?? ''
+    const framedRule = desktopSrc.match(/\.ayu-desktop-layout--framed\s*\{([^}]*)\}/)?.[1] ?? ''
+    expect(framedRule).not.toMatch(/overflow(-[xy])?:\s*(auto|scroll|hidden|clip)/)
+    const menubarRule = desktopSrc.match(/\.ayu-desktop-layout\s*>\s*\.ayu-desktop-layout__menubar\s*\{([^}]*)\}/)?.[1] ?? ''
     expect(menubarRule).not.toMatch(/overflow(-[xy])?:\s*(auto|scroll|hidden|clip)/)
     expect(menubarRule).toContain('z-index: var(--z-dropdown)')
+    const toolbarRule = desktopSrc.match(/\.ayu-desktop-layout\s*>\s*\.ayu-desktop-layout__toolbar\s*\{([^}]*)\}/)?.[1] ?? ''
+    expect(toolbarRule).not.toMatch(/overflow(-[xy])?:\s*(auto|scroll|hidden|clip)/)
+    expect(toolbarRule).toContain('flex-wrap: wrap')
+    expect(desktopSrc).toContain('@container ayu-desktop (width < 720px)')
+    expect(desktopSrc).not.toContain('@container ayu-desktop (max-width: 719px)')
 
     const sidebarSrc = readFileSync(join(process.cwd(), 'app/components/ayu/SidebarLayout.vue'), 'utf8')
+    expect(sidebarSrc).toContain('@container ayu-sidebar (width < 768px)')
+    expect(sidebarSrc).not.toContain('@container ayu-sidebar (max-width: 767px)')
     expect(sidebarSrc).toMatch(
-      /\.ayu-sidebar-layout--side-right\s+\.ayu-sidebar-layout__sidebar\.ayu-sidebar-layout__sidebar--open\s*\{[^}]*transform:\s*translateX\(0\)/
+      /\.ayu-sidebar-layout--side-right\s*>\s*\.ayu-sidebar-layout__body\s*>\s*\.ayu-sidebar-layout__sidebar\.ayu-sidebar-layout__sidebar--open\s*\{[^}]*transform:\s*translateX\(0\)/
     )
+
+    const siteSrc = readFileSync(join(process.cwd(), 'app/components/ayu/SiteLayout.vue'), 'utf8')
+    expect(siteSrc).toContain('.ayu-site-layout--bottom-mobile > .ayu-site-layout__bottom-nav')
+    expect(siteSrc).toContain('.ayu-site-layout--width-narrow > .ayu-site-layout__main > .ayu-site-layout__container')
+
+    const splitSrc = readFileSync(join(process.cwd(), 'app/components/ayu/SplitLayout.vue'), 'utf8')
+    expect(splitSrc).toContain('.ayu-split-layout--ratio-1-3 > .ayu-split-layout__grid')
+    expect(splitSrc).toContain('.ayu-split-layout--divided > .ayu-split-layout__grid > .ayu-split-layout__primary')
+  })
+
+  it('gates modal scroll lock on mounted sidebar and coordinates contained focus restoration & Escape stack', async () => {
+    vi.stubGlobal('ResizeObserver', class {
+      cb: ResizeObserverCallback
+      constructor(cb: ResizeObserverCallback) {
+        this.cb = cb
+      }
+      observe(target: Element) {
+        this.cb([{ contentRect: { width: 500 } } as ResizeObserverEntry], this as unknown as ResizeObserver)
+        void target
+      }
+      disconnect() {}
+      unobserve() {}
+    })
+
+    // 1. DesktopLayout with showSidebar=false must NOT activate modal/scroll lock
+    document.documentElement.style.overflow = ''
+    const emptyDesktop = mount(AyuDesktopLayout, {
+      props: { showSidebar: false, sidebarOpen: true },
+      slots: { default: '<main>Editor</main>' },
+      attachTo: document.body,
+    })
+    await nextTick()
+    expect(document.documentElement.style.overflow).toBe('')
+    emptyDesktop.unmount()
+
+    // 2. SidebarLayout with empty sidebar slot must NOT activate modal/scroll lock
+    const emptySidebar = mount(AyuSidebarLayout, {
+      props: { sidebarOpen: true },
+      slots: { default: '<main>Content</main>' },
+      attachTo: document.body,
+    })
+    await nextTick()
+    expect(document.documentElement.style.overflow).toBe('')
+    emptySidebar.unmount()
+
+    // 3. Contained HamburgerMenu restores focus on close button AND skips Escape while a modal is open
+    const hmenu = mount(AyuHamburgerMenu, {
+      props: { modelValue: false, title: 'Menu', contained: true },
+      slots: { default: '<button class="hm-item">Item</button>' },
+      attachTo: document.body,
+    })
+    const trigger = hmenu.get('button.ayu-hmenu__trigger').element as HTMLButtonElement
+    trigger.focus()
+    await hmenu.setProps({ modelValue: true })
+    await nextTick()
+    const itemBtn = hmenu.get('button.hm-item').element as HTMLButtonElement
+    itemBtn.focus()
+
+    // Open a modal drawer on top and press Escape: contained menu must stay open
+    const modal = mount(AyuHamburgerMenu, {
+      props: { modelValue: true, title: 'Modal', contained: false },
+      slots: { default: '<button class="md-item">Modal Item</button>' },
+      attachTo: document.body,
+    })
+    await nextTick()
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+    await nextTick()
+    expect(hmenu.emitted('update:modelValue')).toBeUndefined()
+    expect(modal.emitted('update:modelValue')?.[0]).toEqual([false])
+    modal.unmount()
+    await nextTick()
+
+    // Closing contained drawer via model update with focus inside restores trigger focus
+    itemBtn.focus()
+    await hmenu.setProps({ modelValue: false })
+    await nextTick()
+    expect(document.activeElement).toBe(trigger)
+    hmenu.unmount()
+
+    // 4. Contained SidebarLayout restores opener focus when closed with focus inside
+    const opener = document.createElement('button')
+    opener.textContent = 'Open Sidebar'
+    document.body.appendChild(opener)
+    opener.focus()
+    const sidebar = mount(AyuSidebarLayout, {
+      props: { contained: true, sidebarOpen: false },
+      slots: { sidebar: '<button class="sb-item">Link</button>', default: '<main>Main</main>' },
+      attachTo: document.body,
+    })
+    await sidebar.setProps({ sidebarOpen: true })
+    await nextTick()
+    const sbItem = sidebar.get('button.sb-item').element as HTMLButtonElement
+    sbItem.focus()
+    await sidebar.setProps({ sidebarOpen: false })
+    await nextTick()
+    expect(document.activeElement).toBe(opener)
+    sidebar.unmount()
+
+    // 5. Contained DesktopLayout restores opener focus when closed with focus inside
+    opener.focus()
+    const desktop = mount(AyuDesktopLayout, {
+      props: { contained: true, sidebarOpen: false },
+      slots: { sidebar: '<button class="dk-item">File</button>', default: '<main>Editor</main>' },
+      attachTo: document.body,
+    })
+    await desktop.setProps({ sidebarOpen: true })
+    await nextTick()
+    const dkItem = desktop.get('button.dk-item').element as HTMLButtonElement
+    dkItem.focus()
+    await desktop.setProps({ sidebarOpen: false })
+    await nextTick()
+    expect(document.activeElement).toBe(opener)
+    desktop.unmount()
   })
 
   it('supports floating card mode across chrome, navigation, and layout components', async () => {

@@ -969,8 +969,19 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
       >
         <div class="gal-layout-frame">
           <AyuDesktopLayout framed contained min-height="176px">
-            <template #menubar>
-              <AyuText variant="label-sm" tone="strong">Studio</AyuText>
+            <template #menubar="{ isMobile, toggleSidebar }">
+              <div class="gal-layout-menubar">
+                <AyuIconButton
+                  v-if="isMobile"
+                  variant="ghost"
+                  size="sm"
+                  aria-label="Toggle explorer sidebar"
+                  @click="toggleSidebar"
+                >
+                  <AyuIcon name="menu" size="sm" />
+                </AyuIconButton>
+                <AyuText variant="label-sm" tone="strong">Studio</AyuText>
+              </div>
             </template>
             <template #sidebar>
               <AyuSidebarNav v-model="galDesktopFile" :sections="galDesktopExplorer" density="compact" />
@@ -1423,8 +1434,19 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
       >
         <div class="gal-layout-frame">
           <AyuSidebarLayout sidebar-width="sm" contained min-height="168px">
-            <template #header>
+            <template #header="{ isMobile, toggleSidebar }">
               <AyuHeader density="compact" bordered>
+                <template #leading>
+                  <AyuIconButton
+                    v-if="isMobile"
+                    variant="ghost"
+                    size="sm"
+                    aria-label="Toggle sidebar navigation"
+                    @click="toggleSidebar"
+                  >
+                    <AyuIcon name="menu" size="sm" />
+                  </AyuIconButton>
+                </template>
                 <template #brand>
                   <AyuText variant="label-md" tone="strong">App</AyuText>
                 </template>
@@ -2069,5 +2091,11 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
 
 .gal-layout-pad {
   padding: var(--space-2);
+}
+
+.gal-layout-menubar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
 }
 </style>

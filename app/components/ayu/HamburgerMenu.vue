@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref, useId, watch } from 'vue'
 import AyuIcon from './Icon.vue'
-import { useModal } from '~/composables/useModal'
+import { hasOpenModal, useModal } from '~/composables/useModal'
 import { sizeAliasClasses, type AyuSizeAlias } from '~/composables/sizeAliases'
 
 const props = withDefaults(
@@ -59,20 +59,32 @@ useModal(
 )
 
 function onContainedKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape' && isOpen.value && props.contained) {
-    event.preventDefault()
-    event.stopPropagation()
-    close()
-    triggerRef.value?.focus()
+  if (
+    event.key !== 'Escape' ||
+    event.defaultPrevented ||
+    hasOpenModal() ||
+    !isOpen.value ||
+    !props.contained
+  ) {
+    return
   }
+  event.preventDefault()
+  event.stopPropagation()
+  close()
 }
 
 watch(
   () => isOpen.value && props.contained,
-  (active) => {
+  (active, wasActive) => {
     if (typeof document === 'undefined') return
-    if (active) document.addEventListener('keydown', onContainedKeydown)
-    else document.removeEventListener('keydown', onContainedKeydown)
+    if (active) {
+      document.addEventListener('keydown', onContainedKeydown)
+      return
+    }
+    document.removeEventListener('keydown', onContainedKeydown)
+    if (wasActive && panelRef.value?.contains(document.activeElement)) {
+      triggerRef.value?.focus()
+    }
   },
   { immediate: true }
 )

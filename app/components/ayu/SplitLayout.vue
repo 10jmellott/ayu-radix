@@ -71,17 +71,17 @@ withDefaults(
     color var(--duration-theme-switch) var(--ease-out-expo);
 }
 
-.ayu-split-layout__header {
+.ayu-split-layout > .ayu-split-layout__header {
   flex-shrink: 0;
   border-bottom: var(--border-width-thin) solid var(--border-default);
 }
 
-.ayu-split-layout__footer {
+.ayu-split-layout > .ayu-split-layout__footer {
   flex-shrink: 0;
   border-top: var(--border-width-thin) solid var(--border-default);
 }
 
-.ayu-split-layout__grid {
+.ayu-split-layout > .ayu-split-layout__grid {
   flex: 1 1 auto;
   min-height: 0;
   min-width: 0;
@@ -89,56 +89,56 @@ withDefaults(
   grid-template-columns: 1fr 2fr;
 }
 
-.ayu-split-layout--ratio-1-2 .ayu-split-layout__grid {
+.ayu-split-layout--ratio-1-2 > .ayu-split-layout__grid {
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 }
 
-.ayu-split-layout--ratio-1-3 .ayu-split-layout__grid {
+.ayu-split-layout--ratio-1-3 > .ayu-split-layout__grid {
   grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
 }
 
-.ayu-split-layout--ratio-1-1 .ayu-split-layout__grid {
+.ayu-split-layout--ratio-1-1 > .ayu-split-layout__grid {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
-.ayu-split-layout--ratio-2-1 .ayu-split-layout__grid {
+.ayu-split-layout--ratio-2-1 > .ayu-split-layout__grid {
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 }
 
-.ayu-split-layout__primary,
-.ayu-split-layout__secondary {
+.ayu-split-layout > .ayu-split-layout__grid > .ayu-split-layout__primary,
+.ayu-split-layout > .ayu-split-layout__grid > .ayu-split-layout__secondary {
   min-width: 0;
   min-height: 0;
   padding: var(--space-4);
 }
 
-.ayu-split-layout__primary {
+.ayu-split-layout > .ayu-split-layout__grid > .ayu-split-layout__primary {
   background-color: var(--bg-panel);
 }
 
-.ayu-split-layout--divided .ayu-split-layout__primary {
+.ayu-split-layout--divided > .ayu-split-layout__grid > .ayu-split-layout__primary {
   border-inline-end: var(--border-width-thin) solid var(--border-default);
 }
 
 @container ayu-split (max-width: 768px) {
-  .ayu-split-layout__grid {
+  .ayu-split-layout > .ayu-split-layout__grid {
     grid-template-columns: 1fr !important;
   }
 
-  .ayu-split-layout--divided .ayu-split-layout__primary {
+  .ayu-split-layout--divided > .ayu-split-layout__grid > .ayu-split-layout__primary {
     border-inline-end: none;
     border-bottom: var(--border-width-thin) solid var(--border-default);
   }
 
-  .ayu-split-layout--reverse-mobile .ayu-split-layout__primary {
+  .ayu-split-layout--reverse-mobile > .ayu-split-layout__grid > .ayu-split-layout__primary {
     order: 2;
   }
 
-  .ayu-split-layout--reverse-mobile .ayu-split-layout__secondary {
+  .ayu-split-layout--reverse-mobile > .ayu-split-layout__grid > .ayu-split-layout__secondary {
     order: 1;
   }
 
-  .ayu-split-layout--divided.ayu-split-layout--reverse-mobile .ayu-split-layout__primary {
+  .ayu-split-layout--divided.ayu-split-layout--reverse-mobile > .ayu-split-layout__grid > .ayu-split-layout__primary {
     border-bottom: none;
     border-top: var(--border-width-thin) solid var(--border-default);
   }
@@ -150,30 +150,30 @@ withDefaults(
   gap: var(--space-3);
 }
 
-.ayu-split-layout--floating .ayu-split-layout__header {
+.ayu-split-layout--floating > .ayu-split-layout__header {
   border-bottom: none;
 }
 
-.ayu-split-layout--floating .ayu-split-layout__header :deep(.ayu-header--floating) {
+.ayu-split-layout--floating > .ayu-split-layout__header :deep(.ayu-header--floating) {
   margin: 0;
   width: 100%;
 }
 
-.ayu-split-layout--floating .ayu-split-layout__footer {
+.ayu-split-layout--floating > .ayu-split-layout__footer {
   border-top: none;
 }
 
-.ayu-split-layout--floating .ayu-split-layout__footer :deep(.ayu-status-bar--floating) {
+.ayu-split-layout--floating > .ayu-split-layout__footer :deep(.ayu-status-bar--floating) {
   margin: 0;
   width: 100%;
 }
 
-.ayu-split-layout--floating .ayu-split-layout__grid {
+.ayu-split-layout--floating > .ayu-split-layout__grid {
   gap: var(--space-3);
 }
 
-.ayu-split-layout--floating .ayu-split-layout__primary,
-.ayu-split-layout--floating .ayu-split-layout__secondary {
+.ayu-split-layout--floating > .ayu-split-layout__grid > .ayu-split-layout__primary,
+.ayu-split-layout--floating > .ayu-split-layout__grid > .ayu-split-layout__secondary {
   background-color: var(--surface-card-bg);
   backdrop-filter: var(--surface-backdrop-filter);
   border: var(--border-width-thin) solid var(--border-default);
@@ -181,7 +181,7 @@ withDefaults(
   box-shadow: var(--shadow-1);
 }
 
-.ayu-split-layout--floating.ayu-split-layout--divided .ayu-split-layout__primary {
+.ayu-split-layout--floating.ayu-split-layout--divided > .ayu-split-layout__grid > .ayu-split-layout__primary {
   border: var(--border-width-thin) solid var(--border-default);
 }
 </style>

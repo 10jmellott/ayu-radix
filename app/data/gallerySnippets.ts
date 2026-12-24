@@ -706,8 +706,19 @@ const items = [
     sfc(
       `
 <AyuDesktopLayout framed min-height="220px">
-  <template #menubar>
-    <AyuText variant="label-md" tone="strong">Studio</AyuText>
+  <template #menubar="{ isMobile, toggleSidebar }">
+    <div style="display: flex; align-items: center; gap: var(--space-1);">
+      <AyuIconButton
+        v-if="isMobile"
+        variant="ghost"
+        size="sm"
+        aria-label="Toggle explorer sidebar"
+        @click="toggleSidebar"
+      >
+        <AyuIcon name="menu" size="sm" />
+      </AyuIconButton>
+      <AyuText variant="label-md" tone="strong">Studio</AyuText>
+    </div>
   </template>
   <template #sidebar>
     <AyuSidebarNav v-model="file" :sections="explorer" density="compact" />
@@ -766,8 +777,19 @@ const sections = [
     sfc(
       `
 <AyuSidebarLayout sidebar-width="sm" min-height="200px">
-  <template #header>
+  <template #header="{ isMobile, toggleSidebar }">
     <AyuHeader density="compact" bordered>
+      <template #leading>
+        <AyuIconButton
+          v-if="isMobile"
+          variant="ghost"
+          size="sm"
+          aria-label="Toggle sidebar navigation"
+          @click="toggleSidebar"
+        >
+          <AyuIcon name="menu" size="sm" />
+        </AyuIconButton>
+      </template>
       <template #brand>
         <AyuText variant="label-lg" tone="strong">App</AyuText>
       </template>

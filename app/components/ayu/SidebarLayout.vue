@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { hasSlotContent } from '~/composables/slotContent'
-import { useModal } from '~/composables/useModal'
+import { hasOpenModal, useModal } from '~/composables/useModal'
 
 export type AyuSidebarWidth = 'sm' | 'md' | 'lg'
 
@@ -31,8 +31,11 @@ const sidebarOpen = defineModel<boolean>('sidebarOpen', { default: false })
 const rootRef = ref<HTMLElement | null>(null)
 const sidebarRef = ref<HTMLElement | null>(null)
 const isMobile = ref(false)
-const isModalDrawer = computed(() => sidebarOpen.value && isMobile.value && !props.contained)
+const isModalDrawer = computed(() =>
+  Boolean(sidebarOpen.value && isMobile.value && !props.contained && sidebarRef.value)
+)
 let observer: ResizeObserver | null = null
+let containedReturnFocus: HTMLElement | null = null
 
 function updateWidth(width: number) {
   isMobile.value = width < 768
@@ -59,19 +62,38 @@ useModal(
 )
 
 function onContainedKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape' && sidebarOpen.value && isMobile.value && props.contained) {
-    event.preventDefault()
-    closeSidebar()
+  if (
+    event.key !== 'Escape' ||
+    event.defaultPrevented ||
+    hasOpenModal() ||
+    !sidebarOpen.value ||
+    !isMobile.value ||
+    !props.contained
+  ) {
+    return
   }
+  event.preventDefault()
+  closeSidebar()
 }
 
 watch(
   () => sidebarOpen.value && isMobile.value && props.contained,
-  (active) => {
+  (active, wasActive) => {
     if (typeof document === 'undefined') return
-    if (active) document.addEventListener('keydown', onContainedKeydown)
-    else document.removeEventListener('keydown', onContainedKeydown)
-  }
+    if (active) {
+      const current = document.activeElement
+      containedReturnFocus =
+        current instanceof HTMLElement && !sidebarRef.value?.contains(current) ? current : null
+      document.addEventListener('keydown', onContainedKeydown)
+      return
+    }
+    document.removeEventListener('keydown', onContainedKeydown)
+    if (wasActive && sidebarRef.value?.contains(document.activeElement)) {
+      containedReturnFocus?.focus()
+    }
+    containedReturnFocus = null
+  },
+  { immediate: true }
 )
 
 onMounted(() => {
@@ -189,17 +211,17 @@ onBeforeUnmount(() => {
   --ayu-sidebar-w: 60px;
 }
 
-.ayu-sidebar-layout__header {
+.ayu-sidebar-layout > .ayu-sidebar-layout__header {
   flex-shrink: 0;
   z-index: var(--z-sticky);
 }
 
-.ayu-sidebar-layout--sticky-header .ayu-sidebar-layout__header {
+.ayu-sidebar-layout--sticky-header > .ayu-sidebar-layout__header {
   position: sticky;
   top: 0;
 }
 
-.ayu-sidebar-layout__body {
+.ayu-sidebar-layout > .ayu-sidebar-layout__body {
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
@@ -208,11 +230,11 @@ onBeforeUnmount(() => {
   align-items: stretch;
 }
 
-.ayu-sidebar-layout--side-right .ayu-sidebar-layout__body {
+.ayu-sidebar-layout--side-right > .ayu-sidebar-layout__body {
   flex-direction: row-reverse;
 }
 
-.ayu-sidebar-layout__sidebar {
+.ayu-sidebar-layout > .ayu-sidebar-layout__body > .ayu-sidebar-layout__sidebar {
   flex: 0 0 var(--ayu-sidebar-w);
   width: var(--ayu-sidebar-w);
   padding: var(--space-3);
@@ -227,22 +249,22 @@ onBeforeUnmount(() => {
     border-color var(--duration-theme-switch) var(--ease-out-expo);
 }
 
-.ayu-sidebar-layout--side-right .ayu-sidebar-layout__sidebar {
+.ayu-sidebar-layout--side-right > .ayu-sidebar-layout__body > .ayu-sidebar-layout__sidebar {
   border-inline-end: none;
   border-inline-start: var(--border-width-thin) solid var(--border-default);
 }
 
-.ayu-sidebar-layout--collapsed .ayu-sidebar-layout__sidebar {
+.ayu-sidebar-layout--collapsed > .ayu-sidebar-layout__body > .ayu-sidebar-layout__sidebar {
   padding-inline: var(--space-2);
 }
 
-.ayu-sidebar-layout__main {
+.ayu-sidebar-layout > .ayu-sidebar-layout__body > .ayu-sidebar-layout__main {
   flex: 1 1 auto;
   min-width: 0;
   padding: var(--space-5);
 }
 
-.ayu-sidebar-layout__aside {
+.ayu-sidebar-layout > .ayu-sidebar-layout__body > .ayu-sidebar-layout__aside {
   flex: 0 0 260px;
   width: 260px;
   min-width: 0;
@@ -252,18 +274,18 @@ onBeforeUnmount(() => {
   overflow-y: auto;
 }
 
-.ayu-sidebar-layout--side-right .ayu-sidebar-layout__aside {
+.ayu-sidebar-layout--side-right > .ayu-sidebar-layout__body > .ayu-sidebar-layout__aside {
   border-inline-start: none;
   border-inline-end: var(--border-width-thin) solid var(--border-default);
 }
 
-.ayu-sidebar-layout__footer {
+.ayu-sidebar-layout > .ayu-sidebar-layout__footer {
   flex-shrink: 0;
   border-top: var(--border-width-thin) solid var(--border-default);
   background-color: var(--bg-panel);
 }
 
-.ayu-sidebar-layout__backdrop {
+.ayu-sidebar-layout > .ayu-sidebar-layout__body > .ayu-sidebar-layout__backdrop {
   position: fixed;
   inset: 0;
   z-index: calc(var(--z-popover) - 1);
@@ -271,22 +293,22 @@ onBeforeUnmount(() => {
   backdrop-filter: blur(2px);
 }
 
-.ayu-sidebar-layout--contained .ayu-sidebar-layout__backdrop {
+.ayu-sidebar-layout--contained > .ayu-sidebar-layout__body > .ayu-sidebar-layout__backdrop {
   position: absolute;
 }
 
 /* Tablet: keep sidebar persistent, stack right aside below main */
-@container ayu-sidebar (max-width: 1023px) {
-  .ayu-sidebar-layout__body {
+@container ayu-sidebar (width < 1024px) {
+  .ayu-sidebar-layout > .ayu-sidebar-layout__body {
     flex-wrap: wrap;
   }
 
-  .ayu-sidebar-layout__main {
+  .ayu-sidebar-layout > .ayu-sidebar-layout__body > .ayu-sidebar-layout__main {
     flex: 1 1 0;
     padding: var(--space-4);
   }
 
-  .ayu-sidebar-layout__aside {
+  .ayu-sidebar-layout > .ayu-sidebar-layout__body > .ayu-sidebar-layout__aside {
     flex: 1 1 100%;
     width: 100%;
     border-inline: none;
@@ -295,8 +317,8 @@ onBeforeUnmount(() => {
 }
 
 /* Mobile: sidebar becomes an off-canvas drawer */
-@container ayu-sidebar (max-width: 767px) {
-  .ayu-sidebar-layout__sidebar {
+@container ayu-sidebar (width < 768px) {
+  .ayu-sidebar-layout > .ayu-sidebar-layout__body > .ayu-sidebar-layout__sidebar {
     position: fixed;
     inset-block: 0;
     inset-inline-start: 0;
@@ -311,24 +333,24 @@ onBeforeUnmount(() => {
       visibility var(--duration-surface-enter);
   }
 
-  .ayu-sidebar-layout--side-right .ayu-sidebar-layout__sidebar {
+  .ayu-sidebar-layout--side-right > .ayu-sidebar-layout__body > .ayu-sidebar-layout__sidebar {
     inset-inline-start: auto;
     inset-inline-end: 0;
     transform: translateX(100%);
   }
 
-  .ayu-sidebar-layout--contained .ayu-sidebar-layout__sidebar {
+  .ayu-sidebar-layout--contained > .ayu-sidebar-layout__body > .ayu-sidebar-layout__sidebar {
     position: absolute;
     width: min(248px, 82%);
   }
 
-  .ayu-sidebar-layout__sidebar.ayu-sidebar-layout__sidebar--open,
-  .ayu-sidebar-layout--side-right .ayu-sidebar-layout__sidebar.ayu-sidebar-layout__sidebar--open {
+  .ayu-sidebar-layout > .ayu-sidebar-layout__body > .ayu-sidebar-layout__sidebar.ayu-sidebar-layout__sidebar--open,
+  .ayu-sidebar-layout--side-right > .ayu-sidebar-layout__body > .ayu-sidebar-layout__sidebar.ayu-sidebar-layout__sidebar--open {
     transform: translateX(0);
     visibility: visible;
   }
 
-  .ayu-sidebar-layout__main {
+  .ayu-sidebar-layout > .ayu-sidebar-layout__body > .ayu-sidebar-layout__main {
     flex: 1 1 100%;
     padding: var(--space-3);
   }
@@ -340,22 +362,22 @@ onBeforeUnmount(() => {
   gap: var(--space-3);
 }
 
-.ayu-sidebar-layout--floating .ayu-sidebar-layout__header :deep(.ayu-header--floating) {
+.ayu-sidebar-layout--floating > .ayu-sidebar-layout__header :deep(.ayu-header--floating) {
   margin: 0;
   width: 100%;
 }
 
-.ayu-sidebar-layout--floating.ayu-sidebar-layout--sticky-header .ayu-sidebar-layout__header {
+.ayu-sidebar-layout--floating.ayu-sidebar-layout--sticky-header > .ayu-sidebar-layout__header {
   top: var(--space-3);
 }
 
-.ayu-sidebar-layout--floating .ayu-sidebar-layout__body {
+.ayu-sidebar-layout--floating > .ayu-sidebar-layout__body {
   gap: var(--space-3);
 }
 
-.ayu-sidebar-layout--floating .ayu-sidebar-layout__sidebar,
-.ayu-sidebar-layout--floating .ayu-sidebar-layout__aside,
-.ayu-sidebar-layout--floating .ayu-sidebar-layout__footer {
+.ayu-sidebar-layout--floating > .ayu-sidebar-layout__body > .ayu-sidebar-layout__sidebar,
+.ayu-sidebar-layout--floating > .ayu-sidebar-layout__body > .ayu-sidebar-layout__aside,
+.ayu-sidebar-layout--floating > .ayu-sidebar-layout__footer {
   background-color: var(--surface-card-bg);
   backdrop-filter: var(--surface-backdrop-filter);
   border: var(--border-width-thin) solid var(--border-default);
@@ -363,25 +385,25 @@ onBeforeUnmount(() => {
   box-shadow: var(--shadow-2);
 }
 
-.ayu-sidebar-layout--floating .ayu-sidebar-layout__main {
+.ayu-sidebar-layout--floating > .ayu-sidebar-layout__body > .ayu-sidebar-layout__main {
   padding: var(--space-3);
 }
 
-@container ayu-sidebar (max-width: 767px) {
-  .ayu-sidebar-layout--floating .ayu-sidebar-layout__sidebar {
+@container ayu-sidebar (width < 768px) {
+  .ayu-sidebar-layout--floating > .ayu-sidebar-layout__body > .ayu-sidebar-layout__sidebar {
     inset-block: var(--space-3);
     inset-inline-start: var(--space-3);
     transform: translateX(calc(-100% - var(--space-4)));
   }
 
-  .ayu-sidebar-layout--floating.ayu-sidebar-layout--side-right .ayu-sidebar-layout__sidebar {
+  .ayu-sidebar-layout--floating.ayu-sidebar-layout--side-right > .ayu-sidebar-layout__body > .ayu-sidebar-layout__sidebar {
     inset-inline-start: auto;
     inset-inline-end: var(--space-3);
     transform: translateX(calc(100% + var(--space-4)));
   }
 
-  .ayu-sidebar-layout--floating .ayu-sidebar-layout__sidebar.ayu-sidebar-layout__sidebar--open,
-  .ayu-sidebar-layout--floating.ayu-sidebar-layout--side-right .ayu-sidebar-layout__sidebar.ayu-sidebar-layout__sidebar--open {
+  .ayu-sidebar-layout--floating > .ayu-sidebar-layout__body > .ayu-sidebar-layout__sidebar.ayu-sidebar-layout__sidebar--open,
+  .ayu-sidebar-layout--floating.ayu-sidebar-layout--side-right > .ayu-sidebar-layout__body > .ayu-sidebar-layout__sidebar.ayu-sidebar-layout__sidebar--open {
     transform: translateX(0);
   }
 }
