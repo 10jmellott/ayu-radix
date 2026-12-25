@@ -142,7 +142,6 @@ const galSecret = ref('ayu_live_98f2a1')
 const galPopWidth = ref('1280px')
 const galAlign = ref('left')
 const galFormat = ref<string[]>(['bold'])
-const galToastArchived = ref(true)
 const galSpinnerLoading = ref(true)
 
 // Card variations. Each demo's settings drive its code snippet and the control in its GalleryCardHead:
@@ -1678,37 +1677,15 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
         :variations="toastVariations"
         :code="gallerySnippets.toast(galToast)"
       >
-        <div v-if="galToastArchived" class="gal-toast-inline">
-          <div class="stack-2xs">
-            <AyuText variant="label-md" tone="strong">Token archived</AyuText>
-            <AyuText variant="body-sm" tone="muted">Removed from palette.</AyuText>
-          </div>
-          <AyuButton
-            size="sm"
-            variant="primary"
-            @click="
-              galToastArchived = false;
-              push({ title: 'Token restored', description: 'Restored to active palette.', variant: galToast.variant })
-            "
-          >
-            Undo
-          </AyuButton>
-        </div>
-        <div v-else>
+        <div>
           <AyuButton
             size="sm"
             variant="secondary"
-            @click="
-              galToastArchived = true;
-              push({ title: 'Live toast triggered', description: 'Rendered in AyuToastViewport.', variant: galToast.variant })
-            "
+            @click="push({ title: 'Live toast triggered', description: 'Rendered in AyuToastViewport.', variant: galToast.variant })"
           >
             Show Toast
           </AyuButton>
         </div>
-        <AyuText as="p" variant="body-sm" tone="muted" class="no-m">
-          Transient notification with live viewport queue.
-        </AyuText>
       </GalleryCard>
 
       <!-- Toggle Group -->
@@ -2022,17 +1999,6 @@ const statusBarVariations: GalleryVariation<typeof galStatusBar.value>[] = [
 .gal-scroll-row:first-child {
   border-top: none;
   padding-top: 0;
-}
-
-.gal-toast-inline {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border-radius: var(--radius-panel);
-  background-color: var(--surface-panel-bg);
-  border: var(--border-width-thin) solid var(--border-default);
 }
 
 .gal-layout-frame {
