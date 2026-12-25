@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import AyuDesktopLayout from '~/components/ayu/DesktopLayout.vue'
+import ThemeCustomizer from '~/components/playground/ThemeCustomizer.vue'
 import type { AyuLayoutVariant } from '~/components/ayu/Layout.vue'
 import type { BottomNavItem } from '~/components/ayu/BottomNav.vue'
 import type { MenubarSection } from '~/components/ayu/Menubar.vue'
@@ -8,15 +9,7 @@ import type { SelectOption } from '~/components/ayu/Select.vue'
 import type { SidebarNavSection } from '~/components/ayu/SidebarNav.vue'
 import {
   AYU_ACCENTS,
-  AYU_APPEARANCES,
-  AYU_PANEL_BACKGROUNDS,
-  AYU_RADII,
-  DEFAULT_THEME_CONFIG,
   type AyuAccentColor,
-  type AyuAppearance,
-  type AyuPanelBackground,
-  type AyuRadius,
-  type AyuScaling,
 } from '~/design-system/tokens'
 import { useAyuTheme } from '~/composables/useAyuTheme'
 import { useToast } from '~/composables/useToast'
@@ -32,7 +25,6 @@ const {
   accentColor,
   radius,
   scaling,
-  panelBackground,
   themeCodeSnippet,
   resetTheme,
 } = useAyuTheme()
@@ -84,10 +76,6 @@ watch(floatingMenus, (next) => {
   }
 })
 
-const menuStyleOptions = [
-  { value: 'docked', label: 'Docked' },
-  { value: 'floating', label: 'Floating' },
-]
 
 const layoutOptions: SelectOption[] = [
   { value: 'site', label: 'Site' },
@@ -184,35 +172,6 @@ const mobileBottomItems: BottomNavItem[] = [
   { id: 'tokens', label: 'Tokens', icon: 'palette' },
 ]
 
-const modeOptions = AYU_APPEARANCES.map((m) => ({
-  value: m.id,
-  label: m.label,
-  icon: m.icon,
-}))
-
-const radiusOptions = AYU_RADII.map((r) => ({
-  value: r.id,
-  label: r.label,
-}))
-
-// The site offers fewer steps than the package's AyuScaling accepts
-const SITE_SCALINGS: readonly AyuScaling[] = ['90%', '100%', '110%']
-
-const scalingOptions = SITE_SCALINGS.map((s) => ({
-  value: s,
-  label: s,
-}))
-
-// A saved 95% or 105% has no button here, so fall back to the default
-if (!SITE_SCALINGS.includes(scaling.value)) {
-  scaling.value = DEFAULT_THEME_CONFIG.scaling
-}
-
-const panelBgOptions = AYU_PANEL_BACKGROUNDS.map((p) => ({
-  value: p.id,
-  label: p.label,
-}))
-
 function resetAll() {
   resetTheme()
   pageLayout.value = 'site'
@@ -257,98 +216,8 @@ async function copyThemeConfig() {
         <AyuMenubar :menus="desktopMenus" @select="onDesktopMenu" />
       </div>
 
-      <div class="app-controls">
-        <AyuToggleGroup
-          :model-value="appearance"
-          :options="modeOptions"
-          size="sm"
-          aria-label="Color palette mode"
-          @update:model-value="appearance = $event as AyuAppearance"
-        />
-
-        <AyuPopover label="Customize" icon="palette" title="Theme Provider" align="right">
-          <div class="customizer-stack">
-            <div class="customizer-group">
-              <AyuText variant="label-sm" tone="muted">ACCENT COLOR</AyuText>
-              <div class="accent-grid" role="group" aria-label="Accent color">
-                <button
-                  v-for="acc in AYU_ACCENTS"
-                  :key="acc.id"
-                  type="button"
-                  class="accent-chip"
-                  :aria-pressed="accentColor === acc.id"
-                  @click="accentColor = acc.id as AyuAccentColor"
-                >
-                  <span class="accent-dot" :style="{ backgroundColor: `var(${acc.cssVar})` }" />
-                  <span class="ayu-text-label-sm">{{ acc.label }}</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="customizer-group">
-              <AyuText variant="label-sm" tone="muted">RADIUS</AyuText>
-              <AyuToggleGroup
-                :model-value="radius"
-                :options="radiusOptions"
-                size="sm"
-                aria-label="Corner radius"
-                @update:model-value="radius = $event as AyuRadius"
-              />
-            </div>
-
-            <div class="customizer-group">
-              <AyuText variant="label-sm" tone="muted">SCALING</AyuText>
-              <AyuToggleGroup
-                :model-value="scaling"
-                :options="scalingOptions"
-                size="sm"
-                aria-label="UI scaling"
-                @update:model-value="scaling = $event as AyuScaling"
-              />
-            </div>
-
-            <div class="customizer-group">
-              <AyuText variant="label-sm" tone="muted">PANEL BACKGROUND</AyuText>
-              <AyuToggleGroup
-                :model-value="panelBackground"
-                :options="panelBgOptions"
-                size="sm"
-                aria-label="Panel background"
-                @update:model-value="panelBackground = $event as AyuPanelBackground"
-              />
-            </div>
-
-            <div class="customizer-group customizer-group--stretch">
-              <AyuSelect
-                :model-value="pageLayout"
-                :options="layoutOptions"
-                label="Page layout"
-                @update:model-value="pageLayout = $event as PageLayoutId"
-              />
-            </div>
-
-            <div class="customizer-group">
-              <AyuText variant="label-sm" tone="muted">MENU STYLE</AyuText>
-              <AyuToggleGroup
-                :model-value="floatingMenus ? 'floating' : 'docked'"
-                :options="menuStyleOptions"
-                size="sm"
-                aria-label="Menu style"
-                @update:model-value="floatingMenus = $event === 'floating'"
-              />
-            </div>
-
-            <AyuSeparator />
-
-            <AyuButton variant="ghost" size="sm" block @click="resetAll">
-              <AyuIcon name="rotateCcw" size="sm" />
-              <span>Reset defaults</span>
-            </AyuButton>
-          </div>
-        </AyuPopover>
-
+      <div v-if="isMobile" class="app-controls">
         <AyuIconButton
-          v-if="isMobile"
           variant="ghost"
           size="sm"
           aria-label="Toggle explorer sidebar"
@@ -402,13 +271,23 @@ async function copyThemeConfig() {
     </template>
 
     <template #sidebar="{ closeSidebar }">
-      <AyuSidebarNav
-        v-model="activeTab"
-        :sections="sidebarSections"
-        density="compact"
-        aria-label="Workbench navigation"
-        @select="closeSidebar"
-      />
+      <div class="shell-side-stack">
+        <AyuSidebarNav
+          v-model="activeTab"
+          class="sidenav-fit"
+          :sections="sidebarSections"
+          density="compact"
+          aria-label="Workbench navigation"
+          @select="closeSidebar"
+        />
+        <AyuSeparator />
+        <ThemeCustomizer
+          v-model:page-layout="pageLayout"
+          v-model:floating-menus="floatingMenus"
+          :layout-options="layoutOptions"
+          @reset="resetAll"
+        />
+      </div>
     </template>
 
     <AyuTabs
@@ -517,7 +396,7 @@ async function copyThemeConfig() {
     :variant="pageLayout"
     v-model:sidebar-open="sidebarOpen"
     :sidebar-collapsed="sidebarCollapsed"
-    sidebar-width="sm"
+    sidebar-width="md"
     ratio="1:3"
     preset="dashboard"
     gap="md"
@@ -551,109 +430,34 @@ async function copyThemeConfig() {
         </template>
 
         <template #actions>
-          <div class="app-controls">
-            <AyuToggleGroup
-              :model-value="appearance"
-              :options="modeOptions"
-              aria-label="Color palette mode"
-              @update:model-value="appearance = $event as AyuAppearance"
-            />
-
-            <AyuPopover label="Customize" icon="palette" title="Theme Provider" align="right">
-              <div class="customizer-stack">
-                <div class="customizer-group">
-                  <AyuText variant="label-sm" tone="muted">ACCENT COLOR</AyuText>
-                  <div class="accent-grid" role="group" aria-label="Accent color">
-                    <button
-                      v-for="acc in AYU_ACCENTS"
-                      :key="acc.id"
-                      type="button"
-                      class="accent-chip"
-                      :aria-pressed="accentColor === acc.id"
-                      @click="accentColor = acc.id as AyuAccentColor"
-                    >
-                      <span class="accent-dot" :style="{ backgroundColor: `var(${acc.cssVar})` }" />
-                      <span class="ayu-text-label-sm">{{ acc.label }}</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="customizer-group">
-                  <AyuText variant="label-sm" tone="muted">RADIUS</AyuText>
-                  <AyuToggleGroup
-                    :model-value="radius"
-                    :options="radiusOptions"
-                    size="sm"
-                    aria-label="Corner radius"
-                    @update:model-value="radius = $event as AyuRadius"
-                  />
-                </div>
-
-                <div class="customizer-group">
-                  <AyuText variant="label-sm" tone="muted">SCALING</AyuText>
-                  <AyuToggleGroup
-                    :model-value="scaling"
-                    :options="scalingOptions"
-                    size="sm"
-                    aria-label="UI scaling"
-                    @update:model-value="scaling = $event as AyuScaling"
-                  />
-                </div>
-
-                <div class="customizer-group">
-                  <AyuText variant="label-sm" tone="muted">PANEL BACKGROUND</AyuText>
-                  <AyuToggleGroup
-                    :model-value="panelBackground"
-                    :options="panelBgOptions"
-                    size="sm"
-                    aria-label="Panel background"
-                    @update:model-value="panelBackground = $event as AyuPanelBackground"
-                  />
-                </div>
-
-                <div class="customizer-group customizer-group--stretch">
-                  <AyuSelect
-                    :model-value="pageLayout"
-                    :options="layoutOptions"
-                    label="Page layout"
-                    @update:model-value="pageLayout = $event as PageLayoutId"
-                  />
-                </div>
-
-                <div class="customizer-group">
-                  <AyuText variant="label-sm" tone="muted">MENU STYLE</AyuText>
-                  <AyuToggleGroup
-                    :model-value="floatingMenus ? 'floating' : 'docked'"
-                    :options="menuStyleOptions"
-                    size="sm"
-                    aria-label="Menu style"
-                    @update:model-value="floatingMenus = $event === 'floating'"
-                  />
-                </div>
-
-                <AyuSeparator />
-
-                <AyuButton variant="ghost" size="sm" block @click="resetAll">
-                  <AyuIcon name="rotateCcw" size="sm" />
-                  <span>Reset defaults</span>
-                </AyuButton>
-              </div>
-            </AyuPopover>
-
+          <div
+            v-if="pageLayout === 'site' || pageLayout === 'bento' || (pageLayout === 'sidebar' && isMobile)"
+            class="app-controls"
+          >
             <AyuHamburgerMenu
               v-if="pageLayout === 'site' || pageLayout === 'bento'"
               v-model="hamburgerOpen"
               side="right"
               title="Ayu Radix"
-              size="sm"
+              size="lg"
               :floating="floatingMenus"
             >
-              <AyuSidebarNav
-                v-model="activeTab"
-                :sections="sidebarSections"
-                aria-label="Site navigation"
-                @select="hamburgerOpen = false"
-              />
+              <div class="shell-side-stack">
+                <AyuSidebarNav
+                  v-model="activeTab"
+                  class="sidenav-fit"
+                  :sections="sidebarSections"
+                  aria-label="Site navigation"
+                  @select="hamburgerOpen = false"
+                />
+                <AyuSeparator />
+                <ThemeCustomizer
+                  v-model:page-layout="pageLayout"
+                  v-model:floating-menus="floatingMenus"
+                  :layout-options="layoutOptions"
+                  @reset="resetAll"
+                />
+              </div>
             </AyuHamburgerMenu>
 
             <AyuIconButton
@@ -675,25 +479,45 @@ async function copyThemeConfig() {
       <div class="shell-side-stack shell-side-stack--fill">
         <AyuSidebarNav
           v-model="activeTab"
+          :class="{ 'sidenav-fit': !(pageLayout === 'sidebar' && collapsed) }"
           :sections="sidebarSections"
           :collapsed="pageLayout === 'sidebar' && collapsed"
           aria-label="Playground navigation"
           @select="closeSidebar()"
         >
-          <template v-if="pageLayout === 'sidebar' && !isMobile" #footer>
-            <div class="sidebar-collapse-row" :class="{ 'sidebar-collapse-row--collapsed': collapsed }">
+          <template v-if="pageLayout === 'sidebar' && !isMobile && collapsed" #footer>
+            <div class="sidebar-collapse-row sidebar-collapse-row--collapsed">
               <AyuIconButton
                 variant="ghost"
                 size="sm"
-                :aria-label="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
-                :title="sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'"
-                @click="sidebarCollapsed = !sidebarCollapsed"
+                aria-label="Customize theme"
+                title="Customize theme"
+                @click="sidebarCollapsed = false"
+              >
+                <AyuIcon name="palette" size="sm" />
+              </AyuIconButton>
+              <AyuIconButton
+                variant="ghost"
+                size="sm"
+                aria-label="Expand sidebar"
+                title="Expand sidebar"
+                @click="sidebarCollapsed = false"
               >
                 <AyuIcon name="panelLeft" size="sm" />
               </AyuIconButton>
             </div>
           </template>
         </AyuSidebarNav>
+
+        <template v-if="!(pageLayout === 'sidebar' && collapsed)">
+          <AyuSeparator />
+          <ThemeCustomizer
+            v-model:page-layout="pageLayout"
+            v-model:floating-menus="floatingMenus"
+            :layout-options="layoutOptions"
+            @reset="resetAll"
+          />
+        </template>
 
         <template v-if="pageLayout === 'split'">
           <AyuSeparator />
@@ -714,6 +538,21 @@ async function copyThemeConfig() {
             <pre class="config-code ayu-text-code-sm"><code>{{ themeCodeSnippet }}</code></pre>
           </AyuCard>
         </template>
+
+        <div
+          v-if="pageLayout === 'sidebar' && !isMobile && !collapsed"
+          class="sidebar-collapse-row sidebar-collapse-row--end"
+        >
+          <AyuIconButton
+            variant="ghost"
+            size="sm"
+            aria-label="Collapse sidebar"
+            title="Collapse sidebar"
+            @click="sidebarCollapsed = true"
+          >
+            <AyuIcon name="panelLeft" size="sm" />
+          </AyuIconButton>
+        </div>
       </div>
     </template>
 
@@ -998,13 +837,23 @@ async function copyThemeConfig() {
   min-height: 0;
 }
 
+.sidenav-fit {
+  height: auto;
+  flex: 0 0 auto;
+}
+
 .sidebar-collapse-row {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  gap: var(--space-1);
   padding-inline: var(--space-1);
   opacity: 0.55;
   transition: opacity var(--duration-state-change) var(--ease-out-expo);
+}
+
+.sidebar-collapse-row--end {
+  padding-top: var(--space-1);
 }
 
 .sidebar-collapse-row:focus-within {
@@ -1018,6 +867,7 @@ async function copyThemeConfig() {
 }
 
 .sidebar-collapse-row--collapsed {
+  flex-direction: column;
   justify-content: center;
   padding-inline: 0;
 }
@@ -1193,24 +1043,6 @@ async function copyThemeConfig() {
   overflow-x: auto;
   line-height: 1.6;
   color: var(--text-strong);
-}
-
-.customizer-stack {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  min-width: min(304px, calc(100vw - 48px));
-}
-
-.customizer-group {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-}
-
-.customizer-group--stretch {
-  align-items: stretch;
 }
 
 .accent-grid {

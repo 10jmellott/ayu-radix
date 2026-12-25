@@ -55,7 +55,9 @@ const props = withDefaults(
 const sidebarOpen = defineModel<boolean>('sidebarOpen', { default: false })
 
 const rootRef = ref<HTMLElement | null>(null)
+const headerRef = ref<HTMLElement | null>(null)
 const sidebarRef = ref<HTMLElement | null>(null)
+const headerOffset = ref(0)
 const isMobile = ref(false)
 let observer: ResizeObserver | null = null
 let containedReturnFocus: HTMLElement | null = null
@@ -134,17 +136,35 @@ watch(
   }
 )
 
+function updateHeaderOffset() {
+  headerOffset.value = headerRef.value?.offsetHeight ?? 0
+}
+
 onMounted(() => {
   const el = rootRef.value
   if (!el) return
   if (el.clientWidth > 0) updateWidth(el.clientWidth)
+  updateHeaderOffset()
   if (typeof ResizeObserver !== 'undefined') {
     observer = new ResizeObserver((entries) => {
-      const w = entries[0]?.contentRect.width
-      if (w !== undefined && w > 0) updateWidth(w)
+      for (const entry of entries) {
+        if (!entry.target || entry.target === el) {
+          const w = entry.contentRect.width
+          if (w > 0) updateWidth(w)
+        } else if (entry.target === headerRef.value) {
+          updateHeaderOffset()
+        }
+      }
     })
     observer.observe(el)
+    if (headerRef.value) observer.observe(headerRef.value)
   }
+})
+
+watch(headerRef, (next, prev) => {
+  if (observer && prev) observer.unobserve(prev)
+  if (observer && next) observer.observe(next)
+  updateHeaderOffset()
 })
 
 onBeforeUnmount(() => {
@@ -181,9 +201,15 @@ const rootClasses = computed(() => [
 </script>
 
 <template>
-  <div ref="rootRef" class="ayu-layout" :class="rootClasses" :style="{ minHeight }">
+  <div
+    ref="rootRef"
+    class="ayu-layout"
+    :class="rootClasses"
+    :style="{ minHeight, '--ayu-header-offset': `${headerOffset}px` }"
+  >
     <div
       v-if="hasSlotContent($slots.header, { toggleSidebar, sidebarOpen, isMobile })"
+      ref="headerRef"
       class="ayu-layout__header"
     >
       <slot name="header" :toggle-sidebar="toggleSidebar" :sidebar-open="sidebarOpen" :is-mobile="isMobile" />
@@ -327,6 +353,24 @@ const rootClasses = computed(() => [
   overflow-x: clip;
 }
 
+.ayu-layout {
+  --ayu-sticky-top: 0px;
+  --ayu-sticky-bottom-gap: 0px;
+}
+
+.ayu-layout--sticky-header {
+  --ayu-sticky-top: var(--ayu-header-offset, 0px);
+}
+
+.ayu-layout--floating {
+  --ayu-sticky-top: var(--space-3);
+  --ayu-sticky-bottom-gap: var(--space-3);
+}
+
+.ayu-layout--sticky-header.ayu-layout--floating {
+  --ayu-sticky-top: calc(var(--ayu-header-offset, 0px) + var(--space-3) + var(--space-3));
+}
+
 .ayu-layout > .ayu-layout__header {
   position: relative;
   z-index: var(--z-sticky);
@@ -361,7 +405,7 @@ const rootClasses = computed(() => [
 /* Max-width containers (site & bento) */
 .ayu-layout > .ayu-layout__hero > .ayu-layout__container,
 .ayu-layout > .ayu-layout__main > .ayu-layout__container,
-.ayu-layout > .ayu-layout__bento-body,
+.ayu-layout > .ayu-layout__bento-body > .ayu-layout__bento-grid,
 .ayu-layout > .ayu-layout__footer > .ayu-layout__footer-inner {
   width: 100%;
   margin-inline: auto;
@@ -370,28 +414,28 @@ const rootClasses = computed(() => [
 
 .ayu-layout--width-narrow > .ayu-layout__hero > .ayu-layout__container,
 .ayu-layout--width-narrow > .ayu-layout__main > .ayu-layout__container,
-.ayu-layout--width-narrow > .ayu-layout__bento-body,
+.ayu-layout--width-narrow > .ayu-layout__bento-body > .ayu-layout__bento-grid,
 .ayu-layout--width-narrow > .ayu-layout__footer > .ayu-layout__footer-inner {
   max-width: 760px;
 }
 
 .ayu-layout--width-default > .ayu-layout__hero > .ayu-layout__container,
 .ayu-layout--width-default > .ayu-layout__main > .ayu-layout__container,
-.ayu-layout--width-default > .ayu-layout__bento-body,
+.ayu-layout--width-default > .ayu-layout__bento-body > .ayu-layout__bento-grid,
 .ayu-layout--width-default > .ayu-layout__footer > .ayu-layout__footer-inner {
   max-width: var(--container-max);
 }
 
 .ayu-layout--width-wide > .ayu-layout__hero > .ayu-layout__container,
 .ayu-layout--width-wide > .ayu-layout__main > .ayu-layout__container,
-.ayu-layout--width-wide > .ayu-layout__bento-body,
+.ayu-layout--width-wide > .ayu-layout__bento-body > .ayu-layout__bento-grid,
 .ayu-layout--width-wide > .ayu-layout__footer > .ayu-layout__footer-inner {
   max-width: 1520px;
 }
 
 .ayu-layout--width-full > .ayu-layout__hero > .ayu-layout__container,
 .ayu-layout--width-full > .ayu-layout__main > .ayu-layout__container,
-.ayu-layout--width-full > .ayu-layout__bento-body,
+.ayu-layout--width-full > .ayu-layout__bento-body > .ayu-layout__bento-grid,
 .ayu-layout--width-full > .ayu-layout__footer > .ayu-layout__footer-inner {
   max-width: none;
 }
@@ -525,6 +569,15 @@ const rootClasses = computed(() => [
   overflow-y: auto;
 }
 
+.ayu-layout:not(.ayu-layout--contained) > .ayu-layout__body > .ayu-layout__sidebar,
+.ayu-layout:not(.ayu-layout--contained) > .ayu-layout__body > .ayu-layout__aside {
+  position: sticky;
+  top: var(--ayu-sticky-top);
+  max-height: calc(100dvh - var(--ayu-sticky-top) - var(--ayu-sticky-bottom-gap));
+  align-self: flex-start;
+  overscroll-behavior: contain;
+}
+
 .ayu-layout--side-right > .ayu-layout__body > .ayu-layout__aside {
   border-inline-start: none;
   border-inline-end: var(--border-width-thin) solid var(--border-default);
@@ -553,6 +606,12 @@ const rootClasses = computed(() => [
   }
 
   .ayu-layout > .ayu-layout__body > .ayu-layout__aside {
+    position: static;
+    top: auto;
+    max-height: none;
+    align-self: auto;
+    overflow-y: visible;
+    overscroll-behavior: auto;
     flex: 1 1 100%;
     width: 100%;
     border-inline: none;
@@ -563,8 +622,11 @@ const rootClasses = computed(() => [
 @container ayu-layout (width < 768px) {
   .ayu-layout > .ayu-layout__body > .ayu-layout__sidebar {
     position: fixed;
+    top: auto;
     inset-block: 0;
     inset-inline-start: 0;
+    max-height: none;
+    align-self: auto;
     z-index: var(--z-popover);
     width: min(280px, 84vw);
     flex-basis: auto;
@@ -644,6 +706,15 @@ const rootClasses = computed(() => [
   background-color: var(--bg-panel);
 }
 
+.ayu-layout:not(.ayu-layout--contained) > .ayu-layout__split-grid > .ayu-layout__split-primary {
+  position: sticky;
+  top: var(--ayu-sticky-top);
+  max-height: calc(100dvh - var(--ayu-sticky-top) - var(--ayu-sticky-bottom-gap));
+  align-self: start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .ayu-layout--divided > .ayu-layout__split-grid > .ayu-layout__split-primary {
   border-inline-end: var(--border-width-thin) solid var(--border-default);
 }
@@ -651,6 +722,15 @@ const rootClasses = computed(() => [
 @container ayu-layout (width < 768px) {
   .ayu-layout > .ayu-layout__split-grid {
     grid-template-columns: 1fr !important;
+  }
+
+  .ayu-layout:not(.ayu-layout--contained) > .ayu-layout__split-grid > .ayu-layout__split-primary {
+    position: static;
+    top: auto;
+    max-height: none;
+    align-self: auto;
+    overflow-y: visible;
+    overscroll-behavior: auto;
   }
 
   .ayu-layout--divided > .ayu-layout__split-grid > .ayu-layout__split-primary {
