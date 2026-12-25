@@ -569,13 +569,24 @@ const rootClasses = computed(() => [
   overflow-y: auto;
 }
 
-.ayu-layout:not(.ayu-layout--contained) > .ayu-layout__body > .ayu-layout__sidebar,
-.ayu-layout:not(.ayu-layout--contained) > .ayu-layout__body > .ayu-layout__aside {
-  position: sticky;
-  top: var(--ayu-sticky-top);
-  max-height: calc(100dvh - var(--ayu-sticky-top) - var(--ayu-sticky-bottom-gap));
-  align-self: flex-start;
-  overscroll-behavior: contain;
+@container ayu-layout (width >= 768px) {
+  .ayu-layout:not(.ayu-layout--contained) > .ayu-layout__body > .ayu-layout__sidebar {
+    position: sticky;
+    top: var(--ayu-sticky-top);
+    max-height: calc(100dvh - var(--ayu-sticky-top) - var(--ayu-sticky-bottom-gap));
+    align-self: flex-start;
+    overscroll-behavior: contain;
+  }
+}
+
+@container ayu-layout (width >= 1024px) {
+  .ayu-layout:not(.ayu-layout--contained) > .ayu-layout__body > .ayu-layout__aside {
+    position: sticky;
+    top: var(--ayu-sticky-top);
+    max-height: calc(100dvh - var(--ayu-sticky-top) - var(--ayu-sticky-bottom-gap));
+    align-self: flex-start;
+    overscroll-behavior: contain;
+  }
 }
 
 .ayu-layout--side-right > .ayu-layout__body > .ayu-layout__aside {
@@ -606,12 +617,7 @@ const rootClasses = computed(() => [
   }
 
   .ayu-layout > .ayu-layout__body > .ayu-layout__aside {
-    position: static;
-    top: auto;
-    max-height: none;
-    align-self: auto;
     overflow-y: visible;
-    overscroll-behavior: auto;
     flex: 1 1 100%;
     width: 100%;
     border-inline: none;
@@ -622,14 +628,12 @@ const rootClasses = computed(() => [
 @container ayu-layout (width < 768px) {
   .ayu-layout > .ayu-layout__body > .ayu-layout__sidebar {
     position: fixed;
-    top: auto;
     inset-block: 0;
     inset-inline-start: 0;
-    max-height: none;
-    align-self: auto;
     z-index: var(--z-popover);
     width: min(280px, 84vw);
     flex-basis: auto;
+    overscroll-behavior: contain;
     box-shadow: var(--shadow-4);
     transform: translateX(-100%);
     visibility: hidden;

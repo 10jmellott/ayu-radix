@@ -472,6 +472,15 @@ describe('Responsive Layout Components', () => {
     const headerRule = layoutSrc.match(/\.ayu-layout\s*>\s*\.ayu-layout__header\s*\{([^}]*)\}/)?.[1] ?? ''
     expect(headerRule).toContain('position: relative')
     expect(headerRule).toContain('z-index: var(--z-sticky)')
+    expect(layoutSrc).toMatch(
+      /@container ayu-layout \(width >= 768px\)\s*\{\s*\.ayu-layout:not\(\.ayu-layout--contained\)\s*>\s*\.ayu-layout__body\s*>\s*\.ayu-layout__sidebar\s*\{[^}]*position:\s*sticky/
+    )
+    expect(layoutSrc).toMatch(
+      /@container ayu-layout \(width >= 1024px\)\s*\{\s*\.ayu-layout:not\(\.ayu-layout--contained\)\s*>\s*\.ayu-layout__body\s*>\s*\.ayu-layout__aside\s*\{[^}]*position:\s*sticky/
+    )
+    expect(layoutSrc).not.toMatch(
+      /\.ayu-layout:not\(\.ayu-layout--contained\)\s*>\s*\.ayu-layout__body\s*>\s*\.ayu-layout__sidebar,\s*\.ayu-layout:not\(\.ayu-layout--contained\)\s*>\s*\.ayu-layout__body\s*>\s*\.ayu-layout__aside/
+    )
   })
 
   it('gates modal scroll lock on mounted sidebar and coordinates contained focus restoration & Escape stack', async () => {
