@@ -93,8 +93,9 @@ const mainTabs = [
   { id: 'playground', label: 'Playground', icon: 'dashboard' },
   { id: 'layouts', label: 'Layouts', icon: 'layout', badge: 5 },
   { id: 'gallery', label: 'Components', icon: 'grid', badge: 45 },
+  { id: 'colors', label: 'Colors', icon: 'palette' },
   { id: 'typography', label: 'Typography', icon: 'type' },
-  { id: 'tokens', label: 'Variables', icon: 'palette' },
+  { id: 'tokens', label: 'Variables', icon: 'tune' },
   { id: 'bundle', label: 'Bundle', icon: 'layers' },
 ]
 
@@ -158,8 +159,9 @@ const sidebarSections: SidebarNavSection[] = [
     id: 'foundations',
     label: 'Foundations',
     items: [
+      { id: 'colors', label: 'Colors', icon: 'palette' },
       { id: 'typography', label: 'Typography', icon: 'type' },
-      { id: 'tokens', label: 'Variables', icon: 'palette' },
+      { id: 'tokens', label: 'Variables', icon: 'tune' },
       { id: 'bundle', label: 'Bundle', icon: 'layers' },
     ],
   },
@@ -169,7 +171,7 @@ const mobileBottomItems: BottomNavItem[] = [
   { id: 'playground', label: 'Play', icon: 'dashboard' },
   { id: 'layouts', label: 'Layouts', icon: 'layout', badge: 5 },
   { id: 'gallery', label: 'UI', icon: 'grid' },
-  { id: 'tokens', label: 'Tokens', icon: 'palette' },
+  { id: 'colors', label: 'Colors', icon: 'palette' },
 ]
 
 function resetAll() {
@@ -319,6 +321,10 @@ async function copyThemeConfig() {
 
       <template #gallery>
         <LazyComponentGalleryPanel />
+      </template>
+
+      <template #colors>
+        <LazyColorsPanel />
       </template>
 
       <template #typography>
@@ -712,6 +718,10 @@ async function copyThemeConfig() {
 
       <template #gallery>
         <LazyComponentGalleryPanel />
+      </template>
+
+      <template #colors>
+        <LazyColorsPanel />
       </template>
 
       <template #typography>
